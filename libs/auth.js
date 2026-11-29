@@ -17,7 +17,7 @@ export function accessFor(token, { key, pin } = {}) {
 export function credsFromReq(req, token) {
   return {
     key: req.get('x-edit-key') || req.query.k || req.cookies?.[keyCookie(token)],
-    pin: req.get('x-pin') || req.query.pin || req.cookies?.[pinCookie(token)],
+    pin: req.get('x-pin') || req.query.pin || req.body?.pin || req.cookies?.[pinCookie(token)],
   };
 }
 
