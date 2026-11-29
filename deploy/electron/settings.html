@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>StageSync Settings</title>
+<style>
+  :root { color-scheme: dark; --bg: #070a12; --panel: #111829; --line: #22304d; --text: #e6f1ff; --muted: #8fa3c4; --accent: #00e5ff; --accent2: #7c4dff; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.5 system-ui, -apple-system, 'Segoe UI', sans-serif; padding: 22px; }
+  h1 { font-size: 18px; margin: 0 0 16px; letter-spacing: .04em; background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  fieldset { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; margin: 0 0 14px; background: var(--panel); }
+  legend { color: var(--muted); padding: 0 6px; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; }
+  label { display: flex; gap: 8px; align-items: center; margin: 6px 0; }
+  input[type=url], input[type=number] { flex: 1; background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; font: inherit; }
+  input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .hint { color: var(--muted); font-size: 12px; margin: 2px 0 0 26px; }
+  .row { display: flex; gap: 10px; justify-content: flex-end; margin-top: 8px; }
+  button { border: 0; border-radius: 8px; padding: 8px 16px; font: inherit; font-weight: 600; cursor: pointer; }
+  .primary { background: linear-gradient(90deg, var(--accent), var(--accent2)); color: #04121a; }
+  .ghost { background: transparent; color: var(--text); border: 1px solid var(--line); }
+  #status { min-height: 1.5em; color: var(--muted); font-size: 12px; }
+  #status.err { color: #ff3d71; }
+</style>
+</head>
+<body>
+  <h1>STAGESYNC SETTINGS</h1>
+  <form id="f">
+    <fieldset>
+      <legend>Mode</legend>
+      <label><input type="radio" name="mode" value="remote"> Connect to a server</label>
+      <label style="margin-left:26px"><input type="url" id="serverUrl" placeholder="https://stagesync.ohmcodes.com" required></label>
+      <label><input type="radio" name="mode" value="local"> Run a local server (offline / LAN)</label>
+      <label style="margin-left:26px">Port <input type="number" id="localPort" min="1" max="65535"></label>
+      <label style="margin-left:26px"><input type="checkbox" id="lanShare"> Share on LAN (other devices can join)</label>
+      <div class="hint">Local data is kept in the app's data folder (Help &gt; Open data folder).</div>
+    </fieldset>
+    <div id="status"></div>
+    <div class="row">
+      <button type="button" class="ghost" id="cancel">Close</button>
+      <button type="submit" class="primary">Save &amp; reload</button>
+    </div>
+  </form>
+<script>
+  const api = window.stagesyncDesktop;
+  const $ = (id) => document.getElementById(id);
+  const status = (msg, err) => { $('status').textContent = msg; $('status').className = err ? 'err' : ''; };
+  async function load() {
+    const s = await api.getSettings();
+    document.querySelector(`input[name=mode][value=${s.mode}]`).checked = true;
+    $('serverUrl').value = s.serverUrl;
+    $('localPort').value = s.localPort;
+    $('lanShare').checked = !!s.lanShare;
+    status(`Version ${s.version}`);
+  }
+  $('f').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    status('Saving...');
+    const res = await api.saveSettings({
+      mode: document.querySelector('input[name=mode]:checked').value,
+      serverUrl: $('serverUrl').value,
+      localPort: Number($('localPort').value),
+      lanShare: $('lanShare').checked,
+    });
+    if (res.ok) { status('Saved.'); setTimeout(() => window.close(), 400); } else status(res.error, true);
+  });
+  $('cancel').addEventListener('click', () => window.close());
+  load();
+</script>
+</body>
+</html>

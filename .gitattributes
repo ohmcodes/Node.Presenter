@@ -1,0 +1,36 @@
+# Normalise text to LF in the repo (Docker/Linux friendly); Windows scripts keep CRLF.
+* text=auto eol=lf
+*.bat  text eol=crlf
+*.cmd  text eol=crlf
+*.ps1  text eol=crlf
+
+# Binary files: never touch line endings, no textual diff.
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.gif   binary
+*.webp  binary
+*.ico   binary
+*.icns  binary
+*.woff  binary
+*.woff2 binary
+*.ttf   binary
+*.otf   binary
+*.pptx  binary
+*.ppt   binary
+*.key   binary
+*.odp   binary
+*.pdf   binary
+*.zip   binary
+*.gz    binary
+*.mp4   binary
+*.webm  binary
+*.mp3   binary
+*.wav   binary
+*.ogg   binary
+*.sqlite binary
+*.keystore binary
+*.jks   binary
+*.jar   binary
+*.apk   binary
+*.exe   binary

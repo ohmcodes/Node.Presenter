@@ -1,0 +1,58 @@
+{
+  "name": "stagesync-desktop",
+  "productName": "StageSync",
+  "version": "0.1.0",
+  "description": "StageSync desktop app: connect to a StageSync server or run one locally, with true multi-monitor projector output.",
+  "main": "main.js",
+  "type": "commonjs",
+  "license": "MIT",
+  "author": "ohmcodes <ohmcodes@gmail.com>",
+  "homepage": "https://stagesync.ohmcodes.com",
+  "scripts": {
+    "dev": "electron . --dev",
+    "start": "electron .",
+    "dist": "electron-builder --win nsis portable",
+    "dist:dir": "electron-builder --win --dir"
+  },
+  "devDependencies": {
+    "electron": "^39.2.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.ohmcodes.stagesync",
+    "productName": "StageSync",
+    "copyright": "Copyright (c) ohmcodes",
+    "directories": { "output": "dist", "buildResources": "build" },
+    "files": ["main.js", "preload.js", "settings.html", "package.json"],
+    "extraResources": [
+      { "from": "../../server.js", "to": "server/server.js" },
+      { "from": "../../package.json", "to": "server/package.json" },
+      { "from": "../../libs", "to": "server/libs" },
+      { "from": "../../routes", "to": "server/routes" },
+      { "from": "../../functions", "to": "server/functions" },
+      { "from": "../../screens", "to": "server/screens" },
+      { "from": "../../public", "to": "server/public" },
+      { "from": "../../assets", "to": "server/assets" },
+      {
+        "from": "../../node_modules",
+        "to": "server/node_modules",
+        "filter": ["**/*", "!.cache/**", "!supertest/**", "!socket.io-client/**", "!**/*.md", "!**/test/**", "!**/*.map"]
+      },
+      { "from": "../../assets/icons/icon.png", "to": "icon.png" }
+    ],
+    "protocols": [{ "name": "StageSync", "schemes": ["stagesync"] }],
+    "win": {
+      "icon": "../../assets/icons/icon.ico",
+      "target": ["nsis", "portable"]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "StageSync",
+      "artifactName": "StageSync-Setup-${version}.${ext}"
+    },
+    "portable": { "artifactName": "StageSync-Portable-${version}.${ext}" }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "name": "stagesync-android",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "StageSync Android app (Capacitor). Loads the StageSync server; the bundled launcher is the offline/error page and the 'launcher' build mode.",
+  "license": "MIT",
+  "author": "ohmcodes <ohmcodes@gmail.com>",
+  "scripts": {
+    "configure": "node scripts/configure.js",
+    "build": "node scripts/build.js",
+    "build:launcher": "node scripts/build.js --launcher",
+    "build:release": "node scripts/build.js --release",
+    "open": "npx cap open android"
+  },
+  "dependencies": {
+    "@capacitor-community/keep-awake": "^7.0.0",
+    "@capacitor/android": "^7.4.0",
+    "@capacitor/cli": "^7.4.0",
+    "@capacitor/core": "^7.4.0"
+  }
+}

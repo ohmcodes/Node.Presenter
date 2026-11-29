@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070a12">
+<title>StageSync</title>
+<link rel="icon" href="icons/favicon-32.png">
+<style>
+  :root { color-scheme: dark; --bg: #070a12; --panel: #111829; --line: #22304d; --text: #e6f1ff; --muted: #8fa3c4; --accent: #00e5ff; --accent2: #7c4dff; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; }
+  body { background: radial-gradient(circle at 30% 0%, #12203f 0, var(--bg) 60%); color: var(--text); font: 16px/1.5 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+         padding: max(24px, env(safe-area-inset-top)) 16px max(24px, env(safe-area-inset-bottom)); display: grid; place-items: center; min-height: 100vh; }
+  main { width: 100%; max-width: 440px; }
+  header { text-align: center; margin-bottom: 20px; }
+  header img { width: 88px; height: 88px; filter: drop-shadow(0 0 18px rgba(0, 229, 255, .35)); }
+  h1 { margin: 8px 0 0; font-size: 24px; letter-spacing: .12em; background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .card { background: rgba(17, 24, 41, .8); border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
+  label { display: block; color: var(--muted); font-size: 13px; margin: 0 0 4px; }
+  input { width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 10px; padding: 12px; font: inherit; margin-bottom: 14px; }
+  input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .roles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  button { border: 0; border-radius: 10px; padding: 14px 10px; font: inherit; font-weight: 700; cursor: pointer; color: #04121a; background: linear-gradient(90deg, var(--accent), var(--accent2)); }
+  button.ghost { background: transparent; color: var(--text); border: 1px solid var(--line); grid-column: 1 / -1; font-weight: 600; }
+  small { display: block; color: var(--muted); margin-top: 6px; font-size: 12px; }
+  #err { color: #ff3d71; min-height: 1.4em; font-size: 13px; margin-top: 10px; text-align: center; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="icons/logo.svg" alt="">
+    <h1>STAGESYNC</h1>
+  </header>
+  <form class="card" id="f" novalidate>
+    <label for="server">Server</label>
+    <input id="server" type="url" inputmode="url" autocomplete="url" placeholder="https://stagesync.ohmcodes.com" required>
+    <label for="token">Presentation token</label>
+    <input id="token" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="e.g. k7m2x9qa4b">
+    <label for="code">PIN or edit key <small style="display:inline">(optional)</small></label>
+    <input id="code" type="password" autocomplete="off" placeholder="Presenter PIN / editor key">
+    <div class="roles">
+      <button type="button" data-role="live">Live output</button>
+      <button type="button" data-role="presenter">Presenter</button>
+      <button type="button" data-role="view">View</button>
+      <button type="button" data-role="editor">Editor</button>
+      <button type="button" class="ghost" data-role="home">Open home page</button>
+    </div>
+    <div id="err" role="alert"></div>
+    <small>Live output keeps the screen on. Settings are remembered on this device; the PIN/key is not stored.</small>
+  </form>
+</main>
+<script>
+  const DEFAULT_SERVER = '__DEFAULT_SERVER__'.startsWith('__') ? 'https://stagesync.ohmcodes.com' : '__DEFAULT_SERVER__';
+  const $ = (id) => document.getElementById(id);
+  const store = {
+    get: (k, d = '') => { try { return localStorage.getItem(`stagesync.${k}`) ?? d; } catch { return d; } },
+    set: (k, v) => { try { localStorage.setItem(`stagesync.${k}`, v); } catch { /* private mode */ } },
+  };
+  $('server').value = store.get('server', DEFAULT_SERVER);
+  $('token').value = store.get('token');
+
+  async function keepAwake(on) {
+    const plugin = window.Capacitor?.Plugins?.KeepAwake;
+    try { if (plugin) await (on ? plugin.keepAwake() : plugin.allowSleep()); } catch { /* plugin missing in browser */ }
+  }
+
+  async function go(role) {
+    $('err').textContent = '';
+    let server;
+    try {
+      const u = new URL($('server').value.trim() || DEFAULT_SERVER);
+      if (!/^https?:$/.test(u.protocol)) throw new Error();
+      server = u.origin;
+    } catch { $('err').textContent = 'Enter a valid server address (https://...)'; return; }
+    const token = $('token').value.trim().toLowerCase();
+    store.set('server', server);
+    if (role === 'home') { await keepAwake(false); location.href = `${server}/`; return; }
+    if (!/^[a-z0-9]{4,40}$/.test(token)) { $('err').textContent = 'Enter the presentation token from the share link.'; return; }
+    store.set('token', token);
+    const code = $('code').value.trim();
+    let url = `${server}/${token}/${role}`;
+    // The server swaps ?pin= / ?k= for an httpOnly cookie and redirects to the clean URL.
+    if (code && role === 'editor') url += `?k=${encodeURIComponent(code)}`;
+    else if (code && role === 'presenter') url += /^\d{6}$/.test(code) ? `?pin=${code}` : `?k=${encodeURIComponent(code)}`;
+    // FLAG_KEEP_SCREEN_ON lives on the Android activity, so it survives navigating to the server.
+    await keepAwake(role === 'live');
+    location.href = url;
+  }
+  document.querySelectorAll('[data-role]').forEach((b) => b.addEventListener('click', () => go(b.dataset.role)));
+  $('f').addEventListener('submit', (e) => { e.preventDefault(); go('live'); });
+</script>
+</body>
+</html>

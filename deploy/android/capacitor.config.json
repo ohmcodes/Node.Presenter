@@ -1,0 +1,20 @@
+{
+  "appId": "com.ohmcodes.stagesync",
+  "appName": "StageSync",
+  "webDir": "www",
+  "server": {
+    "url": "https://stagesync.ohmcodes.com",
+    "androidScheme": "https",
+    "errorPath": "index.html",
+    "allowNavigation": [
+      "stagesync.ohmcodes.com",
+      "*.ohmcodes.com"
+    ]
+  },
+  "android": {
+    "backgroundColor": "#070a12",
+    "allowMixedContent": false,
+    "captureInput": true,
+    "webContentsDebuggingEnabled": false
+  }
+}

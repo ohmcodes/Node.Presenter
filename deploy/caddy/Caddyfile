@@ -1,0 +1,32 @@
+# StageSync behind Caddy. Caddy gets and renews the TLS certificate automatically.
+# WebSockets (Socket.IO) are proxied out of the box; no extra config needed.
+{
+	# email you@example.com   # optional: Let's Encrypt expiry notices
+}
+
+stagesync.ohmcodes.com {
+	encode zstd gzip
+
+	# Uploads (media / pptx import) up to MAX_UPLOAD_MB on the app side.
+	request_body {
+		max_size 200MB
+	}
+
+	reverse_proxy stagesync:3017 {
+		# keep long-lived socket.io connections open
+		flush_interval -1
+		transport http {
+			read_timeout 1h
+		}
+	}
+
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		-Server
+	}
+
+	log {
+		output stdout
+		format console
+	}
+}

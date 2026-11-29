@@ -1,0 +1,44 @@
+{
+  "packageId": "com.ohmcodes.stagesync.twa",
+  "host": "stagesync.ohmcodes.com",
+  "name": "StageSync",
+  "launcherName": "StageSync",
+  "display": "standalone",
+  "orientation": "default",
+  "themeColor": "#070a12",
+  "themeColorDark": "#070a12",
+  "navigationColor": "#070a12",
+  "navigationColorDark": "#070a12",
+  "navigationDividerColor": "#070a12",
+  "navigationDividerColorDark": "#070a12",
+  "backgroundColor": "#070a12",
+  "enableNotifications": false,
+  "startUrl": "/",
+  "iconUrl": "https://stagesync.ohmcodes.com/assets/icons/icon-512.png",
+  "maskableIconUrl": "https://stagesync.ohmcodes.com/assets/icons/maskable-512.png",
+  "splashScreenFadeOutDuration": 300,
+  "signingKey": {
+    "path": "./stagesync-twa.keystore",
+    "alias": "stagesync"
+  },
+  "appVersionName": "0.1.0",
+  "appVersionCode": 1,
+  "shortcuts": [
+    {
+      "name": "New presentation",
+      "shortName": "New",
+      "url": "/?new=1",
+      "chosenIconUrl": "https://stagesync.ohmcodes.com/assets/icons/icon-192.png"
+    }
+  ],
+  "generatorApp": "bubblewrap-cli",
+  "webManifestUrl": "https://stagesync.ohmcodes.com/manifest.webmanifest",
+  "fallbackType": "customtabs",
+  "features": {},
+  "alphaDependencies": { "enabled": false },
+  "enableSiteSettingsShortcut": true,
+  "isChromeOSOnly": false,
+  "isMetaQuest": false,
+  "fullScopeUrl": "https://stagesync.ohmcodes.com/",
+  "minSdkVersion": 21
+}

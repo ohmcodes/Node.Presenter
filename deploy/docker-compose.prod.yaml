@@ -1,0 +1,57 @@
+# StageSync production stack: app + Caddy (automatic HTTPS via Let's Encrypt).
+#   docker compose -f deploy/docker-compose.prod.yaml up -d --build
+# Needs a DNS A record  stagesync.ohmcodes.com -> this server, and ports 80/443 open.
+name: stagesync
+services:
+  stagesync:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    image: stagesync:latest
+    container_name: stagesync
+    restart: unless-stopped
+    env_file:
+      - path: ../.env
+        required: false
+    environment:
+      NODE_ENV: production
+      PORT: 3017
+      PUBLIC_URL: https://stagesync.ohmcodes.com
+      TRUST_PROXY: 1
+      DATA_DIR: /app/stagesync-data
+    # Not published to the host: only Caddy reaches it on the internal network.
+    expose:
+      - "3017"
+    volumes:
+      - stagesync_data:/app/stagesync-data
+    networks:
+      - stagesync_net
+
+  caddy:
+    image: caddy:2
+    container_name: stagesync_caddy
+    restart: unless-stopped
+    depends_on:
+      - stagesync
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"   # HTTP/3
+    volumes:
+      - ./caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - stagesync_caddy_data:/data
+      - stagesync_caddy_config:/config
+    networks:
+      - stagesync_net
+
+volumes:
+  stagesync_data:
+    name: stagesync_data
+  stagesync_caddy_data:
+    name: stagesync_caddy_data
+  stagesync_caddy_config:
+    name: stagesync_caddy_config
+
+networks:
+  stagesync_net:
+    name: stagesync_net
