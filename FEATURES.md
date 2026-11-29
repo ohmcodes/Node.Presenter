@@ -17,6 +17,8 @@ Status reflects the code at version 0.1.0. A ✅ means the feature exists and is
 - ✅ Edit key stored as a SHA-256 hash, compared in constant time
 - ✅ httpOnly cookies for the edit key and the PIN (90 days)
 - ✅ Secrets in links (`?k=`, `?pin=`) moved into cookies and removed from the address bar
+- ✅ PIN and edit key lockout: 10 wrong tries lock the pair for 15 minutes (`429` with `Retry-After`)
+- ✅ Per-IP limit on creating decks (`RATE_LIMIT_CREATE_PER_HOUR`, default 30 an hour)
 - ✅ Speaker notes and crew messages removed for public clients
 - ✅ Recent decks on the home page (stored per browser)
 - ✅ Join as presenter from the home page (code and PIN)
@@ -24,7 +26,7 @@ Status reflects the code at version 0.1.0. A ✅ means the feature exists and is
 - ✅ Share dialog with live, monitor and presenter links, QR codes and the PIN (the editor link is never shown)
 - ✅ Presence list of connected screens (role, name, access, latency)
 - ❌ Changing the PIN after creation (no endpoint yet)
-- ❌ Deck expiry (`DECK_TTL_DAYS` is read but not enforced)
+- ✅ Deck expiry: `DECK_TTL_DAYS` deletes idle decks hourly (a deck with a screen connected is kept)
 
 ## 2. Slide editor
 
@@ -107,6 +109,9 @@ Status reflects the code at version 0.1.0. A ✅ means the feature exists and is
 - ✅ Stacked temp slides keep the original return point
 - ✅ Banner in the studio and presenter showing where Next goes
 - ✅ Copy a slide to the temp bin, and copy a temp slide into the running order
+- ✅ Click steps on temp slides (Next plays them before leaving)
+- ✅ Deleting the on-air temp slide returns to the slide it interrupted
+- 🧪 Hidden return point: the server skips it, but the presenter's "Next → N" label can disagree (see DEV_GUIDE §12)
 
 ## 9. Studio (back crew)
 
@@ -173,6 +178,8 @@ Status reflects the code at version 0.1.0. A ✅ means the feature exists and is
 - ✅ Import as a new deck, append to the running order, or replace it (API)
 - ✅ Warnings reported after import
 - ✅ Upload size limit and file type checks (magic bytes)
+- ✅ Public import capped at `MAX_PUBLIC_IMPORT_MB` (50 MB by default); archives that unpack to more than 300 MB are refused
+- ✅ Import queue: 2 at a time, 20 waiting, then `503` with `Retry-After`; LibreOffice queue capped at 3
 
 ## 14. Export
 
@@ -200,8 +207,9 @@ Status reflects the code at version 0.1.0. A ✅ means the feature exists and is
 ## 17. Platforms
 
 - ✅ Installable PWA: manifest, icons, service worker, install prompt
-- ✅ Service worker caching rules (assets cached, API and media never cached)
+- ✅ Service worker caching rules (`/public/js` and `/public/css` network-first, assets cached, API and media never cached)
 - 🧪 Windows desktop app (Electron): remote server or local server mode, LAN sharing, projector kiosk, deep links, menus, installer and portable build
+- ✅ Settings IPC is reachable only from the settings window (sender check, `preload-settings.js`)
 - 🧪 Android app (Capacitor APK): direct mode, launcher mode, keep-awake on the Live screen
 - 🧪 Trusted Web Activity (Bubblewrap) for the Play Store
 
@@ -211,6 +219,8 @@ Status reflects the code at version 0.1.0. A ✅ means the feature exists and is
 - ✅ `docker-compose.yaml` with the named volume `stagesync_data` and port 3017
 - ✅ Production compose stack with Caddy (automatic HTTPS)
 - ✅ nginx alternative configuration (WebSocket upgrade, 200 MB uploads, long timeouts)
+- ✅ Content-Security-Policy on HTML screens (scripts from the app origin only); media served under a sandbox CSP
+- ✅ Hourly cleanup of idle decks (`DECK_TTL_DAYS`)
 - ✅ Health endpoint `/healthz`
 - ✅ Prometheus metrics at `/metrics`, optionally protected by a token
 - ✅ Backup and restore commands for the data volume (`deploy/README.md`)
@@ -220,6 +230,7 @@ Status reflects the code at version 0.1.0. A ✅ means the feature exists and is
 ## 19. Testing and documentation
 
 - ✅ Live engine tests (`test/liveState.test.js`)
+- ✅ Hardening tests (`test/hardening.test.js`): PIN lockout, join limits, stale writes, unknown ids, deck patches, deleted decks, room eviction, zip size guard
 - ✅ REST and socket integration tests (`test/api.test.js`)
 - ✅ Import and export tests, including a LibreOffice round trip when installed (`test/importexport.test.js`)
 - ✅ README, user guide, developer guide, copilot design guide, API reference, architecture contract, changelog and this checklist

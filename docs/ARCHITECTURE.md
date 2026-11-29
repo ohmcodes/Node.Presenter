@@ -16,7 +16,7 @@ This file is the **contract** between the server and every client screen. If you
 ```
 
 * **The server is authoritative.** Clients send intents (`nav:next`, `studio:take`). The server applies them to the `LiveRoom` and broadcasts the new `state` to everyone in the deck room.
-* **Deck edits** are persisted first (`deckStore`), then `notifyDeckChanged()` broadcasts `deck` and updates the live room. The room also refreshes the frozen `programSlide` when the on-air slide changed.
+* **Deck edits** are persisted first (`deckStore`), then `notifyDeckChanged()` broadcasts `deck` and updates the live room. A single-slide edit (`deck:slide`) goes through `notifySlideChanged()`, which sends a `deck:slide` patch instead of the whole deck. The room also refreshes the frozen `programSlide` when the on-air slide changed.
 * **Production**: one server at `https://stagesync.ohmcodes.com`. Every role joins the same room for the token from any network.
 
 ## 2. Access model
@@ -28,6 +28,8 @@ This file is the **contract** between the server and every client screen. If you
 | editKey | `crew` | Everything: deck edits, studio, overlays, media, import/export. |
 
 Opening `/:token/editor?k=KEY` or `/:token/presenter?pin=PIN` stores an httpOnly cookie (`ss_key_<token>` / `ss_pin_<token>`) and redirects to the clean URL. The Socket.IO handshake sends these cookies, so `join` picks them up automatically. Clients may also pass `key`/`pin` explicitly; they are kept in `sessionStorage` (see `public/js/core/sync.js`).
+
+Wrong PINs and keys are counted per (token, client IP). Ten failures lock that pair for 15 minutes. REST answers `429` with `Retry-After`, and socket joins are refused with `locked: true`. `?k=` is read only by the page routes. The API and the socket never take a key from a URL.
 
 ## 3. Deck schema (JSON, stored per token)
 
@@ -119,6 +121,7 @@ Animation {
   "previewMode": "next" | "manual",   // next = auto "position after program"
   "program":  { "slideId", "step", "temp": bool },
   "programSlide": Slide | null,       // frozen copy of the on-air slide: /live renders THIS
+  "programSince": epochMs,            // server time the program slide went on air (live countdowns)
   "returnTo": slideId | null,         // deck slide to come back to after a temp slide
   "transition": null | Transition,    // override for the next take
   "followMode": bool,                 // auto-follow: selecting preview goes straight to program
@@ -137,7 +140,13 @@ Animation {
 }
 ```
 
-**Temp slide rule.** Taking a temp slide (`studio:temp`, or taking a preview with `temp: true`) stores `returnTo` = the deck slide that was on air. If a temp slide is already on air, `returnTo` is kept. The next `nav:next` from anyone goes to `returnTo + 1` (or to `returnTo` when `settings.tempReturn === 'resume'`). `nav:prev` goes to `returnTo`.
+**Temp slide rule.** Taking a temp slide (`studio:temp`, or taking a preview with `temp: true`) stores `returnTo` = the deck slide that was on air. If a temp slide is already on air, `returnTo` is kept. `nav:next` from a temp slide goes to the next visible deck slide after `returnTo` (or to `returnTo` itself when `settings.tempReturn === 'resume'`). `nav:prev` goes to `returnTo`, even when it is hidden.
+- A temp slide has click steps like any slide. Next plays them before it leaves the temp slide.
+- A hidden `returnTo` is skipped by Next, which goes to the next visible slide after it.
+- Deleting the on-air temp slide falls back to `returnTo`.
+- `studio:previewNext` and `studio:previewPrev` on a temp preview step through its clicks, then leave it the same way Next and Prev do.
+
+**Persistence.** Live state is saved to `live_state` (500 ms debounce) and restored on start. While edits are held, `heldProgramSlide` is saved with it, so a restart does not push them to `/live`. It is never sent to clients.
 
 ## 5. Socket events
 
@@ -145,7 +154,7 @@ Every client → server event takes `(payload, ack)`. The ack is `{ ok: true, ..
 
 | Event | Who | Payload |
 |---|---|---|
-| `join` | all | `{ token, role: 'editor'|'presenter'|'view'|'live', key?, pin?, name? }` → ack `{ ok, access, role, deck, deckVersion, state, serverTime }` (`needKey` / `needPin` on refusal) |
+| `join` | all | `{ token, role: 'editor'|'presenter'|'view'|'live', key?, pin?, name? }` → ack `{ ok, access, role, deck, deckVersion, state, serverTime }` (`needKey` / `needPin` on refusal; `locked: true` and `retryAfter` in seconds while the pair is locked out) |
 | `nav:next` `nav:prev` `nav:first` `nav:last` | crew, presenter | `{}` |
 | `nav:goto` | crew, presenter | `{ slideId, step?, temp? }` |
 | `studio:preview` | crew | `{ slideId, step?, temp? }` |
@@ -158,12 +167,16 @@ Every client → server event takes `(payload, ack)`. The ack is `{ ok: true, ..
 | `overlay:set` | crew | `{ name: 'lowerThird'|'ticker'|'clock'|'countdown'|'logo', data: {...} }` |
 | `message:send` | crew | `{ text }` (empty clears) |
 | `timer` | crew, presenter | `{ action: 'start'|'pause'|'reset' }` |
-| `deck:slide` | crew | `{ slide, temp? }`: upsert one slide (main editing path, debounced ~250 ms client side) |
-| `deck:replace` | crew | `{ deck }`: whole deck (reorder, delete, settings) |
+| `deck:slide` | crew | `{ slide, temp? }`: upsert one slide (main editing path, debounced ~250 ms client side). `slide.id` is required. Ack `{ ok, version }` |
+| `deck:replace` | crew | `{ deck, baseVersion? }`: whole deck (reorder, delete, settings). `deck.slides` must be an array. A `baseVersion` that is no longer current is refused with `{ ok: false, error: 'stale', version }`. A client-sent `media` is ignored: the server keeps its own list |
 | `deck:settings` | crew | `{ settings?, title? }` |
 | `metrics:pong` | all | echo of `metrics:ping` payload `{ t }` |
 
-Server → client: `state`, `deck` (`{ deck, version, slideId, by }`), `presence` (`[{ id, role, name, access, rtt, joinedAt }]`, crew/presenter only), `metrics:ping`.
+Server → client: `state`, `deck` (`{ deck, version, slideId, by }`), `deck:slide` (`{ slideId, temp, slide, version, by }`), `presence` (`[{ id, role, name, access, rtt, joinedAt }]`, crew/presenter only), `metrics:ping`.
+
+`deck` carries the full deck, and only `deck:replace`, `deck:settings` and REST writes send it. `deck:slide` carries the one changed slide. Crew and presenter get it with notes. Public screens get it without notes, and only when the slide is temp or visible. When a visible slide becomes hidden, public screens get a full `deck` instead. `public/js/core/sync.js` applies the patch to its copy and re-fires `deck` with `patch: true`.
+
+Guarded events answer `{ ok: false, error: 'Deck deleted' }` once the deck no longer exists, and `slide not found` for an unknown slide id.
 
 ## 6. REST API (summary; full list in docs/API.md)
 
@@ -177,12 +190,13 @@ Server → client: `state`, `deck` (`{ deck, version, slideId, by }`), `presence
 * `POST /api/import` (multipart `file`, optional `title`) creates a new deck from a file. `POST /api/decks/:token/import` (multipart `file`, `mode=append|replace`) imports into an existing deck.
 * `POST /api/decks/:token/import-images` (crew; multipart `files` or JSON `images[]` as data URLs, optional `notes`, `mode`, `background`) adds one full-bleed slide per image. The browser renders PDF pages to PNG with pdf.js at 1920 px and posts them here, so PDF import keeps full visual fidelity. The server-side PDF importer (text only) is only a fallback for `POST /api/import`.
 * `GET /api/decks/:token/export/:format` where format is `pptx | stagesync | html | json | odp`. **PDF is exported client-side**: Export → PDF opens a print view in the browser (choose "Save as PDF"). The route answers `400` for `pdf`. PNG of a slide is also client-side.
-* `GET /healthz`, `GET /metrics` (Prometheus, `METRICS_TOKEN`)
+* `GET /healthz`, `GET /metrics` (Prometheus, Bearer `METRICS_TOKEN`)
+* **Limits.** `POST /api/decks` and `POST /api/import` share a per-IP limit (`RATE_LIMIT_CREATE_PER_HOUR`, default 30 an hour). Wrong PIN or key attempts lock per (token, IP) for 15 minutes after 10 failures (`429` with `Retry-After`). Imports run two at a time, with 20 more queued, then `503`. The public import is capped at `MAX_PUBLIC_IMPORT_MB` (50). These limits live in memory, per process.
 * Full request and response shapes: `docs/API.md`.
 
 ## 7. Client modules and the renderer contract
 
-* `public/js/core/sync.js`: `connect({role})` returns `ctx` with `.on('state'|'deck'|'presence'|'denied'|'connection')`, `.emit(event, payload) → Promise<ack>`, `.deck`, `.state`, `.access`.
+* `public/js/core/sync.js`: `connect({role})` returns `ctx` with `.on('state'|'deck'|'presence'|'denied'|'connection'|'joined')`, `.emit(event, payload) → Promise<ack>`, and the fields `.deck`, `.deckVersion`, `.state`, `.access`, `.connected`, `.ready` (joined on the current connection). Helpers: `.noteVersion(v)`, `.serverNow()` and `.toLocalTime(serverMs)` for clock-synced times. `.beforeAir` is a hook a screen may set (the editor flushes pending saves before a Take). `sync.js` itself does not call it.
 * `public/js/core/hotkeys.js`: `bindHotkeys({next, prev, ...}, {mouse})`, `toggleFullscreen()`.
 * `public/js/core/theme.js`: UI dark/light + accent; `mountThemeSwitcher(el)`.
 * `public/js/core/api.js`: `api()`, `toast()`, `$`, `$$`, `esc`.
@@ -194,7 +208,7 @@ createStage(host, { interactive = false, fit = 'contain' /* | 'cover' */, edit =
 //   edit:  editor canvas. Disables click-step playback and canvas mode, so every element is laid out statically.
 //   thumb: static thumbnail. No live timers, no media autoplay, no transitions.
 
-Stage.render(slide, deck, { step = 0, animate = false, transition = null /* Transition */ })  // draws slide; with transition, crossfades/animates from the previous render
+Stage.render(slide, deck, { step = 0, animate = false, transition = null /* Transition */, startedAt = null })  // draws slide; with transition, crossfades/animates from the previous render. startedAt: local-clock ms the slide went on air, from which live countdown elements count (convert server times with sync.toLocalTime)
 //   `slide` may be the stub { id: '__empty', elements: [] } (renders an empty stage).
 //   A deck with settings.mode === 'canvas' renders the whole deck as one zoom world (see below).
 Stage.setStep(step, { animate = true })     // plays/reverses click-step animations on the current slide
@@ -236,7 +250,7 @@ Background catalogue entries carry two more fields:
 
 | Area | Files |
 |---|---|
-| Server core | `server.js`, `libs/*`, `functions/{tokens,deckModel,deckStore,liveState,roomHub,stats,templates}.js`, `routes/{decks,media,pages,health,templates}.js` |
+| Server core | `server.js`, `libs/*`, `functions/{tokens,deckModel,deckStore,liveState,roomHub,stats,templates,cleanup}.js`, `libs/ratelimit.js`, `routes/{decks,media,pages,health,templates}.js` |
 | Editor + renderer + templates | `public/js/render/*`, `public/js/editor/*`, `public/css/{editor,render}.css`, `screens/{landing,editor}.html`, `assets/templates/**`, `assets/fonts/**`, `deploy/scripts/fetch-fonts.js` |
 | Live screens + studio | `public/js/studio/*`, `public/js/screens/*`, `public/css/{studio,screens}.css`, `screens/{presenter,view,live,notfound}.html` |
 | Import / export | `functions/importers/*`, `functions/exporters/*`, `routes/{import,export}.js`, `public/js/io/*` |

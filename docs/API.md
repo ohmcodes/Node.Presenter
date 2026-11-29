@@ -25,11 +25,13 @@ A route marked `crew` answers `403 {"error":"Not allowed — open the editor lin
 | Credential | Edit key | PIN |
 |---|---|---|
 | Header | `x-edit-key` | `x-pin` |
-| Query string | `?k=` | `?pin=` |
+| Query string | not read (page routes only, §3) | `?pin=` |
 | Body | — | `pin` (only on `POST /pin`) |
 | httpOnly cookie | `ss_key_<token>` | `ss_pin_<token>` |
 
-Cookies are `SameSite=Lax`, last 90 days, and are `Secure` when `PUBLIC_URL` starts with `https`.
+Cookies are `SameSite=Lax`, last 90 days, and are `Secure` when `PUBLIC_URL` starts with `https`. The API reads a key from the header or the cookie, and a PIN from the header, query string, body or cookie. A `?k=` on an API call is ignored. The page routes accept `?k=` and `?pin=` once, move them into the cookie and redirect (§3).
+
+**Lockout.** Wrong PINs and keys are counted per (deck token, client IP). After 10 wrong attempts within 15 minutes the pair is locked for 15 minutes. While it is locked, a request that carries a credential gets `429` with `Retry-After` (seconds), even when the credential is right. Socket joins are refused with `locked: true` and `retryAfter`. A socket that fails five joins is disconnected. The counters are in memory and reset on restart.
 
 **Errors.** Every error body is `{ "error": "message" }`.
 
@@ -39,13 +41,15 @@ Cookies are `SameSite=Lax`, last 90 days, and are `Secure` when `PUBLIC_URL` sta
 | 401 | `/metrics` token missing or wrong (plain text body) |
 | 403 | access level too low, or wrong PIN |
 | 404 | unknown deck or unknown route (`{"error":"Not found"}`) |
-| 413 | upload larger than `MAX_UPLOAD_MB` |
+| 413 | upload larger than `MAX_UPLOAD_MB` (or `MAX_PUBLIC_IMPORT_MB` on the public import), or an archive that expands to more than 300 MB |
 | 415 | unsupported file type, or a format that needs LibreOffice when it is missing |
+| 429 | too many wrong PIN / key attempts (`Retry-After`), or the per-IP limit on creating decks is reached (`Retry-After`) |
+| 503 | the import queue is full (`Retry-After: 30`), or the LibreOffice queue is full |
 | 500 | server error (logged) |
 
-**Body limits.** JSON bodies are capped at 25 MB. Uploads are capped at `MAX_UPLOAD_MB` (default 200) per file.
+**Body limits.** JSON bodies are capped at 25 MB. Uploads are capped at `MAX_UPLOAD_MB` (default 200) per file. The public `POST /api/import`, which takes no key, is capped at `MAX_PUBLIC_IMPORT_MB` (default 50).
 
-**Public versus crew data.** A `public` caller never receives speaker notes (`slide.notes`) or crew messages (`state.message`). A presenter or crew caller receives both.
+**Public versus crew data.** A `public` caller never receives speaker notes (`slide.notes`) or crew messages (`state.message`). A presenter or crew caller receives both. Public decks also leave out hidden slides.
 
 ## 2. REST endpoints
 
@@ -56,7 +60,7 @@ Access: `public`.
 Response `200`: `{ "ok": true, "uptime": 1234, "version": "0.1.0" }`. The Dockerfile health check calls this.
 
 #### `GET /metrics`
-Access: `public`, unless `METRICS_TOKEN` is set. Then send `Authorization: Bearer <METRICS_TOKEN>` or `?token=<METRICS_TOKEN>`.
+Access: `public`, unless `METRICS_TOKEN` is set. Then send `Authorization: Bearer <METRICS_TOKEN>`. Only the header is read, so the token never sits in a URL or an access log. A missing or wrong token gets `401`.
 Response: Prometheus text format. Metric names carry the `stagesync_` prefix:
 
 | Metric | Type | Labels |
@@ -119,11 +123,13 @@ Response `201`:
 }
 ```
 
-Also sets the `ss_key_<token>` cookie. The edit key and PIN are secrets. They appear only in this response and in the share endpoint's editor link.
+Also sets the `ss_key_<token>` cookie. The edit key and PIN are secrets. The edit key appears only in this response. The share endpoint never returns it.
+
+Rate limited: each IP may create `RATE_LIMIT_CREATE_PER_HOUR` decks an hour (default 30). `POST /api/import` shares the same count. Over the limit the response is `429` with `Retry-After`.
 
 #### `GET /api/decks/:token`
 Access: `any` (`public` gets the public view).
-Response: `{ "deck": Deck, "version": 12, "access": "public" | "presenter" | "crew" }`. For `public`, `deck.slides[].notes` and `deck.tempSlides[].notes` are removed.
+Response: `{ "deck": Deck, "version": 12, "access": "public" | "presenter" | "crew" }`. For `public`, every slide's `notes` is removed (including temp slides) and hidden slides are left out of `deck.slides`.
 
 #### `PUT /api/decks/:token`
 Access: `crew`.
@@ -132,12 +138,12 @@ Response: `{ "version": 13 }`. `400` when `deck` is missing.
 
 #### `DELETE /api/decks/:token`
 Access: `crew`.
-Deletes the deck row, its live state, its media folder and its in-memory room. Clears the key cookie.
+Deletes the deck row, its live state, its media folder and its in-memory room, and clears the key cookie. Every open screen of the deck is disconnected. Its `slide_views` stats rows are kept until the `DECK_TTL_DAYS` cleanup removes them.
 Response: `{ "ok": true }`.
 
 #### `GET /api/decks/:token/state`
 Access: `any`.
-Response: the live state snapshot (`docs/ARCHITECTURE.md` §4). For `public`, `message` is removed and `programSlide` has no notes.
+Response: the live state snapshot (`docs/ARCHITECTURE.md` §4). For `public`, `message` is removed and `programSlide` has no notes. The route never loads a room: it reads the loaded room if there is one, or builds a snapshot from the saved state.
 
 #### `GET /api/decks/:token/share`
 Access: `crew`.
@@ -166,7 +172,7 @@ Access: `crew`. Removes the item and its file.
 Response: `{ "ok": true }`, or `{ "ok": false }` when the id is unknown.
 
 #### `GET /media/:token/:file`
-Access: `public`. Static file served with `Content-Security-Policy: default-src 'none'; …; sandbox` and `X-Content-Type-Options: nosniff`, so an uploaded SVG or HTML file cannot run script on the StageSync origin. Cached for 7 days. Unknown files return 404.
+Access: `public`. Static file served with `Content-Security-Policy: default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; media-src 'self'; sandbox` and `X-Content-Type-Options: nosniff`, so an uploaded SVG or HTML file cannot run script on the StageSync origin. Cached for 7 days. Unknown files return 404.
 
 ### 2.5 Stats
 
@@ -193,6 +199,8 @@ Header row: `slide,title,temp,views,total_seconds,avg_seconds`.
 ### 2.6 Import
 
 Imports go through `functions/importers/index.js`. Supported extensions: `pptx ppsx potx pptm ppsm potm odp ppt pps pot key odg otp sxi fodp pdf md markdown txt stagesync json png jpg jpeg gif webp svg bmp`. Legacy formats (`ppt pps pot key odg otp sxi fodp`, and `odp` when the native parser fails) go through LibreOffice when it is installed. Otherwise they return `415`.
+
+**Limits and busy responses.** Imports run two at a time, with up to 20 more waiting. When the queue is full the response is `503` with `Retry-After: 30`. LibreOffice conversions have their own queue of 3, and a full queue also returns `503`. An archive that expands to more than 300 MB when unzipped is refused with `413`, however small the upload. `POST /api/import` is also rate limited (see §2.3).
 
 #### `POST /api/import`
 Access: `public`. Creates a new deck.
@@ -253,6 +261,8 @@ These are HTML screens, not API calls. They are listed so the URL scheme is in o
 | `GET /:token` | — | redirects to `/:token/live` |
 | `GET /:token/<screen>?k=KEY` or `?pin=PIN` | — | sets the matching cookie and redirects to the clean URL |
 
+Every HTML screen is sent with a `Content-Security-Policy` that allows scripts only from the app origin (`script-src 'self'`). Inline scripts and inline event handlers do not run. The full policy is `PAGE_CSP` in `routes/pages.js`.
+
 An unknown token returns the `notfound` page with status 404.
 
 Static assets: `/public/*` (client modules and CSS), `/assets/*` (templates, fonts, images), `/vendor/pdfjs/*` (pdf.js from `node_modules`), `/manifest.webmanifest`, `/sw.js` (with `Service-Worker-Allowed: /`).
@@ -263,7 +273,7 @@ Socket.IO runs on the default `/socket.io` path. Every client event takes `(payl
 
 | Event | Who | Payload |
 |---|---|---|
-| `join` | all | `{ token, role: 'editor'|'presenter'|'view'|'live', key?, pin?, name? }` → ack `{ ok, access, role, deck, deckVersion, state, serverTime }` (`needKey` / `needPin` on refusal) |
+| `join` | all | `{ token, role: 'editor'|'presenter'|'view'|'live', key?, pin?, name? }` → ack `{ ok, access, role, deck, deckVersion, state, serverTime }` (`needKey` / `needPin` on refusal; `locked: true` and `retryAfter` in seconds while the PIN or key pair is locked out) |
 | `nav:next` `nav:prev` `nav:first` `nav:last` | crew, presenter | `{}` |
 | `nav:goto` | crew, presenter | `{ slideId, step?, temp? }` |
 | `studio:preview` | crew | `{ slideId, step?, temp? }` |
@@ -276,17 +286,20 @@ Socket.IO runs on the default `/socket.io` path. Every client event takes `(payl
 | `overlay:set` | crew | `{ name: 'lowerThird'|'ticker'|'clock'|'countdown'|'logo', data: {...} }` |
 | `message:send` | crew | `{ text }` (empty clears) |
 | `timer` | crew, presenter | `{ action: 'start'|'pause'|'reset' }` |
-| `deck:slide` | crew | `{ slide, temp? }`: upsert one slide (main editing path, debounced ~250 ms client side) |
-| `deck:replace` | crew | `{ deck }`: whole deck (reorder, delete, settings) |
+| `deck:slide` | crew | `{ slide, temp? }`: upsert one slide (main editing path, debounced ~250 ms client side). `slide.id` is required. Ack `{ ok, version }` |
+| `deck:replace` | crew | `{ deck, baseVersion? }`: whole deck (reorder, delete, settings). `deck.slides` must be an array. A `baseVersion` that is no longer current is refused with `{ ok: false, error: 'stale', version }`. A client-sent `media` is ignored: the server keeps its own list |
 | `deck:settings` | crew | `{ settings?, title? }` |
 | `metrics:pong` | all | echo of `metrics:ping` payload `{ t }` |
+
+Guarded events answer `{ ok: false, error: 'Deck deleted' }` once the deck no longer exists. `nav:goto`, `studio:preview` and `studio:temp` answer `{ ok: false, error: 'slide not found' }` for an unknown slide id.
 
 Server to client:
 
 | Event | Payload | Who receives it |
 |---|---|---|
 | `state` | live state snapshot | everyone in the deck room. Crew and presenter get notes and messages. Others get the public view |
-| `deck` | `{ deck, version, slideId, by }` | everyone in the deck room, with the same public or full split |
+| `deck` | `{ deck, version, slideId, by }` | everyone in the deck room, with the same public or full split. Sent in full only for `deck:replace`, `deck:settings` and REST changes |
+| `deck:slide` | `{ slideId, temp, slide, version, by }` | crew and presenter get the slide with notes. Public screens get it without notes, and only for temp slides or visible slides. When a visible slide becomes hidden, public screens get a full `deck` instead |
 | `presence` | `[{ id, role, name, access, rtt, joinedAt }]` | crew and presenter only |
 | `metrics:ping` | `{ t }` | everyone, every 5 seconds |
 

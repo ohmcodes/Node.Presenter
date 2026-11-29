@@ -15,6 +15,8 @@ This guide walks through each part in the order you normally use it.
    - **Import a file**. Drop a PowerPoint, PDF, OpenDocument, Keynote or StageSync file on the drop area.
 3. The editor opens. Keep its link: it contains your **edit key**, so anyone with it has full control of the deck.
 
+Creating decks is limited to 30 an hour from one address by default. Wait and try again if you see *Too many new decks from this address*.
+
 > **Keep the editor link private.** The editor link has the edit key. The presenter link has the PIN. The live link has neither, and it is safe to put on a public screen.
 
 **Recent decks.** The home page lists decks you created on this device. To rejoin a deck as presenter, enter its code and PIN in the **Join as presenter** box.
@@ -155,6 +157,10 @@ This is the exact rule, and it is the one the studio shows in its banner:
 - **Prev** always goes back to the slide that was on air when the temp slide was taken.
 - If you take a second temp slide while one is already on air, the return point stays the same. Next and Prev still go back to the deck slide.
 - Next and Prev work for any crew member and for the presenter. The first Next leaves the temp slide. Everyone sees the same result.
+- A temp slide can have click steps. Next plays them before it leaves the temp slide.
+- If the slide to return to has been hidden, Next goes to the next visible slide after it.
+- If you delete the temp slide that is on air, the show returns to the slide it interrupted.
+- In the preview, Next and Prev step through a temp slide's clicks, then leave it the same way.
 
 The studio banner shows the target while a temp slide is on air: *Next returns to slide N* with *Back to* and *Continue* buttons.
 
@@ -227,7 +233,7 @@ Open the presenter link from **Share** (or the editor's File menu). The console 
 ### The PIN
 The presenter link asks for the **PIN** the first time. The PIN is six digits. Enter it once and the console remembers it for this browser (a cookie for 90 days). A presenter with the PIN can move the show, see notes and run the timer. A presenter cannot edit the deck, change the studio's toggles or overlays, or see the edit key.
 
-If you enter a wrong PIN you see *Wrong PIN*. Check the PIN in **Share**.
+If you enter a wrong PIN you see *Wrong PIN*. Check the PIN in **Share**. After ten wrong PINs or edit keys from one address, the deck refuses that address for 15 minutes, even with the right PIN. The console then shows *Too many wrong PIN / key attempts*. Wait a few minutes, then try again.
 
 ---
 
@@ -362,5 +368,15 @@ These choices are per browser and do not change the deck. The deck's own look is
 **Hotkeys stopped working.** A text box may have focus. Click on the slide area, then try again. Check the Hotkeys tab in the studio if you changed the keys.
 
 **The studio is blank.** Reload the editor. If the message *The studio module could not be loaded* stays, the browser may be blocking a script. Try another browser, or check that no extension is blocking the page.
+
+**"Too many wrong PIN / key attempts."** Ten wrong PINs or keys from one address lock that deck for that address for 15 minutes. Wait, then try again with the correct PIN.
+
+**"Deck deleted."** The deck was deleted. Its screens disconnect and cannot rejoin. A deleted deck cannot be restored, so ask the owner for a new one.
+
+**"The server is busy importing other files."** Imports run a few at a time. Wait a minute and try again.
+
+**"Too many new decks from this address."** The server limits how many decks one address can create in an hour. Wait and try again.
+
+**"File too large."** Files imported from the home page are limited to 50 MB by default. A file that unpacks to more than 300 MB is refused too. Split the deck, or export a smaller backup.
 
 **I can't find my deck again.** Open the home page. Decks you created on this device are listed under **Recent decks**. Keep the editor link somewhere safe, because it is the only way back in from another device.

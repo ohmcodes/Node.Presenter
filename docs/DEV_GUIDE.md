@@ -64,7 +64,7 @@ Several screens show the same show at the same time: an editor, a studio, a pres
 - *Stacking keeps the first `returnTo`.* Otherwise a second interstitial would return to the first interstitial, which is not a slide in the talk.
 - *`tempReturn` setting.* Some events want "the break is over, continue from the next slide", and others want "back where we were". Both are common, so it is a deck setting.
 
-**Cost and duplication.** The rule is implemented twice: in `functions/liveState.js` (`leaveTempTarget`, `positionAfter`) and in `public/js/screens/common.js` (`nextSlideFrom`, used for the "next slide" monitors). They must agree. `test/liveState.test.js` covers the server copy. If you change the rule, change both, and check the presenter's "Next → N" label, which is computed on the client.
+**Cost and duplication.** The rule is implemented twice: in `functions/liveState.js` (`leaveTempTarget`, `positionAfter`) and in `public/js/screens/common.js` (`nextSlideFrom`, used for the "next slide" monitors). They must agree. `test/liveState.test.js` covers the server copy. If you change the rule, change both, and check the presenter's "Next → N" label, which is computed on the client. Known mismatch: when `returnTo` is hidden, the client's `nextSlideFrom` falls back to the first visible slide, while the server goes to the next visible slide after `returnTo`. See §12.
 
 ## 5. Why `node:sqlite` with JSON documents, and why no bundler
 
@@ -72,7 +72,7 @@ Several screens show the same show at the same time: an editor, a studio, a pres
 
 **JSON documents, one row per deck.** The deck format changes often (every new element field, animation field or theme value). A JSON document per deck means a new field needs no migration. `normalizeDeck` fills in defaults when old decks load, so old data keeps working. Each row also holds `version`, so there is an optimistic version number without a schema.
 
-**The cost, which is real.** Every save rewrites the whole deck JSON. A single-slide edit (`deck:slide`) goes through `updateDeck`, which copies and writes the entire deck. That is fine for a few hundred slides with images stored as files. A very large deck with heavy inline data would make saves slow. Media is stored as files, not inside the JSON, which keeps the row small. If decks grow, the next step is per-slide rows, not a bigger blob.
+**The cost, which is real.** Every save writes the whole deck JSON to SQLite. A single-slide edit (`deck:slide`) no longer copies the deck: `upsertSlide` changes the cached deck in place, and the other screens receive only that slide as a `deck:slide` patch. The SQLite row is still rewritten in full on each save. That is fine for a few hundred slides with images stored as files. A very large deck with heavy inline data would make saves slow. Media is stored as files, not inside the JSON, which keeps the row small. If decks grow, the next step is per-slide rows, not a bigger blob.
 
 **Live state is persisted separately** (`live_state`, 500 ms debounce). After a restart the room restores the last program and preview, so the projector returns to the same slide.
 
@@ -108,9 +108,9 @@ Several screens show the same show at the same time: an editor, a studio, a pres
 **Why these choices.**
 - *Token public, not secret.* It appears in every URL, including the projector's. Making it secret would mean the projector needs a secret too.
 - *Edit key hashed.* `functions/tokens.js` stores a SHA-256 hash of the key. A leaked database does not reveal keys. Comparisons use `timingSafeEqual`, so the check does not leak through timing.
-- *PIN is 6 digits and random.* It is short enough to type on a presenter's phone. It is only a navigation key, so guessing it cannot edit the deck. It is not rate-limited, so treat it as low-value and rotate the deck if it leaks. There is no endpoint that changes a PIN, which is a known gap.
+- *PIN is 6 digits and random.* It is short enough to type on a presenter's phone. It is only a navigation key, so guessing it cannot edit the deck. Wrong PINs and keys are counted per (deck, client IP): after 10 failures the pair is locked for 15 minutes (`libs/ratelimit.js`, `libs/auth.js`). That slows a brute force down but does not stop a botnet, so treat a leaked PIN as low-value and rotate the deck if it leaks. There is no endpoint that changes a PIN, which is a known gap.
 - *httpOnly cookies.* The key and PIN live in cookies (`ss_key_<token>`, `ss_pin_<token>`). JavaScript on the page cannot read them, so a script injected into a slide cannot copy the key. The socket handshake sends the cookies, so `join` picks up access without the key in the page.
-- *Secrets leave the address bar.* A link such as `/editor?k=KEY` sets the cookie and redirects to `/editor`, so the key does not stay in the history or the copied URL on screen (`routes/pages.js`). Share links are the exception: the presenter link carries `?pin=` until the first load moves it into a cookie.
+- *Secrets leave the address bar.* A link such as `/editor?k=KEY` sets the cookie and redirects to `/editor`, so the key does not stay in the history or the copied URL on screen (`routes/pages.js`). The API never reads `?k=`, so a key in a URL works only on the page routes. Share links are the exception: the presenter link carries `?pin=` until the first load moves it into a cookie.
 - *Notes and messages are stripped for public.* `publicDeck`, `publicState` and `stripNotes` in `functions/roomHub.js` remove speaker notes and crew messages before anything reaches a public client. Presence is sent only to the notes room, so public clients do not see who is connected.
 
 **Cost.** Two places keep the key in browser storage on purpose: `sessionStorage` (per tab, `ss_key_<token>` and `ss_pin_<token>` in `public/js/core/sync.js`) lets a page reconnect after a refresh when cookies are blocked. It is cleared when the tab closes. Do not use `localStorage` for secrets.
@@ -119,6 +119,7 @@ Several screens show the same show at the same time: an editor, a studio, a pres
 - Choose the lowest level that works, and use `requireAccess('crew')` or the `can.*` predicates. Do not check the key inline.
 - If it returns deck or state data, check the public variant strips notes and messages.
 - Add a test that a `public` or `presenter` caller is refused (see `test/api.test.js`).
+- If the route or event checks a credential, go through `checkCreds` in `libs/auth.js`, which applies the lockout. Do not compare keys inline.
 
 ## 8. Why ids instead of indices
 
@@ -133,8 +134,8 @@ Several screens show the same show at the same time: an editor, a studio, a pres
 ## 9. Debounced `deck:slide` vs `deck:replace`
 
 **Decision.** Two write paths:
-- `deck:slide` upserts one slide. The editor sends it about 250 ms after the last change to that slide (`persist.slide`).
-- `deck:replace` sends the whole deck for structural changes: reorder, add, delete, settings-level changes. It is debounced about 200 ms, and it supersedes queued slide sends (`persist.replace` clears them).
+- `deck:slide` upserts one slide. The editor sends it about 250 ms after the last change to that slide (`persist.slide`). The server answers the other screens with a `deck:slide` patch carrying that one slide, not the whole deck.
+- `deck:replace` sends the whole deck for structural changes: reorder, add, delete, settings-level changes. It is debounced about 200 ms, and it supersedes queued slide sends (`persist.replace` clears them). It carries `baseVersion`, so the server can refuse a stale write (`stale`) instead of overwriting newer edits.
 
 **Why.** Two crew members editing different slides must not overwrite each other. A per-slide upsert only touches the slide you changed, so the other crew member's slide survives. A structural change (reordering) has to be consistent as a whole, so it sends the complete order. When a structural send is queued, sending each slide separately would only race with it, so the structural send carries the slide edits.
 
@@ -144,11 +145,11 @@ Several screens show the same show at the same time: an editor, a studio, a pres
 
 ## 10. The media sandbox and CSP
 
-**Decision.** Uploaded media is served from `/media/<token>/<file>` with `Content-Security-Policy: default-src 'none'; …; sandbox` and `X-Content-Type-Options: nosniff`. The rest of the app has its CSP turned off (`contentSecurityPolicy: false` in `libs/app.js`).
+**Decision.** Uploaded media is served from `/media/<token>/<file>` with `Content-Security-Policy: default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; media-src 'self'; sandbox` and `X-Content-Type-Options: nosniff`. The HTML screens get their own script-only CSP (below). The JSON API sends no CSP: helmet's CSP is off in `libs/app.js`.
 
 **Why.** An uploaded SVG or HTML file is script on its own origin if it is served from the app's origin. A malicious file could then read the edit key from the page. The sandbox header makes the media origin a non-script context, and `nosniff` stops a browser from guessing a different type. Upload types are checked too (`image/*`, `video/*`, `audio/*`, `application/pdf`, `font/*`).
 
-**Why the app itself has no CSP.** Slides embed iframes and media from anywhere (`embed` elements). A strict app-wide CSP would break the feature. We accept that the app page is not CSP-protected, and we rely on sanitising slide HTML: `public/js/render/sanitize.js` for text, and `notesHtml` for speaker notes, which allows a short list of tags and drops everything else.
+**Why the screens' CSP only restricts scripts.** Slides embed iframes and media from anywhere (`embed` elements), so `routes/pages.js` (`PAGE_CSP`) allows any frame, image and media source. Scripts load only from our origin (`script-src 'self'`), with no inline scripts and no inline event handlers. Styles allow `'unsafe-inline'`, because the renderer positions elements with style attributes. Injected markup is handled by sanitising slide HTML: `public/js/render/sanitize.js` for text, and `notesHtml` for speaker notes, which allows a short list of tags and drops everything else.
 
 **Checklist.**
 - A new kind of uploaded file must be added to the `ALLOWED` pattern in `routes/media.js` on purpose, and you must check it renders in the sandbox.
@@ -166,12 +167,13 @@ Several screens show the same show at the same time: an editor, a studio, a pres
 
 These are real limits in the current code. Each has a note so nobody assumes otherwise.
 
-- **Whole-deck writes.** Every save rewrites the deck JSON. Fine for normal decks, slow for very large ones.
-- **Unbounded stats.** `slide_views` gets one row per slide change and is never pruned. Long-running servers grow it. Add a retention job before you run a busy public server.
-- **No deck expiry.** `DECK_TTL_DAYS` is read into `config.deckTtlDays` but nothing uses it. Decks live forever.
+- **Whole-deck writes.** Every save rewrites the deck JSON in SQLite. Broadcasts are per slide, but the row is still written in full. Fine for normal decks, slow for very large ones.
+- **Stats outlive manual deletes.** `slide_views` gets one row per slide change. `DELETE /api/decks/:token` does not remove a deck's rows. Only the `DECK_TTL_DAYS` cleanup does, so a long-lived busy deck keeps growing its rows.
 - **No PIN rotation.** The PIN is set at creation. There is no endpoint to change it. Recreate the deck or add a route.
 - **Single process.** Live state is in memory, one room per deck. Run one process per data directory.
 - **Duplicated temp-return rule.** `liveState.js` and `screens/common.js` both implement it. Keep them in sync (§4).
+- **Client label differs for a hidden return point.** When `returnTo` is hidden, `nextSlideFrom` in `screens/common.js` falls back to the first visible slide, but `liveState.js` goes to the next visible slide after `returnTo`. The presenter's "Next → N" label can show a different slide from the one the server takes.
+- **Limits live in memory.** The creation limit and the PIN and key lockouts are per process. They reset on restart and are not shared between processes.
 - **Legacy formats need LibreOffice.** Without it, `.ppt .key .odp` import and `.odp` export return `415`.
 - **Desktop and Android shells are not yet verified on real hardware.** Their status is 🧪 in `FEATURES.md`.
 
@@ -193,7 +195,12 @@ These are real limits in the current code. Each has a note so nobody assumes oth
 | Metric names | `libs/metrics.js`, `docs/API.md` §2.1, any dashboard that reads them |
 | Templates or fonts | the JSON catalogue, `assets/fonts` and `fonts.json`, `CREDITS.md` (fonts and graphics must be open-licensed) |
 | The logo | `assets/icons/logo.svg` and `maskable.svg`, then `node deploy/scripts/make-icons.js` (the geometry is duplicated there) |
-| Shipped client files | bump `VERSION` in `public/sw.js` so cached clients refresh |
+| Shipped client files | bump `VERSION` in `public/sw.js` on release. `/public/js/` and `/public/css/` are network-first, so a deploy reaches clients at once. The bump drops the old caches |
+| A screen's HTML, or an inline script or handler | `routes/pages.js` (`PAGE_CSP`). Scripts load only from the app origin, so inline scripts and `onclick=` attributes do not run. Put the code in `public/js/` and bind it there |
+| A credential check, a new limit or a create endpoint | `libs/auth.js` (`checkCreds`, `deckParam`), `libs/ratelimit.js` (`authFailed`, `limitCreate`), `docs/API.md` §1 and §2.3 |
+| The `deck:slide` or `deck:replace` payload | `libs/socket.js` (validation, `baseVersion`, server-kept `media`), `public/js/core/sync.js` (patch handling), `docs/ARCHITECTURE.md` §5, `docs/API.md` §4 |
+| Electron settings IPC | `deploy/electron/preload-settings.js` and the `fromSettingsWin` sender check in `deploy/electron/main.js`. Keep both: the preload is only the bridge, and the sender check is the control |
+| The `DECK_TTL_DAYS` cleanup or the delete path | `functions/cleanup.js`, `functions/deckStore.js` (`deleteDeck`), `routes/decks.js` and `libs/socket.js` (disconnects), `docs/DEVELOPER.md` §3 |
 | The port or volume | the list in §11 |
 | The deck-level default `background` or `transition` | `defaultSettings` in `deckModel.js`, the themes in `themes.json`, and `functions/templates.js` when a theme is applied |
 

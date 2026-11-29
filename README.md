@@ -14,6 +14,7 @@
 - **Projector output.** `/live` is a clean full-screen output. The Windows app can put it on any display.
 - **Import and export.** PowerPoint, OpenDocument, Keynote, PDF, Markdown, images and StageSync files in; PowerPoint, OpenDocument, PDF, offline HTML player, StageSync backup and JSON out.
 - **Stats.** Time on each slide, session time, CSV export.
+- **Secure by default.** Edit keys are stored hashed, wrong PINs and keys are rate-limited, uploaded media is sandboxed and every screen runs under a script CSP.
 - **Installable.** PWA, Windows desktop app (Electron), Android app (Capacitor or Trusted Web Activity).
 
 ## Screens
@@ -47,7 +48,7 @@ npm install
 npm run dev
 ```
 
-Open **http://localhost:3017**. Decks are stored in `./stagesync-data/`. Copy `.env.example` to `.env` to change the port, the public URL, upload limits or LibreOffice path.
+Open **http://localhost:3017**. Decks are stored in `./stagesync-data/`. Copy `.env.example` to `.env` to change the port, the public URL, upload and import limits, creation limits, deck expiry (`DECK_TTL_DAYS`) or the LibreOffice path.
 
 ## Docker
 
@@ -118,7 +119,7 @@ Prometheus metrics are served at `GET /metrics` (prefix `stagesync_`), with a `/
 npm test
 ```
 
-Runs the `node:test` suites in `test/`: the live engine, REST and socket integration, and import/export. The LibreOffice round-trip test is skipped when LibreOffice is not installed.
+Runs the `node:test` suites in `test/`: the live engine, REST and socket integration, security hardening, and import/export. The LibreOffice round-trip test is skipped when LibreOffice is not installed.
 
 ## Documentation
 

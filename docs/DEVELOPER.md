@@ -21,7 +21,7 @@ npm run dev                   # node --watch server.js
 
 Open http://localhost:3017. Create a deck from the landing page. The server stores decks in `./stagesync-data/` (`DATA_DIR`).
 
-The server reloads on file changes under `npm run dev`. Client files under `public/` are read from disk on each request, so a browser refresh is enough. The service worker caches `/public/` (stale-while-revalidate). Bump `VERSION` in `public/sw.js` when you need every client to drop old caches.
+The server reloads on file changes under `npm run dev`. Client files under `public/` are read from disk on each request, so a browser refresh is enough. The service worker is network-first for `/public/js/` and `/public/css/`, and stale-while-revalidate for other `/public/` files. Bump `VERSION` in `public/sw.js` on every release (it is `stagesync-v0.1.0` now) so clients drop old caches.
 
 ## 3. Configuration
 
@@ -32,14 +32,16 @@ The server reloads on file changes under `npm run dev`. Client files under `publ
 | `PORT` | `3017` | `libs/config.js` | HTTP port. StageSync always uses 3017 unless you change it. |
 | `HOST` | `0.0.0.0` | `libs/config.js` | Bind address. Use `127.0.0.1` behind a reverse proxy on the same host. |
 | `PUBLIC_URL` | `http://localhost:<PORT>` | `libs/config.js`, share links, cookies | Public base URL. It builds share links and QR codes. Cookies are `Secure` when it starts with `https`. Trailing slash is removed. |
-| `TRUST_PROXY` | `0` | `libs/app.js` | Set to `1` behind Caddy or nginx so client IPs and secure cookies work. |
+| `TRUST_PROXY` | `0` | `libs/app.js` | Set to `1` behind Caddy or nginx so client IPs and secure cookies work. It also sets the client IP that the rate limits and PIN lockouts use. |
 | `DATA_DIR` | `./stagesync-data` | `libs/config.js`, `libs/db.js` | Data folder: `stagesync.sqlite` and `media/<token>/`. Always project-named, never a generic `/data`. |
 | `CORS_ORIGINS` | empty | `libs/app.js`, `libs/socket.js` | Comma-separated extra origins for the Electron and Capacitor apps. `.env.example` sets `capacitor://localhost,http://localhost,app://stagesync`. |
-| `METRICS_TOKEN` | empty (open) | `routes/health.js` | Protects `GET /metrics`. Send it as a Bearer token or `?token=`. |
+| `METRICS_TOKEN` | empty (open) | `routes/health.js` | Protects `GET /metrics`. Send it as `Authorization: Bearer`. `?token=` is not accepted. |
 | `MAX_UPLOAD_MB` | `200` | `libs/config.js`, upload routes | Largest accepted upload, per file. |
 | `SOFFICE_PATH` | auto-detect | `functions/importers/soffice.js` | Path to `soffice` for legacy formats. |
 | `LOG_LEVEL` | `info` | `libs/logger.js` | `debug`, `info`, `warn` or `error`. |
-| `DECK_TTL_DAYS` | `0` (keep forever) | `libs/config.js` | Read into `config.deckTtlDays`, but nothing enforces it yet. Treat it as a placeholder until a cleanup job uses it. |
+| `DECK_TTL_DAYS` | `0` (keep forever) | `libs/config.js`, `functions/cleanup.js` | Hourly cleanup. Deletes decks (rows, live state, slide stats and media) that nobody has edited or presented for this many days. A deck with a screen connected is never deleted. `0` keeps everything. |
+| `RATE_LIMIT_CREATE_PER_HOUR` | `30` | `libs/config.js`, `libs/ratelimit.js` | New decks per IP per hour on `POST /api/decks` and `POST /api/import`. `0` turns the limit off. Always off when `NODE_ENV=test`. |
+| `MAX_PUBLIC_IMPORT_MB` | `50` | `libs/config.js`, `routes/import.js` | Upload cap for the public `POST /api/import`, which takes no key. Crew imports use `MAX_UPLOAD_MB`. |
 | `NODE_ENV` | unset | `libs/app.js`, `libs/logger.js` | `production` sets a 1 h static cache for `/public`. `test` silences the logger. The Dockerfile sets `production`. |
 
 Read only by the environment, not by `config.js`:
@@ -71,6 +73,7 @@ libs/
   db.js                   node:sqlite, schema, WAL mode
   socket.js               Socket.IO events, join logic, presence, metrics:pong
   auth.js                 access levels, cookie names, can.* predicates
+  ratelimit.js            PIN and key lockouts, and the per-IP limit on creating decks
   metrics.js              Prometheus counters, gauges, histograms
   logger.js               leveled console logger
 routes/                   one file per area: decks, media, import, export, pages, templates, health
@@ -81,6 +84,7 @@ functions/
   roomHub.js              one LiveRoom per deck; broadcasting and public/notes stripping
   tokens.js               ids, edit keys, PINs, hashing, constant-time compare
   stats.js                time per slide from slide_views
+  cleanup.js              DECK_TTL_DAYS housekeeping (hourly)
   templates.js            reads assets/templates; deckFromTemplate
   importers/              one file per input format, dispatched by importers/index.js
   exporters/              one file per output format, dispatched by exporters/index.js
@@ -185,6 +189,7 @@ Rules:
 - **One renderer.** Every screen draws slides with `public/js/render/renderer.js`. Do not write a second slide drawer. If the renderer lacks something, add it there.
 - **Screens are thin.** `presenter.js`, `output.js` and `view.js` read `state` and call the player in `screens/common.js`. The editor writes intents through `persist.js` and `state.js`.
 - **Debounce.** Per-slide edits go through `persist.slide`, which sends `deck:slide` about 250 ms after the last keystroke. Structural edits go through `persist.replace`, which sends `deck:replace` about 200 ms later and supersedes queued slide sends. Settings go through `persist.settings`.
+- **Patches.** The server answers a `deck:slide` with a one-slide patch. `public/js/core/sync.js` applies it to the copy and re-fires `deck` with `patch: true`, so screens that only read the deck need no change.
 - **Remote merges.** `persist.merge` keeps local slides that have unsent edits or are being typed into. Do not overwrite a slide the user is editing.
 - **Hotkeys.** `public/js/core/hotkeys.js` defines the action names and the defaults. Add an action there and wire a handler in each screen that should respond.
 
@@ -200,6 +205,7 @@ npm test
 |---|---|
 | `test/liveState.test.js` | The live engine: next and prev, steps, temp return rules (`next`, `resume`, stacked temp slides), preview and take, auto-follow, freeze, edits held on the on-air slide, overlays, message, timer, loop |
 | `test/api.test.js` | REST and socket integration on a real server: health, deck creation, public versus crew access, cookie redirect, socket roles and permissions, temp slide flow, live edits, metrics, stats, templates |
+| `test/hardening.test.js` | Security and robustness: PIN and key lockout, the socket join limit, `?k=` on pages only, page CSP, stale `deck:replace`, unknown slide ids, `deck:slide` patches and public filtering, deleted decks, room eviction, the zip size guard |
 | `test/importexport.test.js` | Imports (pptx, markdown, stagesync, images, plain image and PDF text fallback) and exports (pptx, json, stagesync, html player). The LibreOffice round trip runs only when `soffice` is installed; otherwise it is skipped |
 
 The API tests create a server on an in-memory SQLite database (`dbFile: ':memory:'`) and a temporary `DATA_DIR`, so they do not touch your data.
@@ -208,7 +214,7 @@ Manual checks that the tests do not cover: the renderer's look and animations, t
 
 ## 9. Release checklist
 
-1. **Version.** Bump `version` in the root `package.json`, `deploy/electron/package.json` and `deploy/android/package.json`. Keep them equal. The server reads the root version through `npm_package_version`.
+1. **Version.** Bump `version` in the root `package.json`, `deploy/electron/package.json` and `deploy/android/package.json`. Keep them equal. The server reads the root version through `npm_package_version`. Also bump `VERSION` in `public/sw.js`, so clients drop the old cache.
 2. **Docs.** Update `CHANGELOG.md` (new version section, dated), `FEATURES.md` (✅ for built, 🧪 for needs real hardware), `README.md` if the screens or quick start changed, and `docs/API.md` if an endpoint changed. Update `docs/ARCHITECTURE.md` for any contract change.
 3. **Tests.** Run `npm test`. All suites should pass. A skipped LibreOffice test is acceptable only if LibreOffice is not installed.
 4. **Smoke test.** `npm run dev`, create a deck from a template, edit a slide, open `/live` in a second window, take a slide, and check the console for errors.
@@ -225,5 +231,5 @@ Manual checks that the tests do not cover: the renderer's look and animations, t
 - **Volume naming.** The data volume is `stagesync_data` (Docker name) and `stagesync-data` (folder name). Do not rename it to a generic name such as `data`. Other containers on the same host use generic names, and a clash would expose or overwrite StageSync data.
 - **Port.** 3017 everywhere: the app, the Dockerfile, the compose files, Electron's local server and the Caddy and nginx upstreams.
 - **Backups.** Back up the `stagesync_data` volume. `deploy/README.md` §1 has the commands. Stop the app first for a consistent SQLite copy.
-- **Proxy.** Behind Caddy or nginx, set `TRUST_PROXY=1`. Without it, client IPs are wrong and secure cookies may not be set. nginx needs WebSocket upgrade headers and a long read timeout (`deploy/nginx/stagesync.conf` already sets both).
+- **Proxy.** Behind Caddy or nginx, set `TRUST_PROXY=1`. Without it, client IPs are wrong and secure cookies may not be set. The rate limits and PIN lockouts also key on the client IP, so without it every client shares the proxy's limit. nginx needs WebSocket upgrade headers and a long read timeout (`deploy/nginx/stagesync.conf` already sets both).
 - **Single process.** Live state lives in memory, one `LiveRoom` per deck, in the server process. Run one StageSync process per data directory. Running two processes against the same data would give each its own live state.

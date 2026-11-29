@@ -83,6 +83,7 @@ export function upsertSlide(token, slide, { temp = false } = {}) {
 export function deleteDeck(token) {
   getDb().prepare('DELETE FROM decks WHERE token = ?').run(token);
   getDb().prepare('DELETE FROM live_state WHERE token = ?').run(token);
+  getDb().prepare('DELETE FROM slide_views WHERE token = ?').run(token);
   cache.delete(token);
   fs.rmSync(mediaDir(token), { recursive: true, force: true });
 }

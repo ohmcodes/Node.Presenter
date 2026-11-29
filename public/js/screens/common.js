@@ -22,10 +22,16 @@ export function nextSlideFrom(deck, pos, state) {
   const list = visibleSlides(deck);
   if (!list.length || !pos?.slideId) return null;
   if (pos.temp) {
-    const back = state?.returnTo && list.find((s) => s.id === state.returnTo) ? state.returnTo : list[0].id;
-    if (deck.settings?.tempReturn === 'resume') return list.find((s) => s.id === back) || null;
-    const i = list.findIndex((s) => s.id === back);
-    return list[i + 1] || list[i] || null;
+    // Mirrors LiveRoom.leaveTempTarget('next') in functions/liveState.js — keep both in sync.
+    const all = deck.slides || [];
+    const ai = all.findIndex((s) => s.id === state?.returnTo);
+    if (ai < 0) return list[0];
+    const anchor = all[ai];
+    if (deck.settings?.tempReturn === 'resume' && !anchor.hidden) return anchor;
+    const after = all.slice(ai + 1).find((s) => !s.hidden);
+    if (after) return after;
+    if (!anchor.hidden) return anchor;
+    return [...all.slice(0, ai)].reverse().find((s) => !s.hidden) || anchor;
   }
   const i = list.findIndex((s) => s.id === pos.slideId);
   if (i >= 0 && i < list.length - 1) return list[i + 1];

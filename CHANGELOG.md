@@ -82,3 +82,23 @@ First release. StageSync is an online multi-control presenter: an OBS-style stud
 - Credentials are kept in httpOnly cookies, and secrets are moved out of the address bar after the first load.
 - Public clients never receive speaker notes or crew messages.
 - Text and speaker notes are sanitised before they are shown.
+- Wrong PINs and edit keys are rate-limited per deck and client IP: 10 failures lock that pair for 15 minutes (HTTP `429` with `Retry-After`). Socket joins are refused with `locked: true`, and a socket that fails five joins is disconnected.
+- Creating decks (`POST /api/decks`, `POST /api/import`) is limited per IP (`RATE_LIMIT_CREATE_PER_HOUR`, default 30 an hour).
+- `?k=` is accepted only on the HTML page routes. The API never reads it, so keys stay out of API access logs. `/metrics` accepts only an `Authorization: Bearer` header.
+- HTML screens send a Content-Security-Policy that allows scripts only from the app origin. Inline scripts do not run.
+- Settings IPC in the Electron app is reachable only from the settings window (`preload-settings.js` plus a sender check in `main.js`).
+- The public import is capped at `MAX_PUBLIC_IMPORT_MB` (50 MB), and an archive that expands to more than 300 MB is refused with `413`, counted while inflating.
+- `deck:replace` ignores a client-sent `media` list. The server keeps its own.
+
+### Fixed
+- Single-slide edits send a `deck:slide` patch instead of the whole deck, and `sync.js` applies it to each screen's copy. The full deck goes out only for structural changes and REST writes.
+- `deck:replace` with a stale `baseVersion` is refused (`stale`), so a slow client no longer overwrites newer edits. A `deck.slides` value that is not an array is refused.
+- Public decks and public screens no longer receive hidden slides, and a slide that becomes hidden is removed from them.
+- Guarded socket events answer `Deck deleted` once the deck is gone, and `slide not found` for an unknown slide id.
+- Temp slides: a hidden return point is skipped by Next, click steps on a temp slide play before Next leaves it, deleting the on-air temp slide returns to its return point, and Next or Prev leave a temp preview.
+- Live countdowns count from the server's start time (`programSince`). Held edits survive a restart without reaching `/live`.
+- `DELETE /api/decks/:token` disconnects every open screen of the deck.
+- `GET /api/decks/:token/state` no longer loads a room into memory.
+- `DECK_TTL_DAYS` works. An hourly cleanup removes idle decks, their media and their stats. It was read but never used.
+- The service worker is network-first for `/public/js/` and `/public/css/`, so a deploy is not hidden behind stale modules.
+- Imports return `503` with `Retry-After` when the queue is full, and LibreOffice conversions have a queue limit of 3.
