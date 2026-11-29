@@ -4,6 +4,7 @@
 //   'public'    – read-only program / preview output (/live, /view)
 import { checkEditKey, checkPin, exists } from '../functions/deckStore.js';
 import { isValidToken } from '../functions/tokens.js';
+import { authLocked, authFailed } from './ratelimit.js';
 
 export const keyCookie = (token) => `ss_key_${token}`;
 export const pinCookie = (token) => `ss_pin_${token}`;
@@ -14,11 +15,34 @@ export function accessFor(token, { key, pin } = {}) {
   return 'public';
 }
 
+// REST credentials: headers, body PIN or the httpOnly cookies. `?k=` is accepted only by the page routes
+// (once, to move the key into the cookie), never by the API, so keys don't end up in API access logs.
 export function credsFromReq(req, token) {
   return {
-    key: req.get('x-edit-key') || req.query.k || req.cookies?.[keyCookie(token)],
+    key: req.get('x-edit-key') || req.cookies?.[keyCookie(token)],
     pin: req.get('x-pin') || req.query.pin || req.body?.pin || req.cookies?.[pinCookie(token)],
   };
+}
+
+// Check supplied credentials with brute-force protection. Wrong PINs/keys count per (token, ip); after
+// AUTH_MAX_FAILS the pair is locked out. Returns { access, locked, retryAfterMs }.
+export function checkCreds(token, { key, pin } = {}, ip) {
+  const supplied = !!(key || pin);
+  if (supplied) {
+    const left = authLocked(token, ip);
+    if (left) return { access: 'public', locked: true, retryAfterMs: left };
+  }
+  const keyOk = !!key && checkEditKey(token, key);
+  const pinOk = !!pin && checkPin(token, pin);
+  let r = null;
+  if ((key && !keyOk) || (pin && !pinOk)) r = authFailed(token, ip);
+  const access = keyOk ? 'crew' : pinOk ? 'presenter' : 'public';
+  return { access, locked: false, failed: !!r, retryAfterMs: 0 };
+}
+
+export function tooMany(res, retryAfterMs) {
+  res.set('Retry-After', String(Math.ceil(retryAfterMs / 1000)));
+  return res.status(429).json({ error: 'Too many wrong PIN / key attempts. Try again in a few minutes.' });
 }
 
 // Express middleware: loads req.token / req.access, 404s unknown decks.
@@ -26,7 +50,9 @@ export function deckParam(req, res, next) {
   const { token } = req.params;
   if (!isValidToken(token) || !exists(token)) return res.status(404).json({ error: 'Deck not found' });
   req.token = token;
-  req.access = accessFor(token, credsFromReq(req, token));
+  const c = checkCreds(token, credsFromReq(req, token), req.ip);
+  if (c.locked) return tooMany(res, c.retryAfterMs);
+  req.access = c.access;
   next();
 }
 

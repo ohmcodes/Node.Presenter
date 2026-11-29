@@ -12,6 +12,7 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 const FIXTURES = path.join(HERE, 'fixtures');
 const DATA = fs.mkdtempSync(path.join(os.tmpdir(), 'stagesync-io-test-'));
 process.env.DATA_DIR = DATA;
+process.env.NODE_ENV = 'test'; // no per-IP create rate limit
 
 const { createServer } = await import('../libs/app.js');
 const { default: request } = await import('supertest');
@@ -79,7 +80,8 @@ let sample; // { token, editKey }
 before(async () => {
   ({ app, httpServer, io } = await createServer({ dbFile: ':memory:' }));
   fs.mkdirSync(FIXTURES, { recursive: true });
-  fs.writeFileSync(path.join(FIXTURES, 'sample.pptx'), await buildSamplePptx());
+  // Rebuild the fixture only when missing, so test runs don't dirty the committed file.
+  if (!fs.existsSync(path.join(FIXTURES, 'sample.pptx'))) fs.writeFileSync(path.join(FIXTURES, 'sample.pptx'), await buildSamplePptx());
 });
 
 after(() => {

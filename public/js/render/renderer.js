@@ -2,7 +2,7 @@
 // the HTML export. Contract: docs/ARCHITECTURE.md §7.
 //
 //   const stage = createStage(hostEl, { interactive, fit, edit, thumb });
-//   stage.render(slide, deck, { step, animate, transition });
+//   stage.render(slide, deck, { step, animate, transition, startedAt });
 //   stage.setStep(n) / setBlackout(b) / setHold(b, deck) / setOverlays(o, { now }) / element(id) / destroy()
 //
 // The stage is a fixed 1920×1080 box scaled with a CSS transform to fit its host (letterboxed), so all
@@ -68,6 +68,7 @@ export function createStage(host, { interactive = false, fit = 'contain', edit =
     layer: null, stepRoot: null, live: [], liveTimer: null, overlays: {}, token: 0,
     canvas: null, // { layer, world, frames: Map(id → {node, json}), camera }
     scale: 1, ox: 0, oy: 0, needsCatalog: false,
+    startedAt: null, // local-clock ms the slide went on air (live countdown elements count from it)
   };
 
   // ---- scaling ----------------------------------------------------------------------------------
@@ -106,7 +107,7 @@ export function createStage(host, { interactive = false, fit = 'contain', edit =
     if (st.live.length && !thumb) { tickLive(); st.liveTimer = setInterval(tickLive, 500); }
   };
 
-  const ctxFor = () => ({ thumb, edit, interactive, live: st.live });
+  const ctxFor = () => ({ thumb, edit, interactive, live: st.live, startedAt: st.startedAt });
 
   const playVisibleMedia = (rootNode) => {
     if (thumb || edit) return;
@@ -213,7 +214,8 @@ export function createStage(host, { interactive = false, fit = 'contain', edit =
     get steps() { return st.timeline.steps; },
     onLayout: null,
 
-    render(slide, deck, { step = 0, animate = false, transition = null } = {}) {
+    render(slide, deck, { step = 0, animate = false, transition = null, startedAt = null } = {}) {
+      st.startedAt = Number.isFinite(Number(startedAt)) && startedAt !== null ? Number(startedAt) : null;
       st.slide = slide || { id: '', elements: [] };
       st.deck = deck || { settings: {} };
       st.timeline = buildTimeline(st.slide);
@@ -273,7 +275,7 @@ export function createStage(host, { interactive = false, fit = 'contain', edit =
 
   // Templates/graphics/text styles resolve from the catalogue; if the first render beat it, redraw.
   const unsub = onCatalog(() => {
-    if (st.needsCatalog && st.slide) { st.canvas = null; api.render(st.slide, st.deck, { step: st.step }); }
+    if (st.needsCatalog && st.slide) { st.canvas = null; api.render(st.slide, st.deck, { step: st.step, startedAt: st.startedAt }); }
   });
 
   layout();
@@ -282,9 +284,14 @@ export function createStage(host, { interactive = false, fit = 'contain', edit =
 
 // ---- thumbnails -----------------------------------------------------------------------------------
 // Static, small, no autoplay. One shared ResizeObserver keeps every thumbnail scaled to its box.
+// Thumbs removed from the DOM report a zero-size entry; unobserve them so the observer doesn't keep
+// every thumbnail ever drawn alive.
 const thumbRO = typeof ResizeObserver !== 'undefined' ? new ResizeObserver((entries) => {
   for (const e of entries) {
+    // (Only once it was laid out at least once: a thumb not yet appended also reports zero size.)
+    if (!e.target.isConnected) { if (e.target.dataset.laidOut) thumbRO.unobserve(e.target); continue; }
     const inner = e.target.firstElementChild;
+    if (e.contentRect.width) e.target.dataset.laidOut = '1';
     if (inner && e.contentRect.width) inner.style.transform = `scale(${e.contentRect.width / STAGE_W})`;
   }
 }) : null;

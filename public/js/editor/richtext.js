@@ -128,7 +128,7 @@ function onPaste(e) {
 
 function onBlur(e) {
   if (session?.toolbar.contains(e.relatedTarget)) return;
-  setTimeout(() => { if (session && !session.toolbar.contains(document.activeElement) && document.activeElement !== session.body && !document.querySelector('.modal-backdrop')) stopTextEdit(); }, 120);
+  setTimeout(() => { if (session && !session.toolbar.contains(document.activeElement) && document.activeElement !== session.body && !document.querySelector('body > .modal-backdrop')) stopTextEdit(); }, 120);
 }
 
 function commit(final) {

@@ -6,7 +6,16 @@ import { config } from '../libs/config.js';
 import { newToken, newEditKey, newPin, hashKey, safeEqual, isValidToken } from './tokens.js';
 import { newDeck, normalizeDeck } from './deckModel.js';
 
-const cache = new Map(); // token -> { deck, version, meta }
+// token -> { deck, version, meta }. A small LRU: Map keeps insertion order, a hit moves the entry to the
+// end and the oldest entries are dropped past CACHE_MAX (they reload from SQLite on the next read).
+const cache = new Map();
+export const CACHE_MAX = 500;
+function remember(token, entry) {
+  cache.delete(token);
+  cache.set(token, entry);
+  while (cache.size > CACHE_MAX) cache.delete(cache.keys().next().value);
+  return entry;
+}
 
 export function createDeck(init = {}) {
   const token = newToken();
@@ -17,18 +26,17 @@ export function createDeck(init = {}) {
   const now = Date.now();
   getDb().prepare('INSERT INTO decks (token, edit_key_hash, pin, title, data, version, created_at, updated_at) VALUES (?,?,?,?,?,?,?,?)')
     .run(token, hashKey(editKey), pin, deck.title, JSON.stringify(deck), 1, now, now);
-  cache.set(token, { deck, version: 1, pin, editKeyHash: hashKey(editKey), createdAt: now, updatedAt: now });
+  remember(token, { deck, version: 1, pin, editKeyHash: hashKey(editKey), createdAt: now, updatedAt: now });
   return { token, editKey, pin, deck, version: 1 };
 }
 
 function load(token) {
   if (!isValidToken(token)) return null;
-  if (cache.has(token)) return cache.get(token);
+  if (cache.has(token)) return remember(token, cache.get(token));
   const row = getDb().prepare('SELECT * FROM decks WHERE token = ?').get(token);
   if (!row) return null;
   const entry = { deck: normalizeDeck(JSON.parse(row.data)), version: row.version, pin: row.pin, editKeyHash: row.edit_key_hash, createdAt: row.created_at, updatedAt: row.updated_at };
-  cache.set(token, entry);
-  return entry;
+  return remember(token, entry);
 }
 
 export const exists = (token) => !!load(token);
@@ -55,12 +63,21 @@ export function updateDeck(token, mutator) {
   return saveDeck(token, res);
 }
 
+// Upsert one slide (the per-keystroke editing path). Mutates the cached deck in place instead of
+// cloning it, then persists. `slide` must already be normalized. Returns { deck, version, prev }
+// where prev is the slide it replaced (null for a new slide).
 export function upsertSlide(token, slide, { temp = false } = {}) {
-  return updateDeck(token, (d) => {
-    const list = temp ? d.tempSlides : d.slides;
-    const i = list.findIndex((s) => s.id === slide.id);
-    if (i >= 0) list[i] = slide; else list.push(slide);
-  });
+  const e = load(token);
+  if (!e) throw Object.assign(new Error('Deck not found'), { status: 404 });
+  const list = temp ? e.deck.tempSlides : e.deck.slides;
+  const i = list.findIndex((s) => s.id === slide.id);
+  const prev = i >= 0 ? list[i] : null;
+  if (i >= 0) list[i] = slide; else list.push(slide);
+  e.version += 1;
+  e.updatedAt = Date.now();
+  getDb().prepare('UPDATE decks SET data = ?, version = ?, updated_at = ? WHERE token = ?')
+    .run(JSON.stringify(e.deck), e.version, e.updatedAt, token);
+  return { deck: e.deck, version: e.version, prev };
 }
 
 export function deleteDeck(token) {
@@ -80,6 +97,14 @@ export function checkPin(token, pin) {
 }
 
 export function mediaDir(token) { return path.join(config.dataDir, 'media', token); }
+
+// Tokens of decks idle for more than `days`: not edited and no live-state change (navigation) since.
+export function staleDeckTokens(days, now = Date.now()) {
+  if (!(days > 0)) return [];
+  const cutoff = now - days * 86400e3;
+  return getDb().prepare(`SELECT d.token FROM decks d LEFT JOIN live_state l ON l.token = d.token
+    WHERE d.updated_at < ? AND (l.updated_at IS NULL OR l.updated_at < ?)`).all(cutoff, cutoff).map((r) => r.token);
+}
 
 export function countDecks() { return getDb().prepare('SELECT COUNT(*) AS n FROM decks').get().n; }
 

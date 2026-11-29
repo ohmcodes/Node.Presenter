@@ -21,4 +21,8 @@ export const config = {
   sofficePath: process.env.SOFFICE_PATH || '',
   logLevel: process.env.LOG_LEVEL || 'info',
   deckTtlDays: Number(process.env.DECK_TTL_DAYS || 0), // 0 = keep forever
+  // Per-IP cap on POST /api/decks + POST /api/import (0 = off; always off when NODE_ENV=test).
+  rateLimitCreatePerHour: Number(process.env.RATE_LIMIT_CREATE_PER_HOUR ?? 30),
+  // Upload cap for the public (no key) POST /api/import. Crew imports use MAX_UPLOAD_MB.
+  maxPublicImportMb: Number(process.env.MAX_PUBLIC_IMPORT_MB || 50),
 };

@@ -45,13 +45,14 @@ export async function openShare(sync) {
         <img src="${esc(data.qr?.[k] || '')}" alt="QR code for the ${esc(title)} link" width="128" height="128">
         <div class="col grow" style="min-width:0">
           <b>${esc(title)}</b><span class="muted" style="font-size:12px">${esc(hint)}</span>
-          <input readonly value="${esc(data.urls[k])}" onfocus="this.select()">
+          <input readonly value="${esc(data.urls[k])}" data-select-all>
           <div class="row"><button class="btn" data-copy="${esc(data.urls[k])}">⧉ Copy</button>
             ${k === 'live' ? `<button class="btn primary" data-popup="${esc(data.urls[k])}" title="Opens a resizable window: drag it to the projector, then press F">⧉ Open live window</button>` : `<a class="btn" href="${esc(data.urls[k])}" target="_blank" rel="noopener">Open ↗</a>`}
           </div>
         </div>
       </div>`).join('')}</div>
     <p class="st-warn">🔒 The <b>editor link</b> contains the edit key and gives full control. Keep it private: it is not shown here. Anyone with the presenter link can navigate the show.</p>`;
+  modal.querySelectorAll('[data-select-all]').forEach((i) => i.addEventListener('focus', () => i.select()));
   modal.addEventListener('click', (e) => {
     const c = e.target.closest('[data-copy]'); if (c) copy(c.dataset.copy);
     const p = e.target.closest('[data-popup]'); if (p) openLiveWindow(p.dataset.popup);

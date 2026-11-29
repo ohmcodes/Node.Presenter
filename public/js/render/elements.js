@@ -3,7 +3,7 @@
 //     div.ss-anim       (target of entrance/exit/motion animations, so they compose with rotation)
 //       …type content…
 // ctx: { thumb, interactive, edit, live: [], catalog }
-import { sanitizeHtml, sanitizeSvg, safeUrl, escapeHtml } from './sanitize.js';
+import { sanitizeHtml, sanitizeSvg, safeUrl, safeColor, escapeHtml } from './sanitize.js';
 import { applyTextEffect } from './effects.js';
 import { chartSvg } from './charts.js';
 import { highlight } from './code.js';
@@ -89,9 +89,11 @@ function buildText(anim, el, style, ctx) {
 }
 
 // Live clock / countdown text (temp slides like "Break"). Updated by the stage ticker.
+// ctx.startedAt is when the slide went on air (server state.programSince, already converted to this
+// client's clock), so every screen counts down from the same moment.
 function liveText(body, el, ctx) {
-  body.dataset.live = el.props.live;
-  ctx.live?.push({ body, el, startedAt: Date.now() });
+  body.dataset.live = String(el.props.live);
+  ctx.live?.push({ body, el, startedAt: Number.isFinite(ctx.startedAt) ? ctx.startedAt : Date.now() });
 }
 
 // ---- shapes ------------------------------------------------------------------------------------
@@ -121,10 +123,12 @@ function buildShape(anim, el, style, ctx) {
   const w = num(el.w, 100), h = num(el.h, 100);
   const kind = el.props?.shape || 'rect';
   const sw = style.stroke || kind === 'line' ? num(style.strokeWidth, kind === 'line' ? 6 : 2) : 0;
-  const fill = kind === 'line' ? 'none' : (style.fill || 'var(--deck-accent)');
-  const stroke = style.stroke || (kind === 'line' ? (style.fill || 'var(--deck-accent)') : 'none');
+  // fill/stroke go into SVG markup: only valid CSS colours (or deck vars) get through.
+  const fillColor = safeColor(style.fill, 'var(--deck-accent)');
+  const fill = kind === 'line' ? 'none' : fillColor;
+  const stroke = style.stroke ? safeColor(style.stroke, 'none') : (kind === 'line' ? fillColor : 'none');
   const geo = shapeGeometry(kind, w, h, sw / 2, { ...el.props, radius: style.radius });
-  anim.innerHTML = `<svg class="ss-shape-svg" viewBox="0 0 ${w} ${h}" width="100%" height="100%" preserveAspectRatio="none" overflow="visible"><g style="fill:${escapeHtml(fill)};stroke:${escapeHtml(stroke)}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round">${geo}</g></svg>`;
+  anim.innerHTML = `<svg class="ss-shape-svg" viewBox="0 0 ${w} ${h}" width="100%" height="100%" preserveAspectRatio="none" overflow="visible"><g style="fill:${escapeHtml(fill)};stroke:${escapeHtml(stroke)}" stroke-width="${Number(sw) || 0}" stroke-linecap="round" stroke-linejoin="round">${geo}</g></svg>`;
   if (style.shadow) anim.style.filter = `drop-shadow(${style.shadow.replace(/^(\s*-?[\d.]+px\s+-?[\d.]+px\s+[\d.]+px)\s+-?[\d.]+px/, '$1')})`;
   if (el.content) { // optional label inside the shape
     const label = document.createElement('div');

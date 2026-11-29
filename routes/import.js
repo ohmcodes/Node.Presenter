@@ -8,6 +8,7 @@ import { Router } from 'express';
 import multer from 'multer';
 import { config } from '../libs/config.js';
 import { deckParam, requireAccess, keyCookie } from '../libs/auth.js';
+import { limitCreate } from '../libs/ratelimit.js';
 import { m, timed } from '../libs/metrics.js';
 import { createDeck, updateDeck, deleteDeck, mediaDir } from '../functions/deckStore.js';
 import { notifyDeckChanged } from '../functions/roomHub.js';
@@ -20,8 +21,40 @@ export const router = Router();
 
 const maxBytes = config.maxUploadMb * 1024 * 1024;
 const single = multer({ storage: multer.memoryStorage(), limits: { fileSize: maxBytes, files: 1, fields: 10 } });
+// The public endpoint (no key) gets a smaller cap: MAX_PUBLIC_IMPORT_MB.
+const publicSingle = multer({ storage: multer.memoryStorage(), limits: { fileSize: config.maxPublicImportMb * 1024 * 1024, files: 1, fields: 10 } });
 const many = multer({ storage: multer.memoryStorage(), limits: { fileSize: maxBytes, files: 1000, fields: 20, fieldSize: 2 * 1024 * 1024 } });
 const cookieOpts = { httpOnly: true, sameSite: 'lax', maxAge: 1000 * 60 * 60 * 24 * 90, secure: config.publicUrl.startsWith('https') };
+
+// ---- Global import concurrency --------------------------------------------------
+// Imports are CPU and memory heavy (unzip, XML, LibreOffice). At most IMPORT_SLOTS run at once,
+// across all import endpoints; up to IMPORT_MAX_WAITING more wait their turn, the rest get 503.
+// The slot is taken before the upload is buffered, so waiting requests don't hold file data.
+export const IMPORT_SLOTS = 2;
+const IMPORT_MAX_WAITING = 20;
+let running = 0;
+const waiting = [];
+function acquire() {
+  if (running < IMPORT_SLOTS) { running++; return Promise.resolve(); }
+  if (waiting.length >= IMPORT_MAX_WAITING) return null;
+  return new Promise((resolve) => waiting.push(resolve));
+}
+function release() {
+  const next = waiting.shift();
+  if (next) next(); else running--;
+}
+export async function importSlot(req, res, next) {
+  const got = acquire();
+  if (!got) { res.set('Retry-After', '30'); return res.status(503).json({ error: 'The server is busy importing other files. Try again in a minute.' }); }
+  await got;
+  if (res.closed || req.socket?.destroyed) { release(); return undefined; } // client gave up while waiting
+  let freed = false;
+  const free = () => { if (!freed) { freed = true; release(); } };
+  res.on('finish', free);
+  res.on('close', free);
+  next();
+}
+export const importLoad = () => ({ running, waiting: waiting.length });
 
 // Bounded metric label (never a raw user-supplied extension).
 const formatLabel = (name) => { const e = path.extname(String(name || '')).slice(1).toLowerCase(); return SUPPORTED.includes(e) ? e : 'other'; };
@@ -70,7 +103,7 @@ function requireFile(req) {
 }
 
 // ---- New deck from a file ---------------------------------------------------
-router.post('/api/import', single.single('file'), async (req, res) => {
+router.post('/api/import', limitCreate, importSlot, publicSingle.single('file'), async (req, res) => {
   const file = requireFile(req);
   const result = await timed(m.importDuration, { format: formatLabel(file.name) }, () => importFile(file));
   const title = String(req.body?.title || result.title || 'Imported presentation').trim().slice(0, 200);
@@ -111,7 +144,7 @@ function applyToDeck(token, mat, mode) {
 }
 
 // ---- Import into an existing deck ----------------------------------------------
-router.post('/api/decks/:token/import', deckParam, requireAccess('crew'), single.single('file'), async (req, res) => {
+router.post('/api/decks/:token/import', deckParam, requireAccess('crew'), importSlot, single.single('file'), async (req, res) => {
   const file = requireFile(req);
   const mode = req.body?.mode === 'replace' ? 'replace' : 'append';
   const result = await timed(m.importDuration, { format: formatLabel(file.name) }, () => importFile(file));
@@ -123,7 +156,7 @@ router.post('/api/decks/:token/import', deckParam, requireAccess('crew'), single
 // ---- Images → slides (PDF pages rendered client-side, or plain images) -----------
 // Multipart: files / files[] (+ optional `notes` JSON array, `mode`).
 // JSON: { images: [{ name, dataUrl, notes? }], mode }.
-router.post('/api/decks/:token/import-images', deckParam, requireAccess('crew'), many.any(), async (req, res) => {
+router.post('/api/decks/:token/import-images', deckParam, requireAccess('crew'), importSlot, many.any(), async (req, res) => {
   const mode = req.body?.mode === 'replace' ? 'replace' : 'append';
   let notes = req.body?.notes;
   if (typeof notes === 'string') { try { notes = JSON.parse(notes); } catch { notes = null; } }

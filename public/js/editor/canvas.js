@@ -264,7 +264,7 @@ export function mountCanvas(host) {
   window.addEventListener('keydown', (e) => {
     if (document.body.dataset.mode !== 'edit') return;
     const t = e.target;
-    if (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || document.querySelector('.modal-backdrop')) return;
+    if (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || document.querySelector('body > .modal-backdrop')) return;
     const mod = e.ctrlKey || e.metaKey;
     const k = e.key.toLowerCase();
     const done = () => { e.preventDefault(); e.stopPropagation(); };

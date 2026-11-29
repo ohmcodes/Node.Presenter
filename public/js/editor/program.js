@@ -14,16 +14,18 @@ export function mountProgramMonitor(box, tallyEl) {
     if (!s || !store.deck) return;
     const slide = s.programSlide || { id: '__empty', elements: [] };
     // Re-render only when the on-air content changes (state events arrive for every studio action).
-    const key = `${slide.id}|${s.program?.step}|${JSON.stringify(slide).length}|${store.deck.settings.theme}|${store.deck.settings.accent}`;
+    const key = `${slide.id}|${s.program?.step}|${JSON.stringify(slide).length}|${store.deck.settings.theme}|${store.deck.settings.accent}|${s.programSince}`;
     if (key !== lastKey) {
       const sameSlide = lastKey.split('|')[0] === slide.id;
       lastKey = key;
-      if (sameSlide) stage.render(slide, store.deck, { step: s.program?.step || 0 });
-      else stage.render(slide, store.deck, { step: s.program?.step || 0, transition: { type: 'fade', duration: 250 } });
+      // Live countdowns count from when the slide went on air (server time → local clock).
+      const startedAt = store.sync?.toLocalTime?.(s.programSince) ?? null;
+      if (sameSlide) stage.render(slide, store.deck, { step: s.program?.step || 0, startedAt });
+      else stage.render(slide, store.deck, { step: s.program?.step || 0, transition: { type: 'fade', duration: 250 }, startedAt });
     }
     stage.setBlackout(!!s.blackout);
     stage.setHold(!!s.hold, store.deck);
-    stage.setOverlays(s.overlays, {});
+    stage.setOverlays(s.overlays, { now: () => store.sync.serverNow() });
     box.classList.toggle('off-air', s.onAir === false);
     const onAir = store.isOnAir();
     tallyEl.classList.toggle('hidden', !onAir);

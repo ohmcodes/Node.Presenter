@@ -13,7 +13,8 @@ router.get('/healthz', (req, res) => res.json({ ok: true, uptime: Math.round((Da
 router.get('/metrics', async (req, res) => {
   if (config.metricsToken) {
     const auth = req.get('authorization') || '';
-    if (auth !== `Bearer ${config.metricsToken}` && req.query.token !== config.metricsToken) return res.status(401).send('unauthorized');
+    // Header only: a ?token= query string would end up in proxy/access logs.
+    if (auth !== `Bearer ${config.metricsToken}`) return res.status(401).send('unauthorized');
   }
   m.decksTotal.set(countDecks());
   m.activeRooms.set(activeRoomCount());

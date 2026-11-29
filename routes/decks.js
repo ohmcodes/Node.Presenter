@@ -4,7 +4,8 @@ import QRCode from 'qrcode';
 import { config } from '../libs/config.js';
 import { deckParam, requireAccess, keyCookie, pinCookie } from '../libs/auth.js';
 import { createDeck, getDeck, getMeta, saveDeck, deleteDeck } from '../functions/deckStore.js';
-import { getRoom, notifyDeckChanged, publicDeck, publicState, dropRoom } from '../functions/roomHub.js';
+import { notifyDeckChanged, publicDeck, publicState, dropRoom, snapshotFor, disconnectDeck } from '../functions/roomHub.js';
+import { limitCreate } from '../libs/ratelimit.js';
 import { deckFromTemplate } from '../functions/templates.js';
 import { slideStats } from '../functions/stats.js';
 import { presenceFor } from '../libs/socket.js';
@@ -24,7 +25,7 @@ export function shareLinks(token, { editKey, pin } = {}) {
 const cookieOpts = { httpOnly: true, sameSite: 'lax', maxAge: 1000 * 60 * 60 * 24 * 90, secure: config.publicUrl.startsWith('https') };
 
 // Create a deck → { token, editKey, pin, urls }. Body: { title?, template? }
-router.post('/api/decks', (req, res) => {
+router.post('/api/decks', limitCreate, (req, res) => {
   const { title, template } = req.body || {};
   const init = template ? { deck: deckFromTemplate(template, title) } : { title };
   const { token, editKey, pin } = createDeck(init);
@@ -47,12 +48,13 @@ router.put('/api/decks/:token', deckParam, requireAccess('crew'), (req, res) => 
 router.delete('/api/decks/:token', deckParam, requireAccess('crew'), (req, res) => {
   dropRoom(req.token);
   deleteDeck(req.token);
+  disconnectDeck(req.token); // every open screen of this deck is kicked (they show "Deck not found" on rejoin)
   res.clearCookie(keyCookie(req.token));
   res.json({ ok: true });
 });
 
 router.get('/api/decks/:token/state', deckParam, (req, res) => {
-  const s = getRoom(req.token).snapshot();
+  const s = snapshotFor(req.token); // never loads a room just for a REST read
   res.json(req.access === 'public' ? publicState(s) : s);
 });
 

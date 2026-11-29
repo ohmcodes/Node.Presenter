@@ -160,3 +160,101 @@ test('loop wraps from last to first', () => {
   r.next(); r.next();
   assert.equal(r.state.program.slideId, 's1');
 });
+
+// ---- unknown ids, persistence, programSince, temp-slide edge cases -------------------------------
+test('unknown slide ids throw (socket ack ok:false)', () => {
+  const r = new LiveRoom(makeDeck(3));
+  assert.throws(() => r.goto('nope'), /slide not found/);
+  assert.throws(() => r.setPreview('nope'), /slide not found/);
+  assert.throws(() => r.takeTemp('s1'), /slide not found/, 'a deck slide is not a temp slide');
+  assert.equal(r.state.program.slideId, 's1');
+});
+
+test('programSince moves only when the program slide changes', () => {
+  const r = new LiveRoom(makeDeck(3));
+  r.state.programSince = 1;
+  r.set('blackout', true);
+  assert.equal(r.state.programSince, 1);
+  r.next();
+  assert.ok(r.state.programSince > 1);
+});
+
+test('held edits survive a restart (persistable + constructor)', () => {
+  const d = makeDeck(3);
+  const r = new LiveRoom(d);
+  r.set('holdEdits', true);
+  const d2 = structuredClone(d); d2.slides[0].title = 'Held';
+  r.deckChanged(d2, 's1');
+  const saved = JSON.parse(JSON.stringify(r.persistable()));
+  assert.equal(saved.heldProgramSlide.title, 'Slide 1');
+  const r2 = new LiveRoom(d2, saved);
+  assert.equal(r2.programSlide.title, 'Slide 1', 'projector keeps the frozen copy');
+  assert.equal(r2.state.pendingEdits, true);
+  assert.equal(r2.snapshot().heldProgramSlide, undefined, 'not leaked into state');
+  r2.pushEdits();
+  assert.equal(r2.programSlide.title, 'Held');
+  assert.equal(r2.persistable().heldProgramSlide, undefined);
+});
+
+test('temp slide: hidden returnTo → next goes to the next visible slide, prev back to it', () => {
+  const d = makeDeck(4); d.slides[1].hidden = true; // s2 hidden
+  const r = new LiveRoom(d);
+  r.goto('s2');                       // crew put the hidden slide on air
+  r.takeTemp('t1');
+  assert.equal(r.state.returnTo, 's2');
+  r.next();
+  assert.deepEqual(r.state.program, { slideId: 's3', step: 0, temp: false });
+  r.goto('s2'); r.takeTemp('t1'); r.prev();
+  assert.deepEqual(r.state.program, { slideId: 's2', step: 0, temp: false });
+  r.next();
+  assert.equal(r.state.program.slideId, 's3', 'next from a hidden slide skips to the next visible one');
+});
+
+test('temp slide: hidden returnTo with tempReturn=resume and as the last slide', () => {
+  const d = makeDeck(3, { settings: { tempReturn: 'resume' } }); d.slides[2].hidden = true; // s3 hidden, last
+  const r = new LiveRoom(d);
+  r.goto('s3'); r.takeTemp('t1'); r.next();
+  assert.equal(r.state.program.slideId, 's2', 'nothing visible after it: the nearest visible before');
+});
+
+test('temp slide: click steps play before leaving, forwards and backwards', () => {
+  const d = makeDeck(3);
+  d.tempSlides[0].elements = [newElement('text', { animations: [{ id: 'a', kind: 'entrance', effect: 'fade', trigger: 'click' }, { id: 'b', kind: 'entrance', effect: 'fade', trigger: 'click' }] })];
+  const r = new LiveRoom(d);
+  r.goto('s2'); r.takeTemp('t1');
+  r.next(); assert.deepEqual(r.state.program, { slideId: 't1', step: 1, temp: true });
+  r.next(); assert.deepEqual(r.state.program, { slideId: 't1', step: 2, temp: true });
+  assert.equal(r.state.returnTo, 's2', 'stepping keeps returnTo');
+  r.prev(); assert.deepEqual(r.state.program, { slideId: 't1', step: 1, temp: true });
+  r.prev(); r.prev();
+  assert.deepEqual(r.state.program, { slideId: 's2', step: 0, temp: false });
+  r.takeTemp('t1'); r.next(); r.next(); r.next();
+  assert.deepEqual(r.state.program, { slideId: 's3', step: 0, temp: false });
+});
+
+test('temp slide: deleting the on-air temp slide falls back to returnTo', () => {
+  const d = makeDeck(4);
+  const r = new LiveRoom(d);
+  r.goto('s3'); r.takeTemp('t1');
+  const d2 = structuredClone(d); d2.tempSlides = d2.tempSlides.filter((s) => s.id !== 't1');
+  r.deckChanged(d2);
+  assert.deepEqual(r.state.program, { slideId: 's3', step: 0, temp: false });
+  assert.equal(r.state.returnTo, null);
+  assert.equal(r.programSlide.id, 's3');
+});
+
+test('temp slide: previewNext / previewPrev move off a temp preview', () => {
+  const r = new LiveRoom(makeDeck(4));
+  r.goto('s2');
+  r.setPreview('t1', 0, null, { temp: true });
+  r.previewNext();
+  assert.deepEqual(r.state.preview, { slideId: 's3', step: 0, temp: false }, 'next: the slide after program');
+  r.setPreview('t1', 0, null, { temp: true });
+  r.previewPrev();
+  assert.deepEqual(r.state.preview, { slideId: 's2', step: 0, temp: false }, 'prev: the program slide');
+  // with a temp slide on air, a temp preview leaves towards returnTo
+  r.takeTemp('t2');
+  r.setPreview('t1', 0, null, { temp: true });
+  r.previewNext();
+  assert.deepEqual(r.state.preview, { slideId: 's3', step: 0, temp: false });
+});

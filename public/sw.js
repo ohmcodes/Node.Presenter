@@ -1,17 +1,19 @@
 /* StageSync service worker (served at /sw.js with Service-Worker-Allowed: /).
  *
  * Strategy
- *   - Static (/public/, /assets/, /vendor/, fonts): cache-first. /public/ + the manifest use stale-while-revalidate
- *     (served from cache, refreshed in the background) because those files are not content-hashed.
+ *   - App code (/public/js/, /public/css/): network-first, cache as offline fallback. These files are not
+ *     content-hashed, so a deploy must reach clients immediately (an old module next to a new one breaks).
+ *   - Other /public/ files + the manifest: stale-while-revalidate (cache, refreshed in the background).
+ *   - /assets/, /vendor/, fonts: cache-first.
  *   - HTML navigations: network-first, then the cached copy, then an inline offline page.
  *   - Never cached: /api, /socket.io, /media, /metrics, /healthz, any non-GET request, range requests,
  *     cross-origin requests, and URLs with a query string (e.g. ?k= / ?pin= secret redirects).
  *
- * Bump VERSION whenever cached static files change in a way users must get immediately.
+ * Bump VERSION with every release: all caches are named after it and old ones are deleted on activate.
  */
-const VERSION = 'v1';
-const STATIC_CACHE = `stagesync-static-${VERSION}`;
-const PAGE_CACHE = `stagesync-pages-${VERSION}`;
+const VERSION = 'stagesync-v0.1.1';
+const STATIC_CACHE = `${VERSION}-static`;
+const PAGE_CACHE = `${VERSION}-pages`;
 const OFFLINE_URL = '/__offline';
 
 const PRECACHE = [
@@ -86,6 +88,17 @@ async function staleWhileRevalidate(request, event) {
   return refresh;
 }
 
+async function networkFirst(request) {
+  const cache = await caches.open(STATIC_CACHE);
+  try {
+    const res = await fetch(request);
+    if (cacheable(res)) cache.put(request, res.clone());
+    return res;
+  } catch {
+    return (await cache.match(request)) || Response.error();
+  }
+}
+
 async function networkFirstPage(request, url) {
   const cache = await caches.open(PAGE_CACHE);
   try {
@@ -109,6 +122,10 @@ self.addEventListener('fetch', (event) => {
     return;
   }
   if (url.search) return; // dynamic/static-with-query: let the network handle it
+  if (url.pathname.startsWith('/public/js/') || url.pathname.startsWith('/public/css/')) {
+    event.respondWith(networkFirst(request));
+    return;
+  }
   if (url.pathname.startsWith('/public/') || url.pathname === '/manifest.webmanifest') {
     event.respondWith(staleWhileRevalidate(request, event));
     return;

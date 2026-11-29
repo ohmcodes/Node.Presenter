@@ -8,13 +8,40 @@ const STYLE_PROPS = new Set(['color', 'background-color', 'background', 'font-we
 
 export const escapeHtml = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
+// Decode the HTML entities a scheme can hide behind (`jav&#x61;script:`), so the scheme check sees
+// what the browser will see.
+function decodeEntities(s) {
+  const named = { colon: ':', tab: '\t', newline: '\n', lpar: '(', rpar: ')', sol: '/', period: '.', amp: '&' };
+  return s
+    .replace(/&#x([0-9a-f]+);?/gi, (m, h) => { const n = parseInt(h, 16); return n > 0 && n < 0x110000 ? String.fromCodePoint(n) : ''; })
+    .replace(/&#(\d+);?/g, (m, d) => { const n = Number(d); return n > 0 && n < 0x110000 ? String.fromCodePoint(n) : ''; })
+    .replace(/&(colon|tab|newline|lpar|rpar|sol|period|amp);?/gi, (m, n) => named[n.toLowerCase()]);
+}
+const CTRL_WS = /[\u0000-\u0020\u007f]+/g;
+
 export function safeUrl(u, { allowData = false } = {}) {
-  const s = String(u ?? '').trim();
+  // Browsers ignore control characters and whitespace inside a scheme ("java\tscript:"), so strip them
+  // before looking at it. URLs never legitimately contain raw whitespace (spaces are %20).
+  const s = String(u ?? '').replace(CTRL_WS, '');
   if (!s) return '';
+  const probe = decodeEntities(s).replace(CTRL_WS, '').toLowerCase();
+  if (/^(javascript|vbscript):/.test(probe) || /^data:text\//.test(probe)) return '';
   if (/^(https?:|mailto:|tel:)/i.test(s) || /^[/#.]/.test(s)) return s;
   if (allowData && /^data:(image|video|audio)\//i.test(s)) return s;
-  if (!/^[a-z][a-z0-9+.-]*:/i.test(s)) return s; // relative path like "media/x.png"
+  if (!/^[a-z][a-z0-9+.-]*:/i.test(probe)) return s; // relative path like "media/x.png"
   return '';
+}
+
+// Colour values that end up inside SVG/HTML markup. Anything that is not a valid CSS colour (or one of
+// the deck theme variables) falls back, so a colour can never smuggle markup or extra declarations.
+const DECK_VAR = /^var\(--deck-[a-z0-9-]+\)$/i;
+export function safeColor(c, fallback = 'var(--deck-text)') {
+  const s = String(c ?? '').trim();
+  if (!s) return fallback;
+  if (DECK_VAR.test(s)) return s;
+  if (/[<>"'`;{}\\]/.test(s) ||/url\s*\(|expression|var\s*\(/i.test(s)) return fallback;
+  if (typeof CSS !== 'undefined' && CSS.supports) return CSS.supports('color', s) ? s : fallback;
+  return /^(#[0-9a-f]{3,8}|[a-z]+|(rgb|rgba|hsl|hsla|hwb|lab|lch|oklab|oklch|color)\([\d\s.,%/a-z-]+\))$/i.test(s) ? s : fallback;
 }
 
 export function safeStyle(css) {
@@ -51,7 +78,7 @@ function clean(node) {
     if (!TAGS.has(tag)) { child.replaceWith(...child.childNodes); continue; }
     for (const attr of [...child.attributes]) {
       const n = attr.name.toLowerCase();
-      if (n === 'style') { const s = safeStyle(attr.value); if (s) child.setAttribute('style', s); else child.removeAttribute('style'); } else if (n === 'href' && tag === 'A') { const u = safeUrl(attr.value); if (u) child.setAttribute('href', u); else child.removeAttribute('href'); } else if (n === 'color' && tag === 'FONT' && /^[#a-z0-9(),.\s%]+$/i.test(attr.value)) { /* keep execCommand foreColor output */ } else if (n === 'class' && /^[\w\s-]+$/.test(attr.value)) { /* harmless */ } else child.removeAttribute(attr.name);
+      if (n === 'style') { const s = safeStyle(attr.value); if (s) child.setAttribute('style', s); else child.removeAttribute('style'); } else if (n === 'href' && tag === 'A') { const u = safeUrl(attr.value); if (u) child.setAttribute('href', u); else child.removeAttribute('href'); } else if (n === 'color' && tag === 'FONT' && /^[#a-z0-9(),.\s%]+$/i.test(attr.value)) { /* keep execCommand foreColor output */ } else if (n === 'class') { const c = attr.value.split(/\s+/).filter((x) => /^(ss|tk)-[\w-]+$/.test(x)).join(' '); if (c) child.setAttribute('class', c); else child.removeAttribute('class'); } else child.removeAttribute(attr.name);
     }
     if (tag === 'A') { child.setAttribute('target', '_blank'); child.setAttribute('rel', 'noopener noreferrer'); }
   }
@@ -64,9 +91,10 @@ export function textOf(html) {
   return body.textContent || '';
 }
 
-// Sanitize an SVG snippet (graphics / svg elements). Strips script, event handlers, foreignObject and
+// Sanitize an SVG snippet (graphics / svg elements). Strips script, event handlers, foreignObject,
+// SMIL animation (animate/set can rewrite href to javascript: after sanitizing), <style> and
 // javascript: links. Returns an SVGElement or null.
-const SVG_DROP = new Set(['script', 'foreignobject', 'iframe', 'handler', 'listener']);
+const SVG_DROP = new Set(['script', 'foreignobject', 'iframe', 'handler', 'listener', 'animate', 'set', 'animatemotion', 'animatetransform', 'animatecolor', 'discard', 'style']);
 export function sanitizeSvg(markup) {
   if (!markup) return null;
   const d = doc().parseFromString(String(markup), 'image/svg+xml');

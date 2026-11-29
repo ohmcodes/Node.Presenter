@@ -3,7 +3,7 @@
 // so the editor keeps working if one of them fails to load.
 import { connect } from '../core/sync.js';
 import { mountThemeSwitcher } from '../core/theme.js';
-import { toast, api } from '../core/api.js';
+import { toast, api, esc } from '../core/api.js';
 import { loadCatalog } from '../render/catalog.js';
 import { store } from './state.js';
 import { history } from './history.js';
@@ -32,6 +32,8 @@ mountThemeSwitcher($('#theme-switcher'));
 const name = (() => { try { return localStorage.getItem('ss_name') || 'Editor'; } catch { return 'Editor'; } })();
 const sync = connect({ role: 'editor', name });
 store.sync = sync;
+// The studio calls this before studio:take / studio:temp, so the server has our latest edits first.
+sync.beforeAir = () => persist.flushAndWait();
 
 // ---- persistence + history ---------------------------------------------------------------------------
 const statusEl = $('#save-status');
@@ -61,18 +63,36 @@ store.on('select', () => { if (store.temp) showTab('temp'); $('#canvas-kind').te
 sync.on('connection', (ok) => { $('#conn').className = `dot ${ok ? 'ok' : 'bad'}`; $('#conn').title = ok ? 'Connected' : 'Reconnecting…'; });
 sync.on('denied', (ack) => {
   if (ack?.needKey) askKey();
-  else { $('#boot').innerHTML = `<div class="glass boot-card"><h2>Can't open this deck</h2><p class="muted">${ack?.error || 'Unknown error'}</p><a class="btn" href="/">Back to StageSync</a></div>`; }
+  else { $('#boot').innerHTML = `<div class="glass boot-card"><h2>Can't open this deck</h2><p class="muted">${esc(ack?.error || 'Unknown error')}</p><a class="btn" href="/">Back to StageSync</a></div>`; }
 });
 sync.on('deck', (p) => {
-  if (p.initial || !store.deck) {
+  if (!store.deck) {
     $('#boot')?.remove();
     store.init(structuredClone(p.deck));
+    persist.adopt(store.deck);
     $('#deck-title').value = p.deck.title;
     document.title = `${p.deck.title} · StageSync Editor`;
     rememberDeck(p.deck.title);
     return;
   }
+  // Remote single-slide edit: patch our copy (never the slide we are editing with unsaved changes).
+  // Our own echoes are skipped: the local copy is already at least as new.
+  if (p.patch) {
+    if (p.by?.id === sync.socket.id) return;
+    const applied = persist.applyPatch(p);
+    const current = p.slideId === store.slideId && !!p.temp === store.temp;
+    if (applied === 'added') store.emit('deck', { source: 'remote' });
+    else if (applied) {
+      if (current) { const s = store.currentSlide(); store.selection = store.selection.filter((id) => s?.elements.some((e) => e.id === id)); syncNotes(); }
+      store.emit('slide', { id: p.slideId, temp: !!p.temp, render: true, remote: true });
+    }
+    if (current) flashRemote(p.by || {});
+    return;
+  }
+  // Full deck: a remote structural change, or the join after a reconnect. Merge so unsaved local
+  // slides survive, then re-send whatever the server hasn't acknowledged.
   store.replaceDeck(persist.merge(structuredClone(p.deck)), { source: 'remote' });
+  if (p.initial) { persist.resync(); return; }
   if (document.activeElement !== $('#deck-title')) $('#deck-title').value = store.deck.title;
   if (p.by && p.by.id !== sync.socket.id && p.slideId && p.slideId === store.slideId) flashRemote(p.by);
 });
@@ -101,8 +121,8 @@ function askKey() {
 function rememberDeck(title) {
   try {
     const list = JSON.parse(localStorage.getItem('ss_recent') || '[]').filter((d) => d.token !== sync.token);
-    const prev = JSON.parse(localStorage.getItem('ss_recent') || '[]').find((d) => d.token === sync.token);
-    list.unshift({ ...(prev || {}), token: sync.token, title, at: Date.now(), editUrl: prev?.editUrl || `/${sync.token}/editor` });
+    // No secrets here (no ?k= link, no PIN): the httpOnly cookie carries access.
+    list.unshift({ token: sync.token, title, at: Date.now(), editUrl: `/${sync.token}/editor` });
     localStorage.setItem('ss_recent', JSON.stringify(list.slice(0, 20)));
   } catch { /* ignore */ }
 }

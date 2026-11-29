@@ -5,6 +5,7 @@ import { renderThumb } from '../render/renderer.js';
 import { store, withNewIds, blankSlide, clone } from './state.js';
 import { h, popMenu, contextMenu, confirmModal, debounce } from './ui.js';
 import { toast } from '../core/api.js';
+import { persist } from './persist.js';
 
 export function mountTempBin(root) {
   const list = h('div.slide-list.temp-list.scroll');
@@ -60,6 +61,8 @@ export function mountTempBin(root) {
   }
 
   async function onAir(id) {
+    // A new or just-edited temp slide must reach the server before it can go on air.
+    if (!(await persist.flushAndWait())) { toast('Could not save the temp slide: not put on air', 'error'); return; }
     const ack = await store.sync.emit('studio:temp', { slideId: id });
     if (!ack?.ok) toast(ack?.error || 'Could not take temp slide', 'error'); else toast('Temp slide on air', 'ok');
   }

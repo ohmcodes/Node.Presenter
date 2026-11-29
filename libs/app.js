@@ -10,6 +10,7 @@ import { openDb } from './db.js';
 import { m } from './metrics.js';
 import { logger } from './logger.js';
 import { attachSockets } from './socket.js';
+import { startDeckCleanup } from '../functions/cleanup.js';
 import { router as health } from '../routes/health.js';
 import { router as decks } from '../routes/decks.js';
 import { router as media } from '../routes/media.js';
@@ -77,6 +78,8 @@ export async function createServer({ dbFile } = {}) {
   });
 
   const httpServer = http.createServer(app);
-  const io = attachSockets(httpServer);
+  const io = attachSockets(httpServer, { app });
+  const cleanup = startDeckCleanup();
+  httpServer.on('close', () => clearInterval(cleanup));
   return { app, httpServer, io };
 }

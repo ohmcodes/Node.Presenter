@@ -1,11 +1,11 @@
 // Text effects (element.style.effect). Pure CSS where possible so they cost nothing at runtime and
 // survive scaling; curved text swaps the body for an SVG textPath.
-import { escapeHtml, textOf } from './sanitize.js';
+import { escapeHtml, textOf, safeColor } from './sanitize.js';
 
 export const EFFECTS = ['neon', 'gradient', 'outline', 'extrude', 'chrome', 'glitch', 'long-shadow', 'curved', 'typewriter', 'highlight'];
 
-const c1 = (s) => s.effectColor || 'var(--deck-accent)';
-const c2 = (s) => s.effectColor2 || 'var(--deck-accent-2)';
+const c1 = (s) => safeColor(s.effectColor, 'var(--deck-accent)');
+const c2 = (s) => safeColor(s.effectColor2, 'var(--deck-accent-2)');
 
 // Builds stacked text-shadows: n copies offset by (dx,dy)·i.
 const stack = (n, dx, dy, color, blur = 0) => Array.from({ length: n }, (_, i) => `${dx * (i + 1)}px ${dy * (i + 1)}px ${blur}px ${color}`).join(',');
@@ -42,9 +42,14 @@ export function applyTextEffect(body, style, { animate = true, w = 0, h = 0 } = 
       s.setProperty('--fx-c1', c1(style));
       s.setProperty('--fx-c2', c2(style));
       break;
-    case 'highlight':
-      body.innerHTML = `<span class="ss-fx-hl" style="--fx-c1:${escapeHtml(c1(style))}">${body.innerHTML}</span>`;
+    case 'highlight': {
+      const hl = document.createElement('span');
+      hl.className = 'ss-fx-hl';
+      hl.style.setProperty('--fx-c1', c1(style));
+      hl.append(...body.childNodes);
+      body.appendChild(hl);
       break;
+    }
     case 'typewriter': {
       const n = Math.max(1, textOf(body.innerHTML).length);
       s.setProperty('--tw-steps', String(n));
@@ -62,8 +67,9 @@ export function applyTextEffect(body, style, { animate = true, w = 0, h = 0 } = 
 // Replaces the body with an arc of text. style.curve (−1..1) bends up/down; default 0.35.
 function curved(body, style, w, h) {
   const text = textOf(body.innerHTML).replace(/\s+/g, ' ').trim();
-  const bend = Number.isFinite(Number(style.curve)) ? Number(style.curve) : 0.35;
-  const size = Number(style.fontSize) || 48;
+  w = Number(w) || 100; h = Number(h) || 100;
+  const bend = Number.isFinite(Number(style.curve)) ? Math.max(-1, Math.min(1, Number(style.curve))) : 0.35;
+  const size = Number.isFinite(Number(style.fontSize)) && Number(style.fontSize) > 0 ? Number(style.fontSize) : 48;
   const pad = size * 0.6;
   const y0 = bend >= 0 ? h - size * 0.4 : size * 1.1;
   const ctrl = y0 - bend * h * 1.6;

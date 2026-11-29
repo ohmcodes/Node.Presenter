@@ -152,8 +152,11 @@ export function mountStudio(root, sync) {
     const type = q('[data-in=trType]').value;
     return type ? { type, duration: type === 'cut' ? 0 : Number(q('[data-in=trDuration]').value) } : undefined;
   };
-  const take = () => emit('studio:take', { transition: pickedTransition() });
-  const cut = () => emit('studio:take', { transition: { type: 'cut', duration: 0 } });
+  // In the editor, unsaved edits are flushed (and acknowledged) before anything goes on air.
+  const flushed = async () => { if (!sync.beforeAir) return true; const ok = await sync.beforeAir(); if (!ok) toast('Unsaved edits could not be saved: not taken', 'error'); return ok; };
+  const airEmit = async (ev, payload) => ((await flushed()) ? emit(ev, payload) : null);
+  const take = () => airEmit('studio:take', { transition: pickedTransition() });
+  const cut = () => airEmit('studio:take', { transition: { type: 'cut', duration: 0 } });
   const toggle = (key) => emit('studio:set', { key, value: !sync.state?.[key] });
   const overlay = (name, data) => emit('overlay:set', { name, data });
   const sendMsg = (text) => emit('message:send', { text }).then((r) => { if (r?.ok && text) toast('Message sent to presenter', 'ok', 1500); });
@@ -179,7 +182,7 @@ export function mountStudio(root, sync) {
     if (d.ovtoggle) return overlay(d.ovtoggle, { visible: !sync.state?.overlays?.[d.ovtoggle]?.visible });
     if (d.ovact) return overlayAct(d.ovact);
     if (d.tempPreview) return emit('studio:preview', { slideId: d.tempPreview, temp: true });
-    if (d.tempTake) return emit('studio:temp', { slideId: d.tempTake, transition: pickedTransition() });
+    if (d.tempTake) return airEmit('studio:temp', { slideId: d.tempTake, transition: pickedTransition() });
     if (d.slide) return emit('studio:preview', { slideId: d.slide, temp: d.temp === '1' });
     switch (d.act) {
       case 'take': return take();
@@ -220,7 +223,7 @@ export function mountStudio(root, sync) {
   }
 
   // ---------- studio hotkeys (only while the studio is visible) ----------
-  const visible = () => root.isConnected && root.getClientRects().length > 0 && !document.querySelector('.modal-backdrop');
+  const visible = () => root.isConnected && root.getClientRects().length > 0 && !document.querySelector('body > .modal-backdrop');
   const isTyping = (el) => el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName));
   const keyActions = {
     take, next: () => emit('nav:next'), prev: () => emit('nav:prev'), first: () => emit('nav:first'), last: () => emit('nav:last'),

@@ -23,7 +23,7 @@
     "productName": "StageSync",
     "copyright": "Copyright (c) ohmcodes",
     "directories": { "output": "dist", "buildResources": "build" },
-    "files": ["main.js", "preload.js", "settings.html", "package.json"],
+    "files": ["main.js", "preload.js", "preload-settings.js", "settings.html", "package.json"],
     "extraResources": [
       { "from": "../../server.js", "to": "server/server.js" },
       { "from": "../../package.json", "to": "server/package.json" },

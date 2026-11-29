@@ -31,13 +31,19 @@ export const _resetSofficeCache = () => { cached = undefined; };
 const sofficeMissing = () => new ImportError('This format needs LibreOffice on the server (set SOFFICE_PATH or install LibreOffice). Save it as .pptx and try again.', 415);
 
 // Serialise conversions: LibreOffice is heavy and a shared profile dir can't be used concurrently.
+// At most MAX_WAITING jobs may wait behind the running one; more are refused with 503 (try later).
 let queue = Promise.resolve();
+export const MAX_WAITING = 3;
+let pending = 0; // running + waiting jobs
+export const sofficeQueueDepth = () => pending;
 
 // Convert `buffer` (file with extension `ext`) to `toExt`; returns the converted Buffer.
 export function convert(buffer, ext, toExt, { timeoutMs = 120000 } = {}) {
   const bin = findSoffice();
   if (!bin) return Promise.reject(sofficeMissing());
-  const job = queue.then(() => runConvert(bin, buffer, ext, toExt, timeoutMs));
+  if (pending > MAX_WAITING) return Promise.reject(new ImportError('The converter is busy. Try again in a minute.', 503));
+  pending++;
+  const job = queue.then(() => runConvert(bin, buffer, ext, toExt, timeoutMs)).finally(() => { pending--; });
   queue = job.catch(() => {});
   return job;
 }

@@ -15,8 +15,9 @@ export class ImportError extends Error {
 export const LIMITS = {
   maxSlides: 1000,
   maxZipEntries: 5000,
-  // Uncompressed ceiling guards against zip bombs (the upload itself is capped by multer).
-  maxUnzippedBytes: 1024 * 1024 * 1024,
+  // Uncompressed ceiling guards against zip bombs (the upload itself is capped by multer). Counted
+  // while inflating, not from the (forgeable) zip headers.
+  maxUnzippedBytes: 300 * 1024 * 1024,
 };
 
 const MIME = {
@@ -57,15 +58,51 @@ export function remapRefs(value, refMap) {
 }
 
 // ---- Zip safety ------------------------------------------------------------
+// Header sizes can lie, so the uncompressed ceiling is enforced while inflating: every entry read
+// through the returned zip (f.async('string' | 'nodebuffer' | …)) adds its real byte count to a
+// running total, and inflation stops as soon as the total passes LIMITS.maxUnzippedBytes.
 export async function loadZip(buffer) {
   let zip;
   try { zip = await JSZip.loadAsync(buffer); } catch { throw new ImportError('The file is not a valid zip-based document.'); }
   const files = Object.values(zip.files);
   if (files.length > LIMITS.maxZipEntries) throw new ImportError('Archive has too many entries.');
-  let total = 0;
-  for (const f of files) total += f._data?.uncompressedSize || 0;
-  if (total > LIMITS.maxUnzippedBytes) throw new ImportError('Archive expands to more than 1 GB.', 413);
+  let declared = 0;
+  for (const f of files) declared += f._data?.uncompressedSize || 0;
+  if (declared > LIMITS.maxUnzippedBytes) throw new ImportError(tooBigMsg(), 413);
+  const budget = { used: 0 };
+  for (const f of files) if (!f.dir) guardEntry(f, budget);
   return zip;
+}
+
+const tooBigMsg = () => `Archive expands to more than ${Math.round(LIMITS.maxUnzippedBytes / 1024 / 1024)} MB.`;
+
+// Replace entry.async with a streaming read that counts inflated bytes and aborts over budget.
+function guardEntry(entry, budget) {
+  entry.async = (type = 'nodebuffer') => new Promise((resolve, reject) => {
+    const chunks = [];
+    let done = false;
+    const stream = entry.internalStream('uint8array');
+    stream.on('data', (chunk) => {
+      if (done) return;
+      budget.used += chunk.length;
+      if (budget.used > LIMITS.maxUnzippedBytes) { done = true; stream.pause(); reject(new ImportError(tooBigMsg(), 413)); return; }
+      chunks.push(chunk);
+    });
+    stream.on('error', (e) => { if (!done) { done = true; reject(e); } });
+    stream.on('end', () => {
+      if (done) return;
+      done = true;
+      const buf = Buffer.concat(chunks.map((c) => Buffer.from(c.buffer, c.byteOffset, c.byteLength)));
+      switch (type) {
+        case 'string': case 'text': return resolve(buf.toString('utf8'));
+        case 'base64': return resolve(buf.toString('base64'));
+        case 'uint8array': return resolve(new Uint8Array(buf.buffer, buf.byteOffset, buf.byteLength));
+        case 'arraybuffer': return resolve(buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength));
+        default: return resolve(buf); // nodebuffer
+      }
+    });
+    stream.resume();
+  });
 }
 
 // Normalise a path inside a zip; null if it tries to escape the archive root (zip-slip).

@@ -2,7 +2,8 @@
 // Used only when the real renderer fails to load: draws the slide title in a letterboxed 16:9 box,
 // so the live screens and studio keep working while the renderer is missing or broken.
 const css = (el, s) => Object.assign(el.style, s);
-const textOf = (html) => { const d = document.createElement('div'); d.innerHTML = String(html || ''); return d.textContent.trim(); };
+// DOMParser documents are inert: no image loads, no event handlers (a live-document div would fire onerror).
+const textOf = (html) => (new DOMParser().parseFromString(`<body>${String(html || '')}</body>`, 'text/html').body.textContent || '').trim();
 
 function slideLabel(slide) {
   if (!slide) return '';

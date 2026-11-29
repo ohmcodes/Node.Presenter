@@ -68,8 +68,11 @@ export function createPlayer(stage, host, renderer, { kind = 'program', overlays
     }
   }
 
+  // `now` is the server time; live countdown elements on the program slide count from
+  // state.programSince, converted to this client's clock, so every screen shows the same time left.
   function update(deck, state, now = Date.now()) {
     if (!state) return;
+    const startedAt = kind === 'program' && Number.isFinite(state.programSince) ? state.programSince - (now - Date.now()) : null;
     last = { deck, state };
     const deckChanged = deck ? applyDeck(deck) : false;
     chrome(state, now);
@@ -83,9 +86,9 @@ export function createPlayer(stage, host, renderer, { kind = 'program', overlays
       if (key !== cur.key) {
         let transition = null;
         if (cur.key) transition = kind === 'program' ? (state.lastChange?.changedSlide ? state.lastChange.transition : null) : previewTransition;
-        stage.render(slide, deck, { step, animate: !!cur.key, transition });
+        stage.render(slide, deck, { step, animate: !!cur.key, transition, startedAt });
       } else if (json !== cur.json || deckChanged) {
-        stage.render(slide, deck, { step, animate: false });
+        stage.render(slide, deck, { step, animate: false, startedAt });
       } else if (step !== cur.step) {
         stage.setStep?.(step, { animate: true });
       }

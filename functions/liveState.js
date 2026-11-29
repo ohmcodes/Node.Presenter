@@ -13,6 +13,9 @@
 // goes to returnTo+1 (settings.tempReturn = 'next') or back to returnTo ('resume'). Prev from a temp
 // slide always goes back to returnTo. Taking another temp slide while one is on air keeps the
 // original returnTo, so stacked temp slides still return to the right place.
+// Click-step animations on a temp slide play first; only Next/Prev past them leaves the temp slide.
+// A hidden returnTo is skipped by Next (the next visible slide after it); Prev may go back to it.
+// Deleting the on-air temp slide falls back to returnTo.
 import { slideSteps } from './deckModel.js';
 
 export function initialState() {
@@ -22,6 +25,7 @@ export function initialState() {
     preview: { slideId: null, step: 0, temp: false },
     previewMode: 'next',
     program: { slideId: null, step: 0, temp: false },
+    programSince: null,        // server ms when the program slide went on air (synced live countdowns)
     returnTo: null,
     transition: null,          // override for the next Take; null → slide/deck transition
     followMode: false,         // Auto-follow: selecting a preview takes it to program immediately
@@ -45,18 +49,38 @@ export function initialState() {
 
 const order = (deck) => deck.slides.filter((s) => !s.hidden).map((s) => s.id);
 const findSlide = (deck, id, temp) => (temp ? deck.tempSlides : deck.slides).find((s) => s.id === id) || null;
+const notFound = () => Object.assign(new Error('slide not found'), { status: 404 });
+
+// Nearest visible deck slide after / before `id` in the running order. Works when `id` itself is
+// hidden. null when there is none.
+function visibleAfter(deck, id) {
+  const i = deck.slides.findIndex((s) => s.id === id);
+  return i < 0 ? null : deck.slides.slice(i + 1).find((s) => !s.hidden) || null;
+}
+function visibleBefore(deck, id) {
+  const i = deck.slides.findIndex((s) => s.id === id);
+  return i < 0 ? null : deck.slides.slice(0, i).reverse().find((s) => !s.hidden) || null;
+}
+const fullyBuilt = (s) => ({ slideId: s.id, step: slideSteps(s), temp: false });
 
 export class LiveRoom {
   constructor(deck, saved) {
     this.deck = deck;
     const base = initialState();
-    this.state = { ...base, ...(saved || {}) };
+    const { heldProgramSlide, ...rest } = saved || {};
+    this.state = { ...base, ...rest };
     this.state.overlays = { ...base.overlays, ...(saved?.overlays || {}) };
     this.programSlide = null;          // frozen copy shown on /live
     this.programSlideStartedAt = Date.now();
     this.onSlideChange = null;         // (prevPos, ms) – stats hook
     this.ensureValid();
     this.refreshProgramSlide();
+    // Held edits survive a restart: keep the frozen copy on air until Take / Push edits.
+    if (rest.pendingEdits && heldProgramSlide?.id && heldProgramSlide.id === this.state.program.slideId) {
+      this.programSlide = heldProgramSlide;
+      this.state.pendingEdits = true;
+    }
+    if (!this.state.programSince) this.state.programSince = Date.now();
   }
 
   // ---- helpers ----------------------------------------------------------------------------
@@ -73,13 +97,18 @@ export class LiveRoom {
   ensureValid() {
     const ids = order(this.deck);
     const first = ids[0] || this.deck.slides[0]?.id || null;
+    if (this.state.returnTo && !findSlide(this.deck, this.state.returnTo, false)) this.state.returnTo = first;
     const fix = (pos) => {
-      if (!pos.slideId || !findSlide(this.deck, pos.slideId, pos.temp)) { pos.slideId = first; pos.temp = false; pos.step = 0; }
+      if (!pos.slideId || !findSlide(this.deck, pos.slideId, pos.temp)) {
+        // A deleted temp slide falls back to the deck slide it interrupted, not to slide 1.
+        const back = pos.temp && this.state.returnTo ? findSlide(this.deck, this.state.returnTo, false) : null;
+        if (back) Object.assign(pos, fullyBuilt(back)); else Object.assign(pos, { slideId: first, step: 0, temp: false });
+      }
       const s = findSlide(this.deck, pos.slideId, pos.temp);
       pos.step = Math.max(0, Math.min(pos.step || 0, slideSteps(s)));
     };
     fix(this.state.program);
-    if (this.state.returnTo && !findSlide(this.deck, this.state.returnTo, false)) this.state.returnTo = first;
+    if (!this.state.program.temp) this.state.returnTo = null;
     if (this.state.previewMode === 'next') this.state.preview = this.positionAfter(this.state.program);
     else fix(this.state.preview);
   }
@@ -93,33 +122,49 @@ export class LiveRoom {
   // Position helpers work on {slideId, step, temp}
   positionAfter(pos) {
     const ids = order(this.deck);
-    if (pos.temp) return this.leaveTempTarget('next');
     const s = this.slide(pos);
-    if (s && pos.step < slideSteps(s)) return { slideId: pos.slideId, step: pos.step + 1, temp: false };
+    // Click steps play first, on deck and temp slides alike.
+    if (s && pos.step < slideSteps(s)) return { slideId: pos.slideId, step: pos.step + 1, temp: !!pos.temp };
+    if (pos.temp) return this.leaveTempTarget('next');
     const i = ids.indexOf(pos.slideId);
     if (i >= 0 && i < ids.length - 1) return { slideId: ids[i + 1], step: 0, temp: false };
+    if (i < 0) { const n = visibleAfter(this.deck, pos.slideId); if (n) return { slideId: n.id, step: 0, temp: false }; } // on a hidden slide
     if (this.deck.settings?.loop && ids.length) return { slideId: ids[0], step: 0, temp: false };
     return { ...pos };
   }
 
   positionBefore(pos) {
     const ids = order(this.deck);
+    if (pos.step > 0) return { slideId: pos.slideId, step: pos.step - 1, temp: !!pos.temp };
     if (pos.temp) return this.leaveTempTarget('prev');
-    if (pos.step > 0) return { slideId: pos.slideId, step: pos.step - 1, temp: false };
     const i = ids.indexOf(pos.slideId);
-    if (i > 0) { const prev = findSlide(this.deck, ids[i - 1], false); return { slideId: prev.id, step: slideSteps(prev), temp: false }; }
-    if (this.deck.settings?.loop && ids.length > 1) { const last = findSlide(this.deck, ids.at(-1), false); return { slideId: last.id, step: slideSteps(last), temp: false }; }
+    if (i > 0) return fullyBuilt(findSlide(this.deck, ids[i - 1], false));
+    if (i < 0) { const b = visibleBefore(this.deck, pos.slideId); if (b) return fullyBuilt(b); } // on a hidden slide
+    if (this.deck.settings?.loop && ids.length > 1) return fullyBuilt(findSlide(this.deck, ids.at(-1), false));
     return { ...pos };
   }
 
+  // The deck slide a temp slide interrupts: returnTo while a temp slide is on air, otherwise the
+  // current program slide (stepping a temp slide in preview).
+  tempAnchor() { return this.state.program.temp ? this.state.returnTo : this.state.program.slideId; }
+
+  // Where leaving a temp slide lands. prev → the anchor itself, fully built (even when hidden: it was
+  // on air). next → the next visible slide after the anchor, or the anchor itself with tempReturn
+  // 'resume' (or when nothing visible follows it).
   leaveTempTarget(dir) {
     const ids = order(this.deck);
-    const back = this.state.returnTo && ids.includes(this.state.returnTo) ? this.state.returnTo : ids[0];
-    const backSlide = findSlide(this.deck, back, false);
-    if (dir === 'prev' || this.deck.settings?.tempReturn === 'resume') return { slideId: back, step: slideSteps(backSlide), temp: false };
-    const i = ids.indexOf(back);
-    if (i >= 0 && i < ids.length - 1) return { slideId: ids[i + 1], step: 0, temp: false };
-    return { slideId: back, step: slideSteps(backSlide), temp: false }; // returnTo was the last slide
+    const anchor = findSlide(this.deck, this.tempAnchor(), false);
+    if (!anchor) {
+      const first = findSlide(this.deck, ids[0] || this.deck.slides[0]?.id, false);
+      return { slideId: first?.id || null, step: 0, temp: false };
+    }
+    if (dir === 'prev') return fullyBuilt(anchor);
+    if (this.deck.settings?.tempReturn === 'resume' && !anchor.hidden) return fullyBuilt(anchor);
+    const after = visibleAfter(this.deck, anchor.id);
+    if (after) return { slideId: after.id, step: 0, temp: false };
+    if (!anchor.hidden) return fullyBuilt(anchor);                    // returnTo was the last slide
+    const before = visibleBefore(this.deck, anchor.id);
+    return fullyBuilt(before || anchor);
   }
 
   setProgram(pos, kind, by, transition) {
@@ -129,6 +174,7 @@ export class LiveRoom {
     if (!pos.temp) this.state.returnTo = null;                            // back on the deck
     this.state.program = { slideId: pos.slideId, step: pos.step || 0, temp: !!pos.temp };
     if (changedSlide) {
+      this.state.programSince = Date.now();
       const ms = Date.now() - this.programSlideStartedAt;
       if (this.onSlideChange && prev.slideId && this.state.onAir) this.onSlideChange(prev, ms);
       this.programSlideStartedAt = Date.now();
@@ -146,26 +192,28 @@ export class LiveRoom {
   prev(by) { if (this.state.freeze) return this.snapshot(); return this.setProgram(this.positionBefore(this.state.program), 'prev', by); }
   first(by) { const id = order(this.deck)[0]; return id ? this.setProgram({ slideId: id, step: 0 }, 'first', by) : this.snapshot(); }
   last(by) { const id = order(this.deck).at(-1); return id ? this.setProgram({ slideId: id, step: 0 }, 'last', by) : this.snapshot(); }
+  // Unknown slide ids throw, so the socket ack is { ok: false, error: 'slide not found' }.
   goto(slideId, step = 0, by, { temp = false } = {}) {
-    if (!findSlide(this.deck, slideId, temp)) return this.snapshot();
+    if (!findSlide(this.deck, slideId, temp)) throw notFound();
     return this.setProgram({ slideId, step, temp }, 'goto', by);
   }
 
   // ---- studio (preview / take) -----------------------------------------------------------
   setPreview(slideId, step = 0, by, { temp = false } = {}) {
-    if (!findSlide(this.deck, slideId, temp)) return this.snapshot();
+    if (!findSlide(this.deck, slideId, temp)) throw notFound();
     if (this.state.followMode) { this.state.onAir = true; return this.setProgram({ slideId, step, temp }, 'follow', by); }
     this.state.preview = { slideId, step, temp: !!temp };
     this.state.previewMode = 'manual';
     return this.bump('preview', by);
   }
+  // On a temp preview these step through its animations, then move off it the way Next/Prev would.
   previewNext(by) {
-    this.state.preview = this.state.preview.temp ? { ...this.state.preview } : this.positionAfter(this.state.preview);
+    this.state.preview = this.positionAfter(this.state.preview);
     this.state.previewMode = 'manual';
     return this.bump('preview', by);
   }
   previewPrev(by) {
-    this.state.preview = this.state.preview.temp ? { ...this.state.preview } : this.positionBefore(this.state.preview);
+    this.state.preview = this.positionBefore(this.state.preview);
     this.state.previewMode = 'manual';
     return this.bump('preview', by);
   }
@@ -179,7 +227,7 @@ export class LiveRoom {
 
   // Put a temp slide straight on air (crew shortcut). Next/Prev afterwards leaves it.
   takeTemp(slideId, by, transition) {
-    if (!findSlide(this.deck, slideId, true)) return this.snapshot();
+    if (!findSlide(this.deck, slideId, true)) throw notFound();
     this.state.onAir = true;
     this.state.previewMode = 'next';
     return this.setProgram({ slideId, step: 0, temp: true }, 'temp', by, transition);
@@ -217,21 +265,31 @@ export class LiveRoom {
   }
 
   // ---- deck changes ----------------------------------------------------------------------
-  // Called after the deck was saved. Returns { liveChanged } so the socket layer knows whether
-  // /live needs the new program slide.
+  // Called after the deck was saved. Returns { liveChanged, changed }: liveChanged → /live needs the
+  // new program slide; changed=false → live state untouched (an edit to a slide that is neither on
+  // air nor affects preview), so callers can skip the state broadcast.
   deckChanged(deck, changedSlideId) {
     this.deck = deck;
-    const beforeId = this.state.program.slideId;
+    const sig = () => JSON.stringify([this.state.program, this.state.preview, this.state.returnTo, this.state.pendingEdits]);
+    const before = sig();
+    const { slideId: beforeId, temp: beforeTemp } = this.state.program;
     this.ensureValid();
-    const moved = beforeId !== this.state.program.slideId;
+    const moved = beforeId !== this.state.program.slideId || beforeTemp !== this.state.program.temp;
+    if (moved) this.state.programSince = Date.now();
     const programTouched = moved || !changedSlideId || changedSlideId === this.state.program.slideId;
     if (programTouched) {
       if (this.state.holdEdits && !moved) this.state.pendingEdits = true;
       else this.refreshProgramSlide();
     }
-    this.bump('deck', null);
-    return { liveChanged: programTouched && !this.state.pendingEdits };
+    const changed = programTouched || sig() !== before;
+    if (changed) this.bump('deck', null);
+    return { liveChanged: programTouched && !this.state.pendingEdits, changed };
   }
 
-  persistable() { const { lastChange, ...rest } = this.state; return rest; }
+  // What is saved to SQLite and restored by the constructor. While edits are held, the frozen
+  // programSlide is kept too, so a restart doesn't push held edits to the projector.
+  persistable() {
+    const { lastChange, ...rest } = this.state;
+    return this.state.pendingEdits && this.programSlide ? { ...rest, heldProgramSlide: this.programSlide } : rest;
+  }
 }

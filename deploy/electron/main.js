@@ -190,7 +190,8 @@ function openSettings() {
     width: 520, height: 520, resizable: false, minimizable: false, maximizable: false, title: 'StageSync Settings',
     backgroundColor: '#070a12', icon: ICON, autoHideMenuBar: true,
     parent: BrowserWindow.getFocusedWindow() || undefined,
-    webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, sandbox: true },
+    // Its own preload: only this local window gets the settings bridge (remote pages never do).
+    webPreferences: { preload: path.join(__dirname, 'preload-settings.js'), contextIsolation: true, sandbox: true },
   });
   settingsWin.setMenuBarVisibility(false);
   settingsWin.loadFile(path.join(__dirname, 'settings.html'));
@@ -291,8 +292,15 @@ if (!app.requestSingleInstanceLock()) {
 let pendingLink = deepLinkFromArgv(process.argv);
 
 // ---------- IPC (settings window + pages) ----------
-ipcMain.handle('stagesync:getSettings', () => ({ ...settings, isPackaged: app.isPackaged, version: app.getVersion() }));
-ipcMain.handle('stagesync:saveSettings', async (_e, next) => {
+// Settings are only readable/writable from the local settings window: StageSync pages are remote
+// content (any server URL), so they must not be able to repoint the app or read its config.
+const fromSettingsWin = (e) => !!settingsWin && !settingsWin.isDestroyed() && e.sender === settingsWin.webContents;
+ipcMain.handle('stagesync:getSettings', (e) => {
+  if (!fromSettingsWin(e)) throw new Error('not allowed');
+  return { ...settings, isPackaged: app.isPackaged, version: app.getVersion() };
+});
+ipcMain.handle('stagesync:saveSettings', async (e, next) => {
+  if (!fromSettingsWin(e)) throw new Error('not allowed');
   const prev = { ...settings };
   saveSettings(next || {});
   const serverChanged = prev.mode !== settings.mode || prev.localPort !== settings.localPort || prev.lanShare !== settings.lanShare;
