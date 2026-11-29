@@ -49,7 +49,12 @@ export async function createServer({ dbFile } = {}) {
   // Static: client app, assets (templates/fonts), media uploads, vendor libs from node_modules.
   app.use('/public', express.static(path.join(ROOT, 'public'), { maxAge: '1h' }));
   app.use('/assets', express.static(path.join(ROOT, 'assets'), { maxAge: '7d' }));
-  app.use('/media', express.static(path.join(config.dataDir, 'media'), { maxAge: '7d', fallthrough: false }));
+  // Uploaded media is user content: sandbox it so an uploaded SVG/HTML can't run script on our origin.
+  app.use('/media', express.static(path.join(config.dataDir, 'media'), {
+    maxAge: '7d',
+    fallthrough: false,
+    setHeaders: (res) => { res.set('Content-Security-Policy', "default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; media-src 'self'; sandbox"); res.set('X-Content-Type-Options', 'nosniff'); },
+  }));
   app.use('/vendor/pdfjs', express.static(path.join(ROOT, 'node_modules', 'pdfjs-dist', 'build'), { maxAge: '7d' }));
   app.get('/manifest.webmanifest', (req, res) => res.sendFile(path.join(ROOT, 'public', 'manifest.webmanifest')));
   app.get('/sw.js', (req, res) => { res.set('Service-Worker-Allowed', '/'); res.sendFile(path.join(ROOT, 'public', 'sw.js')); });

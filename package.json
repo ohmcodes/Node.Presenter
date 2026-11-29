@@ -16,7 +16,7 @@
   "scripts": {
     "start": "node server.js",
     "dev": "node --watch server.js",
-    "test": "node --test --test-concurrency=1 test/",
+    "test": "node --test --test-concurrency=1 \"test/**/*.test.js\"",
     "fonts:fetch": "node deploy/scripts/fetch-fonts.js",
     "build:win": "cd deploy/electron && npm install && npm run dist",
     "build:android": "cd deploy/android && npm install && npm run build"
