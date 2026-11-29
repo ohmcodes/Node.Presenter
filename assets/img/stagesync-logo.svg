@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <!-- StageSync mark (original): two interlocking sync arcs around a stage/play glyph. -->
+  <defs>
+    <linearGradient id="ssg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#00e5ff"/>
+      <stop offset="1" stop-color="#7c4dff"/>
+    </linearGradient>
+  </defs>
+  <path d="M100 46A42 42 0 0 0 24 34" stroke="url(#ssg)" stroke-width="9" stroke-linecap="round"/>
+  <path d="M24 34l-2-16M24 34l15-6" stroke="url(#ssg)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M20 74a42 42 0 0 0 76 12" stroke="url(#ssg)" stroke-width="9" stroke-linecap="round"/>
+  <path d="M96 86l2 16M96 86l-15 6" stroke="url(#ssg)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M50 44l26 16-26 16z" fill="url(#ssg)"/>
+</svg>

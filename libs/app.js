@@ -47,7 +47,7 @@ export async function createServer({ dbFile } = {}) {
   app.use((req, res, next) => { res.on('finish', () => m.httpRequests.inc({ method: req.method, status: res.statusCode })); next(); });
 
   // Static: client app, assets (templates/fonts), media uploads, vendor libs from node_modules.
-  app.use('/public', express.static(path.join(ROOT, 'public'), { maxAge: '1h' }));
+  app.use('/public', express.static(path.join(ROOT, 'public'), { maxAge: process.env.NODE_ENV === 'production' ? '1h' : 0 }));
   app.use('/assets', express.static(path.join(ROOT, 'assets'), { maxAge: '7d' }));
   // Uploaded media is user content: sandbox it so an uploaded SVG/HTML can't run script on our origin.
   app.use('/media', express.static(path.join(config.dataDir, 'media'), {

@@ -1,0 +1,370 @@
+[
+  {
+    "family": "Orbitron",
+    "file": "Orbitron.woff2",
+    "files": [
+      {
+        "file": "Orbitron.woff2",
+        "weight": "400 900"
+      }
+    ],
+    "category": "display",
+    "fallback": "sans-serif",
+    "license": "OFL",
+    "available": true
+  },
+  {
+    "family": "Audiowide",
+    "file": "Audiowide.woff2",
+    "files": [
+      {
+        "file": "Audiowide.woff2",
+        "weight": "400"
+      }
+    ],
+    "category": "display",
+    "fallback": "sans-serif",
+    "license": "OFL",
+    "available": true
+  },
+  {
+    "family": "Monoton",
+    "file": "Monoton.woff2",
+    "files": [
+      {
+        "file": "Monoton.woff2",
+        "weight": "400"
+      }
+    ],
+    "category": "display",
+    "fallback": "sans-serif",
+    "license": "OFL",
+    "available": true
+  },
+  {
+    "family": "Bungee",
+    "file": "Bungee.woff2",
+    "files": [
+      {
+        "file": "Bungee.woff2",
+        "weight": "400"
+      }
+    ],
+    "category": "display",
+    "fallback": "sans-serif",
+    "license": "OFL",
+    "available": true
+  },
+  {
+    "family": "Bungee Shade",
+    "file": "BungeeShade.woff2",
+    "files": [
+      {
+        "file": "BungeeShade.woff2",
+        "weight": "400"
+      }
+    ],
+    "category": "display",
+    "fallback": "sans-serif",
+    "license": "OFL",
+    "available": true
+  },
+  {
+    "family": "Righteous",
+    "file": "Righteous.woff2",
+    "files": [
+      {
+        "file": "Righteous.woff2",
+        "weight": "400"
+      }
+    ],
+    "category": "display",
+    "fallback": "sans-serif",
+    "license": "OFL",
+    "available": true
+  },
+  {
+    "family": "Bebas Neue",
+    "file": "BebasNeue.woff2",
+    "files": [
+      {
+        "file": "BebasNeue.woff2",
+        "weight": "400"
+      }
+    ],
+    "category": "display",
+    "fallback": "sans-serif",
+    "license": "OFL",
+    "available": true
+  },
+  {
+    "family": "Anton",
+    "file": "Anton.woff2",
+    "files": [
+      {
+        "file": "Anton.woff2",
+        "weight": "400"
+      }
+    ],
+    "category": "display",
+    "fallback": "sans-serif",
+    "license": "OFL",
+    "available": true
+  },
+  {
+    "family": "Russo One",
+    "file": "RussoOne.woff2",
+    "files": [
+      {
+        "file": "RussoOne.woff2",
+        "weight": "400"
+      }
+    ],
+    "category": "display",
+    "fallback": "sans-serif",
+    "license": "OFL",
+    "available": true
+  },
+  {
+    "family": "Press Start 2P",
+    "file": "PressStart2P.woff2",
+    "files": [
+      {
+        "file": "PressStart2P.woff2",
+        "weight": "400"
+      }
+    ],
+    "category": "display",
+    "fallback": "monospace",
+    "license": "OFL",
+    "available": true
+  },
+  {
+    "family": "Major Mono Display",
+    "file": "MajorMonoDisplay.woff2",
+    "files": [
+      {
+        "file": "MajorMonoDisplay.woff2",
+        "weight": "400"
+      }
+    ],
+    "category": "display",
+    "fallback": "monospace",
+    "license": "OFL",
+    "available": true
+  },
+  {
+    "family": "Black Ops One",
+    "file": "BlackOpsOne.woff2",
+    "files": [
+      {
+        "file": "BlackOpsOne.woff2",
+        "weight": "400"
+      }
+    ],
+    "category": "display",
+    "fallback": "sans-serif",
+    "license": "OFL",
+    "available": true
+  },
+  {
+    "family": "Rubik Glitch",
+    "file": "RubikGlitch.woff2",
+    "files": [
+      {
+        "file": "RubikGlitch.woff2",
+        "weight": "400"
+      }
+    ],
+    "category": "display",
+    "fallback": "sans-serif",
+    "license": "OFL",
+    "available": true
+  },
+  {
+    "family": "Exo 2",
+    "file": "Exo2.woff2",
+    "files": [
+      {
+        "file": "Exo2.woff2",
+        "weight": "100 900"
+      }
+    ],
+    "category": "sans-serif",
+    "fallback": "sans-serif",
+    "license": "OFL",
+    "available": true
+  },
+  {
+    "family": "Rajdhani",
+    "file": "Rajdhani.woff2",
+    "files": [
+      {
+        "file": "Rajdhani.woff2",
+        "weight": "600"
+      }
+    ],
+    "category": "sans-serif",
+    "fallback": "sans-serif",
+    "license": "OFL",
+    "available": true
+  },
+  {
+    "family": "Pacifico",
+    "file": "Pacifico.woff2",
+    "files": [
+      {
+        "file": "Pacifico.woff2",
+        "weight": "400"
+      }
+    ],
+    "category": "handwriting",
+    "fallback": "cursive",
+    "license": "OFL",
+    "available": true
+  },
+  {
+    "family": "Lobster",
+    "file": "Lobster.woff2",
+    "files": [
+      {
+        "file": "Lobster.woff2",
+        "weight": "400"
+      }
+    ],
+    "category": "handwriting",
+    "fallback": "cursive",
+    "license": "OFL",
+    "available": true
+  },
+  {
+    "family": "Permanent Marker",
+    "file": "PermanentMarker.woff2",
+    "files": [
+      {
+        "file": "PermanentMarker.woff2",
+        "weight": "400"
+      }
+    ],
+    "category": "handwriting",
+    "fallback": "cursive",
+    "license": "OFL",
+    "available": true
+  },
+  {
+    "family": "Caveat",
+    "file": "Caveat.woff2",
+    "files": [
+      {
+        "file": "Caveat.woff2",
+        "weight": "400 700"
+      }
+    ],
+    "category": "handwriting",
+    "fallback": "cursive",
+    "license": "OFL",
+    "available": true
+  },
+  {
+    "family": "Dancing Script",
+    "file": "DancingScript.woff2",
+    "files": [
+      {
+        "file": "DancingScript.woff2",
+        "weight": "400 700"
+      }
+    ],
+    "category": "handwriting",
+    "fallback": "cursive",
+    "license": "OFL",
+    "available": true
+  },
+  {
+    "family": "Playfair Display",
+    "file": "PlayfairDisplay.woff2",
+    "files": [
+      {
+        "file": "PlayfairDisplay.woff2",
+        "weight": "400 900"
+      }
+    ],
+    "category": "serif",
+    "fallback": "serif",
+    "license": "OFL",
+    "available": true
+  },
+  {
+    "family": "Cinzel",
+    "file": "Cinzel.woff2",
+    "files": [
+      {
+        "file": "Cinzel.woff2",
+        "weight": "400 900"
+      }
+    ],
+    "category": "serif",
+    "fallback": "serif",
+    "license": "OFL",
+    "available": true
+  },
+  {
+    "family": "Abril Fatface",
+    "file": "AbrilFatface.woff2",
+    "files": [
+      {
+        "file": "AbrilFatface.woff2",
+        "weight": "400"
+      }
+    ],
+    "category": "serif",
+    "fallback": "serif",
+    "license": "OFL",
+    "available": true
+  },
+  {
+    "family": "Inter",
+    "file": "Inter.woff2",
+    "files": [
+      {
+        "file": "Inter.woff2",
+        "weight": "100 900"
+      }
+    ],
+    "category": "sans-serif",
+    "fallback": "sans-serif",
+    "license": "OFL",
+    "available": true
+  },
+  {
+    "family": "Poppins",
+    "file": "Poppins.woff2",
+    "files": [
+      {
+        "file": "Poppins.woff2",
+        "weight": "400"
+      },
+      {
+        "file": "Poppins-700.woff2",
+        "weight": "700"
+      }
+    ],
+    "category": "sans-serif",
+    "fallback": "sans-serif",
+    "license": "OFL",
+    "available": true
+  },
+  {
+    "family": "JetBrains Mono",
+    "file": "JetBrainsMono.woff2",
+    "files": [
+      {
+        "file": "JetBrainsMono.woff2",
+        "weight": "100 800"
+      }
+    ],
+    "category": "monospace",
+    "fallback": "monospace",
+    "license": "OFL",
+    "available": true
+  }
+]

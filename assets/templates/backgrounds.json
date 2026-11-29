@@ -1,0 +1,234 @@
+[
+  {
+    "id": "neon-grid",
+    "name": "Neon Grid",
+    "category": "futuristic",
+    "tone": "dark",
+    "kind": "svg",
+    "src": "/assets/templates/backgrounds/neon-grid.svg"
+  },
+  {
+    "id": "cyber-circuit",
+    "name": "Cyber Circuit",
+    "category": "futuristic",
+    "tone": "dark",
+    "kind": "svg",
+    "src": "/assets/templates/backgrounds/cyber-circuit.svg"
+  },
+  {
+    "id": "data-stream",
+    "name": "Data Stream",
+    "category": "futuristic",
+    "tone": "dark",
+    "kind": "svg",
+    "src": "/assets/templates/backgrounds/data-stream.svg"
+  },
+  {
+    "id": "aurora",
+    "name": "Aurora",
+    "category": "abstract",
+    "tone": "dark",
+    "kind": "svg",
+    "src": "/assets/templates/backgrounds/aurora.svg"
+  },
+  {
+    "id": "aurora-light",
+    "name": "Aurora Light",
+    "category": "abstract",
+    "tone": "light",
+    "kind": "svg",
+    "src": "/assets/templates/backgrounds/aurora-light.svg"
+  },
+  {
+    "id": "starfield",
+    "name": "Starfield",
+    "category": "space",
+    "tone": "dark",
+    "kind": "svg",
+    "src": "/assets/templates/backgrounds/starfield.svg"
+  },
+  {
+    "id": "hex-mesh",
+    "name": "Hex Mesh",
+    "category": "futuristic",
+    "tone": "dark",
+    "kind": "svg",
+    "src": "/assets/templates/backgrounds/hex-mesh.svg"
+  },
+  {
+    "id": "hex-light",
+    "name": "Hex Light",
+    "category": "futuristic",
+    "tone": "light",
+    "kind": "svg",
+    "src": "/assets/templates/backgrounds/hex-light.svg"
+  },
+  {
+    "id": "glass-blur",
+    "name": "Glass Blur",
+    "category": "abstract",
+    "tone": "dark",
+    "kind": "svg",
+    "src": "/assets/templates/backgrounds/glass-blur.svg"
+  },
+  {
+    "id": "glass-light",
+    "name": "Glass Light",
+    "category": "abstract",
+    "tone": "light",
+    "kind": "svg",
+    "src": "/assets/templates/backgrounds/glass-light.svg"
+  },
+  {
+    "id": "waves",
+    "name": "Waves",
+    "category": "abstract",
+    "tone": "dark",
+    "kind": "svg",
+    "src": "/assets/templates/backgrounds/waves.svg"
+  },
+  {
+    "id": "waves-light",
+    "name": "Waves Light",
+    "category": "abstract",
+    "tone": "light",
+    "kind": "svg",
+    "src": "/assets/templates/backgrounds/waves-light.svg"
+  },
+  {
+    "id": "low-poly",
+    "name": "Low Poly",
+    "category": "abstract",
+    "tone": "dark",
+    "kind": "svg",
+    "src": "/assets/templates/backgrounds/low-poly.svg"
+  },
+  {
+    "id": "blueprint",
+    "name": "Blueprint",
+    "category": "technical",
+    "tone": "dark",
+    "kind": "svg",
+    "src": "/assets/templates/backgrounds/blueprint.svg"
+  },
+  {
+    "id": "carbon",
+    "name": "Carbon Fibre",
+    "category": "technical",
+    "tone": "dark",
+    "kind": "svg",
+    "src": "/assets/templates/backgrounds/carbon.svg"
+  },
+  {
+    "id": "sunset",
+    "name": "Sunset",
+    "category": "scenic",
+    "tone": "dark",
+    "kind": "svg",
+    "src": "/assets/templates/backgrounds/sunset.svg"
+  },
+  {
+    "id": "ocean",
+    "name": "Ocean",
+    "category": "scenic",
+    "tone": "dark",
+    "kind": "svg",
+    "src": "/assets/templates/backgrounds/ocean.svg"
+  },
+  {
+    "id": "minimal-light",
+    "name": "Minimal Light",
+    "category": "minimal",
+    "tone": "light",
+    "kind": "svg",
+    "src": "/assets/templates/backgrounds/minimal-light.svg"
+  },
+  {
+    "id": "paper",
+    "name": "Paper",
+    "category": "minimal",
+    "tone": "light",
+    "kind": "svg",
+    "src": "/assets/templates/backgrounds/paper.svg"
+  },
+  {
+    "id": "dot-grid-light",
+    "name": "Dot Grid",
+    "category": "minimal",
+    "tone": "light",
+    "kind": "svg",
+    "src": "/assets/templates/backgrounds/dot-grid-light.svg"
+  },
+  {
+    "id": "grad-electric",
+    "name": "Electric",
+    "category": "gradient",
+    "tone": "dark",
+    "kind": "css",
+    "src": "linear-gradient(135deg,#00e5ff 0%,#7c4dff 100%)"
+  },
+  {
+    "id": "grad-accent",
+    "name": "Accent Glow",
+    "category": "gradient",
+    "tone": "dark",
+    "kind": "css",
+    "src": "radial-gradient(120% 90% at 20% 10%,color-mix(in srgb,var(--deck-accent,#00e5ff) 45%,#05070f) 0%,#05070f 65%)"
+  },
+  {
+    "id": "grad-deep-space",
+    "name": "Deep Space",
+    "category": "gradient",
+    "tone": "dark",
+    "kind": "css",
+    "src": "radial-gradient(circle at 70% 30%,#1b1f4a 0%,#070a18 55%,#020309 100%)"
+  },
+  {
+    "id": "grad-magenta-sunset",
+    "name": "Magenta Sunset",
+    "category": "gradient",
+    "tone": "dark",
+    "kind": "css",
+    "src": "linear-gradient(160deg,#ff2bd6 0%,#ff7a3d 55%,#ffd166 100%)"
+  },
+  {
+    "id": "grad-midnight",
+    "name": "Midnight",
+    "category": "gradient",
+    "tone": "dark",
+    "kind": "css",
+    "src": "linear-gradient(180deg,#0f172a 0%,#020617 100%)"
+  },
+  {
+    "id": "grad-forest",
+    "name": "Forest",
+    "category": "gradient",
+    "tone": "dark",
+    "kind": "css",
+    "src": "linear-gradient(135deg,#0b3d2e 0%,#06231a 60%,#020c08 100%)"
+  },
+  {
+    "id": "grad-mint",
+    "name": "Mint Fresh",
+    "category": "gradient",
+    "tone": "light",
+    "kind": "css",
+    "src": "linear-gradient(135deg,#e0fff4 0%,#c8f1ff 100%)"
+  },
+  {
+    "id": "grad-peach",
+    "name": "Peach",
+    "category": "gradient",
+    "tone": "light",
+    "kind": "css",
+    "src": "linear-gradient(135deg,#fff1e6 0%,#ffd6e0 100%)"
+  },
+  {
+    "id": "grad-cloud",
+    "name": "Cloud",
+    "category": "gradient",
+    "tone": "light",
+    "kind": "css",
+    "src": "linear-gradient(180deg,#ffffff 0%,#e8eef8 100%)"
+  }
+]

@@ -1,0 +1,177 @@
+[
+  {
+    "id": "neon-future",
+    "name": "Neon Future",
+    "description": "Dark cyber grid, cyan glow, Orbitron headings.",
+    "settings": {
+      "accent": "#00e5ff",
+      "fontHeading": "Orbitron",
+      "fontBody": "Inter",
+      "background": {
+        "type": "template",
+        "value": "neon-grid"
+      },
+      "transition": {
+        "type": "fade",
+        "duration": 500
+      }
+    },
+    "vars": {
+      "--deck-bg": "#05060f",
+      "--deck-text": "#eaf6ff",
+      "--deck-muted": "#8ea4c8",
+      "--deck-accent": "#00e5ff",
+      "--deck-accent-2": "#7c4dff"
+    }
+  },
+  {
+    "id": "corporate-clean",
+    "name": "Corporate Clean",
+    "description": "Calm navy and white, Poppins + Inter.",
+    "settings": {
+      "accent": "#2563eb",
+      "fontHeading": "Poppins",
+      "fontBody": "Inter",
+      "background": {
+        "type": "template",
+        "value": "grad-cloud"
+      },
+      "transition": {
+        "type": "slide-left",
+        "duration": 450
+      }
+    },
+    "vars": {
+      "--deck-bg": "#ffffff",
+      "--deck-text": "#0f1f3d",
+      "--deck-muted": "#5b6b88",
+      "--deck-accent": "#2563eb",
+      "--deck-accent-2": "#0ea5e9"
+    }
+  },
+  {
+    "id": "minimal-light",
+    "name": "Minimal Light",
+    "description": "Whitespace, one accent, nothing extra.",
+    "settings": {
+      "accent": "#111827",
+      "fontHeading": "Inter",
+      "fontBody": "Inter",
+      "background": {
+        "type": "template",
+        "value": "minimal-light"
+      },
+      "transition": {
+        "type": "fade",
+        "duration": 350
+      }
+    },
+    "vars": {
+      "--deck-bg": "#f7f9fc",
+      "--deck-text": "#111827",
+      "--deck-muted": "#6b7280",
+      "--deck-accent": "#111827",
+      "--deck-accent-2": "#6366f1"
+    }
+  },
+  {
+    "id": "conference-event",
+    "name": "Conference / Event",
+    "description": "Bold magenta stage look for keynotes.",
+    "settings": {
+      "accent": "#ff2bd6",
+      "fontHeading": "Bebas Neue",
+      "fontBody": "Inter",
+      "background": {
+        "type": "template",
+        "value": "glass-blur"
+      },
+      "transition": {
+        "type": "zoom",
+        "duration": 600
+      }
+    },
+    "vars": {
+      "--deck-bg": "#0a0f1e",
+      "--deck-text": "#ffffff",
+      "--deck-muted": "#b3a6d6",
+      "--deck-accent": "#ff2bd6",
+      "--deck-accent-2": "#7c4dff"
+    }
+  },
+  {
+    "id": "pitch-deck",
+    "name": "Pitch Deck",
+    "description": "Investor-ready: strong numbers, warm accent.",
+    "settings": {
+      "accent": "#ff7a3d",
+      "fontHeading": "Exo 2",
+      "fontBody": "Inter",
+      "background": {
+        "type": "template",
+        "value": "grad-midnight"
+      },
+      "transition": {
+        "type": "slide-up",
+        "duration": 500
+      }
+    },
+    "vars": {
+      "--deck-bg": "#0f172a",
+      "--deck-text": "#f8fafc",
+      "--deck-muted": "#94a3b8",
+      "--deck-accent": "#ff7a3d",
+      "--deck-accent-2": "#ffd166"
+    }
+  },
+  {
+    "id": "worship-lyrics",
+    "name": "Worship / Lyrics",
+    "description": "Big readable lyrics on soft starfield.",
+    "settings": {
+      "accent": "#ffd166",
+      "fontHeading": "Cinzel",
+      "fontBody": "Poppins",
+      "background": {
+        "type": "template",
+        "value": "starfield"
+      },
+      "transition": {
+        "type": "fade",
+        "duration": 800
+      }
+    },
+    "vars": {
+      "--deck-bg": "#02030a",
+      "--deck-text": "#ffffff",
+      "--deck-muted": "#c9c2a8",
+      "--deck-accent": "#ffd166",
+      "--deck-accent-2": "#7c4dff"
+    }
+  },
+  {
+    "id": "classroom",
+    "name": "Classroom",
+    "description": "Friendly paper look with handwritten touches.",
+    "settings": {
+      "accent": "#16a34a",
+      "fontHeading": "Permanent Marker",
+      "fontBody": "Poppins",
+      "background": {
+        "type": "template",
+        "value": "paper"
+      },
+      "transition": {
+        "type": "wipe",
+        "duration": 500
+      }
+    },
+    "vars": {
+      "--deck-bg": "#f6f1e7",
+      "--deck-text": "#1f2937",
+      "--deck-muted": "#6b5f4b",
+      "--deck-accent": "#16a34a",
+      "--deck-accent-2": "#f59e0b"
+    }
+  }
+]

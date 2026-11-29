@@ -1,1 +1,268 @@
-<!doctype html><title>StageSync</title><h1>StageSync</h1>
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StageSync — online multi-control presenter</title>
+  <meta name="description" content="Build slides together, run the show from an OBS-style studio, and keep presenter, projector and TV screens in sync over the network.">
+  <meta name="theme-color" content="#070a12">
+  <link rel="icon" href="/assets/icons/logo.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/public/css/theme.css">
+  <link rel="stylesheet" href="/public/css/render.css">
+  <style>
+    body { min-height: 100%; overflow-x: hidden; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 16px; }
+    .nav { display: flex; align-items: center; gap: 12px; padding: 8px 0; }
+    .nav .brand { display: flex; align-items: center; gap: 10px; font: 800 18px var(--font-display); letter-spacing: .14em; color: var(--text); text-decoration: none; }
+    .nav .brand img { width: 36px; height: 36px; filter: drop-shadow(0 0 10px rgba(var(--accent-rgb), .6)); }
+    .hero { display: grid; grid-template-columns: 1.1fr .9fr; gap: 32px; align-items: center; padding: 48px 0 32px; }
+    .hero h1 { font-size: clamp(34px, 6vw, 68px); line-height: 1.02; margin: 0 0 16px; letter-spacing: .02em;
+      background: linear-gradient(100deg, var(--text) 10%, var(--accent) 55%, var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .hero p.lead { font-size: 18px; color: var(--muted); max-width: 560px; }
+    .create { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 22px; }
+    .create input { flex: 1 1 220px; padding: 12px 14px; font-size: 15px; }
+    .screens { position: relative; aspect-ratio: 4 / 3; }
+    .scr { position: absolute; border-radius: 12px; border: 1px solid var(--border); background: var(--panel); backdrop-filter: blur(10px); box-shadow: var(--shadow); display: grid; place-items: center; font: 700 12px var(--font-display); letter-spacing: .14em; color: var(--muted); animation: float 6s ease-in-out infinite; }
+    .scr b { color: var(--accent); }
+    .scr.s1 { inset: 0 18% 34% 0; } .scr.s2 { inset: 30% 0 10% 40%; animation-delay: -2s; } .scr.s3 { inset: 62% 52% 0 6%; animation-delay: -4s; }
+    .scr .live-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--live); box-shadow: 0 0 10px var(--live); margin-right: 6px; }
+    @keyframes float { 50% { transform: translateY(-8px); } }
+    section.block { margin: 28px 0; }
+    section.block > h2 { font-size: 16px; text-transform: uppercase; letter-spacing: .16em; color: var(--muted); margin: 0 0 12px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+    .tpl { display: flex; flex-direction: column; gap: 8px; padding: 8px; border-radius: var(--radius); border: 1px solid var(--border); background: var(--panel); cursor: pointer; text-align: left; color: var(--text); font: inherit; transition: var(--t); }
+    .tpl:hover, .tpl.sel { border-color: var(--accent); box-shadow: var(--glow); }
+    .tpl .meta { display: flex; flex-direction: column; gap: 2px; padding: 0 4px 4px; }
+    .tpl small { color: var(--muted); }
+    .tpl .ph { aspect-ratio: 16 / 9; border-radius: 6px; background: var(--bg-2); }
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .card { padding: 18px; }
+    .card h3 { margin: 0 0 10px; font-size: 15px; }
+    .drop { border: 2px dashed rgba(var(--accent-rgb), .45); border-radius: var(--radius); padding: 28px 16px; text-align: center; color: var(--muted); cursor: pointer; transition: var(--t); }
+    .drop.over { background: rgba(var(--accent-rgb), .08); border-color: var(--accent); color: var(--text); }
+    .progress { height: 6px; border-radius: 3px; background: var(--bg-2); overflow: hidden; margin-top: 10px; }
+    .progress > div { height: 100%; width: 0; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: width .2s; }
+    .recent { display: flex; flex-direction: column; gap: 6px; }
+    .recent a { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border); text-decoration: none; color: var(--text); background: var(--panel-2); }
+    .recent a:hover { border-color: var(--accent); }
+    .recent .when { margin-left: auto; color: var(--muted); font-size: 12px; white-space: nowrap; }
+    .recent button { margin-left: 4px; }
+    .join { display: flex; gap: 8px; flex-wrap: wrap; }
+    .join input { flex: 1 1 140px; min-width: 0; }
+    footer { padding: 30px 0; color: var(--muted); font-size: 12px; text-align: center; }
+    .features { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+    .feat { padding: 14px; } .feat b { display: block; font-family: var(--font-display); font-size: 13px; letter-spacing: .06em; margin-bottom: 4px; color: var(--accent); }
+    @media (max-width: 820px) {
+      .hero { grid-template-columns: 1fr; padding-top: 20px; } .screens { max-width: 420px; width: 100%; margin: 0 auto; }
+      .two { grid-template-columns: 1fr; } .nav .accent-row { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="nav">
+      <a class="brand" href="/"><img src="/assets/icons/logo.svg" alt="">STAGESYNC</a>
+      <div class="grow"></div>
+      <div id="theme-switcher"></div>
+    </nav>
+
+    <header class="hero">
+      <div>
+        <h1>Present together.<br>In perfect sync.</h1>
+        <p class="lead">Build slides with your crew, run the show from an OBS-style studio, and keep presenter, projector and TV screens in lock-step — from anywhere.</p>
+        <form class="create" id="create-form">
+          <input id="title" placeholder="Presentation title" maxlength="200" aria-label="Presentation title">
+          <button class="btn primary big" type="submit" id="create-btn">Create presentation</button>
+        </form>
+        <p class="muted" id="tpl-chosen" style="margin-top:8px">Template: <b>Neon Future</b> (pick another below)</p>
+      </div>
+      <div class="screens" aria-hidden="true">
+        <div class="scr s1"><span><b>EDITOR</b> · STUDIO</span></div>
+        <div class="scr s2"><span><span class="live-dot"></span><b>LIVE</b> OUTPUT</span></div>
+        <div class="scr s3"><span><b>PRESENTER</b></span></div>
+      </div>
+    </header>
+
+    <section class="block">
+      <h2>Start from a demo or theme</h2>
+      <div class="grid" id="templates"><div class="muted">Loading templates…</div></div>
+    </section>
+
+    <section class="block two">
+      <div class="glass card">
+        <h3>Import a file</h3>
+        <label class="drop" id="drop" tabindex="0">
+          <input type="file" id="file" hidden accept=".pptx,.odp,.pdf,.json,.stagesync,.key,.ppt">
+          <div>Drop a <b>PowerPoint</b>, <b>PDF</b>, OpenDocument or StageSync file here<br><small>or click to choose</small></div>
+        </label>
+        <div class="progress hidden" id="progress"><div></div></div>
+        <p class="muted" id="import-msg" style="margin:8px 0 0"></p>
+      </div>
+      <div class="glass card">
+        <h3>Join as presenter</h3>
+        <form class="join" id="join-form">
+          <input id="join-token" placeholder="Deck code / link" required autocomplete="off">
+          <input id="join-pin" placeholder="PIN" inputmode="numeric" maxlength="6" autocomplete="off">
+          <button class="btn primary" type="submit">Join</button>
+        </form>
+        <p class="muted" style="font-size:12px">Viewers don't need a PIN: open <code>/&lt;code&gt;/live</code>.</p>
+        <h3 style="margin-top:18px">Recent decks</h3>
+        <div class="recent" id="recent"><span class="muted">Decks you create on this device appear here.</span></div>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2>What's inside</h2>
+      <div class="features">
+        <div class="glass feat"><b>Live multi-control</b>Editor, studio, presenter and projector stay in sync over Socket.IO.</div>
+        <div class="glass feat"><b>OBS-style studio</b>Preview → Take → Program, temp slides, overlays, blackout and hold.</div>
+        <div class="glass feat"><b>Canvas mode</b>Prezi-style zooming frames on one infinite world.</div>
+        <div class="glass feat"><b>Futuristic effects</b>Neon, glitch, chrome, curved text, click animations, transitions.</div>
+      </div>
+    </section>
+    <footer>StageSync · open-licensed fonts and original templates · <a href="https://github.com/ohmcodes/Node.StageSync">source</a></footer>
+  </div>
+
+  <script type="module">
+    import { mountThemeSwitcher } from '/public/js/core/theme.js';
+    import { api, toast, esc } from '/public/js/core/api.js';
+    import { renderThumb, loadCatalog } from '/public/js/render/renderer.js';
+
+    const $ = (s) => document.querySelector(s);
+    mountThemeSwitcher($('#theme-switcher'));
+    let template = 'theme:neon-future';
+
+    // ---- recent decks (localStorage, this device only) ----
+    const RKEY = 'ss_recent';
+    const loadRecent = () => { try { return JSON.parse(localStorage.getItem(RKEY) || '[]'); } catch { return []; } };
+    const saveRecent = (list) => { try { localStorage.setItem(RKEY, JSON.stringify(list.slice(0, 20))); } catch { /* private mode */ } };
+    function remember(res, title) {
+      const editUrl = `/${res.token}/editor?k=${encodeURIComponent(res.editKey)}`;
+      saveRecent([{ token: res.token, title: title || 'Untitled presentation', editUrl, pin: res.pin, at: Date.now() }, ...loadRecent().filter((d) => d.token !== res.token)]);
+      return editUrl;
+    }
+    const ago = (t) => { const m = Math.round((Date.now() - t) / 60000); return m < 1 ? 'just now' : m < 60 ? `${m} min ago` : m < 1440 ? `${Math.round(m / 60)} h ago` : `${Math.round(m / 1440)} d ago`; };
+    function drawRecent() {
+      const list = loadRecent();
+      const box = $('#recent');
+      if (!list.length) return;
+      box.innerHTML = '';
+      for (const d of list) {
+        const a = document.createElement('a');
+        a.href = d.editUrl || `/${d.token}/editor`;
+        a.innerHTML = `<span>${esc(d.title)}</span><code class="muted">${esc(d.token)}</code><span class="when">${ago(d.at || Date.now())}</span>`;
+        const rm = document.createElement('button');
+        rm.className = 'btn icon ghost'; rm.title = 'Forget'; rm.textContent = '✕';
+        rm.onclick = (e) => { e.preventDefault(); saveRecent(loadRecent().filter((x) => x.token !== d.token)); a.remove(); };
+        a.append(rm);
+        box.append(a);
+      }
+    }
+    drawRecent();
+
+    // ---- create ----
+    $('#create-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = $('#create-btn');
+      btn.disabled = true;
+      try {
+        const title = $('#title').value.trim() || undefined;
+        const res = await api('/api/decks', { method: 'POST', body: { title, template } });
+        try { sessionStorage.setItem(`ss_key_${res.token}`, res.editKey); } catch { /* ignore */ }
+        location.href = remember(res, title || chosenName);
+      } catch (err) { toast(`Could not create: ${err.message}`, 'error'); btn.disabled = false; }
+    });
+
+    // ---- template gallery ----
+    let chosenName = 'Neon Future';
+    const tiles = new Map();
+    function choose(id, name) {
+      template = id; chosenName = name;
+      tiles.forEach((t, k) => t.classList.toggle('sel', k === id));
+      $('#tpl-chosen').innerHTML = `Template: <b>${esc(name)}</b>`;
+    }
+    function tile(id, name, sub, thumb) {
+      const b = document.createElement('button');
+      b.className = 'tpl'; b.type = 'button';
+      b.innerHTML = `<div class="ph"></div><div class="meta"><b>${esc(name)}</b><small>${esc(sub || '')}</small></div>`;
+      if (thumb) b.querySelector('.ph').replaceWith(thumb);
+      b.onclick = () => { choose(id, name); $('#title').focus(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+      b.ondblclick = () => { choose(id, name); $('#create-form').requestSubmit(); };
+      tiles.set(id, b);
+      return b;
+    }
+    (async () => {
+      const box = $('#templates');
+      try {
+        const cat = await loadCatalog();
+        box.innerHTML = '';
+        for (const d of cat.demos || []) {
+          const t = tile(d.id, d.name, `Demo · ${d.slides} slides${d.description ? ` · ${d.description}` : ''}`);
+          box.append(t);
+          // Demo decks are static JSON: render their first slide as the thumbnail.
+          fetch(`/assets/templates/demos/${d.id.slice(5)}.json`).then((r) => r.json()).then((deck) => {
+            const s = deck.slides?.[0];
+            if (!s) return;
+            const slide = { id: 'p', ...s, elements: (s.elements || []).map((e, i) => ({ id: `e${i}`, ...e })) };
+            t.querySelector('.ph').replaceWith(renderThumb(slide, deck));
+          }).catch(() => {});
+        }
+        const titleL = (cat.layouts || []).find((l) => l.id === 'title');
+        for (const th of cat.themes || []) {
+          const deck = { settings: { ...th.settings, theme: th.id } };
+          const els = (titleL?.slide.elements || []).map((e, i) => ({ id: `e${i}`, ...structuredClone(e) }));
+          if (els[0]) els[0].content = esc(th.name);
+          if (els[1]) els[1].content = esc(th.description || '');
+          box.append(tile(`theme:${th.id}`, th.name, 'Theme · blank deck', renderThumb({ id: 't', elements: els }, deck)));
+        }
+        choose(template, chosenName);
+      } catch { box.innerHTML = '<div class="muted">Templates unavailable.</div>'; }
+    })();
+
+    // ---- import ----
+    const drop = $('#drop'), file = $('#file');
+    drop.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') file.click(); });
+    ['dragenter', 'dragover'].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.add('over'); }));
+    ['dragleave', 'drop'].forEach((ev) => drop.addEventListener(ev, () => drop.classList.remove('over')));
+    drop.addEventListener('drop', (e) => { e.preventDefault(); if (e.dataTransfer.files[0]) importFile(e.dataTransfer.files[0]); });
+    file.addEventListener('change', () => { if (file.files[0]) importFile(file.files[0]); });
+    async function importFile(f) {
+      const bar = $('#progress'), msg = $('#import-msg');
+      bar.classList.remove('hidden');
+      const set = (p, m) => { bar.firstElementChild.style.width = `${Math.round(p * 100)}%`; if (m) msg.textContent = m; };
+      set(0.02, `Importing ${f.name}…`);
+      try {
+        let res;
+        try {
+          const io = await import('/public/js/io/io.js');
+          res = await io.importFileToNewDeck(f, { title: $('#title').value.trim() || undefined, onProgress: set });
+        } catch (err) {
+          if (err?.status || !/Failed to fetch dynamically|import/i.test(String(err?.message))) throw err;
+          // io.js unavailable: plain multipart upload to the import endpoint.
+          const fd = new FormData(); fd.append('file', f);
+          res = await api('/api/import', { method: 'POST', body: fd });
+        }
+        set(1, 'Done — opening the editor…');
+        location.href = remember(res, res.title || f.name.replace(/\.[^.]+$/, ''));
+      } catch (err) {
+        set(0, `Import failed: ${err.message}`);
+        toast(`Import failed: ${err.message}`, 'error');
+      }
+    }
+
+    // ---- join as presenter ----
+    $('#join-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      // Accept a bare code or a full link.
+      const raw = $('#join-token').value.trim();
+      const token = (raw.match(/\/([A-Za-z0-9_-]{4,})\/(?:presenter|live|view|editor)/)?.[1]) || raw.replace(/^.*\//, '').replace(/[^A-Za-z0-9_-]/g, '');
+      if (!token) return;
+      const pin = $('#join-pin').value.trim().replace(/\D/g, '');
+      location.href = `/${encodeURIComponent(token)}/presenter${pin ? `?pin=${pin}` : ''}`;
+    });
+  </script>
+  <script type="module">import('/public/js/pwa.js').then((m) => m.initPwa()).catch(() => {});</script>
+</body>
+</html>

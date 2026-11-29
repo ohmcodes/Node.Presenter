@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StageSync Editor</title>
+  <meta name="theme-color" content="#070a12">
+  <link rel="icon" href="/assets/icons/logo.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/public/css/theme.css">
+  <link rel="stylesheet" href="/public/css/render.css">
+  <link rel="stylesheet" href="/public/css/editor.css">
+  <link rel="stylesheet" href="/public/css/studio.css">
+  <link rel="stylesheet" href="/public/css/io.css">
+</head>
+<body class="editor-page">
+  <header id="topbar" class="glass">
+    <a class="brand" href="/" title="StageSync home"><img src="/assets/icons/logo.svg" alt=""><span>StageSync</span></a>
+    <input id="deck-title" class="deck-title" aria-label="Presentation title" value="Loading…">
+    <nav class="mode-tabs" aria-label="Mode">
+      <button class="on" data-mode="edit">Edit</button>
+      <button data-mode="studio">Studio</button>
+    </nav>
+    <button id="btn-file" class="btn ghost">File ▾</button>
+    <span id="save-status" class="save-status muted"></span>
+    <div class="grow"></div>
+    <div id="pgm" class="pgm" title="Program">
+      <div class="pgm-label"><span class="badge live">PGM</span></div>
+      <div class="pgm-stage"></div>
+    </div>
+    <span id="onair-tally" class="badge live hidden" title="The slide you are editing is on air">ON AIR</span>
+    <span id="presence" class="presence muted"></span>
+    <span id="conn" class="dot" title="Connecting…"></span>
+    <div id="theme-switcher"></div>
+    <button id="share-btn" class="btn primary">Share</button>
+  </header>
+
+  <div id="workspace">
+    <aside id="left" class="glass">
+      <div class="tabs">
+        <button class="tab on" data-tab="slides">Slides</button>
+        <button class="tab" data-tab="temp">Temp bin</button>
+      </div>
+      <div id="tab-slides" class="tab-pane"></div>
+      <div id="tab-temp" class="tab-pane hidden"></div>
+    </aside>
+
+    <main id="center">
+      <div id="canvas-toolbar" class="glass">
+        <button id="btn-undo" class="btn icon ghost" title="Undo (Ctrl+Z)">↶</button>
+        <button id="btn-redo" class="btn icon ghost" title="Redo (Ctrl+Y)">↷</button>
+        <span class="tb-sep"></span>
+        <button id="btn-insert" class="btn">＋ Insert ▾</button>
+        <button id="btn-heading" class="btn icon ghost" title="Heading">H</button>
+        <button id="btn-text" class="btn icon ghost" title="Text box">T</button>
+        <button id="btn-image" class="btn icon ghost" title="Upload image">🖼</button>
+        <button id="btn-emoji" class="btn icon ghost" title="Emoji &amp; stickers">😀</button>
+        <button id="btn-gallery" class="btn ghost" title="Backgrounds, layouts, themes, text styles, graphics">▦ Templates</button>
+        <div class="grow"></div>
+        <span id="canvas-kind" class="badge temp hidden"></span>
+        <span id="canvas-onair" class="badge live hidden">● Editing the ON-AIR slide</span>
+        <button id="btn-preview" class="btn ghost" title="Preview animations">▶ Preview</button>
+      </div>
+      <div id="canvas-host"></div>
+      <footer id="notes" class="glass">
+        <label for="notes-input" class="panel-title">Speaker notes</label>
+        <textarea id="notes-input" placeholder="Notes for the presenter console…"></textarea>
+      </footer>
+    </main>
+
+    <aside id="inspector" class="glass"></aside>
+  </div>
+
+  <section id="studio-root" class="hidden"></section>
+
+  <div id="boot" class="boot"><div class="boot-card glass"><img src="/assets/icons/logo.svg" alt="" class="boot-logo"><p class="muted">Connecting to your deck…</p></div></div>
+
+  <div id="small-notice" class="small-notice hidden">
+    <div class="glass boot-card">
+      <h2>Bigger screen recommended</h2>
+      <p class="muted">The slide editor needs at least 1024 px. On a phone, use the presenter console or the Studio tab instead.</p>
+      <div class="row"><button id="small-continue" class="btn primary">Continue anyway</button><a class="btn" href="/">Home</a></div>
+    </div>
+  </div>
+
+  <script type="module" src="/public/js/editor/main.js"></script>
+  <script type="module">import('/public/js/pwa.js').then((m) => m.initPwa()).catch(() => {});</script>
+</body>
+</html>

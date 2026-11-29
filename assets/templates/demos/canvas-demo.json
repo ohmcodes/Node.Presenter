@@ -1,0 +1,384 @@
+{
+  "title": "Canvas Mode Demo",
+  "description": "Prezi-style zooming canvas: frames on one big world.",
+  "settings": {
+    "accent": "#00e5ff",
+    "fontHeading": "Orbitron",
+    "fontBody": "Inter",
+    "background": {
+      "type": "template",
+      "value": "starfield"
+    },
+    "transition": {
+      "type": "zoom",
+      "duration": 1200
+    },
+    "theme": "neon-future",
+    "mode": "canvas"
+  },
+  "slides": [
+    {
+      "title": "Overview",
+      "hidden": false,
+      "section": null,
+      "notes": "Canvas mode places every slide as a frame on one world. The camera flies between them.",
+      "layout": "blank",
+      "background": null,
+      "transition": null,
+      "canvas": {
+        "x": 0,
+        "y": 0,
+        "scale": 1,
+        "rotate": 0
+      },
+      "duration": null,
+      "elements": [
+        {
+          "type": "text",
+          "x": 160,
+          "y": 80,
+          "w": 1600,
+          "h": 160,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "fontFamily": "var(--deck-font-heading)",
+            "fontWeight": 700,
+            "color": "var(--deck-text)",
+            "fontSize": 110,
+            "valign": "middle",
+            "align": "center",
+            "effect": "neon"
+          },
+          "content": "The big picture",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "shape",
+          "x": 300,
+          "y": 360,
+          "w": 360,
+          "h": 360,
+          "rotate": 0,
+          "z": 1,
+          "opacity": 1,
+          "style": {
+            "fill": "none",
+            "stroke": "var(--deck-accent)",
+            "strokeWidth": 6
+          },
+          "content": "",
+          "props": {
+            "shape": "ellipse"
+          },
+          "animations": []
+        },
+        {
+          "type": "shape",
+          "x": 780,
+          "y": 420,
+          "w": 360,
+          "h": 360,
+          "rotate": 0,
+          "z": 1,
+          "opacity": 1,
+          "style": {
+            "fill": "none",
+            "stroke": "var(--deck-accent-2)",
+            "strokeWidth": 6
+          },
+          "content": "",
+          "props": {
+            "shape": "hexagon"
+          },
+          "animations": []
+        },
+        {
+          "type": "shape",
+          "x": 1260,
+          "y": 360,
+          "w": 360,
+          "h": 360,
+          "rotate": 0,
+          "z": 1,
+          "opacity": 1,
+          "style": {
+            "fill": "none",
+            "stroke": "var(--deck-accent)",
+            "strokeWidth": 6
+          },
+          "content": "",
+          "props": {
+            "shape": "star"
+          },
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 160,
+          "y": 900,
+          "w": 1600,
+          "h": 80,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 36,
+            "valign": "middle",
+            "align": "center"
+          },
+          "content": "Each shape hides a frame — press → to zoom in",
+          "props": {},
+          "animations": []
+        }
+      ]
+    },
+    {
+      "title": "Idea",
+      "hidden": false,
+      "section": null,
+      "notes": "This frame sits inside the circle at 14% scale.",
+      "layout": "blank",
+      "background": null,
+      "transition": null,
+      "canvas": {
+        "x": 345,
+        "y": 457,
+        "scale": 0.14,
+        "rotate": 0
+      },
+      "duration": null,
+      "elements": [
+        {
+          "type": "text",
+          "x": 160,
+          "y": 260,
+          "w": 1600,
+          "h": 300,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "fontFamily": "var(--deck-font-heading)",
+            "fontWeight": 700,
+            "color": "var(--deck-text)",
+            "fontSize": 260,
+            "valign": "middle",
+            "align": "center",
+            "effect": "gradient",
+            "effectColor": "var(--deck-accent)",
+            "effectColor2": "var(--deck-accent-2)"
+          },
+          "content": "Idea",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 260,
+          "y": 640,
+          "w": 1400,
+          "h": 120,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 64,
+            "valign": "middle",
+            "align": "center"
+          },
+          "content": "Frames can be tiny inside other frames.",
+          "props": {},
+          "animations": []
+        }
+      ]
+    },
+    {
+      "title": "Build",
+      "hidden": false,
+      "section": null,
+      "notes": "Rotated frame inside the hexagon.",
+      "layout": "blank",
+      "background": null,
+      "transition": null,
+      "canvas": {
+        "x": 830,
+        "y": 520,
+        "scale": 0.135,
+        "rotate": -12
+      },
+      "duration": null,
+      "elements": [
+        {
+          "type": "text",
+          "x": 160,
+          "y": 260,
+          "w": 1600,
+          "h": 300,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "fontFamily": "var(--deck-font-heading)",
+            "fontWeight": 700,
+            "color": "var(--deck-text)",
+            "fontSize": 260,
+            "valign": "middle",
+            "align": "center",
+            "effect": "neon"
+          },
+          "content": "Build",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 260,
+          "y": 640,
+          "w": 1400,
+          "h": 120,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 64,
+            "valign": "middle",
+            "align": "center"
+          },
+          "content": "Frames can be rotated too.",
+          "props": {},
+          "animations": []
+        }
+      ]
+    },
+    {
+      "title": "Launch",
+      "hidden": false,
+      "section": null,
+      "notes": "Inside the star.",
+      "layout": "blank",
+      "background": null,
+      "transition": null,
+      "canvas": {
+        "x": 1312,
+        "y": 470,
+        "scale": 0.13,
+        "rotate": 0
+      },
+      "duration": null,
+      "elements": [
+        {
+          "type": "text",
+          "x": 160,
+          "y": 260,
+          "w": 1600,
+          "h": 300,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "fontFamily": "var(--deck-font-heading)",
+            "fontWeight": 700,
+            "color": "var(--deck-text)",
+            "fontSize": 260,
+            "valign": "middle",
+            "align": "center",
+            "effect": "chrome"
+          },
+          "content": "Launch",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 260,
+          "y": 640,
+          "w": 1400,
+          "h": 120,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 64,
+            "valign": "middle",
+            "align": "center"
+          },
+          "content": "Then zoom back out for the summary.",
+          "props": {},
+          "animations": []
+        }
+      ]
+    },
+    {
+      "title": "Summary",
+      "hidden": false,
+      "section": null,
+      "notes": "A big frame off to the side: the camera zooms out to reach it.",
+      "layout": "blank",
+      "background": null,
+      "transition": null,
+      "canvas": {
+        "x": 2400,
+        "y": -400,
+        "scale": 2,
+        "rotate": 0
+      },
+      "duration": null,
+      "elements": [
+        {
+          "type": "text",
+          "x": 160,
+          "y": 380,
+          "w": 1600,
+          "h": 260,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "fontFamily": "var(--deck-font-heading)",
+            "fontWeight": 700,
+            "color": "var(--deck-text)",
+            "fontSize": 110,
+            "valign": "middle",
+            "align": "center"
+          },
+          "content": "Idea → Build → Launch",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 360,
+          "y": 660,
+          "w": 1200,
+          "h": 80,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 40,
+            "valign": "middle",
+            "align": "center"
+          },
+          "content": "Far right of the world, at 2× scale",
+          "props": {},
+          "animations": []
+        }
+      ]
+    }
+  ],
+  "tempSlides": [],
+  "media": []
+}

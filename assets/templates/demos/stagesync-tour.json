@@ -1,0 +1,1756 @@
+{
+  "title": "StageSync Tour",
+  "description": "A guided tour: animations, transitions, media, charts and hotkeys.",
+  "settings": {
+    "accent": "#00e5ff",
+    "fontHeading": "Orbitron",
+    "fontBody": "Inter",
+    "background": {
+      "type": "template",
+      "value": "neon-grid"
+    },
+    "transition": {
+      "type": "fade",
+      "duration": 500
+    },
+    "theme": "neon-future",
+    "tempReturn": "next",
+    "loop": false
+  },
+  "slides": [
+    {
+      "title": "Welcome",
+      "hidden": false,
+      "section": null,
+      "notes": "Welcome everyone. This deck tours every StageSync feature. The first slide plays its entry animations automatically.",
+      "layout": "blank",
+      "background": null,
+      "transition": {
+        "type": "zoom",
+        "duration": 700
+      },
+      "canvas": null,
+      "duration": null,
+      "elements": [
+        {
+          "type": "text",
+          "x": 160,
+          "y": 330,
+          "w": 1600,
+          "h": 220,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "fontFamily": "var(--deck-font-heading)",
+            "fontWeight": 700,
+            "color": "var(--deck-text)",
+            "fontSize": 120,
+            "valign": "middle",
+            "align": "center",
+            "effect": "neon"
+          },
+          "content": "Welcome to StageSync",
+          "props": {},
+          "animations": [
+            {
+              "id": "a1",
+              "kind": "entrance",
+              "effect": "zoom",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 900,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 360,
+          "y": 580,
+          "w": 1200,
+          "h": 80,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 44,
+            "valign": "middle",
+            "align": "center"
+          },
+          "content": "One deck · four screens · zero lag",
+          "props": {},
+          "animations": [
+            {
+              "id": "a2",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "after",
+              "delay": 100,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 360,
+          "y": 900,
+          "w": 1200,
+          "h": 60,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 28,
+            "valign": "middle",
+            "align": "center"
+          },
+          "content": "Press → or Space to continue",
+          "props": {},
+          "animations": [
+            {
+              "id": "a3",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "after",
+              "delay": 0,
+              "duration": 600,
+              "path": null
+            },
+            {
+              "id": "a4",
+              "kind": "emphasis",
+              "effect": "pulse",
+              "trigger": "click",
+              "delay": 0,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Four screens, one show",
+      "hidden": false,
+      "section": null,
+      "notes": "Each click reveals one screen. Crew edit in the Editor, the director takes shots in the Studio, the speaker uses the Presenter console and the projector shows Live.",
+      "layout": "blank",
+      "background": null,
+      "transition": {
+        "type": "slide-left",
+        "duration": 600
+      },
+      "canvas": null,
+      "duration": null,
+      "elements": [
+        {
+          "type": "text",
+          "x": 120,
+          "y": 70,
+          "w": 1680,
+          "h": 130,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "fontFamily": "var(--deck-font-heading)",
+            "fontWeight": 700,
+            "color": "var(--deck-text)",
+            "fontSize": 72,
+            "valign": "middle"
+          },
+          "content": "Four screens, one show",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "shape",
+          "x": 120,
+          "y": 280,
+          "w": 400,
+          "h": 480,
+          "rotate": 0,
+          "z": 1,
+          "opacity": 1,
+          "style": {
+            "fill": "rgba(255,255,255,.05)",
+            "stroke": "var(--deck-accent)",
+            "strokeWidth": 2,
+            "radius": 24
+          },
+          "content": "",
+          "props": {
+            "shape": "rect"
+          },
+          "animations": [
+            {
+              "id": "a5",
+              "kind": "entrance",
+              "effect": "fly-up",
+              "trigger": "click",
+              "delay": 0,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "icon",
+          "x": 160,
+          "y": 320,
+          "w": 90,
+          "h": 90,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "color": "var(--deck-accent)"
+          },
+          "content": "",
+          "props": {
+            "name": "settings"
+          },
+          "animations": [
+            {
+              "id": "a6",
+              "kind": "entrance",
+              "effect": "fly-up",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 160,
+          "y": 430,
+          "w": 320,
+          "h": 70,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "fontFamily": "var(--deck-font-heading)",
+            "fontWeight": 700,
+            "color": "var(--deck-text)",
+            "fontSize": 40,
+            "valign": "middle"
+          },
+          "content": "Editor",
+          "props": {},
+          "animations": [
+            {
+              "id": "a7",
+              "kind": "entrance",
+              "effect": "fly-up",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 160,
+          "y": 500,
+          "w": 320,
+          "h": 230,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 28,
+            "valign": "top"
+          },
+          "content": "Build slides together, live.",
+          "props": {},
+          "animations": [
+            {
+              "id": "a8",
+              "kind": "entrance",
+              "effect": "fly-up",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "shape",
+          "x": 560,
+          "y": 280,
+          "w": 400,
+          "h": 480,
+          "rotate": 0,
+          "z": 1,
+          "opacity": 1,
+          "style": {
+            "fill": "rgba(255,255,255,.05)",
+            "stroke": "var(--deck-accent)",
+            "strokeWidth": 2,
+            "radius": 24
+          },
+          "content": "",
+          "props": {
+            "shape": "rect"
+          },
+          "animations": [
+            {
+              "id": "a9",
+              "kind": "entrance",
+              "effect": "fly-up",
+              "trigger": "click",
+              "delay": 0,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "icon",
+          "x": 600,
+          "y": 320,
+          "w": 90,
+          "h": 90,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "color": "var(--deck-accent)"
+          },
+          "content": "",
+          "props": {
+            "name": "video"
+          },
+          "animations": [
+            {
+              "id": "a10",
+              "kind": "entrance",
+              "effect": "fly-up",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 600,
+          "y": 430,
+          "w": 320,
+          "h": 70,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "fontFamily": "var(--deck-font-heading)",
+            "fontWeight": 700,
+            "color": "var(--deck-text)",
+            "fontSize": 40,
+            "valign": "middle"
+          },
+          "content": "Studio",
+          "props": {},
+          "animations": [
+            {
+              "id": "a11",
+              "kind": "entrance",
+              "effect": "fly-up",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 600,
+          "y": 500,
+          "w": 320,
+          "h": 230,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 28,
+            "valign": "top"
+          },
+          "content": "Preview → Take → Program.",
+          "props": {},
+          "animations": [
+            {
+              "id": "a12",
+              "kind": "entrance",
+              "effect": "fly-up",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "shape",
+          "x": 1000,
+          "y": 280,
+          "w": 400,
+          "h": 480,
+          "rotate": 0,
+          "z": 1,
+          "opacity": 1,
+          "style": {
+            "fill": "rgba(255,255,255,.05)",
+            "stroke": "var(--deck-accent)",
+            "strokeWidth": 2,
+            "radius": 24
+          },
+          "content": "",
+          "props": {
+            "shape": "rect"
+          },
+          "animations": [
+            {
+              "id": "a13",
+              "kind": "entrance",
+              "effect": "fly-up",
+              "trigger": "click",
+              "delay": 0,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "icon",
+          "x": 1040,
+          "y": 320,
+          "w": 90,
+          "h": 90,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "color": "var(--deck-accent)"
+          },
+          "content": "",
+          "props": {
+            "name": "mic"
+          },
+          "animations": [
+            {
+              "id": "a14",
+              "kind": "entrance",
+              "effect": "fly-up",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 1040,
+          "y": 430,
+          "w": 320,
+          "h": 70,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "fontFamily": "var(--deck-font-heading)",
+            "fontWeight": 700,
+            "color": "var(--deck-text)",
+            "fontSize": 40,
+            "valign": "middle"
+          },
+          "content": "Presenter",
+          "props": {},
+          "animations": [
+            {
+              "id": "a15",
+              "kind": "entrance",
+              "effect": "fly-up",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 1040,
+          "y": 500,
+          "w": 320,
+          "h": 230,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 28,
+            "valign": "top"
+          },
+          "content": "Notes, timer, next slide.",
+          "props": {},
+          "animations": [
+            {
+              "id": "a16",
+              "kind": "entrance",
+              "effect": "fly-up",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "shape",
+          "x": 1440,
+          "y": 280,
+          "w": 360,
+          "h": 480,
+          "rotate": 0,
+          "z": 1,
+          "opacity": 1,
+          "style": {
+            "fill": "rgba(255,255,255,.05)",
+            "stroke": "var(--deck-accent)",
+            "strokeWidth": 2,
+            "radius": 24
+          },
+          "content": "",
+          "props": {
+            "shape": "rect"
+          },
+          "animations": [
+            {
+              "id": "a17",
+              "kind": "entrance",
+              "effect": "fly-up",
+              "trigger": "click",
+              "delay": 0,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "icon",
+          "x": 1480,
+          "y": 320,
+          "w": 90,
+          "h": 90,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "color": "var(--deck-accent)"
+          },
+          "content": "",
+          "props": {
+            "name": "eye"
+          },
+          "animations": [
+            {
+              "id": "a18",
+              "kind": "entrance",
+              "effect": "fly-up",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 1480,
+          "y": 430,
+          "w": 280,
+          "h": 70,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "fontFamily": "var(--deck-font-heading)",
+            "fontWeight": 700,
+            "color": "var(--deck-text)",
+            "fontSize": 40,
+            "valign": "middle"
+          },
+          "content": "Live",
+          "props": {},
+          "animations": [
+            {
+              "id": "a19",
+              "kind": "entrance",
+              "effect": "fly-up",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 1480,
+          "y": 500,
+          "w": 280,
+          "h": 230,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 28,
+            "valign": "top"
+          },
+          "content": "Projector & TV output.",
+          "props": {},
+          "animations": [
+            {
+              "id": "a20",
+              "kind": "entrance",
+              "effect": "fly-up",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Text effects",
+      "hidden": false,
+      "section": null,
+      "notes": "All of these are live text — edit them in the editor and pick a text-style preset from the inspector.",
+      "layout": "blank",
+      "background": null,
+      "transition": {
+        "type": "flip",
+        "duration": 800
+      },
+      "canvas": null,
+      "duration": null,
+      "elements": [
+        {
+          "type": "text",
+          "x": 120,
+          "y": 60,
+          "w": 1680,
+          "h": 120,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "fontFamily": "var(--deck-font-heading)",
+            "fontWeight": 700,
+            "color": "var(--deck-text)",
+            "fontSize": 72,
+            "valign": "middle"
+          },
+          "content": "Text effects",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 120,
+          "y": 220,
+          "w": 820,
+          "h": 140,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "fontFamily": "Righteous",
+            "fontSize": 96,
+            "effect": "gradient",
+            "effectColor": "#ff2bd6",
+            "effectColor2": "#ffb300",
+            "valign": "middle"
+          },
+          "content": "Gradient",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 980,
+          "y": 220,
+          "w": 820,
+          "h": 140,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "fontFamily": "Anton",
+            "fontSize": 110,
+            "effect": "outline",
+            "effectColor": "var(--deck-accent)",
+            "valign": "middle",
+            "letterSpacing": 4
+          },
+          "content": "OUTLINE",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 120,
+          "y": 400,
+          "w": 820,
+          "h": 140,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "fontFamily": "Audiowide",
+            "fontSize": 100,
+            "effect": "chrome",
+            "valign": "middle"
+          },
+          "content": "Chrome",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 980,
+          "y": 400,
+          "w": 820,
+          "h": 140,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "fontFamily": "Rubik Glitch",
+            "fontSize": 110,
+            "color": "#fff",
+            "effect": "glitch",
+            "effectColor": "#ff2bd6",
+            "effectColor2": "#00e5ff",
+            "valign": "middle"
+          },
+          "content": "GLITCH",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 120,
+          "y": 580,
+          "w": 820,
+          "h": 140,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "fontFamily": "Bungee",
+            "fontSize": 96,
+            "color": "var(--deck-accent)",
+            "effect": "extrude",
+            "effectColor": "#1b1b3a",
+            "valign": "middle"
+          },
+          "content": "Extrude",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 980,
+          "y": 580,
+          "w": 820,
+          "h": 140,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "fontFamily": "Russo One",
+            "fontSize": 84,
+            "color": "#fff",
+            "effect": "long-shadow",
+            "effectColor": "rgba(0,0,0,.45)",
+            "valign": "middle"
+          },
+          "content": "Long shadow",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 120,
+          "y": 760,
+          "w": 820,
+          "h": 220,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "fontFamily": "Righteous",
+            "fontSize": 64,
+            "color": "var(--deck-accent)",
+            "effect": "curved"
+          },
+          "content": "Curved text · StageSync ·",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 980,
+          "y": 790,
+          "w": 820,
+          "h": 90,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "fontFamily": "Poppins",
+            "fontWeight": 700,
+            "fontSize": 64,
+            "color": "#111",
+            "effect": "highlight",
+            "effectColor": "#ffe600",
+            "valign": "middle"
+          },
+          "content": "Highlight me",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 980,
+          "y": 900,
+          "w": 820,
+          "h": 80,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "fontFamily": "JetBrains Mono",
+            "fontSize": 48,
+            "color": "var(--deck-text)",
+            "effect": "typewriter",
+            "valign": "middle"
+          },
+          "content": "typewriter mode…",
+          "props": {},
+          "animations": [
+            {
+              "id": "a21",
+              "kind": "entrance",
+              "effect": "typewriter",
+              "trigger": "click",
+              "delay": 0,
+              "duration": 1400,
+              "path": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Media",
+      "hidden": false,
+      "section": null,
+      "notes": "The video element is muted so browsers allow autoplay. The audio element appears and plays on the next click.",
+      "layout": "blank",
+      "background": {
+        "type": "template",
+        "value": "glass-blur"
+      },
+      "transition": {
+        "type": "blur",
+        "duration": 600
+      },
+      "canvas": null,
+      "duration": null,
+      "elements": [
+        {
+          "type": "text",
+          "x": 120,
+          "y": 60,
+          "w": 1680,
+          "h": 120,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "fontFamily": "var(--deck-font-heading)",
+            "fontWeight": 700,
+            "color": "var(--deck-text)",
+            "fontSize": 72,
+            "valign": "middle"
+          },
+          "content": "Video, audio and embeds",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "video",
+          "x": 120,
+          "y": 220,
+          "w": 1100,
+          "h": 619,
+          "rotate": 0,
+          "z": 1,
+          "opacity": 1,
+          "style": {
+            "radius": 20,
+            "shadow": "0 20px 60px rgba(0,0,0,.5)"
+          },
+          "content": "",
+          "props": {
+            "src": "/assets/img/demo-loop.mp4",
+            "fit": "cover",
+            "autoplay": true,
+            "loop": true,
+            "muted": true,
+            "controls": false
+          },
+          "animations": [
+            {
+              "id": "a22",
+              "kind": "entrance",
+              "effect": "zoom",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 1280,
+          "y": 240,
+          "w": 520,
+          "h": 400,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-text)",
+            "lineHeight": 1.35,
+            "fontSize": 34,
+            "valign": "top"
+          },
+          "content": "<p>Videos autoplay, loop and can be muted.</p><p>Audio can play on entry — click once to hear the chime.</p>",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "audio",
+          "x": 1280,
+          "y": 700,
+          "w": 520,
+          "h": 80,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {},
+          "content": "",
+          "props": {
+            "src": "/assets/img/demo-chime.mp3",
+            "autoplay": true,
+            "loop": false,
+            "muted": false,
+            "controls": true
+          },
+          "animations": [
+            {
+              "id": "a23",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "click",
+              "delay": 0,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 120,
+          "y": 880,
+          "w": 1100,
+          "h": 60,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 26,
+            "valign": "middle"
+          },
+          "content": "Demo loop and chime are generated originals.",
+          "props": {},
+          "animations": []
+        }
+      ]
+    },
+    {
+      "title": "Charts & tables",
+      "hidden": false,
+      "section": null,
+      "notes": "Charts are simple SVG — bar, line and pie. Tables take a JSON array of rows.",
+      "layout": "blank",
+      "background": null,
+      "transition": {
+        "type": "wipe",
+        "duration": 600
+      },
+      "canvas": null,
+      "duration": null,
+      "elements": [
+        {
+          "type": "text",
+          "x": 120,
+          "y": 60,
+          "w": 1680,
+          "h": 120,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "fontFamily": "var(--deck-font-heading)",
+            "fontWeight": 700,
+            "color": "var(--deck-text)",
+            "fontSize": 72,
+            "valign": "middle"
+          },
+          "content": "Charts and tables",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "chart",
+          "x": 120,
+          "y": 220,
+          "w": 860,
+          "h": 640,
+          "rotate": 0,
+          "z": 1,
+          "opacity": 1,
+          "style": {
+            "color": "var(--deck-text)"
+          },
+          "content": "",
+          "props": {
+            "kind": "bar",
+            "data": [
+              [
+                "Q1",
+                32
+              ],
+              [
+                "Q2",
+                48
+              ],
+              [
+                "Q3",
+                61
+              ],
+              [
+                "Q4",
+                84
+              ]
+            ]
+          },
+          "animations": [
+            {
+              "id": "a24",
+              "kind": "entrance",
+              "effect": "wipe",
+              "trigger": "click",
+              "delay": 0,
+              "duration": 900,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "chart",
+          "x": 1040,
+          "y": 220,
+          "w": 760,
+          "h": 380,
+          "rotate": 0,
+          "z": 1,
+          "opacity": 1,
+          "style": {
+            "color": "var(--deck-text)"
+          },
+          "content": "",
+          "props": {
+            "kind": "pie",
+            "data": [
+              [
+                "Editor",
+                40
+              ],
+              [
+                "Studio",
+                25
+              ],
+              [
+                "Presenter",
+                20
+              ],
+              [
+                "Live",
+                15
+              ]
+            ]
+          },
+          "animations": [
+            {
+              "id": "a25",
+              "kind": "entrance",
+              "effect": "spin",
+              "trigger": "click",
+              "delay": 0,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "x": 1040,
+          "y": 640,
+          "w": 760,
+          "h": 300,
+          "rotate": 0,
+          "z": 1,
+          "opacity": 1,
+          "style": {
+            "fontSize": 28,
+            "color": "var(--deck-text)"
+          },
+          "content": "[[\"Screen\",\"Who\",\"Access\"],[\"Editor\",\"Crew\",\"Edit key\"],[\"Presenter\",\"Speaker\",\"PIN\"],[\"Live\",\"Audience\",\"Public\"]]",
+          "props": {},
+          "animations": [
+            {
+              "id": "a26",
+              "kind": "entrance",
+              "effect": "fly-up",
+              "trigger": "click",
+              "delay": 0,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Hotkeys",
+      "hidden": false,
+      "section": null,
+      "notes": "Point out that hotkeys can be rebound per browser.",
+      "layout": "blank",
+      "background": null,
+      "transition": {
+        "type": "slide-up",
+        "duration": 500
+      },
+      "canvas": null,
+      "duration": null,
+      "elements": [
+        {
+          "type": "text",
+          "x": 120,
+          "y": 60,
+          "w": 1680,
+          "h": 120,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "fontFamily": "var(--deck-font-heading)",
+            "fontWeight": 700,
+            "color": "var(--deck-text)",
+            "fontSize": 72,
+            "valign": "middle"
+          },
+          "content": "Hotkeys & clickers",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "table",
+          "x": 120,
+          "y": 220,
+          "w": 1100,
+          "h": 760,
+          "rotate": 0,
+          "z": 1,
+          "opacity": 1,
+          "style": {
+            "fontSize": 32,
+            "color": "var(--deck-text)"
+          },
+          "content": "[[\"Key\",\"Action\"],[\"→ · Space · PageDown · Enter\",\"Next slide / step\"],[\"← · PageUp\",\"Previous\"],[\"Home / End\",\"First / last slide\"],[\"B or .\",\"Blackout\"],[\"F\",\"Fullscreen\"],[\"T\",\"Take (studio)\"],[\"H\",\"Hold screen\"],[\"Z\",\"Freeze\"]]",
+          "props": {},
+          "animations": []
+        },
+        [
+          {
+            "type": "shape",
+            "x": 1280,
+            "y": 220,
+            "w": 520,
+            "h": 400,
+            "rotate": 0,
+            "z": 1,
+            "opacity": 1,
+            "style": {
+              "fill": "rgba(255,255,255,.05)",
+              "stroke": "var(--deck-accent)",
+              "strokeWidth": 2,
+              "radius": 24
+            },
+            "content": "",
+            "props": {
+              "shape": "rect"
+            },
+            "animations": []
+          },
+          {
+            "type": "icon",
+            "x": 1320,
+            "y": 260,
+            "w": 90,
+            "h": 90,
+            "rotate": 0,
+            "z": 2,
+            "opacity": 1,
+            "style": {
+              "color": "var(--deck-accent)"
+            },
+            "content": "",
+            "props": {
+              "name": "bolt"
+            },
+            "animations": []
+          },
+          {
+            "type": "text",
+            "x": 1320,
+            "y": 370,
+            "w": 440,
+            "h": 70,
+            "rotate": 0,
+            "z": 2,
+            "opacity": 1,
+            "style": {
+              "fontFamily": "var(--deck-font-heading)",
+              "fontWeight": 700,
+              "color": "var(--deck-text)",
+              "fontSize": 40,
+              "valign": "middle"
+            },
+            "content": "Clickers work",
+            "props": {},
+            "animations": []
+          },
+          {
+            "type": "text",
+            "x": 1320,
+            "y": 440,
+            "w": 440,
+            "h": 150,
+            "rotate": 0,
+            "z": 2,
+            "opacity": 1,
+            "style": {
+              "fontFamily": "var(--deck-font-body)",
+              "color": "var(--deck-muted)",
+              "fontSize": 28,
+              "valign": "top"
+            },
+            "content": "USB presentation remotes send PageUp/PageDown — no setup.",
+            "props": {},
+            "animations": []
+          }
+        ],
+        {
+          "type": "text",
+          "x": 1280,
+          "y": 660,
+          "w": 520,
+          "h": 200,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 28,
+            "valign": "top"
+          },
+          "content": "Rebind any key in Settings → Hotkeys. Ctrl+Z / Ctrl+Y undo in the editor.",
+          "props": {},
+          "animations": []
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "hidden": false,
+      "section": null,
+      "notes": "Motion paths are offsets in stage pixels. Exit animations hide elements.",
+      "layout": "blank",
+      "background": null,
+      "transition": {
+        "type": "morph",
+        "duration": 800
+      },
+      "canvas": null,
+      "duration": null,
+      "elements": [
+        {
+          "type": "text",
+          "x": 120,
+          "y": 60,
+          "w": 1680,
+          "h": 120,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "fontFamily": "var(--deck-font-heading)",
+            "fontWeight": 700,
+            "color": "var(--deck-text)",
+            "fontSize": 72,
+            "valign": "middle"
+          },
+          "content": "Motion paths & emphasis",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "icon",
+          "x": 160,
+          "y": 520,
+          "w": 160,
+          "h": 160,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "color": "var(--deck-accent)"
+          },
+          "content": "",
+          "props": {
+            "name": "rocket"
+          },
+          "animations": [
+            {
+              "id": "a27",
+              "kind": "motion",
+              "effect": "path",
+              "trigger": "click",
+              "delay": 0,
+              "duration": 1600,
+              "path": [
+                [
+                  400,
+                  -200
+                ],
+                [
+                  900,
+                  0
+                ],
+                [
+                  1400,
+                  -250
+                ]
+              ]
+            },
+            {
+              "id": "a28",
+              "kind": "emphasis",
+              "effect": "spin",
+              "trigger": "after",
+              "delay": 0,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 560,
+          "y": 820,
+          "w": 800,
+          "h": 120,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "fontFamily": "var(--deck-font-heading)",
+            "fontSize": 56,
+            "color": "var(--deck-text)",
+            "align": "center",
+            "valign": "middle"
+          },
+          "content": "Click to launch",
+          "props": {},
+          "animations": [
+            {
+              "id": "a29",
+              "kind": "emphasis",
+              "effect": "shake",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 600,
+              "path": null
+            },
+            {
+              "id": "a30",
+              "kind": "exit",
+              "effect": "fade",
+              "trigger": "click",
+              "delay": 0,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Thank you",
+      "hidden": false,
+      "section": null,
+      "notes": "End of the tour.",
+      "layout": "blank",
+      "background": null,
+      "transition": {
+        "type": "fade",
+        "duration": 900
+      },
+      "canvas": null,
+      "duration": null,
+      "elements": [
+        {
+          "type": "text",
+          "x": 160,
+          "y": 300,
+          "w": 1600,
+          "h": 260,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "fontFamily": "var(--deck-font-heading)",
+            "fontWeight": 700,
+            "color": "var(--deck-text)",
+            "fontSize": 120,
+            "valign": "middle",
+            "align": "center",
+            "effect": "neon"
+          },
+          "content": "Now make it yours",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 360,
+          "y": 600,
+          "w": 1200,
+          "h": 80,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 40,
+            "valign": "middle",
+            "align": "center"
+          },
+          "content": "Duplicate any slide · drop in your media · share the live link",
+          "props": {},
+          "animations": []
+        }
+      ]
+    }
+  ],
+  "tempSlides": [
+    {
+      "layout": "temp-announcement",
+      "background": {
+        "type": "template",
+        "value": "grad-accent"
+      },
+      "elements": [
+        {
+          "type": "text",
+          "x": 160,
+          "y": 200,
+          "w": 1600,
+          "h": 100,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "fontFamily": "var(--deck-font-heading)",
+            "fontWeight": 700,
+            "color": "var(--deck-accent)",
+            "fontSize": 44,
+            "letterSpacing": 12,
+            "align": "center",
+            "valign": "middle"
+          },
+          "content": "ANNOUNCEMENT",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 160,
+          "y": 330,
+          "w": 1600,
+          "h": 280,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "fontFamily": "var(--deck-font-heading)",
+            "fontWeight": 700,
+            "color": "var(--deck-text)",
+            "fontSize": 110,
+            "valign": "middle",
+            "align": "center",
+            "effect": "neon"
+          },
+          "content": "Your announcement here",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 260,
+          "y": 660,
+          "w": 1400,
+          "h": 120,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 44,
+            "valign": "middle",
+            "align": "center"
+          },
+          "content": "Add details: where, when, what to do next.",
+          "props": {},
+          "animations": []
+        }
+      ],
+      "title": "Announcement"
+    },
+    {
+      "layout": "temp-sponsor",
+      "background": {
+        "type": "template",
+        "value": "glass-blur"
+      },
+      "elements": [
+        {
+          "type": "text",
+          "x": 160,
+          "y": 150,
+          "w": 1600,
+          "h": 80,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 40,
+            "valign": "middle",
+            "align": "center",
+            "letterSpacing": 8
+          },
+          "content": "THANK YOU TO OUR SPONSOR",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "shape",
+          "x": 560,
+          "y": 280,
+          "w": 800,
+          "h": 460,
+          "rotate": 0,
+          "z": 0,
+          "opacity": 1,
+          "style": {
+            "fill": "rgba(255,255,255,.06)",
+            "stroke": "var(--deck-accent)",
+            "strokeWidth": 2,
+            "radius": 24
+          },
+          "content": "",
+          "props": {
+            "shape": "rect"
+          },
+          "animations": []
+        },
+        {
+          "type": "image",
+          "x": 660,
+          "y": 330,
+          "w": 600,
+          "h": 360,
+          "rotate": 0,
+          "z": 1,
+          "opacity": 1,
+          "style": {
+            "radius": 12
+          },
+          "content": "",
+          "props": {
+            "src": "",
+            "fit": "contain"
+          },
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 160,
+          "y": 800,
+          "w": 1600,
+          "h": 140,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "fontFamily": "var(--deck-font-heading)",
+            "fontWeight": 700,
+            "color": "var(--deck-text)",
+            "fontSize": 72,
+            "valign": "middle",
+            "align": "center"
+          },
+          "content": "Sponsor name",
+          "props": {},
+          "animations": []
+        }
+      ],
+      "title": "Sponsor card"
+    },
+    {
+      "layout": "temp-break",
+      "background": {
+        "type": "template",
+        "value": "aurora"
+      },
+      "elements": [
+        {
+          "type": "text",
+          "x": 160,
+          "y": 180,
+          "w": 1600,
+          "h": 160,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "fontFamily": "var(--deck-font-heading)",
+            "fontWeight": 700,
+            "color": "var(--deck-text)",
+            "fontSize": 110,
+            "valign": "middle",
+            "align": "center"
+          },
+          "content": "Short break",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 460,
+          "y": 380,
+          "w": 1000,
+          "h": 300,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "fontFamily": "Orbitron",
+            "fontWeight": 700,
+            "color": "var(--deck-text)",
+            "fontSize": 240,
+            "align": "center",
+            "valign": "middle",
+            "effect": "neon"
+          },
+          "content": "10:00",
+          "props": {
+            "live": "countdown",
+            "minutes": 10
+          },
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 360,
+          "y": 740,
+          "w": 1200,
+          "h": 100,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 44,
+            "valign": "middle",
+            "align": "center"
+          },
+          "content": "We resume when the timer hits zero",
+          "props": {},
+          "animations": []
+        }
+      ],
+      "title": "Break / Countdown"
+    }
+  ],
+  "media": []
+}

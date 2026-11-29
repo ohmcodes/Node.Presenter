@@ -1,0 +1,1966 @@
+[
+  {
+    "id": "title",
+    "name": "Title",
+    "slide": {
+      "layout": "title",
+      "elements": [
+        {
+          "type": "text",
+          "x": 160,
+          "y": 360,
+          "w": 1600,
+          "h": 220,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "fontFamily": "var(--deck-font-heading)",
+            "fontWeight": 700,
+            "color": "var(--deck-text)",
+            "fontSize": 110,
+            "valign": "middle",
+            "align": "center",
+            "effect": "neon"
+          },
+          "content": "Presentation title",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 360,
+          "y": 600,
+          "w": 1200,
+          "h": 90,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 40,
+            "valign": "middle",
+            "align": "center"
+          },
+          "content": "Subtitle · speaker · date",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "shape",
+          "x": 880,
+          "y": 720,
+          "w": 160,
+          "h": 8,
+          "rotate": 0,
+          "z": 1,
+          "opacity": 1,
+          "style": {
+            "fill": "var(--deck-accent)",
+            "radius": 4
+          },
+          "content": "",
+          "props": {
+            "shape": "rect"
+          },
+          "animations": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "title-content",
+    "name": "Title + Content",
+    "slide": {
+      "layout": "title-content",
+      "elements": [
+        {
+          "type": "text",
+          "x": 120,
+          "y": 80,
+          "w": 1680,
+          "h": 140,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "fontFamily": "var(--deck-font-heading)",
+            "fontWeight": 700,
+            "color": "var(--deck-text)",
+            "fontSize": 72,
+            "valign": "middle"
+          },
+          "content": "Slide title",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "shape",
+          "x": 120,
+          "y": 225,
+          "w": 160,
+          "h": 8,
+          "rotate": 0,
+          "z": 1,
+          "opacity": 1,
+          "style": {
+            "fill": "var(--deck-accent)",
+            "radius": 4
+          },
+          "content": "",
+          "props": {
+            "shape": "rect"
+          },
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 120,
+          "y": 280,
+          "w": 1680,
+          "h": 700,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-text)",
+            "lineHeight": 1.35,
+            "fontSize": 44,
+            "valign": "top"
+          },
+          "content": "<ul><li>First key point</li><li>Second key point</li><li>Third key point</li></ul>",
+          "props": {},
+          "animations": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "two-column",
+    "name": "Two Column",
+    "slide": {
+      "layout": "two-column",
+      "elements": [
+        {
+          "type": "text",
+          "x": 120,
+          "y": 80,
+          "w": 1680,
+          "h": 140,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "fontFamily": "var(--deck-font-heading)",
+            "fontWeight": 700,
+            "color": "var(--deck-text)",
+            "fontSize": 72,
+            "valign": "middle"
+          },
+          "content": "Two columns",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "shape",
+          "x": 120,
+          "y": 225,
+          "w": 160,
+          "h": 8,
+          "rotate": 0,
+          "z": 1,
+          "opacity": 1,
+          "style": {
+            "fill": "var(--deck-accent)",
+            "radius": 4
+          },
+          "content": "",
+          "props": {
+            "shape": "rect"
+          },
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 120,
+          "y": 290,
+          "w": 800,
+          "h": 680,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-text)",
+            "lineHeight": 1.35,
+            "fontSize": 40,
+            "valign": "top"
+          },
+          "content": "<ul><li>Left point one</li><li>Left point two</li><li>Left point three</li></ul>",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 1000,
+          "y": 290,
+          "w": 800,
+          "h": 680,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-text)",
+            "lineHeight": 1.35,
+            "fontSize": 40,
+            "valign": "top"
+          },
+          "content": "<ul><li>Right point one</li><li>Right point two</li><li>Right point three</li></ul>",
+          "props": {},
+          "animations": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "comparison",
+    "name": "Comparison",
+    "slide": {
+      "layout": "comparison",
+      "elements": [
+        {
+          "type": "text",
+          "x": 120,
+          "y": 60,
+          "w": 1680,
+          "h": 140,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "fontFamily": "var(--deck-font-heading)",
+            "fontWeight": 700,
+            "color": "var(--deck-text)",
+            "fontSize": 72,
+            "valign": "middle",
+            "align": "center"
+          },
+          "content": "This vs. that",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "shape",
+          "x": 120,
+          "y": 240,
+          "w": 800,
+          "h": 760,
+          "rotate": 0,
+          "z": 0,
+          "opacity": 1,
+          "style": {
+            "fill": "rgba(255,255,255,.06)",
+            "stroke": "var(--deck-accent)",
+            "strokeWidth": 2,
+            "radius": 24
+          },
+          "content": "",
+          "props": {
+            "shape": "rect"
+          },
+          "animations": []
+        },
+        {
+          "type": "shape",
+          "x": 1000,
+          "y": 240,
+          "w": 800,
+          "h": 760,
+          "rotate": 0,
+          "z": 0,
+          "opacity": 1,
+          "style": {
+            "fill": "rgba(255,255,255,.06)",
+            "stroke": "var(--deck-accent)",
+            "strokeWidth": 2,
+            "radius": 24
+          },
+          "content": "",
+          "props": {
+            "shape": "rect"
+          },
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 160,
+          "y": 270,
+          "w": 720,
+          "h": 100,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "fontFamily": "var(--deck-font-heading)",
+            "fontWeight": 700,
+            "color": "var(--deck-accent)",
+            "fontSize": 52,
+            "valign": "middle",
+            "align": "center"
+          },
+          "content": "Option A",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 1040,
+          "y": 270,
+          "w": 720,
+          "h": 100,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "fontFamily": "var(--deck-font-heading)",
+            "fontWeight": 700,
+            "color": "var(--deck-accent)",
+            "fontSize": 52,
+            "valign": "middle",
+            "align": "center"
+          },
+          "content": "Option B",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 180,
+          "y": 400,
+          "w": 680,
+          "h": 560,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-text)",
+            "lineHeight": 1.35,
+            "fontSize": 38,
+            "valign": "top"
+          },
+          "content": "<ul><li>Strength</li><li>Strength</li><li>Trade-off</li></ul>",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 1060,
+          "y": 400,
+          "w": 680,
+          "h": 560,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-text)",
+            "lineHeight": 1.35,
+            "fontSize": 38,
+            "valign": "top"
+          },
+          "content": "<ul><li>Strength</li><li>Strength</li><li>Trade-off</li></ul>",
+          "props": {},
+          "animations": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "image-left",
+    "name": "Image Left",
+    "slide": {
+      "layout": "image-left",
+      "elements": [
+        {
+          "type": "image",
+          "x": 0,
+          "y": 0,
+          "w": 900,
+          "h": 1080,
+          "rotate": 0,
+          "z": 1,
+          "opacity": 1,
+          "style": {
+            "radius": 0
+          },
+          "content": "",
+          "props": {
+            "src": "",
+            "fit": "cover"
+          },
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 1000,
+          "y": 200,
+          "w": 800,
+          "h": 200,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "fontFamily": "var(--deck-font-heading)",
+            "fontWeight": 700,
+            "color": "var(--deck-text)",
+            "fontSize": 64,
+            "valign": "middle"
+          },
+          "content": "Image left title",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "shape",
+          "x": 1000,
+          "y": 410,
+          "w": 160,
+          "h": 8,
+          "rotate": 0,
+          "z": 1,
+          "opacity": 1,
+          "style": {
+            "fill": "var(--deck-accent)",
+            "radius": 4
+          },
+          "content": "",
+          "props": {
+            "shape": "rect"
+          },
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 1000,
+          "y": 460,
+          "w": 800,
+          "h": 520,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-text)",
+            "lineHeight": 1.35,
+            "fontSize": 38,
+            "valign": "top"
+          },
+          "content": "Describe the picture and why it matters to your audience.",
+          "props": {},
+          "animations": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "image-right",
+    "name": "Image Right",
+    "slide": {
+      "layout": "image-right",
+      "elements": [
+        {
+          "type": "image",
+          "x": 1020,
+          "y": 0,
+          "w": 900,
+          "h": 1080,
+          "rotate": 0,
+          "z": 1,
+          "opacity": 1,
+          "style": {
+            "radius": 0
+          },
+          "content": "",
+          "props": {
+            "src": "",
+            "fit": "cover"
+          },
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 120,
+          "y": 200,
+          "w": 800,
+          "h": 200,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "fontFamily": "var(--deck-font-heading)",
+            "fontWeight": 700,
+            "color": "var(--deck-text)",
+            "fontSize": 64,
+            "valign": "middle"
+          },
+          "content": "Image right title",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "shape",
+          "x": 120,
+          "y": 410,
+          "w": 160,
+          "h": 8,
+          "rotate": 0,
+          "z": 1,
+          "opacity": 1,
+          "style": {
+            "fill": "var(--deck-accent)",
+            "radius": 4
+          },
+          "content": "",
+          "props": {
+            "shape": "rect"
+          },
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 120,
+          "y": 460,
+          "w": 800,
+          "h": 520,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-text)",
+            "lineHeight": 1.35,
+            "fontSize": 38,
+            "valign": "top"
+          },
+          "content": "Describe the picture and why it matters to your audience.",
+          "props": {},
+          "animations": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "full-image",
+    "name": "Full-bleed Image",
+    "slide": {
+      "layout": "full-image",
+      "elements": [
+        {
+          "type": "image",
+          "x": 0,
+          "y": 0,
+          "w": 1920,
+          "h": 1080,
+          "rotate": 0,
+          "z": 0,
+          "opacity": 1,
+          "style": {
+            "radius": 0
+          },
+          "content": "",
+          "props": {
+            "src": "",
+            "fit": "cover"
+          },
+          "animations": []
+        },
+        {
+          "type": "shape",
+          "x": 0,
+          "y": 760,
+          "w": 1920,
+          "h": 320,
+          "rotate": 0,
+          "z": 1,
+          "opacity": 1,
+          "style": {
+            "fill": "rgba(0,0,0,.55)"
+          },
+          "content": "",
+          "props": {
+            "shape": "rect"
+          },
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 120,
+          "y": 800,
+          "w": 1680,
+          "h": 150,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "fontFamily": "var(--deck-font-heading)",
+            "fontWeight": 700,
+            "color": "#ffffff",
+            "fontSize": 64,
+            "valign": "middle"
+          },
+          "content": "A caption that tells the story",
+          "props": {},
+          "animations": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "quote",
+    "name": "Quote",
+    "slide": {
+      "layout": "quote",
+      "elements": [
+        {
+          "type": "text",
+          "x": 120,
+          "y": 120,
+          "w": 300,
+          "h": 300,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "fontFamily": "Playfair Display",
+            "fontWeight": 700,
+            "color": "var(--deck-accent)",
+            "fontSize": 360
+          },
+          "content": "“",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 260,
+          "y": 300,
+          "w": 1400,
+          "h": 400,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "fontFamily": "Playfair Display",
+            "fontSize": 64,
+            "italic": true,
+            "color": "var(--deck-text)",
+            "lineHeight": 1.25,
+            "valign": "middle"
+          },
+          "content": "Great talks are not about the slides. They are about the moment the room leans in.",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 260,
+          "y": 760,
+          "w": 1400,
+          "h": 80,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 36,
+            "valign": "middle"
+          },
+          "content": "— Your name, role",
+          "props": {},
+          "animations": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "section",
+    "name": "Section Header",
+    "slide": {
+      "layout": "section",
+      "elements": [
+        {
+          "type": "text",
+          "x": 120,
+          "y": 300,
+          "w": 400,
+          "h": 260,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "fontFamily": "var(--deck-font-heading)",
+            "fontWeight": 700,
+            "color": "var(--deck-accent)",
+            "fontSize": 220,
+            "effect": "outline",
+            "effectColor": "var(--deck-accent)"
+          },
+          "content": "01",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 560,
+          "y": 330,
+          "w": 1240,
+          "h": 200,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "fontFamily": "var(--deck-font-heading)",
+            "fontWeight": 700,
+            "color": "var(--deck-text)",
+            "fontSize": 96,
+            "valign": "middle"
+          },
+          "content": "Section title",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 560,
+          "y": 540,
+          "w": 1240,
+          "h": 80,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 40,
+            "valign": "middle"
+          },
+          "content": "What this part is about",
+          "props": {},
+          "animations": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "agenda",
+    "name": "Agenda",
+    "slide": {
+      "layout": "agenda",
+      "elements": [
+        {
+          "type": "text",
+          "x": 120,
+          "y": 80,
+          "w": 1680,
+          "h": 140,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "fontFamily": "var(--deck-font-heading)",
+            "fontWeight": 700,
+            "color": "var(--deck-text)",
+            "fontSize": 72,
+            "valign": "middle"
+          },
+          "content": "Agenda",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "shape",
+          "x": 120,
+          "y": 225,
+          "w": 160,
+          "h": 8,
+          "rotate": 0,
+          "z": 1,
+          "opacity": 1,
+          "style": {
+            "fill": "var(--deck-accent)",
+            "radius": 4
+          },
+          "content": "",
+          "props": {
+            "shape": "rect"
+          },
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 140,
+          "y": 290,
+          "w": 110,
+          "h": 110,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "fontFamily": "var(--deck-font-heading)",
+            "fontWeight": 700,
+            "color": "var(--deck-accent)",
+            "fontSize": 56,
+            "valign": "middle"
+          },
+          "content": "01",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 290,
+          "y": 310,
+          "w": 1400,
+          "h": 80,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-text)",
+            "lineHeight": 1.35,
+            "fontSize": 48,
+            "valign": "top"
+          },
+          "content": "Welcome & context",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 140,
+          "y": 430,
+          "w": 110,
+          "h": 110,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "fontFamily": "var(--deck-font-heading)",
+            "fontWeight": 700,
+            "color": "var(--deck-accent)",
+            "fontSize": 56,
+            "valign": "middle"
+          },
+          "content": "02",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 290,
+          "y": 450,
+          "w": 1400,
+          "h": 80,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-text)",
+            "lineHeight": 1.35,
+            "fontSize": 48,
+            "valign": "top"
+          },
+          "content": "The problem",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 140,
+          "y": 570,
+          "w": 110,
+          "h": 110,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "fontFamily": "var(--deck-font-heading)",
+            "fontWeight": 700,
+            "color": "var(--deck-accent)",
+            "fontSize": 56,
+            "valign": "middle"
+          },
+          "content": "03",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 290,
+          "y": 590,
+          "w": 1400,
+          "h": 80,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-text)",
+            "lineHeight": 1.35,
+            "fontSize": 48,
+            "valign": "top"
+          },
+          "content": "Our approach",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 140,
+          "y": 710,
+          "w": 110,
+          "h": 110,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "fontFamily": "var(--deck-font-heading)",
+            "fontWeight": 700,
+            "color": "var(--deck-accent)",
+            "fontSize": 56,
+            "valign": "middle"
+          },
+          "content": "04",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 290,
+          "y": 730,
+          "w": 1400,
+          "h": 80,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-text)",
+            "lineHeight": 1.35,
+            "fontSize": 48,
+            "valign": "top"
+          },
+          "content": "Results",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 140,
+          "y": 850,
+          "w": 110,
+          "h": 110,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "fontFamily": "var(--deck-font-heading)",
+            "fontWeight": 700,
+            "color": "var(--deck-accent)",
+            "fontSize": 56,
+            "valign": "middle"
+          },
+          "content": "05",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 290,
+          "y": 870,
+          "w": 1400,
+          "h": 80,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-text)",
+            "lineHeight": 1.35,
+            "fontSize": 48,
+            "valign": "top"
+          },
+          "content": "Q&A",
+          "props": {},
+          "animations": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "timeline",
+    "name": "Timeline",
+    "slide": {
+      "layout": "timeline",
+      "elements": [
+        {
+          "type": "text",
+          "x": 120,
+          "y": 80,
+          "w": 1680,
+          "h": 140,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "fontFamily": "var(--deck-font-heading)",
+            "fontWeight": 700,
+            "color": "var(--deck-text)",
+            "fontSize": 72,
+            "valign": "middle"
+          },
+          "content": "Timeline",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "shape",
+          "x": 120,
+          "y": 560,
+          "w": 1680,
+          "h": 6,
+          "rotate": 0,
+          "z": 1,
+          "opacity": 1,
+          "style": {
+            "fill": "var(--deck-accent)"
+          },
+          "content": "",
+          "props": {
+            "shape": "rect"
+          },
+          "animations": []
+        },
+        {
+          "type": "shape",
+          "x": 200,
+          "y": 538,
+          "w": 50,
+          "h": 50,
+          "rotate": 0,
+          "z": 1,
+          "opacity": 1,
+          "style": {
+            "fill": "var(--deck-accent)",
+            "shadow": "0 0 24px var(--deck-accent)"
+          },
+          "content": "",
+          "props": {
+            "shape": "ellipse"
+          },
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 110,
+          "y": 380,
+          "w": 230,
+          "h": 120,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "fontFamily": "var(--deck-font-heading)",
+            "fontWeight": 700,
+            "color": "var(--deck-text)",
+            "fontSize": 56,
+            "valign": "middle",
+            "align": "center"
+          },
+          "content": "2023",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 80,
+          "y": 640,
+          "w": 290,
+          "h": 260,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-text)",
+            "lineHeight": 1.35,
+            "fontSize": 32,
+            "valign": "top",
+            "align": "center"
+          },
+          "content": "Milestone description",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "shape",
+          "x": 660,
+          "y": 538,
+          "w": 50,
+          "h": 50,
+          "rotate": 0,
+          "z": 1,
+          "opacity": 1,
+          "style": {
+            "fill": "var(--deck-accent)",
+            "shadow": "0 0 24px var(--deck-accent)"
+          },
+          "content": "",
+          "props": {
+            "shape": "ellipse"
+          },
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 570,
+          "y": 380,
+          "w": 230,
+          "h": 120,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "fontFamily": "var(--deck-font-heading)",
+            "fontWeight": 700,
+            "color": "var(--deck-text)",
+            "fontSize": 56,
+            "valign": "middle",
+            "align": "center"
+          },
+          "content": "2024",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 540,
+          "y": 640,
+          "w": 290,
+          "h": 260,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-text)",
+            "lineHeight": 1.35,
+            "fontSize": 32,
+            "valign": "top",
+            "align": "center"
+          },
+          "content": "Milestone description",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "shape",
+          "x": 1120,
+          "y": 538,
+          "w": 50,
+          "h": 50,
+          "rotate": 0,
+          "z": 1,
+          "opacity": 1,
+          "style": {
+            "fill": "var(--deck-accent)",
+            "shadow": "0 0 24px var(--deck-accent)"
+          },
+          "content": "",
+          "props": {
+            "shape": "ellipse"
+          },
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 1030,
+          "y": 380,
+          "w": 230,
+          "h": 120,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "fontFamily": "var(--deck-font-heading)",
+            "fontWeight": 700,
+            "color": "var(--deck-text)",
+            "fontSize": 56,
+            "valign": "middle",
+            "align": "center"
+          },
+          "content": "2025",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 1000,
+          "y": 640,
+          "w": 290,
+          "h": 260,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-text)",
+            "lineHeight": 1.35,
+            "fontSize": 32,
+            "valign": "top",
+            "align": "center"
+          },
+          "content": "Milestone description",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "shape",
+          "x": 1580,
+          "y": 538,
+          "w": 50,
+          "h": 50,
+          "rotate": 0,
+          "z": 1,
+          "opacity": 1,
+          "style": {
+            "fill": "var(--deck-accent)",
+            "shadow": "0 0 24px var(--deck-accent)"
+          },
+          "content": "",
+          "props": {
+            "shape": "ellipse"
+          },
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 1490,
+          "y": 380,
+          "w": 230,
+          "h": 120,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "fontFamily": "var(--deck-font-heading)",
+            "fontWeight": 700,
+            "color": "var(--deck-text)",
+            "fontSize": 56,
+            "valign": "middle",
+            "align": "center"
+          },
+          "content": "2026",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 1460,
+          "y": 640,
+          "w": 290,
+          "h": 260,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-text)",
+            "lineHeight": 1.35,
+            "fontSize": 32,
+            "valign": "top",
+            "align": "center"
+          },
+          "content": "Milestone description",
+          "props": {},
+          "animations": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "stats",
+    "name": "Stats / KPI",
+    "slide": {
+      "layout": "stats",
+      "elements": [
+        {
+          "type": "text",
+          "x": 120,
+          "y": 80,
+          "w": 1680,
+          "h": 140,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "fontFamily": "var(--deck-font-heading)",
+            "fontWeight": 700,
+            "color": "var(--deck-text)",
+            "fontSize": 72,
+            "valign": "middle",
+            "align": "center"
+          },
+          "content": "By the numbers",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "shape",
+          "x": 140,
+          "y": 320,
+          "w": 520,
+          "h": 520,
+          "rotate": 0,
+          "z": 0,
+          "opacity": 1,
+          "style": {
+            "fill": "rgba(255,255,255,.06)",
+            "stroke": "var(--deck-accent)",
+            "strokeWidth": 2,
+            "radius": 24
+          },
+          "content": "",
+          "props": {
+            "shape": "rect"
+          },
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 160,
+          "y": 380,
+          "w": 480,
+          "h": 240,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "fontFamily": "var(--deck-font-heading)",
+            "fontWeight": 700,
+            "color": "var(--deck-text)",
+            "fontSize": 140,
+            "align": "center",
+            "valign": "middle",
+            "effect": "gradient",
+            "effectColor": "var(--deck-accent)",
+            "effectColor2": "var(--deck-accent-2)"
+          },
+          "content": "98%",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 160,
+          "y": 660,
+          "w": 480,
+          "h": 100,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 44,
+            "valign": "middle",
+            "align": "center"
+          },
+          "content": "Uptime",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "shape",
+          "x": 700,
+          "y": 320,
+          "w": 520,
+          "h": 520,
+          "rotate": 0,
+          "z": 0,
+          "opacity": 1,
+          "style": {
+            "fill": "rgba(255,255,255,.06)",
+            "stroke": "var(--deck-accent)",
+            "strokeWidth": 2,
+            "radius": 24
+          },
+          "content": "",
+          "props": {
+            "shape": "rect"
+          },
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 720,
+          "y": 380,
+          "w": 480,
+          "h": 240,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "fontFamily": "var(--deck-font-heading)",
+            "fontWeight": 700,
+            "color": "var(--deck-text)",
+            "fontSize": 140,
+            "align": "center",
+            "valign": "middle",
+            "effect": "gradient",
+            "effectColor": "var(--deck-accent)",
+            "effectColor2": "var(--deck-accent-2)"
+          },
+          "content": "12k",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 720,
+          "y": 660,
+          "w": 480,
+          "h": 100,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 44,
+            "valign": "middle",
+            "align": "center"
+          },
+          "content": "Attendees",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "shape",
+          "x": 1260,
+          "y": 320,
+          "w": 520,
+          "h": 520,
+          "rotate": 0,
+          "z": 0,
+          "opacity": 1,
+          "style": {
+            "fill": "rgba(255,255,255,.06)",
+            "stroke": "var(--deck-accent)",
+            "strokeWidth": 2,
+            "radius": 24
+          },
+          "content": "",
+          "props": {
+            "shape": "rect"
+          },
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 1280,
+          "y": 380,
+          "w": 480,
+          "h": 240,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "fontFamily": "var(--deck-font-heading)",
+            "fontWeight": 700,
+            "color": "var(--deck-text)",
+            "fontSize": 140,
+            "align": "center",
+            "valign": "middle",
+            "effect": "gradient",
+            "effectColor": "var(--deck-accent)",
+            "effectColor2": "var(--deck-accent-2)"
+          },
+          "content": "4.9★",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 1280,
+          "y": 660,
+          "w": 480,
+          "h": 100,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 44,
+            "valign": "middle",
+            "align": "center"
+          },
+          "content": "Rating",
+          "props": {},
+          "animations": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "team",
+    "name": "Team Grid",
+    "slide": {
+      "layout": "team",
+      "elements": [
+        {
+          "type": "text",
+          "x": 120,
+          "y": 60,
+          "w": 1680,
+          "h": 140,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "fontFamily": "var(--deck-font-heading)",
+            "fontWeight": 700,
+            "color": "var(--deck-text)",
+            "fontSize": 72,
+            "valign": "middle",
+            "align": "center"
+          },
+          "content": "Meet the team",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "image",
+          "x": 170,
+          "y": 280,
+          "w": 320,
+          "h": 320,
+          "rotate": 0,
+          "z": 1,
+          "opacity": 1,
+          "style": {
+            "radius": 160
+          },
+          "content": "",
+          "props": {
+            "src": "",
+            "fit": "cover"
+          },
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 120,
+          "y": 630,
+          "w": 420,
+          "h": 80,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "fontFamily": "var(--deck-font-heading)",
+            "fontWeight": 700,
+            "color": "var(--deck-text)",
+            "fontSize": 40,
+            "valign": "middle",
+            "align": "center"
+          },
+          "content": "Alex Rivera",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 120,
+          "y": 710,
+          "w": 420,
+          "h": 60,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 30,
+            "valign": "middle",
+            "align": "center"
+          },
+          "content": "Role / title",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "image",
+          "x": 590,
+          "y": 280,
+          "w": 320,
+          "h": 320,
+          "rotate": 0,
+          "z": 1,
+          "opacity": 1,
+          "style": {
+            "radius": 160
+          },
+          "content": "",
+          "props": {
+            "src": "",
+            "fit": "cover"
+          },
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 540,
+          "y": 630,
+          "w": 420,
+          "h": 80,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "fontFamily": "var(--deck-font-heading)",
+            "fontWeight": 700,
+            "color": "var(--deck-text)",
+            "fontSize": 40,
+            "valign": "middle",
+            "align": "center"
+          },
+          "content": "Sam Okafor",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 540,
+          "y": 710,
+          "w": 420,
+          "h": 60,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 30,
+            "valign": "middle",
+            "align": "center"
+          },
+          "content": "Role / title",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "image",
+          "x": 1010,
+          "y": 280,
+          "w": 320,
+          "h": 320,
+          "rotate": 0,
+          "z": 1,
+          "opacity": 1,
+          "style": {
+            "radius": 160
+          },
+          "content": "",
+          "props": {
+            "src": "",
+            "fit": "cover"
+          },
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 960,
+          "y": 630,
+          "w": 420,
+          "h": 80,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "fontFamily": "var(--deck-font-heading)",
+            "fontWeight": 700,
+            "color": "var(--deck-text)",
+            "fontSize": 40,
+            "valign": "middle",
+            "align": "center"
+          },
+          "content": "Jo Tanaka",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 960,
+          "y": 710,
+          "w": 420,
+          "h": 60,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 30,
+            "valign": "middle",
+            "align": "center"
+          },
+          "content": "Role / title",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "image",
+          "x": 1430,
+          "y": 280,
+          "w": 320,
+          "h": 320,
+          "rotate": 0,
+          "z": 1,
+          "opacity": 1,
+          "style": {
+            "radius": 160
+          },
+          "content": "",
+          "props": {
+            "src": "",
+            "fit": "cover"
+          },
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 1380,
+          "y": 630,
+          "w": 420,
+          "h": 80,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "fontFamily": "var(--deck-font-heading)",
+            "fontWeight": 700,
+            "color": "var(--deck-text)",
+            "fontSize": 40,
+            "valign": "middle",
+            "align": "center"
+          },
+          "content": "Mia Novak",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 1380,
+          "y": 710,
+          "w": 420,
+          "h": 60,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 30,
+            "valign": "middle",
+            "align": "center"
+          },
+          "content": "Role / title",
+          "props": {},
+          "animations": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "video",
+    "name": "Video",
+    "slide": {
+      "layout": "video",
+      "elements": [
+        {
+          "type": "text",
+          "x": 120,
+          "y": 50,
+          "w": 1680,
+          "h": 120,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "fontFamily": "var(--deck-font-heading)",
+            "fontWeight": 700,
+            "color": "var(--deck-text)",
+            "fontSize": 60,
+            "valign": "middle"
+          },
+          "content": "Watch this",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "video",
+          "x": 260,
+          "y": 200,
+          "w": 1400,
+          "h": 788,
+          "rotate": 0,
+          "z": 1,
+          "opacity": 1,
+          "style": {
+            "radius": 20
+          },
+          "content": "",
+          "props": {
+            "src": "",
+            "fit": "contain",
+            "autoplay": true,
+            "loop": false,
+            "muted": false,
+            "controls": false
+          },
+          "animations": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "qa",
+    "name": "Q&A",
+    "slide": {
+      "layout": "qa",
+      "elements": [
+        {
+          "type": "text",
+          "x": 160,
+          "y": 220,
+          "w": 1600,
+          "h": 420,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "fontFamily": "var(--deck-font-heading)",
+            "fontWeight": 700,
+            "color": "var(--deck-text)",
+            "fontSize": 280,
+            "align": "center",
+            "valign": "middle",
+            "effect": "neon"
+          },
+          "content": "Q&amp;A",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 360,
+          "y": 680,
+          "w": 1200,
+          "h": 100,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 44,
+            "valign": "middle",
+            "align": "center"
+          },
+          "content": "Ask anything — raise a hand or use the chat",
+          "props": {},
+          "animations": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "thank-you",
+    "name": "Thank You",
+    "slide": {
+      "layout": "thank-you",
+      "elements": [
+        {
+          "type": "text",
+          "x": 160,
+          "y": 300,
+          "w": 1600,
+          "h": 260,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "fontFamily": "var(--deck-font-heading)",
+            "fontWeight": 700,
+            "color": "var(--deck-text)",
+            "fontSize": 150,
+            "valign": "middle",
+            "align": "center",
+            "effect": "neon"
+          },
+          "content": "Thank you!",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 360,
+          "y": 600,
+          "w": 1200,
+          "h": 80,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 40,
+            "valign": "middle",
+            "align": "center"
+          },
+          "content": "you@example.com · @handle · example.com",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "shape",
+          "x": 880,
+          "y": 720,
+          "w": 160,
+          "h": 8,
+          "rotate": 0,
+          "z": 1,
+          "opacity": 1,
+          "style": {
+            "fill": "var(--deck-accent)",
+            "radius": 4
+          },
+          "content": "",
+          "props": {
+            "shape": "rect"
+          },
+          "animations": []
+        }
+      ]
+    }
+  }
+]
