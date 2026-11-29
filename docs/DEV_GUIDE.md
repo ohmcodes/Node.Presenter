@@ -1,0 +1,210 @@
+# StageSync copilot guide: the design and why
+
+This guide is for the person changing the code. It explains the decisions behind the design, so you can change things without breaking what the decisions protect. Each section names the decision, the reason, the cost we accepted, and the checklist to run when you touch it. For the contracts (fields, events, endpoints) see `docs/ARCHITECTURE.md` and `docs/API.md`. For setup and recipes see `docs/DEVELOPER.md`.
+
+## 0. The mental model in one paragraph
+
+Several screens show the same show at the same time: an editor, a studio, a presenter console, a projector, and an optional monitor. One server process holds the truth. Clients send intents ("next", "take", "edit this slide"). The server applies each intent to the deck or the live engine, bumps a version number, and broadcasts the result. Every screen draws the state it received, with the same renderer. If you keep that loop intact, most features are small. If you put logic on a client that changes what the audience sees, you create a second source of truth, and that is where bugs come from.
+
+## 1. The server is authoritative
+
+**Decision.** `libs/socket.js` runs every navigation and studio intent through `LiveRoom` (`functions/liveState.js`). The server then sends the full `state` snapshot to the room. Clients never compute the next program position on their own, and they never assume an intent succeeded before the ack or the next `state` arrives.
+
+**Why.** There are at least four writers (two or more crew members, a presenter with a clicker, and a timer). Each has a slightly different view of the network. If the client decided what is on air, two clicks in the same second would leave the projector and the studio disagreeing. A single engine with a monotonically increasing `version` gives one order of events. The client rule is simple: ignore a `state` whose `version` is older than the one it has (`public/js/core/sync.js`). The `version === 0` case is the initial state, which is always accepted.
+
+**Cost.** Every intent is a round trip. The UI shows the result after the server answers, so a button can feel slow on a bad connection. We accept that, because the alternative is a projector that disagrees with the studio.
+
+**Checklist when you add an intent.**
+- Put the rule in `LiveRoom` (no sockets in it), and add a test in `test/liveState.test.js`.
+- Add the socket handler with the right access check. Use `studio()`, `nav()` or `guard()` in `libs/socket.js`.
+- Return a state that `broadcastState` sends to everyone. Never send state to only one client, because the other screens then drift.
+
+## 2. Why `programSlide` is a frozen copy
+
+**Decision.** `LiveRoom.programSlide` is a `structuredClone` of the on-air slide, taken when that slide goes on air (`refreshProgramSlide`). `/live` renders this copy, not the deck. The copy is sent as part of `state`.
+
+**Why.** The projector must show what was taken, not what the editor currently contains. A crew member who is halfway through rewriting a slide must not change the projector. There is also a practical reason: `/live` does not need the deck. A public screen then receives only the slide it needs, and `publicState` strips speaker notes from that copy.
+
+**How edits reach the projector.**
+- A deck change to the on-air slide refreshes the copy (`deckChanged` → `refreshProgramSlide`).
+- With **Hold edits** on, the refresh waits. `pendingEdits` becomes true, and the studio shows **Push edits**. Take, or Push, applies the held edits.
+- Turning Hold edits off applies them at once.
+
+**Cost.** The on-air slide is stored twice: once in the deck, once frozen in the live room. Keep both in sync through the functions above, and never mutate `programSlide` directly.
+
+**Checklist when you change slide content.**
+- Check `deckChanged` still runs for every deck write (REST `PUT`, `deck:slide`, `deck:replace`, imports, media changes).
+- Check public output still strips notes (`publicState`, `stripNotes`).
+- If the on-air slide is deleted, `ensureValid` falls back to the first slide. Test it.
+
+## 3. Preview and program, and why `previewMode` is `next` or `manual`
+
+**Decision.** The studio works like OBS. **Preview** is what the crew is staging. **Program** is what is on air. **Take** copies preview to program with a transition. `state.previewMode` is either:
+- `next`: preview always points at the position after program (`positionAfter`). Taking advances the show, and preview moves to the following position by itself.
+- `manual`: a crew member picked the preview by hand. Preview stays where they put it until the next Take.
+
+**Why.** Most of the time the crew wants "stage the next thing". When someone deliberately picks a slide, auto-advance must not overwrite that choice, so picking switches the mode to `manual`. Take switches back to `next`, because the pick has now been used. `ensureValid` rebuilds preview from program whenever the mode is `next`, so a slide insert or delete cannot leave preview pointing at nothing.
+
+**Cost.** Two modes are easy to confuse in the UI. The studio shows "Auto: next position" or "Manual pick" next to the preview to make the mode visible.
+
+**Checklist.**
+- Any new code that moves program must also decide what preview does: call `setProgram`, which already re-derives preview in `next` mode.
+- Auto-follow (`followMode`) is a shortcut: a preview pick goes straight to program. It is still a program change, so it goes through `setProgram`.
+
+## 4. The temp-slide `returnTo` design
+
+**Decision.** Temporary (interstitial) slides live in `deck.tempSlides`, outside the running order. Putting one on air stores `state.returnTo`, the deck slide that was on air. The rules:
+- **Next** from a temp slide goes to `returnTo + 1`, or to `returnTo` when `settings.tempReturn === 'resume'`.
+- **Prev** from a temp slide always goes to `returnTo`.
+- Putting another temp slide on air while one is already on air keeps the original `returnTo`. Stacked temp slides therefore still return to the right place.
+
+**Why each part.**
+- *Separate list.* A break slide or a sponsor slide is not part of the talk. Keeping it out of `slides` means reordering the talk never moves it, and hiding or deleting talk slides never affects it.
+- *`returnTo` stored in state, not derived.* The deck can change while the temp slide is on air. The crew may delete slide 5. If we derived "where to go back" from the current order, the answer would shift under them. A stored id is stable, and `ensureValid` falls back to the first slide only when the id has really disappeared.
+- *Stacking keeps the first `returnTo`.* Otherwise a second interstitial would return to the first interstitial, which is not a slide in the talk.
+- *`tempReturn` setting.* Some events want "the break is over, continue from the next slide", and others want "back where we were". Both are common, so it is a deck setting.
+
+**Cost and duplication.** The rule is implemented twice: in `functions/liveState.js` (`leaveTempTarget`, `positionAfter`) and in `public/js/screens/common.js` (`nextSlideFrom`, used for the "next slide" monitors). They must agree. `test/liveState.test.js` covers the server copy. If you change the rule, change both, and check the presenter's "Next → N" label, which is computed on the client.
+
+## 5. Why `node:sqlite` with JSON documents, and why no bundler
+
+**`node:sqlite`.** Node ships SQLite. A native dependency such as `better-sqlite3` needs a compiler or a matching prebuilt binary on each platform, which hurts Windows installs and slim Docker images. The database is small (one row per deck plus one live-state row), so SQLite's query power is not used much. What matters is that it is one file, it is transactional, and it needs no server.
+
+**JSON documents, one row per deck.** The deck format changes often (every new element field, animation field or theme value). A JSON document per deck means a new field needs no migration. `normalizeDeck` fills in defaults when old decks load, so old data keeps working. Each row also holds `version`, so there is an optimistic version number without a schema.
+
+**The cost, which is real.** Every save rewrites the whole deck JSON. A single-slide edit (`deck:slide`) goes through `updateDeck`, which copies and writes the entire deck. That is fine for a few hundred slides with images stored as files. A very large deck with heavy inline data would make saves slow. Media is stored as files, not inside the JSON, which keeps the row small. If decks grow, the next step is per-slide rows, not a bigger blob.
+
+**Live state is persisted separately** (`live_state`, 500 ms debounce). After a restart the room restores the last program and preview, so the projector returns to the same slide.
+
+**Why no bundler.** The front end is vanilla ES modules. The reasons:
+- A change is saved and seen on the next refresh. No build step can be forgotten or go stale.
+- The Electron and Android shells load the same files as the web server.
+- The offline HTML export (`htmlPlayer.js`) embeds renderer sources as text and loads them through blob URLs. That works because the renderer is plain modules with no build-time rewriting.
+
+**Cost.** No tree shaking, and import paths must be right. Browsers need the `/public/js/...` URLs to match the files exactly. We accept this because the app is a single-purpose tool, not a large SPA.
+
+**Checklist.**
+- A new deck field needs a default in `defaultSettings` or `newDeck`, and a fallback in `normalizeDeck`, so old decks load.
+- A new table or column needs `CREATE TABLE IF NOT EXISTS` in `libs/db.js`. There is no migration runner, so an existing column change needs an explicit `ALTER` step, which does not exist yet.
+- Do not add a dependency that needs a native compile.
+
+## 6. One renderer for everything
+
+**Decision.** `public/js/render/renderer.js` draws slides for the editor, the studio monitors, the presenter, the monitor, the projector, thumbnails, the PDF print view, and the offline HTML player. The stage is a fixed 1920 × 1080 box scaled to fit, so coordinates in the deck are stage pixels, not screen pixels.
+
+**Why.** If the editor and the projector used different code, a slide would look right in the editor and wrong on the wall. Every bug report about "it looks different on the projector" would be hard to reproduce. With one renderer, preview, program and export are pixel-identical by construction, and a fix lands everywhere.
+
+**Consequences.**
+- A renderer change affects every screen. Check the editor, the studio, `/live` and an export before you merge.
+- `loadRenderer()` in `screens/common.js` falls back to `stage-fallback.js` if the real renderer fails to load. The fallback draws text, shapes, images and the basic overlays. It is a safety net, not a second implementation to extend.
+- Canvas (Prezi) mode is inside the same renderer. A canvas deck is one world with frames, not a separate renderer.
+
+**Checklist when you change the renderer contract.** Update `docs/ARCHITECTURE.md` §7, `stage-fallback.js` if the change is visible there, the editor callers (`patchElement`, `placeElement`, `toStage`), and `htmlPlayer.js` if the player uses the changed function.
+
+## 7. Access model: token, edit key, PIN, cookies, and stripped notes
+
+**Three levels.** The token identifies a deck and is public. The **edit key** gives full control (`crew`). The **PIN** gives navigation, the timer, notes and messages (`presenter`). Anyone else is `public` and gets output only. The rules live in `libs/auth.js` (`can.*`), and every route and socket handler checks them.
+
+**Why these choices.**
+- *Token public, not secret.* It appears in every URL, including the projector's. Making it secret would mean the projector needs a secret too.
+- *Edit key hashed.* `functions/tokens.js` stores a SHA-256 hash of the key. A leaked database does not reveal keys. Comparisons use `timingSafeEqual`, so the check does not leak through timing.
+- *PIN is 6 digits and random.* It is short enough to type on a presenter's phone. It is only a navigation key, so guessing it cannot edit the deck. It is not rate-limited, so treat it as low-value and rotate the deck if it leaks. There is no endpoint that changes a PIN, which is a known gap.
+- *httpOnly cookies.* The key and PIN live in cookies (`ss_key_<token>`, `ss_pin_<token>`). JavaScript on the page cannot read them, so a script injected into a slide cannot copy the key. The socket handshake sends the cookies, so `join` picks up access without the key in the page.
+- *Secrets leave the address bar.* A link such as `/editor?k=KEY` sets the cookie and redirects to `/editor`, so the key does not stay in the history or the copied URL on screen (`routes/pages.js`). Share links are the exception: the presenter link carries `?pin=` until the first load moves it into a cookie.
+- *Notes and messages are stripped for public.* `publicDeck`, `publicState` and `stripNotes` in `functions/roomHub.js` remove speaker notes and crew messages before anything reaches a public client. Presence is sent only to the notes room, so public clients do not see who is connected.
+
+**Cost.** Two places keep the key in browser storage on purpose: `sessionStorage` (per tab, `ss_key_<token>` and `ss_pin_<token>` in `public/js/core/sync.js`) lets a page reconnect after a refresh when cookies are blocked. It is cleared when the tab closes. Do not use `localStorage` for secrets.
+
+**Checklist when you add an endpoint or event.**
+- Choose the lowest level that works, and use `requireAccess('crew')` or the `can.*` predicates. Do not check the key inline.
+- If it returns deck or state data, check the public variant strips notes and messages.
+- Add a test that a `public` or `presenter` caller is refused (see `test/api.test.js`).
+
+## 8. Why ids instead of indices
+
+**Decision.** Slides are referenced by `id` everywhere: `state.program.slideId`, `state.preview.slideId`, `returnTo`, `studio:preview`, `nav:goto`, `slide_views`. Indices appear only for display ("slide 4 of 12").
+
+**Why.** The running order changes constantly: drag and drop, hide, insert, delete, temp-to-deck copy. An index stored in live state would point at a different slide after any of those, and the projector would jump. An id moves with its slide, and `ensureValid` only has to handle the case where the id is really gone.
+
+**Cost.** Every lookup is a search. A deck of a few hundred slides makes that negligible.
+
+**Checklist.** Never store an index in state or in a stored row. Use `slideIndex` (or `visibleSlides`) only to show a number. Hidden slides are removed from `order()` in `liveState.js` and from `visibleSlides` on the client, so the displayed number skips them.
+
+## 9. Debounced `deck:slide` vs `deck:replace`
+
+**Decision.** Two write paths:
+- `deck:slide` upserts one slide. The editor sends it about 250 ms after the last change to that slide (`persist.slide`).
+- `deck:replace` sends the whole deck for structural changes: reorder, add, delete, settings-level changes. It is debounced about 200 ms, and it supersedes queued slide sends (`persist.replace` clears them).
+
+**Why.** Two crew members editing different slides must not overwrite each other. A per-slide upsert only touches the slide you changed, so the other crew member's slide survives. A structural change (reordering) has to be consistent as a whole, so it sends the complete order. When a structural send is queued, sending each slide separately would only race with it, so the structural send carries the slide edits.
+
+**Cost.** The rule "a stale whole-deck write can clobber a concurrent edit" is real for `deck:replace`. The client mitigates it: `persist.merge` keeps local slides that have unsent edits or are being typed into, and while a structural save is in flight it keeps the local structure. A REST `PUT /api/decks/:token` is a whole-deck overwrite with no merge. Use it only for admin tools.
+
+**Checklist.** When you add a structural edit, send `persist.replace`. When you change one slide, send `persist.slide`. Test with two editor windows.
+
+## 10. The media sandbox and CSP
+
+**Decision.** Uploaded media is served from `/media/<token>/<file>` with `Content-Security-Policy: default-src 'none'; …; sandbox` and `X-Content-Type-Options: nosniff`. The rest of the app has its CSP turned off (`contentSecurityPolicy: false` in `libs/app.js`).
+
+**Why.** An uploaded SVG or HTML file is script on its own origin if it is served from the app's origin. A malicious file could then read the edit key from the page. The sandbox header makes the media origin a non-script context, and `nosniff` stops a browser from guessing a different type. Upload types are checked too (`image/*`, `video/*`, `audio/*`, `application/pdf`, `font/*`).
+
+**Why the app itself has no CSP.** Slides embed iframes and media from anywhere (`embed` elements). A strict app-wide CSP would break the feature. We accept that the app page is not CSP-protected, and we rely on sanitising slide HTML: `public/js/render/sanitize.js` for text, and `notesHtml` for speaker notes, which allows a short list of tags and drops everything else.
+
+**Checklist.**
+- A new kind of uploaded file must be added to the `ALLOWED` pattern in `routes/media.js` on purpose, and you must check it renders in the sandbox.
+- Any new place that renders user HTML must go through `sanitize.js` or `notesHtml`, never raw `innerHTML`.
+
+## 11. The project-named volume and port 3017
+
+**Decision.** Data lives in `stagesync-data/` locally and in the Docker volume `stagesync_data`, mounted at `/app/stagesync-data`. The port is always 3017.
+
+**Why.** Many containers on one host use generic names such as `data`. A generic volume name can attach to someone else's data or be pruned with theirs. A project name is unique and easy to spot in `docker volume ls`. A fixed port means the Dockerfile, the compose files, the Caddy and nginx upstreams, Electron's local server and the Android launcher all point at the same address, and the docs can name it once.
+
+**Checklist when you change the port or the volume.** Change all of these together: `Dockerfile` (`ENV PORT`, `EXPOSE`, health check URL), `docker-compose.yaml`, `deploy/docker-compose.prod.yaml`, `deploy/caddy/Caddyfile`, `deploy/nginx/stagesync.conf`, `deploy/electron` (`localPort`), `deploy/android` config, `.env.example`, and `deploy/README.md`. Search the repo for the old value before you merge.
+
+## 12. Known gaps (be honest about these)
+
+These are real limits in the current code. Each has a note so nobody assumes otherwise.
+
+- **Whole-deck writes.** Every save rewrites the deck JSON. Fine for normal decks, slow for very large ones.
+- **Unbounded stats.** `slide_views` gets one row per slide change and is never pruned. Long-running servers grow it. Add a retention job before you run a busy public server.
+- **No deck expiry.** `DECK_TTL_DAYS` is read into `config.deckTtlDays` but nothing uses it. Decks live forever.
+- **No PIN rotation.** The PIN is set at creation. There is no endpoint to change it. Recreate the deck or add a route.
+- **Single process.** Live state is in memory, one room per deck. Run one process per data directory.
+- **Duplicated temp-return rule.** `liveState.js` and `screens/common.js` both implement it. Keep them in sync (§4).
+- **Legacy formats need LibreOffice.** Without it, `.ppt .key .odp` import and `.odp` export return `415`.
+- **Desktop and Android shells are not yet verified on real hardware.** Their status is 🧪 in `FEATURES.md`.
+
+## 13. Pitfalls and "if you change X, also change Y"
+
+| If you change | Also change |
+|---|---|
+| A slide or element field | `docs/ARCHITECTURE.md` §3, `functions/deckModel.js` (defaults and `normalize*`), importers and exporters that map it, `test/importexport.test.js` |
+| A live-state field | `initialState` in `liveState.js`, `snapshot`, `publicState` if it is sensitive, `persistable` if it must not persist, `docs/ARCHITECTURE.md` §4, every screen that reads it (presenter, output, studio) |
+| A socket event | `libs/socket.js` (guard and access), `docs/ARCHITECTURE.md` §5, `docs/API.md` §4, the client `sync.emit` caller, `test/api.test.js` |
+| A REST route | `routes/*.js`, `libs/auth.js` if the access level changes, `docs/API.md` §2, `docs/ARCHITECTURE.md` §6, `test/api.test.js` |
+| The renderer contract | `public/js/render/renderer.js`, `stage-fallback.js`, editor callers, `htmlPlayer.js`, `docs/ARCHITECTURE.md` §7 |
+| An animation effect | `animate.js` (`entranceFrames` or `emphasisFrames`, and the exit reverse map), `public/js/editor/animpanel.js` (`EFFECTS`), the PPTX exporter mapping, `docs/ARCHITECTURE.md` §3, `docs/USER_GUIDE.md` |
+| Temp-slide return rules | `liveState.js` (`positionAfter`, `leaveTempTarget`), `screens/common.js` (`nextSlideFrom`), `test/liveState.test.js`, `docs/USER_GUIDE.md` |
+| Access rules or cookie names | `libs/auth.js`, `routes/pages.js`, `libs/socket.js` (cookie parse), `public/js/core/sync.js` (`sessionStorage` keys), `docs/API.md` §1 |
+| Hotkey actions | `public/js/core/hotkeys.js` (`ACTIONS` and `DEFAULT_BINDINGS`), the handlers in the editor, studio, presenter and output screens, `public/js/studio/hotkey-settings.js`, `docs/USER_GUIDE.md` |
+| Import formats | `functions/importers/index.js` (`SUPPORTED` and the dispatch), `public/js/io/io.js` (`ACCEPT`), `docs/API.md` §2.6, `docs/USER_GUIDE.md` |
+| Export formats | `functions/exporters/index.js` (`FORMATS`), `public/js/io/io.js` (`FORMATS` list), `docs/API.md` §2.7, `docs/USER_GUIDE.md` |
+| Metric names | `libs/metrics.js`, `docs/API.md` §2.1, any dashboard that reads them |
+| Templates or fonts | the JSON catalogue, `assets/fonts` and `fonts.json`, `CREDITS.md` (fonts and graphics must be open-licensed) |
+| The logo | `assets/icons/logo.svg` and `maskable.svg`, then `node deploy/scripts/make-icons.js` (the geometry is duplicated there) |
+| Shipped client files | bump `VERSION` in `public/sw.js` so cached clients refresh |
+| The port or volume | the list in §11 |
+| The deck-level default `background` or `transition` | `defaultSettings` in `deckModel.js`, the themes in `themes.json`, and `functions/templates.js` when a theme is applied |
+
+## 14. Reading order for a new contributor
+
+1. `docs/ARCHITECTURE.md`. The contract.
+2. `functions/liveState.js` and its test. The engine, in pure logic.
+3. `functions/deckStore.js` and `functions/roomHub.js`. Where decks and rooms live, and how changes are broadcast.
+4. `libs/socket.js`. How intents become engine calls.
+5. `public/js/render/renderer.js`. The one renderer.
+6. `public/js/core/sync.js` and `public/js/screens/common.js`. How a screen follows the state.
+7. `public/js/editor/persist.js`. How edits leave the browser.
+
+Once you have read those seven, the rest of the code is detail that follows the same rules.

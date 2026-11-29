@@ -58,7 +58,7 @@ Slide {
   "layout": "blank" | "<layout id>",
   "background": null | Background,        // null = inherit deck
   "transition": null | Transition,        // null = inherit deck
-  "canvas": null | { "x", "y", "scale", "rotate" },   // frame position in canvas mode (world px)
+  "canvas": null | { "x", "y", "scale", "rotate" },   // frame position in canvas mode (world px). null = 4-wide grid (see frameOf)
   "duration": null | ms,                  // auto-advance
   "elements": [Element]
 }
@@ -71,12 +71,15 @@ Transition = { "type": "cut" | "fade" | "slide-left" | "slide-up" | "zoom" | "fl
 Element {
   "id", "type": "text" | "shape" | "image" | "video" | "audio" | "embed" | "code" | "chart" | "table" | "icon" | "svg",
   "x", "y", "w", "h", "rotate": deg, "z": int, "opacity": 0..1, "locked": false,
+  "group": null | "string",                // optional: shared id of elements grouped in the editor (Ctrl+G)
   "style": {                               // css-like; every key optional
     "fontFamily", "fontSize" (px at 1920 stage), "fontWeight", "italic", "underline", "color",
     "align": "left|center|right|justify", "valign": "top|middle|bottom", "lineHeight", "letterSpacing",
     "fill", "stroke", "strokeWidth", "radius", "shadow", "padding",
     "effect": null | "neon" | "gradient" | "outline" | "extrude" | "chrome" | "glitch" | "long-shadow" | "curved" | "typewriter" | "highlight",
-    "effectColor", "effectColor2", "textStyle": "<text-style preset id>"
+    "effectColor", "effectColor2", "textStyle": "<text-style preset id>",
+    "curve": -1..1,                        // bend for effect "curved" (default 0.35)
+    "textTransform": "uppercase" | "lowercase" | "capitalize"
   },
   "content": "text: sanitized HTML | code: source | svg: markup | table: JSON string",
   "props": {                               // type-specific
@@ -84,6 +87,9 @@ Element {
     // image/video/audio: { "src", "fit", "autoplay", "loop", "muted", "controls", "start", "end" }
     // embed: { "src" }   code: { "language" }   chart: { "kind": "bar|line|pie", "data": [[label, value]...] }
     // icon: { "name" }   svg graphic: { "graphic": "<graphics.json id>" }
+    // text (live): { "live": "clock" | "countdown", "minutes": 5 }
+    //   clock shows the server time (HH:MM). countdown uses the crew countdown overlay's endsAt when one is
+    //   running, otherwise it counts down `minutes` from when the element is shown.
   },
   "animations": [Animation]
 }
@@ -93,8 +99,12 @@ Animation {
   "effect": "fade" | "fly-left" | "fly-right" | "fly-up" | "fly-down" | "zoom" | "pop" | "spin" | "bounce" | "pulse" | "shake" | "wipe" | "blur" | "typewriter" | "path",
   "trigger": "click" | "with" | "after",
   "delay": ms, "duration": ms,
-  "path": null | [[dx, dy], ...]           // motion path offsets in stage px
+  "path": null | [[dx, dy], ...],          // motion path offsets in stage px
+  "order": null | int                      // optional play order on the slide; the animation panel writes it. Lower plays first
 }
+```
+
+**Fly effects are named by the direction of motion.** `fly-up` comes up from the bottom of the stage. `fly-left` travels in from the right. This follows the PPTX import convention. An `exit` uses the opposite direction, so `fly-left` leaves to the left.
 ```
 
 **Steps.** A slide's step count is the number of animations with `trigger: "click"` (`slideSteps()` in `functions/deckModel.js`). Step `n` means the first `n` click groups have played. `with` and `after` animations belong to the preceding click group. Animations before the first click (`with`/`after` at the start) play on slide entry.
@@ -163,9 +173,12 @@ Server → client: `state`, `deck` (`{ deck, version, slideId, by }`), `presence
 * `POST|GET /api/decks/:token/media`, `DELETE /api/decks/:token/media/:id`
 * `GET /api/decks/:token/stats`, `/stats.csv`
 * `GET /api/templates`
+* `GET /api/config` → `{ publicUrl, version }`
 * `POST /api/import` (multipart `file`, optional `title`) creates a new deck from a file. `POST /api/decks/:token/import` (multipart `file`, `mode=append|replace`) imports into an existing deck.
-* `GET /api/decks/:token/export/:format` where format is `pptx | stagesync | html | json | odp`
+* `POST /api/decks/:token/import-images` (crew; multipart `files` or JSON `images[]` as data URLs, optional `notes`, `mode`, `background`) adds one full-bleed slide per image. The browser renders PDF pages to PNG with pdf.js at 1920 px and posts them here, so PDF import keeps full visual fidelity. The server-side PDF importer (text only) is only a fallback for `POST /api/import`.
+* `GET /api/decks/:token/export/:format` where format is `pptx | stagesync | html | json | odp`. **PDF is exported client-side**: Export → PDF opens a print view in the browser (choose "Save as PDF"). The route answers `400` for `pdf`. PNG of a slide is also client-side.
 * `GET /healthz`, `GET /metrics` (Prometheus, `METRICS_TOKEN`)
+* Full request and response shapes: `docs/API.md`.
 
 ## 7. Client modules and the renderer contract
 
@@ -177,16 +190,35 @@ Server → client: `state`, `deck` (`{ deck, version, slideId, by }`), `presence
 
 ```js
 // Creates a scaled stage inside `host` (keeps 16:9, letterboxed). Returns a Stage controller.
-createStage(host, { interactive = false, fit = 'contain' }) → Stage
+createStage(host, { interactive = false, fit = 'contain' /* | 'cover' */, edit = false, thumb = false }) → Stage
+//   edit:  editor canvas. Disables click-step playback and canvas mode, so every element is laid out statically.
+//   thumb: static thumbnail. No live timers, no media autoplay, no transitions.
+
 Stage.render(slide, deck, { step = 0, animate = false, transition = null /* Transition */ })  // draws slide; with transition, crossfades/animates from the previous render
+//   `slide` may be the stub { id: '__empty', elements: [] } (renders an empty stage).
+//   A deck with settings.mode === 'canvas' renders the whole deck as one zoom world (see below).
 Stage.setStep(step, { animate = true })     // plays/reverses click-step animations on the current slide
-Stage.setBlackout(bool); Stage.setHold(bool, deck); Stage.setOverlays(overlays, { now })
-Stage.element(id) → HTMLElement            // for editor selection handles
+Stage.setBlackout(bool)
+Stage.setHold(bool, deck)                   // hold / logo screen, themed by the deck
+Stage.setOverlays(overlays, { now })        // now: a number (server time, ms) or a function returning it. Keeps the clock offset for clock/countdown
+Stage.element(id) → HTMLElement | null      // the element's node, for editor selection handles
+Stage.patchElement(el) → HTMLElement | null // rebuild one element in place (no full re-render)
+Stage.placeElement(el)                      // geometry only (drag, resize, rotate preview)
+Stage.toStage(clientX, clientY) → {x, y}    // screen point → stage pixels
+Stage.scale                                 // current px-per-stage-pixel factor
+Stage.offset                                // { x, y } letterbox offset in host pixels
+Stage.step / Stage.steps                    // current step and total click steps of the slide
+Stage.onLayout                              // optional callback, called after every layout pass
 Stage.destroy()
-renderThumb(slide, deck) → HTMLElement     // static, small, no media autoplay
-loadDeckFonts(deck)                        // inject @font-face for fonts used by the deck
-applyDeckTheme(el, deck)                   // sets --deck-* CSS vars (bg, text, muted, accent, fonts)
+
+renderThumb(slide, deck, { width } = {}) → HTMLElement   // static, small, scales to its box; width fixes the size
+frameOf(slide, index) → { x, y, scale, rotate }          // canvas frame of a slide; falls back to the 4-wide grid
+whenReady(deck) → Promise                                // resolves when the template catalogue and deck fonts are loaded
+loadDeckFonts(deck)                                      // inject @font-face for fonts used by the deck
+applyDeckTheme(el, deck)                                 // sets --deck-* CSS vars (bg, text, muted, accent, fonts)
 ```
+
+**Canvas mode.** When `settings.mode === 'canvas'`, `render` lays out every visible slide as a frame in one world. Each frame's position comes from `slide.canvas`. A slide with no `canvas` is placed on a 4-wide grid by `frameOf` (column = index mod 4, row = floor(index / 4), 2200 px and 1300 px apart). The camera animates to the target frame. Temp slides and `edit`/`thumb` renders never use canvas mode.
 
 Deck CSS variables (set by `applyDeckTheme`): `--deck-bg`, `--deck-text`, `--deck-muted`, `--deck-accent`, `--deck-accent-2`, `--deck-font-heading`, `--deck-font-body`.
 
@@ -194,6 +226,11 @@ Deck CSS variables (set by `applyDeckTheme`): `--deck-bg`, `--deck-text`, `--dec
 
 Loaded by `functions/templates.js` and served by `GET /api/templates`. Files:
 `themes.json`, `backgrounds.json` (+ `backgrounds/*.svg`), `layouts.json`, `temp-slides.json`, `text-styles.json`, `graphics.json`, `fonts.json`, `demos/*.json`. Shapes are documented at the top of `functions/templates.js`. A `Background` of `{type:'template', value:'<id>'}` resolves to `backgrounds.json` → `src`.
+
+Background catalogue entries carry two more fields:
+
+* `kind`: `"svg"` (the `src` is a file under `/assets/templates/backgrounds/`) or `"css"` (the `src` is a CSS gradient, applied directly as the layer's `background`). The shipped `grad-*` entries are CSS gradients.
+* `tone`: `"dark"` or `"light"`. It is a label: the gallery shows it next to the category. It does not change rendering.
 
 ## 9. Folder ownership
 

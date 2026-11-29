@@ -1,0 +1,84 @@
+# Changelog
+
+All notable changes to StageSync are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
+
+## [Unreleased]
+
+## [0.1.0] - 2026-11-29
+
+First release. StageSync is an online multi-control presenter: an OBS-style studio, a presenter console and a projector output that stay in sync, with a slide editor and a canvas mode.
+
+### Added
+
+**Server and live engine**
+- Node.js server (Express 5, Socket.IO 4) with a tiny `server.js` entry point and modular `libs/`, `routes/` and `functions/` folders.
+- Live engine (`functions/liveState.js`) with preview, program, take, cut, previewMode `next`/`manual`, auto-follow, hold edits, push edits, freeze, blackout, hold screen, overlays, crew messages and a presenter timer.
+- Temp (interstitial) slides outside the running order, with a `returnTo` rule: Next goes to the slide after the one that was on air (or back to it, with the `resume` setting), and Prev goes back.
+- Per-deck room hub (`functions/roomHub.js`) that broadcasts state, deck changes and presence, and strips speaker notes and crew messages for public clients.
+- Access model with three levels: public (output), presenter (PIN) and crew (edit key). Edit keys are stored as SHA-256 hashes. PINs and key checks are compared in constant time. Credentials can come from a header, a query string or an httpOnly cookie.
+- Data layer on Node's built-in `node:sqlite` (WAL mode), with one JSON document per deck and a `live_state` table so the projector returns to the same slide after a restart.
+- Stats per slide (time on air and view counts) with a CSV export.
+- Prometheus metrics at `/metrics`, protectable with `METRICS_TOKEN`, and `/healthz`.
+- Configuration through environment variables (`PORT`, `HOST`, `PUBLIC_URL`, `TRUST_PROXY`, `DATA_DIR`, `CORS_ORIGINS`, `METRICS_TOKEN`, `MAX_UPLOAD_MB`, `SOFFICE_PATH`, `LOG_LEVEL`).
+- Media uploads (images, video, audio, PDF and fonts) served from `/media/<token>/` under a sandbox Content Security Policy.
+
+**Screens**
+- Landing page: create a deck, start from a demo or theme, import a file, join as presenter, and see recent decks.
+- Slide editor with a PowerPoint-style canvas: text, shapes, images, video, audio, embeds, code, charts, tables, icons and SVG graphics.
+- Editor features: grouping, z-order, alignment and snapping, undo and redo, rich text, emoji and stickers, sections, a slide list with drag-to-reorder, hide, duplicate and move.
+- Animations: entrance, emphasis, exit and motion effects, click, with-previous and after-previous triggers, delays and durations, and an animation panel with play order and preview.
+- Transitions: cut, fade, slide, zoom, flip, blur, wipe and morph, set per deck, per slide or per take.
+- Canvas (Prezi-style zoom world) mode, with a frame position per slide and an automatic grid when no position is set.
+- Template gallery: 7 themes, 29 backgrounds (SVG and CSS gradients), 16 layouts, 7 temp-slide templates, text-style presets, graphics and demo decks.
+- Temp bin in the editor, with templates and copy to and from the running order.
+- Back-crew studio: Preview and Program monitors, a TAKE and CUT control, a transition picker, a slide strip, toggles (ON AIR, auto-follow, hold edits, blackout, freeze, hold screen), overlays (lower third, ticker, countdown, clock, logo), crew messages with canned replies, a presenter timer, a crew presence list, stats and hotkey settings.
+- Presenter console: current and next slide, speaker notes with text size control, timer, clock, message banner, swipe and keyboard navigation, a jump-to-slide grid, and a PIN prompt.
+- Projector output `/live` and crew monitor `/view` (`?follow=program` follows the on-air slide), both full-screen, with a wake lock.
+- Share dialog with QR codes for the live, monitor and presenter links, and the PIN. The editor link is never shown there.
+- Light and dark themes with an accent colour picker.
+
+**Rendering**
+- One shared slide renderer (`public/js/render/renderer.js`) used by the editor, the studio monitors, the presenter, the monitor, the projector, thumbnails, the PDF and PNG exports, and the offline player.
+- Text effects (neon, gradient, outline, extrude, chrome, glitch, long shadow, curved, typewriter, highlight), text styles, text transform, and live clock and countdown text.
+- Fallback stage (`public/js/screens/stage-fallback.js`) if the renderer fails to load.
+
+**Import**
+- PowerPoint (`.pptx`, `.ppsx`, `.potx`, `.pptm`), native parser with transitions, notes and theme colours.
+- OpenDocument (`.odp`), native parser, with LibreOffice as a fallback.
+- Legacy formats (`.ppt`, `.pps`, `.key`, and other formats LibreOffice reads), converted through LibreOffice when it is installed.
+- PDF: each page rendered in the browser with pdf.js at 1920 px, and the page text added to the notes. A server-side text-only fallback is included.
+- Markdown and plain text (`---` separates slides, `Note:` starts speaker notes).
+- Images (`.png`, `.jpg`, `.gif`, `.webp`, `.svg`, `.bmp`), one slide each.
+- StageSync formats: `.stagesync` (zip backup with media) and `.json`.
+- Import into a new deck, append to the running order, or replace the running order.
+
+**Export**
+- PowerPoint (`.pptx`) with transitions and hidden slides.
+- OpenDocument (`.odp`) through LibreOffice.
+- PDF through the browser's print view.
+- Offline HTML player (`.zip`), which works without a server.
+- StageSync backup (`.stagesync`) and JSON (`.json`).
+- PNG of the current slide.
+
+**Platforms and deployment**
+- Installable PWA with a web app manifest, icons, a service worker, and an install prompt.
+- Windows desktop app (Electron): remote or local server mode, a LAN option, a projector kiosk on any display, screen deep links, and an installer and portable build.
+- Android app (Capacitor) with a direct, launcher or keep-awake mode, and a Trusted Web Activity alternative (Bubblewrap).
+- Dockerfile (Node 24, non-root, health check) and `docker-compose.yaml` with the named volume `stagesync_data`.
+- Production compose stack with Caddy for automatic HTTPS, and an nginx alternative config.
+- Scripts to fetch the self-hosted fonts and to regenerate icons.
+
+**Fonts and assets**
+- 26 self-hosted open-licence fonts (SIL OFL 1.1), listed in `CREDITS.md`.
+- Original templates, graphics, logo and demo media, all under the project's MIT licence.
+
+**Documentation and tests**
+- README, user guide, developer guide, copilot design guide, API reference, architecture contract, changelog, feature checklist and deploy guide.
+- Automated tests with `node:test`: the live engine, REST and socket integration, and import and export round trips.
+
+### Security
+- Upload types are checked. Uploaded media is served under a sandbox CSP with `nosniff`, so uploaded SVG or HTML cannot run script on the app origin.
+- Edit keys are stored as SHA-256 hashes and compared in constant time.
+- Credentials are kept in httpOnly cookies, and secrets are moved out of the address bar after the first load.
+- Public clients never receive speaker notes or crew messages.
+- Text and speaker notes are sanitised before they are shown.
