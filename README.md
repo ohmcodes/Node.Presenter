@@ -1,2 +1,3 @@
-# Node.Presenter
-This is a multi control presenter Mobile, PC, Projector 
+# StageSync
+
+Online multi-control presenter — work in progress. See docs/ARCHITECTURE.md.

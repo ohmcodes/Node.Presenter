@@ -1,0 +1,44 @@
+{
+  "name": "stagesync",
+  "version": "0.1.0",
+  "description": "StageSync — online multi-control presenter: OBS-style studio, presenter console and projector output that stay in sync over the network.",
+  "main": "server.js",
+  "type": "module",
+  "license": "MIT",
+  "author": "ohmcodes",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ohmcodes/Node.StageSync.git"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test --test-concurrency=1 test/",
+    "fonts:fetch": "node deploy/scripts/fetch-fonts.js",
+    "build:win": "cd deploy/electron && npm install && npm run dist",
+    "build:android": "cd deploy/android && npm install && npm run build"
+  },
+  "dependencies": {
+    "compression": "^1.8.2",
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "fast-xml-parser": "^5.12.1",
+    "helmet": "^8.3.0",
+    "jszip": "^3.10.2",
+    "multer": "^2.5.0",
+    "nanoid": "^6.0.2",
+    "pdfjs-dist": "^6.5.438",
+    "pptxgenjs": "^4.0.1",
+    "prom-client": "^15.1.3",
+    "qrcode": "^1.5.4",
+    "socket.io": "^4.8.4"
+  },
+  "devDependencies": {
+    "socket.io-client": "^4.8.4",
+    "supertest": "^7.3.2"
+  }
+}

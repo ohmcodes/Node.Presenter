@@ -1,0 +1,11 @@
+node_modules
+stagesync-data
+.git
+.env
+deploy/electron/node_modules
+deploy/electron/dist
+deploy/android/node_modules
+deploy/android/android
+test
+*.log
+node_modules
