@@ -1,0 +1,1046 @@
+{
+  "title": "Trattoria Menu Showcase",
+  "description": "Restaurant menu board and showcase: specials, starters and mains tables, chef intro, wine pairing and a reservation QR.",
+  "category": "Marketing",
+  "settings": {
+    "width": 1920,
+    "height": 1080,
+    "mode": "slides",
+    "accent": "#e8590c",
+    "fontHeading": "Lobster",
+    "fontBody": "Poppins",
+    "background": {
+      "type": "template",
+      "value": "grad-peach"
+    },
+    "transition": {
+      "type": "slide-left",
+      "duration": 700
+    },
+    "theme": "kitchen-warm",
+    "tempReturn": "next",
+    "loop": false
+  },
+  "slides": [
+    {
+      "title": "Trattoria Bella",
+      "hidden": false,
+      "section": null,
+      "notes": "Run on the screens by the entrance, auto-advance optional.",
+      "layout": "blank",
+      "background": null,
+      "transition": null,
+      "canvas": null,
+      "duration": null,
+      "elements": [
+        {
+          "type": "text",
+          "x": 160,
+          "y": 300,
+          "w": 1600,
+          "h": 70,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-accent)",
+            "fontSize": 36,
+            "align": "center",
+            "letterSpacing": 10,
+            "fontWeight": 600
+          },
+          "content": "SINCE 1987",
+          "props": {},
+          "animations": [
+            {
+              "id": "rst1",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 160,
+          "y": 380,
+          "w": 1600,
+          "h": 189,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-heading)",
+            "color": "var(--deck-text)",
+            "fontSize": 140,
+            "align": "center",
+            "fontWeight": 700
+          },
+          "content": "Trattoria Bella",
+          "props": {},
+          "animations": [
+            {
+              "id": "rst2",
+              "kind": "entrance",
+              "effect": "swing",
+              "trigger": "with",
+              "delay": 150,
+              "duration": 900,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 260,
+          "y": 599,
+          "w": 1400,
+          "h": 90,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 42,
+            "align": "center"
+          },
+          "content": "Fresh pasta, wood-fired pizza, family recipes",
+          "props": {},
+          "animations": [
+            {
+              "id": "rst3",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "after",
+              "delay": 100,
+              "duration": 700,
+              "path": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Chef's special: wild mushroom risotto",
+      "hidden": false,
+      "section": null,
+      "notes": "Update daily.",
+      "layout": "big-number",
+      "background": null,
+      "transition": null,
+      "canvas": null,
+      "duration": null,
+      "elements": [
+        {
+          "type": "text",
+          "x": 160,
+          "y": 200,
+          "w": 1600,
+          "h": 250,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-heading)",
+            "color": "var(--deck-text)",
+            "fontSize": 200,
+            "align": "center",
+            "fontWeight": 700,
+            "effect": "curved"
+          },
+          "content": "Today",
+          "props": {},
+          "animations": [
+            {
+              "id": "rst4",
+              "kind": "entrance",
+              "effect": "zoom",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 900,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 160,
+          "y": 560,
+          "w": 1600,
+          "h": 110,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-text)",
+            "fontSize": 64,
+            "align": "center",
+            "fontWeight": 700
+          },
+          "content": "Chef's special: wild mushroom risotto",
+          "props": {},
+          "animations": [
+            {
+              "id": "rst5",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "after",
+              "delay": 100,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 260,
+          "y": 700,
+          "w": 1400,
+          "h": 140,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "top",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 38,
+            "align": "center",
+            "lineHeight": 1.35
+          },
+          "content": "Arborio rice, porcini, aged parmesan · 19",
+          "props": {},
+          "animations": [
+            {
+              "id": "rst6",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "after",
+              "delay": 100,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Starters",
+      "hidden": false,
+      "section": null,
+      "notes": "Prices without currency so the template works anywhere.",
+      "layout": "blank",
+      "background": null,
+      "transition": null,
+      "canvas": null,
+      "duration": null,
+      "elements": [
+        {
+          "type": "text",
+          "x": 160,
+          "y": 70,
+          "w": 1600,
+          "h": 130,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-heading)",
+            "color": "var(--deck-text)",
+            "fontSize": 72,
+            "align": "left",
+            "fontWeight": 700
+          },
+          "content": "Starters",
+          "props": {},
+          "animations": [
+            {
+              "id": "rst7",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "shape",
+          "x": 160,
+          "y": 210,
+          "w": 140,
+          "h": 8,
+          "rotate": 0,
+          "z": 0,
+          "opacity": 1,
+          "style": {
+            "fill": "var(--deck-accent)",
+            "radius": 4
+          },
+          "content": "",
+          "props": {
+            "shape": "rect"
+          },
+          "animations": [
+            {
+              "id": "rst8",
+              "kind": "entrance",
+              "effect": "wipe",
+              "trigger": "with",
+              "delay": 150,
+              "duration": 500,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "x": 160,
+          "y": 280,
+          "w": 1600,
+          "h": 560,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "fontFamily": "var(--deck-font-body)",
+            "fontSize": 34,
+            "color": "var(--deck-text)"
+          },
+          "content": "[[\"Dish\",\"Description\",\"Price\"],[\"Bruschetta\",\"Tomato, basil, garlic, olive oil\",\"8\"],[\"Burrata\",\"Heirloom tomatoes, pesto\",\"12\"],[\"Arancini\",\"Saffron rice, mozzarella\",\"9\"],[\"Calamari\",\"Lemon, aioli\",\"11\"]]",
+          "props": {},
+          "animations": [
+            {
+              "id": "rst9",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 200,
+              "duration": 700,
+              "path": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Mains",
+      "hidden": false,
+      "section": null,
+      "notes": "(v) marks vegetarian dishes. Add allergens as needed.",
+      "layout": "blank",
+      "background": null,
+      "transition": null,
+      "canvas": null,
+      "duration": null,
+      "elements": [
+        {
+          "type": "text",
+          "x": 160,
+          "y": 70,
+          "w": 1600,
+          "h": 130,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-heading)",
+            "color": "var(--deck-text)",
+            "fontSize": 72,
+            "align": "left",
+            "fontWeight": 700
+          },
+          "content": "Mains",
+          "props": {},
+          "animations": [
+            {
+              "id": "rst10",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "shape",
+          "x": 160,
+          "y": 210,
+          "w": 140,
+          "h": 8,
+          "rotate": 0,
+          "z": 0,
+          "opacity": 1,
+          "style": {
+            "fill": "var(--deck-accent)",
+            "radius": 4
+          },
+          "content": "",
+          "props": {
+            "shape": "rect"
+          },
+          "animations": [
+            {
+              "id": "rst11",
+              "kind": "entrance",
+              "effect": "wipe",
+              "trigger": "with",
+              "delay": 150,
+              "duration": 500,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "x": 160,
+          "y": 280,
+          "w": 1600,
+          "h": 560,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "fontFamily": "var(--deck-font-body)",
+            "fontSize": 34,
+            "color": "var(--deck-text)"
+          },
+          "content": "[[\"Dish\",\"Description\",\"Price\"],[\"Tagliatelle ragù\",\"Slow-cooked beef and pork\",\"18\"],[\"Margherita\",\"San Marzano, fior di latte\",\"14\"],[\"Sea bass\",\"Capers, olives, potatoes\",\"24\"],[\"Gnocchi\",\"Sage butter, walnuts (v)\",\"16\"]]",
+          "props": {},
+          "animations": [
+            {
+              "id": "rst12",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 200,
+              "duration": 700,
+              "path": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Meet the chef",
+      "hidden": false,
+      "section": null,
+      "notes": "Drop the chef photo on the placeholder.",
+      "layout": "image-left",
+      "background": null,
+      "transition": null,
+      "canvas": null,
+      "duration": null,
+      "elements": [
+        {
+          "type": "shape",
+          "x": 200,
+          "y": 240,
+          "w": 520,
+          "h": 520,
+          "rotate": 0,
+          "z": 0,
+          "opacity": 0.1,
+          "style": {
+            "fill": "var(--deck-accent)"
+          },
+          "content": "",
+          "props": {
+            "shape": "ellipse"
+          },
+          "animations": []
+        },
+        {
+          "type": "svg",
+          "x": 200,
+          "y": 240,
+          "w": 520,
+          "h": 520,
+          "rotate": 0,
+          "z": 1,
+          "opacity": 0.8,
+          "style": {
+            "color": "var(--deck-accent)"
+          },
+          "content": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 520 520\"><circle cx=\"260\" cy=\"260\" r=\"255\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\" stroke-dasharray=\"16 12\"/></svg>",
+          "props": {
+            "stretch": true
+          },
+          "animations": []
+        },
+        {
+          "type": "icon",
+          "x": 371.5,
+          "y": 369.9,
+          "w": 177,
+          "h": 177,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 0.7,
+          "style": {
+            "color": "var(--deck-accent)"
+          },
+          "content": "",
+          "props": {
+            "name": "user"
+          },
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 252,
+          "y": 562.4,
+          "w": 416,
+          "h": 48,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 30,
+            "align": "center",
+            "fontWeight": 600
+          },
+          "content": "Photo",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 820,
+          "y": 250,
+          "w": 940,
+          "h": 60,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-accent)",
+            "fontSize": 34,
+            "align": "left",
+            "letterSpacing": 10,
+            "fontWeight": 600
+          },
+          "content": "IN THE KITCHEN",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 820,
+          "y": 330,
+          "w": 940,
+          "h": 130,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-heading)",
+            "color": "var(--deck-text)",
+            "fontSize": 80,
+            "align": "left",
+            "fontWeight": 700
+          },
+          "content": "Chef Marco Rossi",
+          "props": {},
+          "animations": [
+            {
+              "id": "rst13",
+              "kind": "entrance",
+              "effect": "fly-left",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 700,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 820,
+          "y": 470,
+          "w": 940,
+          "h": 70,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-text)",
+            "fontSize": 42,
+            "align": "left",
+            "fontWeight": 500
+          },
+          "content": "Third-generation cook",
+          "props": {},
+          "animations": [
+            {
+              "id": "rst14",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 200,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 820,
+          "y": 570,
+          "w": 940,
+          "h": 260,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "top",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 34,
+            "align": "left",
+            "lineHeight": 1.4
+          },
+          "content": "Marco learned to make pasta at his grandmother's table in Bologna. Everything is made by hand each morning.",
+          "props": {},
+          "animations": [
+            {
+              "id": "rst15",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 350,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Wine pairing",
+      "hidden": false,
+      "section": null,
+      "notes": "Ask staff for pairing recommendations.",
+      "layout": "two-column",
+      "background": null,
+      "transition": null,
+      "canvas": null,
+      "duration": null,
+      "elements": [
+        {
+          "type": "text",
+          "x": 160,
+          "y": 70,
+          "w": 1600,
+          "h": 130,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-heading)",
+            "color": "var(--deck-text)",
+            "fontSize": 72,
+            "align": "left",
+            "fontWeight": 700
+          },
+          "content": "Wine pairing",
+          "props": {},
+          "animations": [
+            {
+              "id": "rst16",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "shape",
+          "x": 160,
+          "y": 210,
+          "w": 140,
+          "h": 8,
+          "rotate": 0,
+          "z": 0,
+          "opacity": 1,
+          "style": {
+            "fill": "var(--deck-accent)",
+            "radius": 4
+          },
+          "content": "",
+          "props": {
+            "shape": "rect"
+          },
+          "animations": [
+            {
+              "id": "rst17",
+              "kind": "entrance",
+              "effect": "wipe",
+              "trigger": "with",
+              "delay": 150,
+              "duration": 500,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "shape",
+          "x": 160,
+          "y": 280,
+          "w": 760,
+          "h": 600,
+          "rotate": 0,
+          "z": 0,
+          "opacity": 0.08,
+          "style": {
+            "fill": "var(--deck-accent)",
+            "radius": 24
+          },
+          "content": "",
+          "props": {
+            "shape": "rect"
+          },
+          "animations": [
+            {
+              "id": "rst18",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 500,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 200,
+          "y": 310,
+          "w": 680,
+          "h": 80,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-accent)",
+            "fontSize": 44,
+            "align": "left",
+            "fontWeight": 700
+          },
+          "content": "Red",
+          "props": {},
+          "animations": [
+            {
+              "id": "rst19",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 100,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 200,
+          "y": 410,
+          "w": 680,
+          "h": 440,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "top",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-text)",
+            "fontSize": 36,
+            "align": "left",
+            "lineHeight": 1.35
+          },
+          "content": "<ul><li>Chianti Classico, with the ragù</li><li>Barbera, with pizza</li><li>Nero d'Avola, by the glass</li></ul>",
+          "props": {},
+          "animations": [
+            {
+              "id": "rst20",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 200,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "shape",
+          "x": 1000,
+          "y": 280,
+          "w": 760,
+          "h": 600,
+          "rotate": 0,
+          "z": 0,
+          "opacity": 0.08,
+          "style": {
+            "fill": "var(--deck-accent)",
+            "radius": 24
+          },
+          "content": "",
+          "props": {
+            "shape": "rect"
+          },
+          "animations": [
+            {
+              "id": "rst21",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "after",
+              "delay": 0,
+              "duration": 500,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 1040,
+          "y": 310,
+          "w": 680,
+          "h": 80,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-accent)",
+            "fontSize": 44,
+            "align": "left",
+            "fontWeight": 700
+          },
+          "content": "White",
+          "props": {},
+          "animations": [
+            {
+              "id": "rst22",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 100,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 1040,
+          "y": 410,
+          "w": 680,
+          "h": 440,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "top",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-text)",
+            "fontSize": 36,
+            "align": "left",
+            "lineHeight": 1.35
+          },
+          "content": "<ul><li>Vermentino, with sea bass</li><li>Pinot Grigio, with starters</li><li>Prosecco, for celebrations</li></ul>",
+          "props": {},
+          "animations": [
+            {
+              "id": "rst23",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 200,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Book your table",
+      "hidden": false,
+      "section": null,
+      "notes": "Replace with your booking link QR.",
+      "layout": "blank",
+      "background": null,
+      "transition": null,
+      "canvas": null,
+      "duration": null,
+      "elements": [
+        {
+          "type": "text",
+          "x": 160,
+          "y": 220,
+          "w": 900,
+          "h": 260,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-heading)",
+            "color": "var(--deck-text)",
+            "fontSize": 84,
+            "align": "left",
+            "fontWeight": 700,
+            "lineHeight": 1.15
+          },
+          "content": "Book your table",
+          "props": {},
+          "animations": [
+            {
+              "id": "rst24",
+              "kind": "entrance",
+              "effect": "rise",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 160,
+          "y": 500,
+          "w": 900,
+          "h": 220,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "top",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 40,
+            "align": "left",
+            "lineHeight": 1.35
+          },
+          "content": "Scan to reserve, or call us. Private dining for up to 20 guests.",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 160,
+          "y": 760,
+          "w": 900,
+          "h": 80,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-accent)",
+            "fontSize": 44,
+            "align": "left",
+            "fontWeight": 600
+          },
+          "content": "trattoria.example.com",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "shape",
+          "x": 1200,
+          "y": 240,
+          "w": 520,
+          "h": 520,
+          "rotate": 0,
+          "z": 0,
+          "opacity": 0.95,
+          "style": {
+            "fill": "#ffffff",
+            "radius": 28
+          },
+          "content": "",
+          "props": {
+            "shape": "rect"
+          },
+          "animations": []
+        },
+        {
+          "type": "svg",
+          "x": 1236,
+          "y": 276,
+          "w": 448,
+          "h": 448,
+          "rotate": 0,
+          "z": 1,
+          "opacity": 1,
+          "style": {
+            "color": "#111827"
+          },
+          "content": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 480\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"16\"><rect x=\"16\" y=\"16\" width=\"120\" height=\"120\" rx=\"10\"/><rect x=\"344\" y=\"16\" width=\"120\" height=\"120\" rx=\"10\"/><rect x=\"16\" y=\"344\" width=\"120\" height=\"120\" rx=\"10\"/></g><g fill=\"currentColor\"><rect x=\"52\" y=\"52\" width=\"48\" height=\"48\"/><rect x=\"380\" y=\"52\" width=\"48\" height=\"48\"/><rect x=\"52\" y=\"380\" width=\"48\" height=\"48\"/></g><rect x=\"176\" y=\"176\" width=\"288\" height=\"288\" rx=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"5\" stroke-dasharray=\"16 12\"/></svg>",
+          "props": {
+            "stretch": true
+          },
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 1402.8,
+          "y": 442.8,
+          "w": 260,
+          "h": 260,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "#374151",
+            "fontSize": 29,
+            "align": "center",
+            "fontWeight": 600
+          },
+          "content": "Your QR code",
+          "props": {},
+          "animations": []
+        }
+      ]
+    }
+  ],
+  "tempSlides": [],
+  "media": []
+}

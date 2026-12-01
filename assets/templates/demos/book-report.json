@@ -1,0 +1,1908 @@
+{
+  "title": "Book Report: The Time Machine",
+  "description": "School book report on H. G. Wells's The Time Machine: author, plot, characters, themes, a favourite quote and a rating.",
+  "category": "Education",
+  "settings": {
+    "width": 1920,
+    "height": 1080,
+    "mode": "slides",
+    "accent": "#16a34a",
+    "fontHeading": "Caveat",
+    "fontBody": "Poppins",
+    "background": {
+      "type": "template",
+      "value": "paper"
+    },
+    "transition": {
+      "type": "flip",
+      "duration": 700
+    },
+    "theme": "classroom",
+    "tempReturn": "next",
+    "loop": false
+  },
+  "slides": [
+    {
+      "title": "The Time Machine",
+      "hidden": false,
+      "section": null,
+      "notes": "Introduce yourself and why you chose the book.",
+      "layout": "blank",
+      "background": null,
+      "transition": null,
+      "canvas": null,
+      "duration": null,
+      "elements": [
+        {
+          "type": "text",
+          "x": 160,
+          "y": 300,
+          "w": 1600,
+          "h": 70,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-accent)",
+            "fontSize": 36,
+            "align": "center",
+            "letterSpacing": 10,
+            "fontWeight": 600
+          },
+          "content": "BOOK REPORT",
+          "props": {},
+          "animations": [
+            {
+              "id": "bkr1",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 160,
+          "y": 380,
+          "w": 1600,
+          "h": 189,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-heading)",
+            "color": "var(--deck-text)",
+            "fontSize": 140,
+            "align": "center",
+            "fontWeight": 700
+          },
+          "content": "The Time Machine",
+          "props": {},
+          "animations": [
+            {
+              "id": "bkr2",
+              "kind": "entrance",
+              "effect": "zoom",
+              "trigger": "with",
+              "delay": 150,
+              "duration": 900,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 260,
+          "y": 599,
+          "w": 1400,
+          "h": 90,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 42,
+            "align": "center"
+          },
+          "content": "H. G. Wells, 1895 · by Your Name, Class 7B",
+          "props": {},
+          "animations": [
+            {
+              "id": "bkr3",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "after",
+              "delay": 100,
+              "duration": 700,
+              "path": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "The author",
+      "hidden": false,
+      "section": null,
+      "notes": "Keep it to three facts.",
+      "layout": "image-left",
+      "background": null,
+      "transition": null,
+      "canvas": null,
+      "duration": null,
+      "elements": [
+        {
+          "type": "shape",
+          "x": 200,
+          "y": 240,
+          "w": 520,
+          "h": 520,
+          "rotate": 0,
+          "z": 0,
+          "opacity": 0.1,
+          "style": {
+            "fill": "var(--deck-accent)"
+          },
+          "content": "",
+          "props": {
+            "shape": "ellipse"
+          },
+          "animations": []
+        },
+        {
+          "type": "svg",
+          "x": 200,
+          "y": 240,
+          "w": 520,
+          "h": 520,
+          "rotate": 0,
+          "z": 1,
+          "opacity": 0.8,
+          "style": {
+            "color": "var(--deck-accent)"
+          },
+          "content": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 520 520\"><circle cx=\"260\" cy=\"260\" r=\"255\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\" stroke-dasharray=\"16 12\"/></svg>",
+          "props": {
+            "stretch": true
+          },
+          "animations": []
+        },
+        {
+          "type": "icon",
+          "x": 371.5,
+          "y": 369.9,
+          "w": 177,
+          "h": 177,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 0.7,
+          "style": {
+            "color": "var(--deck-accent)"
+          },
+          "content": "",
+          "props": {
+            "name": "user"
+          },
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 252,
+          "y": 562.4,
+          "w": 416,
+          "h": 48,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 30,
+            "align": "center",
+            "fontWeight": 600
+          },
+          "content": "Photo",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 820,
+          "y": 250,
+          "w": 940,
+          "h": 60,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-accent)",
+            "fontSize": 34,
+            "align": "left",
+            "letterSpacing": 10,
+            "fontWeight": 600
+          },
+          "content": "ABOUT THE AUTHOR",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 820,
+          "y": 330,
+          "w": 940,
+          "h": 130,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-heading)",
+            "color": "var(--deck-text)",
+            "fontSize": 80,
+            "align": "left",
+            "fontWeight": 700
+          },
+          "content": "H. G. Wells",
+          "props": {},
+          "animations": [
+            {
+              "id": "bkr4",
+              "kind": "entrance",
+              "effect": "fly-left",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 700,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 820,
+          "y": 470,
+          "w": 940,
+          "h": 70,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-text)",
+            "fontSize": 42,
+            "align": "left",
+            "fontWeight": 500
+          },
+          "content": "English writer, 1866–1946",
+          "props": {},
+          "animations": [
+            {
+              "id": "bkr5",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 200,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 820,
+          "y": 570,
+          "w": 940,
+          "h": 260,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "top",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 34,
+            "align": "left",
+            "lineHeight": 1.4
+          },
+          "content": "Wells wrote some of the first science fiction novels, including The War of the Worlds and The Invisible Man. He trained as a science teacher.",
+          "props": {},
+          "animations": [
+            {
+              "id": "bkr6",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 350,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "The plot",
+      "hidden": false,
+      "section": null,
+      "notes": "One event per click.",
+      "layout": "timeline",
+      "background": null,
+      "transition": null,
+      "canvas": null,
+      "duration": null,
+      "elements": [
+        {
+          "type": "text",
+          "x": 160,
+          "y": 70,
+          "w": 1600,
+          "h": 130,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-heading)",
+            "color": "var(--deck-text)",
+            "fontSize": 72,
+            "align": "left",
+            "fontWeight": 700
+          },
+          "content": "The plot",
+          "props": {},
+          "animations": [
+            {
+              "id": "bkr7",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "shape",
+          "x": 160,
+          "y": 210,
+          "w": 140,
+          "h": 8,
+          "rotate": 0,
+          "z": 0,
+          "opacity": 1,
+          "style": {
+            "fill": "var(--deck-accent)",
+            "radius": 4
+          },
+          "content": "",
+          "props": {
+            "shape": "rect"
+          },
+          "animations": [
+            {
+              "id": "bkr8",
+              "kind": "entrance",
+              "effect": "wipe",
+              "trigger": "with",
+              "delay": 150,
+              "duration": 500,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "shape",
+          "x": 160,
+          "y": 538,
+          "w": 1600,
+          "h": 6,
+          "rotate": 0,
+          "z": 0,
+          "opacity": 0.5,
+          "style": {
+            "fill": "var(--deck-accent)",
+            "radius": 3
+          },
+          "content": "",
+          "props": {
+            "shape": "rect"
+          },
+          "animations": [
+            {
+              "id": "bkr9",
+              "kind": "entrance",
+              "effect": "wipe",
+              "trigger": "with",
+              "delay": 200,
+              "duration": 900,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "shape",
+          "x": 338,
+          "y": 519,
+          "w": 44,
+          "h": 44,
+          "rotate": 0,
+          "z": 1,
+          "opacity": 1,
+          "style": {
+            "fill": "var(--deck-accent)"
+          },
+          "content": "",
+          "props": {
+            "shape": "ellipse"
+          },
+          "animations": [
+            {
+              "id": "bkr10",
+              "kind": "entrance",
+              "effect": "pop",
+              "trigger": "click",
+              "delay": 0,
+              "duration": 400,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 170,
+          "y": 400,
+          "w": 380,
+          "h": 90,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-heading)",
+            "color": "var(--deck-accent)",
+            "fontSize": 48,
+            "align": "center",
+            "fontWeight": 700
+          },
+          "content": "Start",
+          "props": {},
+          "animations": [
+            {
+              "id": "bkr11",
+              "kind": "entrance",
+              "effect": "fly-down",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 500,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 180,
+          "y": 600,
+          "w": 360,
+          "h": 240,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "top",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-text)",
+            "fontSize": 32,
+            "align": "center",
+            "lineHeight": 1.3
+          },
+          "content": "The Time Traveller shows his friends a machine.",
+          "props": {},
+          "animations": [
+            {
+              "id": "bkr12",
+              "kind": "entrance",
+              "effect": "fly-up",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 500,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "shape",
+          "x": 738,
+          "y": 519,
+          "w": 44,
+          "h": 44,
+          "rotate": 0,
+          "z": 1,
+          "opacity": 1,
+          "style": {
+            "fill": "var(--deck-accent)"
+          },
+          "content": "",
+          "props": {
+            "shape": "ellipse"
+          },
+          "animations": [
+            {
+              "id": "bkr13",
+              "kind": "entrance",
+              "effect": "pop",
+              "trigger": "click",
+              "delay": 0,
+              "duration": 400,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 570,
+          "y": 400,
+          "w": 380,
+          "h": 90,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-heading)",
+            "color": "var(--deck-accent)",
+            "fontSize": 48,
+            "align": "center",
+            "fontWeight": 700
+          },
+          "content": "802,701",
+          "props": {},
+          "animations": [
+            {
+              "id": "bkr14",
+              "kind": "entrance",
+              "effect": "fly-down",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 500,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 580,
+          "y": 600,
+          "w": 360,
+          "h": 240,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "top",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-text)",
+            "fontSize": 32,
+            "align": "center",
+            "lineHeight": 1.3
+          },
+          "content": "He meets the gentle Eloi in a strange future.",
+          "props": {},
+          "animations": [
+            {
+              "id": "bkr15",
+              "kind": "entrance",
+              "effect": "fly-up",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 500,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "shape",
+          "x": 1138,
+          "y": 519,
+          "w": 44,
+          "h": 44,
+          "rotate": 0,
+          "z": 1,
+          "opacity": 1,
+          "style": {
+            "fill": "var(--deck-accent)"
+          },
+          "content": "",
+          "props": {
+            "shape": "ellipse"
+          },
+          "animations": [
+            {
+              "id": "bkr16",
+              "kind": "entrance",
+              "effect": "pop",
+              "trigger": "click",
+              "delay": 0,
+              "duration": 400,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 970,
+          "y": 400,
+          "w": 380,
+          "h": 90,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-heading)",
+            "color": "var(--deck-accent)",
+            "fontSize": 48,
+            "align": "center",
+            "fontWeight": 700
+          },
+          "content": "Danger",
+          "props": {},
+          "animations": [
+            {
+              "id": "bkr17",
+              "kind": "entrance",
+              "effect": "fly-down",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 500,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 980,
+          "y": 600,
+          "w": 360,
+          "h": 240,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "top",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-text)",
+            "fontSize": 32,
+            "align": "center",
+            "lineHeight": 1.3
+          },
+          "content": "The Morlocks steal his machine.",
+          "props": {},
+          "animations": [
+            {
+              "id": "bkr18",
+              "kind": "entrance",
+              "effect": "fly-up",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 500,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "shape",
+          "x": 1538,
+          "y": 519,
+          "w": 44,
+          "h": 44,
+          "rotate": 0,
+          "z": 1,
+          "opacity": 1,
+          "style": {
+            "fill": "var(--deck-accent)"
+          },
+          "content": "",
+          "props": {
+            "shape": "ellipse"
+          },
+          "animations": [
+            {
+              "id": "bkr19",
+              "kind": "entrance",
+              "effect": "pop",
+              "trigger": "click",
+              "delay": 0,
+              "duration": 400,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 1370,
+          "y": 400,
+          "w": 380,
+          "h": 90,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-heading)",
+            "color": "var(--deck-accent)",
+            "fontSize": 48,
+            "align": "center",
+            "fontWeight": 700
+          },
+          "content": "Escape",
+          "props": {},
+          "animations": [
+            {
+              "id": "bkr20",
+              "kind": "entrance",
+              "effect": "fly-down",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 500,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 1380,
+          "y": 600,
+          "w": 360,
+          "h": 240,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "top",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-text)",
+            "fontSize": 32,
+            "align": "center",
+            "lineHeight": 1.3
+          },
+          "content": "He flees to the far future, then returns home.",
+          "props": {},
+          "animations": [
+            {
+              "id": "bkr21",
+              "kind": "entrance",
+              "effect": "fly-up",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 500,
+              "path": null
+            }
+          ]
+        }
+      ],
+      "notesMode": "steps",
+      "stepNotes": [
+        "Explain the setting: a dinner party in Victorian London.",
+        "The Traveller demonstrates his machine and promises to return.",
+        "Year 802,701: describe the Eloi and their garden world.",
+        "The Morlocks live underground. This is the scary part!",
+        "He escapes, sees the dying Earth, and comes back to tell the story."
+      ]
+    },
+    {
+      "title": "Main characters",
+      "hidden": false,
+      "section": null,
+      "notes": "Say which character you liked most.",
+      "layout": "blank",
+      "background": null,
+      "transition": null,
+      "canvas": null,
+      "duration": null,
+      "elements": [
+        {
+          "type": "text",
+          "x": 160,
+          "y": 70,
+          "w": 1600,
+          "h": 130,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-heading)",
+            "color": "var(--deck-text)",
+            "fontSize": 72,
+            "align": "left",
+            "fontWeight": 700
+          },
+          "content": "Main characters",
+          "props": {},
+          "animations": [
+            {
+              "id": "bkr22",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "shape",
+          "x": 160,
+          "y": 210,
+          "w": 140,
+          "h": 8,
+          "rotate": 0,
+          "z": 0,
+          "opacity": 1,
+          "style": {
+            "fill": "var(--deck-accent)",
+            "radius": 4
+          },
+          "content": "",
+          "props": {
+            "shape": "rect"
+          },
+          "animations": [
+            {
+              "id": "bkr23",
+              "kind": "entrance",
+              "effect": "wipe",
+              "trigger": "with",
+              "delay": 150,
+              "duration": 500,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "shape",
+          "x": 160,
+          "y": 290,
+          "w": 506,
+          "h": 560,
+          "rotate": 0,
+          "z": 0,
+          "opacity": 0.1,
+          "style": {
+            "fill": "var(--deck-accent)",
+            "radius": 28
+          },
+          "content": "",
+          "props": {
+            "shape": "rect"
+          },
+          "animations": [
+            {
+              "id": "bkr24",
+              "kind": "entrance",
+              "effect": "fly-up",
+              "trigger": "after",
+              "delay": 60,
+              "duration": 500,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "icon",
+          "x": 358,
+          "y": 340,
+          "w": 110,
+          "h": 110,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "color": "var(--deck-accent)"
+          },
+          "content": "",
+          "props": {
+            "name": "user"
+          },
+          "animations": [
+            {
+              "id": "bkr25",
+              "kind": "entrance",
+              "effect": "pop",
+              "trigger": "with",
+              "delay": 100,
+              "duration": 400,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 180,
+          "y": 480,
+          "w": 466,
+          "h": 110,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-text)",
+            "fontSize": 40,
+            "align": "center",
+            "fontWeight": 700,
+            "lineHeight": 1.2
+          },
+          "content": "The Time Traveller",
+          "props": {},
+          "animations": [
+            {
+              "id": "bkr26",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 100,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 190,
+          "y": 600,
+          "w": 446,
+          "h": 230,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "top",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 30,
+            "align": "center",
+            "lineHeight": 1.35
+          },
+          "content": "A curious inventor. We never learn his name.",
+          "props": {},
+          "animations": [
+            {
+              "id": "bkr27",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 200,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "shape",
+          "x": 706,
+          "y": 290,
+          "w": 506,
+          "h": 560,
+          "rotate": 0,
+          "z": 0,
+          "opacity": 0.1,
+          "style": {
+            "fill": "var(--deck-accent)",
+            "radius": 28
+          },
+          "content": "",
+          "props": {
+            "shape": "rect"
+          },
+          "animations": [
+            {
+              "id": "bkr28",
+              "kind": "entrance",
+              "effect": "fly-up",
+              "trigger": "after",
+              "delay": 60,
+              "duration": 500,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "icon",
+          "x": 904,
+          "y": 340,
+          "w": 110,
+          "h": 110,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "color": "var(--deck-accent)"
+          },
+          "content": "",
+          "props": {
+            "name": "heart"
+          },
+          "animations": [
+            {
+              "id": "bkr29",
+              "kind": "entrance",
+              "effect": "pop",
+              "trigger": "with",
+              "delay": 100,
+              "duration": 400,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 726,
+          "y": 480,
+          "w": 466,
+          "h": 110,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-text)",
+            "fontSize": 40,
+            "align": "center",
+            "fontWeight": 700,
+            "lineHeight": 1.2
+          },
+          "content": "Weena",
+          "props": {},
+          "animations": [
+            {
+              "id": "bkr30",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 100,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 736,
+          "y": 600,
+          "w": 446,
+          "h": 230,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "top",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 30,
+            "align": "center",
+            "lineHeight": 1.35
+          },
+          "content": "An Eloi he saves from drowning. She becomes his friend.",
+          "props": {},
+          "animations": [
+            {
+              "id": "bkr31",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 200,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "shape",
+          "x": 1252,
+          "y": 290,
+          "w": 506,
+          "h": 560,
+          "rotate": 0,
+          "z": 0,
+          "opacity": 0.1,
+          "style": {
+            "fill": "var(--deck-accent)",
+            "radius": 28
+          },
+          "content": "",
+          "props": {
+            "shape": "rect"
+          },
+          "animations": [
+            {
+              "id": "bkr32",
+              "kind": "entrance",
+              "effect": "fly-up",
+              "trigger": "after",
+              "delay": 60,
+              "duration": 500,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "icon",
+          "x": 1450,
+          "y": 340,
+          "w": 110,
+          "h": 110,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "color": "var(--deck-accent)"
+          },
+          "content": "",
+          "props": {
+            "name": "moon"
+          },
+          "animations": [
+            {
+              "id": "bkr33",
+              "kind": "entrance",
+              "effect": "pop",
+              "trigger": "with",
+              "delay": 100,
+              "duration": 400,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 1272,
+          "y": 480,
+          "w": 466,
+          "h": 110,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-text)",
+            "fontSize": 40,
+            "align": "center",
+            "fontWeight": 700,
+            "lineHeight": 1.2
+          },
+          "content": "The Morlocks",
+          "props": {},
+          "animations": [
+            {
+              "id": "bkr34",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 100,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 1282,
+          "y": 600,
+          "w": 446,
+          "h": 230,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "top",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 30,
+            "align": "center",
+            "lineHeight": 1.35
+          },
+          "content": "Creatures who live in the dark tunnels below.",
+          "props": {},
+          "animations": [
+            {
+              "id": "bkr35",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 200,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Big themes",
+      "hidden": false,
+      "section": null,
+      "notes": "Connect to something we studied in history.",
+      "layout": "blank",
+      "background": null,
+      "transition": null,
+      "canvas": null,
+      "duration": null,
+      "elements": [
+        {
+          "type": "text",
+          "x": 160,
+          "y": 70,
+          "w": 1600,
+          "h": 130,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-heading)",
+            "color": "var(--deck-text)",
+            "fontSize": 72,
+            "align": "left",
+            "fontWeight": 700
+          },
+          "content": "Big themes",
+          "props": {},
+          "animations": [
+            {
+              "id": "bkr36",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "shape",
+          "x": 160,
+          "y": 210,
+          "w": 140,
+          "h": 8,
+          "rotate": 0,
+          "z": 0,
+          "opacity": 1,
+          "style": {
+            "fill": "var(--deck-accent)",
+            "radius": 4
+          },
+          "content": "",
+          "props": {
+            "shape": "rect"
+          },
+          "animations": [
+            {
+              "id": "bkr37",
+              "kind": "entrance",
+              "effect": "wipe",
+              "trigger": "with",
+              "delay": 150,
+              "duration": 500,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "icon",
+          "x": 170,
+          "y": 313,
+          "w": 64,
+          "h": 64,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "color": "var(--deck-accent)"
+          },
+          "content": "",
+          "props": {
+            "name": "users"
+          },
+          "animations": [
+            {
+              "id": "bkr38",
+              "kind": "entrance",
+              "effect": "pop",
+              "trigger": "with",
+              "delay": 80,
+              "duration": 400,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 270,
+          "y": 280,
+          "w": 1490,
+          "h": 130,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-text)",
+            "fontSize": 44,
+            "align": "left",
+            "lineHeight": 1.25
+          },
+          "content": "Class divides: the rich Eloi and the working Morlocks",
+          "props": {},
+          "animations": [
+            {
+              "id": "bkr39",
+              "kind": "entrance",
+              "effect": "fly-left",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 500,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "icon",
+          "x": 170,
+          "y": 463,
+          "w": 64,
+          "h": 64,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "color": "var(--deck-accent)"
+          },
+          "content": "",
+          "props": {
+            "name": "chart-line"
+          },
+          "animations": [
+            {
+              "id": "bkr40",
+              "kind": "entrance",
+              "effect": "pop",
+              "trigger": "after",
+              "delay": 80,
+              "duration": 400,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 270,
+          "y": 430,
+          "w": 1490,
+          "h": 130,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-text)",
+            "fontSize": 44,
+            "align": "left",
+            "lineHeight": 1.25
+          },
+          "content": "Progress is not always improvement",
+          "props": {},
+          "animations": [
+            {
+              "id": "bkr41",
+              "kind": "entrance",
+              "effect": "fly-left",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 500,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "icon",
+          "x": 170,
+          "y": 613,
+          "w": 64,
+          "h": 64,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "color": "var(--deck-accent)"
+          },
+          "content": "",
+          "props": {
+            "name": "lightbulb"
+          },
+          "animations": [
+            {
+              "id": "bkr42",
+              "kind": "entrance",
+              "effect": "pop",
+              "trigger": "after",
+              "delay": 80,
+              "duration": 400,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 270,
+          "y": 580,
+          "w": 1490,
+          "h": 130,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-text)",
+            "fontSize": 44,
+            "align": "left",
+            "lineHeight": 1.25
+          },
+          "content": "Curiosity and its risks",
+          "props": {},
+          "animations": [
+            {
+              "id": "bkr43",
+              "kind": "entrance",
+              "effect": "fly-left",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 500,
+              "path": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Quote",
+      "hidden": false,
+      "section": null,
+      "notes": "This is my summary, not an exact quote.",
+      "layout": "quote",
+      "background": null,
+      "transition": null,
+      "canvas": null,
+      "duration": null,
+      "elements": [
+        {
+          "type": "text",
+          "x": 160,
+          "y": 40,
+          "w": 260,
+          "h": 330,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 0.6,
+          "style": {
+            "valign": "top",
+            "fontFamily": "Playfair Display",
+            "color": "var(--deck-accent)",
+            "fontSize": 260,
+            "align": "left",
+            "fontWeight": 700
+          },
+          "content": "“",
+          "props": {},
+          "animations": [
+            {
+              "id": "bkr44",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 260,
+          "y": 250,
+          "w": 1400,
+          "h": 440,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-text)",
+            "fontSize": 58,
+            "align": "center",
+            "lineHeight": 1.3,
+            "italic": true,
+            "fontWeight": 500
+          },
+          "content": "We should strive to welcome change and challenges, because they are what help us grow.",
+          "props": {},
+          "animations": [
+            {
+              "id": "bkr45",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 150,
+              "duration": 900,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 260,
+          "y": 730,
+          "w": 1400,
+          "h": 80,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 38,
+            "align": "center"
+          },
+          "content": "Paraphrasing the book's big idea",
+          "props": {},
+          "animations": [
+            {
+              "id": "bkr46",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "after",
+              "delay": 100,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "My rating",
+      "hidden": false,
+      "section": null,
+      "notes": "Explain the missing star: the middle is slow.",
+      "layout": "blank",
+      "background": null,
+      "transition": null,
+      "canvas": null,
+      "duration": null,
+      "elements": [
+        {
+          "type": "text",
+          "x": 160,
+          "y": 70,
+          "w": 1600,
+          "h": 130,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-heading)",
+            "color": "var(--deck-text)",
+            "fontSize": 72,
+            "align": "left",
+            "fontWeight": 700
+          },
+          "content": "My rating",
+          "props": {},
+          "animations": [
+            {
+              "id": "bkr47",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "shape",
+          "x": 160,
+          "y": 210,
+          "w": 140,
+          "h": 8,
+          "rotate": 0,
+          "z": 0,
+          "opacity": 1,
+          "style": {
+            "fill": "var(--deck-accent)",
+            "radius": 4
+          },
+          "content": "",
+          "props": {
+            "shape": "rect"
+          },
+          "animations": [
+            {
+              "id": "bkr48",
+              "kind": "entrance",
+              "effect": "wipe",
+              "trigger": "with",
+              "delay": 150,
+              "duration": 500,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 160,
+          "y": 330,
+          "w": 800,
+          "h": 169,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-heading)",
+            "color": "var(--deck-text)",
+            "fontSize": 130,
+            "align": "center",
+            "fontWeight": 700,
+            "effect": "highlight"
+          },
+          "content": "4/5",
+          "props": {},
+          "animations": [
+            {
+              "id": "bkr49",
+              "kind": "entrance",
+              "effect": "zoom",
+              "trigger": "after",
+              "delay": 80,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 180,
+          "y": 509,
+          "w": 760,
+          "h": 120,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "top",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 34,
+            "align": "center",
+            "lineHeight": 1.3
+          },
+          "content": "stars overall",
+          "props": {},
+          "animations": [
+            {
+              "id": "bkr50",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 150,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 960,
+          "y": 330,
+          "w": 800,
+          "h": 169,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-heading)",
+            "color": "var(--deck-text)",
+            "fontSize": 130,
+            "align": "center",
+            "fontWeight": 700,
+            "effect": "highlight"
+          },
+          "content": "Ages 11+",
+          "props": {},
+          "animations": [
+            {
+              "id": "bkr51",
+              "kind": "entrance",
+              "effect": "zoom",
+              "trigger": "after",
+              "delay": 80,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 980,
+          "y": 509,
+          "w": 760,
+          "h": 120,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "top",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 34,
+            "align": "center",
+            "lineHeight": 1.3
+          },
+          "content": "recommended for",
+          "props": {},
+          "animations": [
+            {
+              "id": "bkr52",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 150,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Thank you!",
+      "hidden": false,
+      "section": null,
+      "notes": "Have one question ready in case nobody asks: would you use a time machine?",
+      "layout": "thank-you",
+      "background": null,
+      "transition": null,
+      "canvas": null,
+      "duration": null,
+      "elements": [
+        {
+          "type": "svg",
+          "x": 860,
+          "y": 140,
+          "w": 200,
+          "h": 200,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "color": "var(--deck-accent)"
+          },
+          "content": "",
+          "props": {
+            "graphic": "icon-question"
+          },
+          "animations": [
+            {
+              "id": "bkr53",
+              "kind": "entrance",
+              "effect": "pop",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 600,
+              "path": null
+            },
+            {
+              "id": "bkr54",
+              "kind": "emphasis",
+              "effect": "heartbeat",
+              "trigger": "after",
+              "delay": 0,
+              "duration": 1000,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 160,
+          "y": 380,
+          "w": 1600,
+          "h": 182,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-heading)",
+            "color": "var(--deck-text)",
+            "fontSize": 140,
+            "align": "center",
+            "fontWeight": 700
+          },
+          "content": "Thank you!",
+          "props": {},
+          "animations": [
+            {
+              "id": "bkr55",
+              "kind": "entrance",
+              "effect": "zoom",
+              "trigger": "with",
+              "delay": 150,
+              "duration": 800,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 260,
+          "y": 582,
+          "w": 1400,
+          "h": 140,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "top",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 42,
+            "align": "center",
+            "lineHeight": 1.3
+          },
+          "content": "Any questions?",
+          "props": {},
+          "animations": [
+            {
+              "id": "bkr56",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "after",
+              "delay": 100,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "tempSlides": [],
+  "media": []
+}

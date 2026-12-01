@@ -1,5 +1,6 @@
 // HTML screens. The client reads the token from location.pathname, so pages are plain static files.
 //   /                      landing (create / import / templates)
+//   /admin                 site admin (only when ADMIN_KEY is set)
 //   /help                  help / tutorial (static; "help" is never a valid token: tokens are 6-32 chars)
 //   /:token/editor         back-crew studio + slide editor (edit key)
 //   /:token/presenter      presenter console (PIN or edit key)
@@ -11,6 +12,7 @@ import { ROOT, config } from '../libs/config.js';
 import { isValidToken } from '../functions/tokens.js';
 import { exists } from '../functions/deckStore.js';
 import { keyCookie, pinCookie, checkCreds } from '../libs/auth.js';
+import { adminEnabled } from '../functions/admin.js';
 
 export const router = Router();
 const screen = (name) => path.join(ROOT, 'screens', `${name}.html`);
@@ -44,6 +46,9 @@ function sendPage(res, name, status = 200) {
 router.get('/', (req, res) => sendPage(res, 'landing'));
 // Registered before the /:token routes, so /help is never looked up as a deck.
 router.get('/help', (req, res) => sendPage(res, 'help'));
+// Admin page: only when ADMIN_KEY is set (otherwise a plain 404, the feature stays invisible). The page
+// itself is static; the API (routes/admin.js) checks the key. "admin" is never a token (tokens are 6-32 chars).
+router.get('/admin', (req, res) => (adminEnabled() ? sendPage(res, 'admin') : sendPage(res, 'notfound', 404)));
 
 for (const name of ['editor', 'presenter', 'view', 'live']) {
   router.get(`/:token/${name}`, (req, res) => {

@@ -1,4 +1,4 @@
-// Right panel: tabs Design (selected elements) · Animate · Slide · Deck.
+// Right panel: tabs Design (element list + selected elements, or quick insert) · Animate · Slide · Deck.
 // Panels are rebuilt from the store; while the user is typing in a field we skip rebuilds so focus and
 // caret position are never lost.
 import { store } from './state.js';
@@ -9,7 +9,8 @@ import { parseTable } from '../render/elements.js';
 import { openGallery, applyTextStyle } from './gallery.js';
 import { mountAnimPanel } from './animpanel.js';
 import { slidePanel, deckPanel } from './slidepanel.js';
-import { uploadFiles, pickFiles } from './insert.js';
+import { uploadFiles, pickFiles, insert, openEmoji } from './insert.js';
+import { elementListPanel } from './elementlist.js';
 
 const SHADOWS = [['', 'None'], ['0 8px 24px rgba(0,0,0,.35)', 'Soft'], ['0 20px 60px rgba(0,0,0,.55)', 'Strong'], ['0 0 30px var(--deck-accent)', 'Glow'], ['6px 6px 0 rgba(0,0,0,.6)', 'Hard']];
 const WEIGHTS = [['', 'Default'], ['300', 'Light'], ['400', 'Regular'], ['600', 'Semibold'], ['700', 'Bold'], ['900', 'Black']];
@@ -35,7 +36,9 @@ export function mountInspector(root) {
     const scroll = body.scrollTop;
     body.innerHTML = '';
     if (!store.deck) return;
-    if (tab === 'design') body.append(...(store.selection.length ? elementPanel() : [h('div.empty.muted', { html: 'Select an element on the canvas to edit it.<br><br>Tip: double-click text to type, drag handles to resize, <kbd>Shift</kbd> to keep ratio, <kbd>Alt</kbd> to skip snapping.' }), ...slidePanel()]));
+    // Design: the slide's element list (collapsible) on top, then the selected element's properties, or
+    // quick-insert buttons when nothing is selected. Slide settings live in the Slide tab only.
+    if (tab === 'design') body.append(elementListPanel(), ...(store.selection.length ? elementPanel() : insertPanel()));
     if (tab === 'animate') body.append(...anim.build());
     if (tab === 'slide') body.append(...slidePanel());
     if (tab === 'deck') body.append(...deckPanel());
@@ -50,6 +53,21 @@ export function mountInspector(root) {
   store.on('catalog', () => build(true));
   store.on('show-inspector', (k) => { tab = k; build(true); });
   return { build };
+}
+
+// ---- nothing selected: quick insert ----------------------------------------------------------------
+function insertPanel() {
+  const b = (icon, label, fn, title = label) => h('button.btn.tiny.qi', { type: 'button', title, on: { click: (e) => fn(e) } }, h('span.qi-icon', { text: icon }), h('span', { text: label }));
+  return [
+    section('Quick insert',
+      h('div.qi-grid.wide', {},
+        b('H', 'Heading', insert.heading), b('T', 'Text', insert.text), b('•', 'Bullets', insert.bullets),
+        b('🖼', 'Image', insert.image, 'Upload an image'), b('◆', 'Shape', () => insert.shape('rect')), b('●', 'Circle', () => insert.shape('ellipse')),
+        b('▦', 'Table', insert.table), b('📊', 'Chart', () => insert.chart('bar')), b('{}', 'Code', insert.code),
+        b('★', 'Graphic', () => openGallery('graphics'), 'Icons and graphics'), b('😀', 'Emoji', (e) => openEmoji(e.currentTarget)), b('🌐', 'Embed', insert.embed, 'YouTube, Vimeo or a web page'),
+        b('🎬', 'Video', insert.video, 'Upload a video'), b('🕒', 'Clock', () => insert.live('clock'), 'Live clock'), b('⏱', 'Countdown', () => insert.live('countdown'), 'Live countdown'))),
+    h('div.empty.muted', { html: 'Select an element on the canvas or in the list above to edit it.<br><br>Tip: double-click text to type, drag handles to resize, <kbd>Shift</kbd> to keep ratio, <kbd>Alt</kbd> to skip snapping. Slide background, layout and timing are in the <b>Slide</b> tab.' }),
+  ];
 }
 
 // ---- element panel -------------------------------------------------------------------------------

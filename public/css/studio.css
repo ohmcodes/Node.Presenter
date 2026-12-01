@@ -29,7 +29,12 @@
   background: linear-gradient(160deg, #ff4569, var(--live) 60%, #b0002a); box-shadow: 0 0 0 1px rgba(255, 255, 255, .15) inset, 0 8px 30px rgba(255, 23, 68, .45); transition: var(--t); }
 .st .st-take:hover { transform: translateY(-1px); box-shadow: 0 0 0 1px rgba(255, 255, 255, .3) inset, 0 10px 40px rgba(255, 23, 68, .65); }
 .st .st-take:active { transform: scale(.98); }
-.st .st-cut { justify-content: center; font-family: var(--font-display); letter-spacing: .12em; }
+.st .st-cut { justify-content: center; font-family: var(--font-display); letter-spacing: .12em; width: 100%; }
+.st .st-go { display: grid; gap: 3px; }
+.st .st-go .st-take { width: 100%; }
+.st .st-go-sub { font-size: 11px; text-align: center; color: var(--muted); letter-spacing: .02em; }
+.st .st-howto { justify-self: center; }
+.st .st-howto-box { font-size: 12px; line-height: 1.55; padding: 8px 10px; border-radius: var(--radius-sm); background: var(--panel-2); border: 1px solid var(--border); }
 .st .st-hint { font-size: 11px; line-height: 1.8; text-align: center; }
 
 /* Slide strip */
@@ -57,17 +62,32 @@
 .st legend { font: 600 11px var(--font-display); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); padding: 0 6px; }
 
 .st .st-explain { margin: 0 0 12px; color: var(--muted); line-height: 1.55; max-width: 900px; }
-.st .st-temp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; }
-.st .st-temp-card { display: grid; gap: 6px; padding: 6px; border-radius: var(--radius-sm); border: 2px solid var(--border); background: var(--panel-2); }
-.st .st-temp-card .ttl { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.st .st-temp-head { display: flex; gap: 12px; align-items: flex-start; }
+.st .st-temp-head .st-explain { flex: 1; min-width: 0; }
+.st .st-temp-head [data-act=scripture] { flex: none; }
+/* Cards: a tidy vertical stack (thumbnail, title + Edit, text, countdown, buttons, insert). Every
+   child is allowed to shrink (min-width: 0) so nothing spills into the neighbouring card. */
+.st .st-temp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; align-items: start; }
+.st .st-temp-card { display: flex; flex-direction: column; gap: 7px; min-width: 0; padding: 8px; border-radius: var(--radius-sm); border: 2px solid var(--border); background: var(--panel-2); overflow: hidden; }
+.st .st-temp-card > * { min-width: 0; max-width: 100%; }
+.st .st-temp-card .thumb-box { width: 100%; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 4px; flex: none; }
+.st .st-temp-card .thumb-box > * { width: 100% !important; height: 100% !important; max-width: 100%; }
 .st .st-temp-card.pv { border-color: var(--preview); }
 .st .st-temp-card.pg { border-color: var(--warn); box-shadow: 0 0 14px rgba(255, 179, 0, .5); }
-.st .st-temp-card .btn { justify-content: center; }
-.st .st-temp-card { align-content: start; min-width: 0; }
-.st .st-temp-card .ttl { min-width: 0; }
-.st .st-temp-card .st-temp-text { width: 100%; min-width: 0; font-size: 12px; padding: 5px 7px; }
-.st .st-temp-cd { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; font-size: 12px; }
-.st .st-temp-cd input { width: 62px; padding: 4px 6px; font-size: 12px; }
+.st .st-temp-card .btn { justify-content: center; min-width: 0; }
+.st .st-temp-title { display: flex; align-items: center; gap: 6px; }
+.st .st-temp-title .ttl { flex: 1; min-width: 0; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.st .st-temp-title .btn { flex: none; }
+.st .st-temp-card .st-temp-text { width: 100%; min-width: 0; font-size: 12px; padding: 5px 7px; box-sizing: border-box; }
+.st .st-temp-cd { display: flex; flex-wrap: nowrap; align-items: center; gap: 4px; font-size: 12px; }
+.st .st-temp-cd input { width: 56px; min-width: 0; flex: none; padding: 4px 6px; font-size: 12px; }
+.st .st-temp-presets { display: flex; gap: 3px; margin-left: auto; flex: none; }
+.st .st-temp-presets .btn { padding: 3px 0; width: 26px; }
+.st .st-temp-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.st .st-temp-wide { width: 100%; }
+.st .st-temp-insert { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 12px; padding-top: 6px; border-top: 1px dashed var(--border); }
+.st .st-temp-insert label { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+.st .st-temp-insert input { width: 64px; min-width: 0; padding: 3px 6px; font-size: 12px; }
 .st .btn.tiny { padding: 3px 7px; font-size: 11px; }
 
 /* Presenter → crew message */
@@ -79,11 +99,34 @@
 .st .st-crew-msg .btn { background: rgba(0, 0, 0, .22); color: #1a0d00; border-color: rgba(0, 0, 0, .3); font-weight: 700; }
 @keyframes stCrewGlow { 50% { box-shadow: 0 0 0 3px rgba(255, 255, 255, .5), 0 0 34px rgba(255, 120, 0, .85); } }
 .st .st-tab.alert { color: #fff; background: var(--warn); border-radius: 6px 6px 0 0; animation: pulse 1s infinite; }
-@media (prefers-reduced-motion: reduce) { .st .st-crew-msg, .st .st-tab.alert, .st .st-timer.warn, .st .st-timer.over { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .st .st-crew-msg, .st .st-crew-msg.flash, .st .st-tab.alert, .st .st-timer.warn, .st .st-timer.over, .st .st-ov-btns .btn.live.pending { animation: none; } }
 
-.st .st-ov-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
+.st .st-ov-top { margin-bottom: 10px; flex-wrap: wrap; gap: 8px; }
+.st .st-ov-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; align-items: start; }
+.st .st-ov-grid input:not([type=checkbox]), .st .st-ov-grid select { min-width: 0; width: 100%; box-sizing: border-box; }
+.st .st-ov-grid .row { flex-wrap: wrap; gap: 6px; }
+.st .st-ov-grid .st-num { width: 76px; flex: none; }
+.st .st-ov-grid .st-tk-label { width: 110px; flex: 1 1 90px; }
+.st .st-mini { font-size: 12px; }
+.st .st-wrap { flex-wrap: wrap; gap: 6px; }
+.st .check { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; white-space: nowrap; cursor: pointer; }
+.st .st-img-pick { display: grid; gap: 5px; }
+.st .st-ov-pos { display: flex; align-items: center; gap: 10px; }
+/* 3x3 position picker */
+.st .st-pos9 { display: grid; grid-template-columns: repeat(3, 22px); grid-template-rows: repeat(3, 14px); gap: 3px; padding: 4px; border-radius: 6px; background: #000; border: 1px solid var(--border); }
+.st .st-pos9 button { appearance: none; border: 1px solid rgba(255, 255, 255, .25); border-radius: 3px; background: rgba(255, 255, 255, .06); padding: 0; cursor: pointer; }
+.st .st-pos9 button:hover { background: rgba(var(--accent-rgb), .35); }
+.st .st-pos9 button.on { background: var(--accent); border-color: var(--accent); box-shadow: var(--glow); }
+.st .st-pos9 button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.st .st-seg { display: inline-flex; gap: 3px; }
+.st .st-seg .btn { text-transform: capitalize; }
+.st .st-seg .btn.on, .st .btn.tiny.on { border-color: var(--accent); color: var(--accent); }
+.st .st-ov-btns .btn[data-ovpv].on { border-color: var(--preview); color: var(--preview); box-shadow: 0 0 10px rgba(0, 230, 118, .35); }
+.st .st-ov-btns .btn.live.pending { animation: pulse 1.4s infinite; }
 .st .st-ov-state { margin-left: auto; font: 700 10px var(--font-display); letter-spacing: .1em; color: var(--muted); }
 .st .st-ov-state.on { color: var(--live); }
+.st .st-ov-state.pv { color: var(--preview); }
+.st .st-pv-ov { font: 600 11px var(--font-display); letter-spacing: .06em; color: var(--preview); }
 
 .st .st-two { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 10px; }
 .st .st-canned { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -96,6 +139,25 @@
 .st .st-canned { align-items: center; }
 .st .st-canned .qm-editor { display: grid; gap: 6px; width: 100%; }
 
+.st .st-msgs { display: grid; grid-template-columns: minmax(240px, 1fr) minmax(0, 2fr); gap: 12px; align-items: start; }
+.st .st-msg-compose { display: grid; gap: 8px; }
+.st .st-msg-to { display: inline-flex; align-items: center; gap: 6px; }
+.st .st-msg-to select { min-width: 160px; }
+.st .st-msg-log { display: grid; gap: 6px; max-height: 320px; overflow-y: auto; padding-right: 4px; align-content: start; }
+.st .st-msg { padding: 7px 10px; border-radius: var(--radius-sm); background: var(--panel-2); border: 1px solid var(--border); }
+.st .st-msg.mine { border-color: rgba(var(--accent-rgb), .45); }
+.st .st-msg.from-presenter { border-color: var(--warn); background: rgba(255, 179, 0, .08); }
+.st .st-msg-meta { display: flex; align-items: center; gap: 6px; font-size: 12px; flex-wrap: wrap; }
+.st .st-msg-text { margin-top: 3px; overflow-wrap: anywhere; white-space: pre-wrap; }
+.st .st-crew-msg.flash { animation: stCrewGlow 1.4s ease-in-out infinite, stFlash .25s steps(2) 6; }
+@keyframes stFlash { 50% { filter: brightness(1.6); } }
+.st .st-crew-safety { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; margin-top: 12px; }
+.st .st-crew-safety table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.st .st-crew-safety td { padding: 4px 6px; border-bottom: 1px solid var(--border); }
+.st .st-crew-acts { display: flex; gap: 4px; align-items: center; justify-content: flex-end; flex-wrap: wrap; }
+.st .st-block-min { padding: 2px 4px; font-size: 11px; }
+.st .st-newpin { font: 800 20px var(--font-mono); letter-spacing: .25em; color: var(--accent); }
+.st .st-newkey { width: 100%; font: 12px var(--font-mono); margin: 4px 0; }
 .st .st-presence table { width: 100%; border-collapse: collapse; }
 .st .st-presence th { text-align: left; font: 600 10px var(--font-display); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); padding: 6px 8px; border-bottom: 1px solid var(--border); }
 .st .st-presence td { padding: 6px 8px; border-bottom: 1px solid var(--border); }
@@ -139,6 +201,9 @@
   .st .st-center { grid-column: 1 / -1; order: 3; display: grid; grid-template-columns: 1fr 1fr 1.2fr .8fr; align-items: end; }
   .st .st-hint { display: none; }
   .st .st-two { grid-template-columns: 1fr; }
+  .st .st-msgs { grid-template-columns: 1fr; }
+  .st .st-go-sub { font-size: 10px; }
+  .st .st-howto-box { grid-column: 1 / -1; }
 }
 @media (max-width: 640px) {
   .st { padding: 6px; }

@@ -1,0 +1,1925 @@
+{
+  "title": "HIIT Express 30",
+  "description": "Thirty-minute HIIT class for a gym screen: warm-up, live interval countdowns, exercise cards and cool-down.",
+  "category": "Personal",
+  "settings": {
+    "width": 1920,
+    "height": 1080,
+    "mode": "slides",
+    "accent": "#ff9f1c",
+    "fontHeading": "Bebas Neue",
+    "fontBody": "Poppins",
+    "background": {
+      "type": "template",
+      "value": "lava-blobs"
+    },
+    "transition": {
+      "type": "cut",
+      "duration": 0
+    },
+    "theme": "lava-lounge",
+    "tempReturn": "next",
+    "loop": false
+  },
+  "slides": [
+    {
+      "title": "HIIT EXPRESS 30",
+      "hidden": false,
+      "section": null,
+      "notes": "Music loud, energy high. Check for injuries before starting.",
+      "layout": "blank",
+      "background": null,
+      "transition": null,
+      "canvas": null,
+      "duration": null,
+      "elements": [
+        {
+          "type": "text",
+          "x": 160,
+          "y": 300,
+          "w": 1600,
+          "h": 70,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-accent)",
+            "fontSize": 36,
+            "align": "center",
+            "letterSpacing": 10,
+            "fontWeight": 600
+          },
+          "content": "STUDIO 2 · 07:00",
+          "props": {},
+          "animations": [
+            {
+              "id": "fit1",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 160,
+          "y": 380,
+          "w": 1600,
+          "h": 243,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-heading)",
+            "color": "var(--deck-text)",
+            "fontSize": 180,
+            "align": "center",
+            "fontWeight": 700,
+            "effect": "long-shadow"
+          },
+          "content": "HIIT EXPRESS 30",
+          "props": {},
+          "animations": [
+            {
+              "id": "fit2",
+              "kind": "entrance",
+              "effect": "drop",
+              "trigger": "with",
+              "delay": 150,
+              "duration": 900,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 260,
+          "y": 653,
+          "w": 1400,
+          "h": 90,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 42,
+            "align": "center"
+          },
+          "content": "Grab water, a mat and a towel",
+          "props": {},
+          "animations": [
+            {
+              "id": "fit3",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "after",
+              "delay": 100,
+              "duration": 700,
+              "path": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Warm-up · 5 min",
+      "hidden": false,
+      "section": null,
+      "notes": "Demonstrate each move once.",
+      "layout": "blank",
+      "background": null,
+      "transition": null,
+      "canvas": null,
+      "duration": null,
+      "elements": [
+        {
+          "type": "text",
+          "x": 160,
+          "y": 70,
+          "w": 1600,
+          "h": 130,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-heading)",
+            "color": "var(--deck-text)",
+            "fontSize": 72,
+            "align": "left",
+            "fontWeight": 700
+          },
+          "content": "Warm-up · 5 min",
+          "props": {},
+          "animations": [
+            {
+              "id": "fit4",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "shape",
+          "x": 160,
+          "y": 210,
+          "w": 140,
+          "h": 8,
+          "rotate": 0,
+          "z": 0,
+          "opacity": 1,
+          "style": {
+            "fill": "var(--deck-accent)",
+            "radius": 4
+          },
+          "content": "",
+          "props": {
+            "shape": "rect"
+          },
+          "animations": [
+            {
+              "id": "fit5",
+              "kind": "entrance",
+              "effect": "wipe",
+              "trigger": "with",
+              "delay": 150,
+              "duration": 500,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "shape",
+          "x": 160,
+          "y": 290,
+          "w": 506,
+          "h": 560,
+          "rotate": 0,
+          "z": 0,
+          "opacity": 0.1,
+          "style": {
+            "fill": "var(--deck-accent)",
+            "radius": 28
+          },
+          "content": "",
+          "props": {
+            "shape": "rect"
+          },
+          "animations": [
+            {
+              "id": "fit6",
+              "kind": "entrance",
+              "effect": "fly-up",
+              "trigger": "after",
+              "delay": 60,
+              "duration": 500,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "icon",
+          "x": 358,
+          "y": 340,
+          "w": 110,
+          "h": 110,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "color": "var(--deck-accent)"
+          },
+          "content": "",
+          "props": {
+            "name": "bolt"
+          },
+          "animations": [
+            {
+              "id": "fit7",
+              "kind": "entrance",
+              "effect": "pop",
+              "trigger": "with",
+              "delay": 100,
+              "duration": 400,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 180,
+          "y": 480,
+          "w": 466,
+          "h": 110,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-text)",
+            "fontSize": 48,
+            "align": "center",
+            "fontWeight": 700,
+            "lineHeight": 1.2
+          },
+          "content": "Jumping jacks",
+          "props": {},
+          "animations": [
+            {
+              "id": "fit8",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 100,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 190,
+          "y": 600,
+          "w": 446,
+          "h": 230,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "top",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 34,
+            "align": "center",
+            "lineHeight": 1.35
+          },
+          "content": "60 seconds, easy pace",
+          "props": {},
+          "animations": [
+            {
+              "id": "fit9",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 200,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "shape",
+          "x": 706,
+          "y": 290,
+          "w": 506,
+          "h": 560,
+          "rotate": 0,
+          "z": 0,
+          "opacity": 0.1,
+          "style": {
+            "fill": "var(--deck-accent)",
+            "radius": 28
+          },
+          "content": "",
+          "props": {
+            "shape": "rect"
+          },
+          "animations": [
+            {
+              "id": "fit10",
+              "kind": "entrance",
+              "effect": "fly-up",
+              "trigger": "after",
+              "delay": 60,
+              "duration": 500,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "icon",
+          "x": 904,
+          "y": 340,
+          "w": 110,
+          "h": 110,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "color": "var(--deck-accent)"
+          },
+          "content": "",
+          "props": {
+            "name": "arrow-up"
+          },
+          "animations": [
+            {
+              "id": "fit11",
+              "kind": "entrance",
+              "effect": "pop",
+              "trigger": "with",
+              "delay": 100,
+              "duration": 400,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 726,
+          "y": 480,
+          "w": 466,
+          "h": 110,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-text)",
+            "fontSize": 48,
+            "align": "center",
+            "fontWeight": 700,
+            "lineHeight": 1.2
+          },
+          "content": "Arm circles",
+          "props": {},
+          "animations": [
+            {
+              "id": "fit12",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 100,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 736,
+          "y": 600,
+          "w": 446,
+          "h": 230,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "top",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 34,
+            "align": "center",
+            "lineHeight": 1.35
+          },
+          "content": "30 seconds each way",
+          "props": {},
+          "animations": [
+            {
+              "id": "fit13",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 200,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "shape",
+          "x": 1252,
+          "y": 290,
+          "w": 506,
+          "h": 560,
+          "rotate": 0,
+          "z": 0,
+          "opacity": 0.1,
+          "style": {
+            "fill": "var(--deck-accent)",
+            "radius": 28
+          },
+          "content": "",
+          "props": {
+            "shape": "rect"
+          },
+          "animations": [
+            {
+              "id": "fit14",
+              "kind": "entrance",
+              "effect": "fly-up",
+              "trigger": "after",
+              "delay": 60,
+              "duration": 500,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "icon",
+          "x": 1450,
+          "y": 340,
+          "w": 110,
+          "h": 110,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "color": "var(--deck-accent)"
+          },
+          "content": "",
+          "props": {
+            "name": "users"
+          },
+          "animations": [
+            {
+              "id": "fit15",
+              "kind": "entrance",
+              "effect": "pop",
+              "trigger": "with",
+              "delay": 100,
+              "duration": 400,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 1272,
+          "y": 480,
+          "w": 466,
+          "h": 110,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-text)",
+            "fontSize": 48,
+            "align": "center",
+            "fontWeight": 700,
+            "lineHeight": 1.2
+          },
+          "content": "Lunges",
+          "props": {},
+          "animations": [
+            {
+              "id": "fit16",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 100,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 1282,
+          "y": 600,
+          "w": 446,
+          "h": 230,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "top",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 34,
+            "align": "center",
+            "lineHeight": 1.35
+          },
+          "content": "10 per leg, slow and controlled",
+          "props": {},
+          "animations": [
+            {
+              "id": "fit17",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 200,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "ROUND 1 · BURPEES",
+      "hidden": false,
+      "section": null,
+      "notes": "Countdown starts when this goes live. Move to the rest slide at zero.",
+      "layout": "blank",
+      "background": null,
+      "transition": null,
+      "canvas": null,
+      "duration": null,
+      "elements": [
+        {
+          "type": "text",
+          "x": 160,
+          "y": 170,
+          "w": 1600,
+          "h": 150,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-heading)",
+            "color": "var(--deck-text)",
+            "fontSize": 100,
+            "align": "center",
+            "fontWeight": 700
+          },
+          "content": "ROUND 1 · BURPEES",
+          "props": {},
+          "animations": [
+            {
+              "id": "fit18",
+              "kind": "entrance",
+              "effect": "drop",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 410,
+          "y": 360,
+          "w": 1100,
+          "h": 300,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "Orbitron",
+            "color": "var(--deck-text)",
+            "fontSize": 240,
+            "align": "center",
+            "fontWeight": 700,
+            "effect": "glow-pulse"
+          },
+          "content": "00:30",
+          "props": {
+            "live": "countdown",
+            "minutes": 0.5
+          },
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 260,
+          "y": 720,
+          "w": 1400,
+          "h": 90,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 44,
+            "align": "center"
+          },
+          "content": "Work hard: 30 seconds on",
+          "props": {},
+          "animations": []
+        }
+      ]
+    },
+    {
+      "title": "REST",
+      "hidden": false,
+      "section": null,
+      "notes": "Shake out, sip water.",
+      "layout": "blank",
+      "background": null,
+      "transition": null,
+      "canvas": null,
+      "duration": null,
+      "elements": [
+        {
+          "type": "text",
+          "x": 160,
+          "y": 170,
+          "w": 1600,
+          "h": 150,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-heading)",
+            "color": "var(--deck-text)",
+            "fontSize": 100,
+            "align": "center",
+            "fontWeight": 700
+          },
+          "content": "REST",
+          "props": {},
+          "animations": [
+            {
+              "id": "fit19",
+              "kind": "entrance",
+              "effect": "drop",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 410,
+          "y": 360,
+          "w": 1100,
+          "h": 300,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "Orbitron",
+            "color": "var(--deck-text)",
+            "fontSize": 240,
+            "align": "center",
+            "fontWeight": 700,
+            "effect": "glow-pulse"
+          },
+          "content": "00:30",
+          "props": {
+            "live": "countdown",
+            "minutes": 0.5
+          },
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 260,
+          "y": 720,
+          "w": 1400,
+          "h": 90,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 44,
+            "align": "center"
+          },
+          "content": "Breathe. Next: mountain climbers",
+          "props": {},
+          "animations": []
+        }
+      ]
+    },
+    {
+      "title": "ROUND 2 · MOUNTAIN CLIMBERS",
+      "hidden": false,
+      "section": null,
+      "notes": "Offer the slower step-in version.",
+      "layout": "blank",
+      "background": null,
+      "transition": null,
+      "canvas": null,
+      "duration": null,
+      "elements": [
+        {
+          "type": "text",
+          "x": 160,
+          "y": 170,
+          "w": 1600,
+          "h": 150,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-heading)",
+            "color": "var(--deck-text)",
+            "fontSize": 100,
+            "align": "center",
+            "fontWeight": 700
+          },
+          "content": "ROUND 2 · MOUNTAIN CLIMBERS",
+          "props": {},
+          "animations": [
+            {
+              "id": "fit20",
+              "kind": "entrance",
+              "effect": "drop",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 410,
+          "y": 360,
+          "w": 1100,
+          "h": 300,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "Orbitron",
+            "color": "var(--deck-text)",
+            "fontSize": 240,
+            "align": "center",
+            "fontWeight": 700,
+            "effect": "glow-pulse"
+          },
+          "content": "00:30",
+          "props": {
+            "live": "countdown",
+            "minutes": 0.5
+          },
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 260,
+          "y": 720,
+          "w": 1400,
+          "h": 90,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 44,
+            "align": "center"
+          },
+          "content": "Hips low, knees fast",
+          "props": {},
+          "animations": []
+        }
+      ]
+    },
+    {
+      "title": "Your finisher",
+      "hidden": false,
+      "section": null,
+      "notes": "Reveal one exercise per click; do three rounds.",
+      "layout": "blank",
+      "background": null,
+      "transition": null,
+      "canvas": null,
+      "duration": null,
+      "elements": [
+        {
+          "type": "text",
+          "x": 160,
+          "y": 70,
+          "w": 1600,
+          "h": 130,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-heading)",
+            "color": "var(--deck-text)",
+            "fontSize": 72,
+            "align": "left",
+            "fontWeight": 700
+          },
+          "content": "Your finisher",
+          "props": {},
+          "animations": [
+            {
+              "id": "fit21",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "shape",
+          "x": 160,
+          "y": 210,
+          "w": 140,
+          "h": 8,
+          "rotate": 0,
+          "z": 0,
+          "opacity": 1,
+          "style": {
+            "fill": "var(--deck-accent)",
+            "radius": 4
+          },
+          "content": "",
+          "props": {
+            "shape": "rect"
+          },
+          "animations": [
+            {
+              "id": "fit22",
+              "kind": "entrance",
+              "effect": "wipe",
+              "trigger": "with",
+              "delay": 150,
+              "duration": 500,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 160,
+          "y": 330,
+          "w": 533,
+          "h": 208,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-heading)",
+            "color": "var(--deck-text)",
+            "fontSize": 160,
+            "align": "center",
+            "fontWeight": 700,
+            "effect": "extrude"
+          },
+          "content": "20",
+          "props": {},
+          "animations": [
+            {
+              "id": "fit23",
+              "kind": "entrance",
+              "effect": "zoom",
+              "trigger": "click",
+              "delay": 0,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 180,
+          "y": 548,
+          "w": 493,
+          "h": 120,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "top",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 34,
+            "align": "center",
+            "lineHeight": 1.3
+          },
+          "content": "squats",
+          "props": {},
+          "animations": [
+            {
+              "id": "fit24",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 150,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 693,
+          "y": 330,
+          "w": 533,
+          "h": 208,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-heading)",
+            "color": "var(--deck-text)",
+            "fontSize": 160,
+            "align": "center",
+            "fontWeight": 700,
+            "effect": "extrude"
+          },
+          "content": "15",
+          "props": {},
+          "animations": [
+            {
+              "id": "fit25",
+              "kind": "entrance",
+              "effect": "zoom",
+              "trigger": "click",
+              "delay": 0,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 713,
+          "y": 548,
+          "w": 493,
+          "h": 120,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "top",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 34,
+            "align": "center",
+            "lineHeight": 1.3
+          },
+          "content": "push-ups",
+          "props": {},
+          "animations": [
+            {
+              "id": "fit26",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 150,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 1226,
+          "y": 330,
+          "w": 533,
+          "h": 208,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-heading)",
+            "color": "var(--deck-text)",
+            "fontSize": 160,
+            "align": "center",
+            "fontWeight": 700,
+            "effect": "extrude"
+          },
+          "content": "10",
+          "props": {},
+          "animations": [
+            {
+              "id": "fit27",
+              "kind": "entrance",
+              "effect": "zoom",
+              "trigger": "click",
+              "delay": 0,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 1246,
+          "y": 548,
+          "w": 493,
+          "h": 120,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "top",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 34,
+            "align": "center",
+            "lineHeight": 1.3
+          },
+          "content": "tuck jumps",
+          "props": {},
+          "animations": [
+            {
+              "id": "fit28",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 150,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        }
+      ],
+      "notesMode": "steps",
+      "stepNotes": [
+        "Explain the finisher: three moves, three rounds, as fast as possible with good form.",
+        "Squats: chest up, weight in the heels.",
+        "Push-ups: knees down is fine.",
+        "Tuck jumps: land softly. Go!"
+      ]
+    },
+    {
+      "title": "Cool-down",
+      "hidden": false,
+      "section": null,
+      "notes": "Lights down, slower music.",
+      "layout": "blank",
+      "background": null,
+      "transition": null,
+      "canvas": null,
+      "duration": null,
+      "elements": [
+        {
+          "type": "text",
+          "x": 160,
+          "y": 70,
+          "w": 1600,
+          "h": 130,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-heading)",
+            "color": "var(--deck-text)",
+            "fontSize": 72,
+            "align": "left",
+            "fontWeight": 700
+          },
+          "content": "Cool-down",
+          "props": {},
+          "animations": [
+            {
+              "id": "fit29",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "shape",
+          "x": 160,
+          "y": 210,
+          "w": 140,
+          "h": 8,
+          "rotate": 0,
+          "z": 0,
+          "opacity": 1,
+          "style": {
+            "fill": "var(--deck-accent)",
+            "radius": 4
+          },
+          "content": "",
+          "props": {
+            "shape": "rect"
+          },
+          "animations": [
+            {
+              "id": "fit30",
+              "kind": "entrance",
+              "effect": "wipe",
+              "trigger": "with",
+              "delay": 150,
+              "duration": 500,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "icon",
+          "x": 170,
+          "y": 313,
+          "w": 64,
+          "h": 64,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "color": "var(--deck-accent)"
+          },
+          "content": "",
+          "props": {
+            "name": "heart"
+          },
+          "animations": [
+            {
+              "id": "fit31",
+              "kind": "entrance",
+              "effect": "pop",
+              "trigger": "with",
+              "delay": 80,
+              "duration": 400,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 270,
+          "y": 280,
+          "w": 1490,
+          "h": 130,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-text)",
+            "fontSize": 44,
+            "align": "left",
+            "lineHeight": 1.25
+          },
+          "content": "Hamstring stretch, 30 seconds each leg",
+          "props": {},
+          "animations": [
+            {
+              "id": "fit32",
+              "kind": "entrance",
+              "effect": "fly-left",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 500,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "icon",
+          "x": 170,
+          "y": 463,
+          "w": 64,
+          "h": 64,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "color": "var(--deck-accent)"
+          },
+          "content": "",
+          "props": {
+            "name": "moon"
+          },
+          "animations": [
+            {
+              "id": "fit33",
+              "kind": "entrance",
+              "effect": "pop",
+              "trigger": "after",
+              "delay": 80,
+              "duration": 400,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 270,
+          "y": 430,
+          "w": 1490,
+          "h": 130,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-text)",
+            "fontSize": 44,
+            "align": "left",
+            "lineHeight": 1.25
+          },
+          "content": "Child's pose, one minute",
+          "props": {},
+          "animations": [
+            {
+              "id": "fit34",
+              "kind": "entrance",
+              "effect": "fly-left",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 500,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "icon",
+          "x": 170,
+          "y": 613,
+          "w": 64,
+          "h": 64,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "color": "var(--deck-accent)"
+          },
+          "content": "",
+          "props": {
+            "name": "sun"
+          },
+          "animations": [
+            {
+              "id": "fit35",
+              "kind": "entrance",
+              "effect": "pop",
+              "trigger": "after",
+              "delay": 80,
+              "duration": 400,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 270,
+          "y": 580,
+          "w": 1490,
+          "h": 130,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-text)",
+            "fontSize": 44,
+            "align": "left",
+            "lineHeight": 1.25
+          },
+          "content": "Deep breaths: in for four, out for six",
+          "props": {},
+          "animations": [
+            {
+              "id": "fit36",
+              "kind": "entrance",
+              "effect": "fly-left",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 500,
+              "path": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "GREAT WORK!",
+      "hidden": false,
+      "section": null,
+      "notes": "High fives. Remind everyone to stretch again tonight and drink water.",
+      "layout": "thank-you",
+      "background": null,
+      "transition": null,
+      "canvas": null,
+      "duration": null,
+      "elements": [
+        {
+          "type": "svg",
+          "x": 860,
+          "y": 140,
+          "w": 200,
+          "h": 200,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "color": "var(--deck-accent)"
+          },
+          "content": "",
+          "props": {
+            "graphic": "icon-trophy"
+          },
+          "animations": [
+            {
+              "id": "fit37",
+              "kind": "entrance",
+              "effect": "pop",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 600,
+              "path": null
+            },
+            {
+              "id": "fit38",
+              "kind": "emphasis",
+              "effect": "heartbeat",
+              "trigger": "after",
+              "delay": 0,
+              "duration": 1000,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 160,
+          "y": 380,
+          "w": 1600,
+          "h": 195,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-heading)",
+            "color": "var(--deck-text)",
+            "fontSize": 150,
+            "align": "center",
+            "fontWeight": 700,
+            "effect": "long-shadow"
+          },
+          "content": "GREAT WORK!",
+          "props": {},
+          "animations": [
+            {
+              "id": "fit39",
+              "kind": "entrance",
+              "effect": "zoom",
+              "trigger": "with",
+              "delay": 150,
+              "duration": 800,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 260,
+          "y": 595,
+          "w": 1400,
+          "h": 140,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "top",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 42,
+            "align": "center",
+            "lineHeight": 1.3
+          },
+          "content": "Next class: Thursday 07:00",
+          "props": {},
+          "animations": [
+            {
+              "id": "fit40",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "after",
+              "delay": 100,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "tempSlides": [
+    {
+      "title": "Back in 5",
+      "hidden": false,
+      "section": null,
+      "notes": "Five-minute countdown from the moment it goes on air.",
+      "layout": "temp-back-in-5",
+      "background": {
+        "type": "template",
+        "value": "synthwave-grid"
+      },
+      "transition": null,
+      "canvas": null,
+      "duration": null,
+      "elements": [
+        {
+          "type": "text",
+          "x": 160,
+          "y": 190,
+          "w": 1600,
+          "h": 170,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-heading)",
+            "color": "var(--deck-text)",
+            "fontSize": 120,
+            "align": "center",
+            "fontWeight": 700,
+            "effect": "neon"
+          },
+          "content": "BACK IN",
+          "props": {},
+          "animations": [
+            {
+              "id": "tb51",
+              "kind": "entrance",
+              "effect": "drop",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 410,
+          "y": 380,
+          "w": 1100,
+          "h": 300,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "Orbitron",
+            "color": "var(--deck-text)",
+            "fontSize": 240,
+            "align": "center",
+            "fontWeight": 700,
+            "effect": "neon"
+          },
+          "content": "05:00",
+          "props": {
+            "live": "countdown",
+            "minutes": 5
+          },
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 260,
+          "y": 740,
+          "w": 1400,
+          "h": 90,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 44,
+            "align": "center"
+          },
+          "content": "Stay close, we are about to start again",
+          "props": {},
+          "animations": []
+        }
+      ]
+    },
+    {
+      "title": "House rules / phones silent",
+      "hidden": false,
+      "section": null,
+      "notes": "Three quick reminders. Edit or delete cards as needed.",
+      "layout": "temp-house-rules",
+      "background": {
+        "type": "template",
+        "value": "grad-deep-space"
+      },
+      "transition": null,
+      "canvas": null,
+      "duration": null,
+      "elements": [
+        {
+          "type": "text",
+          "x": 160,
+          "y": 100,
+          "w": 1600,
+          "h": 130,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-heading)",
+            "color": "var(--deck-text)",
+            "fontSize": 84,
+            "align": "center",
+            "fontWeight": 700
+          },
+          "content": "A few house rules",
+          "props": {},
+          "animations": [
+            {
+              "id": "thr1",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "shape",
+          "x": 160,
+          "y": 300,
+          "w": 480,
+          "h": 500,
+          "rotate": 0,
+          "z": 0,
+          "opacity": 0.1,
+          "style": {
+            "fill": "var(--deck-accent)",
+            "radius": 28
+          },
+          "content": "",
+          "props": {
+            "shape": "rect"
+          },
+          "animations": [
+            {
+              "id": "thr2",
+              "kind": "entrance",
+              "effect": "fly-up",
+              "trigger": "after",
+              "delay": 80,
+              "duration": 500,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "icon",
+          "x": 345,
+          "y": 350,
+          "w": 110,
+          "h": 110,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "color": "var(--deck-accent)"
+          },
+          "content": "",
+          "props": {
+            "name": "bell"
+          },
+          "animations": [
+            {
+              "id": "thr3",
+              "kind": "entrance",
+              "effect": "pop",
+              "trigger": "with",
+              "delay": 100,
+              "duration": 400,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 180,
+          "y": 490,
+          "w": 440,
+          "h": 100,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-text)",
+            "fontSize": 40,
+            "align": "center",
+            "fontWeight": 700
+          },
+          "content": "Phones on silent",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 190,
+          "y": 600,
+          "w": 420,
+          "h": 170,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 30,
+            "align": "center",
+            "lineHeight": 1.35
+          },
+          "content": "Set your phone to silent or vibrate so everyone can enjoy the session.",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "shape",
+          "x": 720,
+          "y": 300,
+          "w": 480,
+          "h": 500,
+          "rotate": 0,
+          "z": 0,
+          "opacity": 0.1,
+          "style": {
+            "fill": "var(--deck-accent)",
+            "radius": 28
+          },
+          "content": "",
+          "props": {
+            "shape": "rect"
+          },
+          "animations": [
+            {
+              "id": "thr4",
+              "kind": "entrance",
+              "effect": "fly-up",
+              "trigger": "after",
+              "delay": 80,
+              "duration": 500,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "icon",
+          "x": 905,
+          "y": 350,
+          "w": 110,
+          "h": 110,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "color": "var(--deck-accent)"
+          },
+          "content": "",
+          "props": {
+            "name": "camera"
+          },
+          "animations": [
+            {
+              "id": "thr5",
+              "kind": "entrance",
+              "effect": "pop",
+              "trigger": "with",
+              "delay": 100,
+              "duration": 400,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 740,
+          "y": 490,
+          "w": 440,
+          "h": 100,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-text)",
+            "fontSize": 40,
+            "align": "center",
+            "fontWeight": 700
+          },
+          "content": "No flash photos",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 750,
+          "y": 600,
+          "w": 420,
+          "h": 170,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 30,
+            "align": "center",
+            "lineHeight": 1.35
+          },
+          "content": "Photos are welcome, but please switch the flash off during the programme.",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "shape",
+          "x": 1280,
+          "y": 300,
+          "w": 480,
+          "h": 500,
+          "rotate": 0,
+          "z": 0,
+          "opacity": 0.1,
+          "style": {
+            "fill": "var(--deck-accent)",
+            "radius": 28
+          },
+          "content": "",
+          "props": {
+            "shape": "rect"
+          },
+          "animations": [
+            {
+              "id": "thr6",
+              "kind": "entrance",
+              "effect": "fly-up",
+              "trigger": "after",
+              "delay": 80,
+              "duration": 500,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "icon",
+          "x": 1465,
+          "y": 350,
+          "w": 110,
+          "h": 110,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "color": "var(--deck-accent)"
+          },
+          "content": "",
+          "props": {
+            "name": "chat"
+          },
+          "animations": [
+            {
+              "id": "thr7",
+              "kind": "entrance",
+              "effect": "pop",
+              "trigger": "with",
+              "delay": 100,
+              "duration": 400,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 1300,
+          "y": 490,
+          "w": 440,
+          "h": 100,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-text)",
+            "fontSize": 40,
+            "align": "center",
+            "fontWeight": 700
+          },
+          "content": "Questions at the end",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 1310,
+          "y": 600,
+          "w": 420,
+          "h": 170,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 30,
+            "align": "center",
+            "lineHeight": 1.35
+          },
+          "content": "Note your questions down: there is time for Q&amp;A after each talk.",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 260,
+          "y": 860,
+          "w": 1400,
+          "h": 70,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 36,
+            "align": "center"
+          },
+          "content": "Thank you for helping make this a great event",
+          "props": {},
+          "animations": []
+        }
+      ]
+    }
+  ],
+  "media": []
+}

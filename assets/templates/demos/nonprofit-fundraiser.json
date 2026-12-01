@@ -1,0 +1,2098 @@
+{
+  "title": "Clean Water Gala",
+  "description": "Charity fundraising gala: the cause, impact numbers, a donation chart, a story, a QR to give and a thank-you.",
+  "category": "Events",
+  "settings": {
+    "width": 1920,
+    "height": 1080,
+    "mode": "slides",
+    "accent": "#7bd389",
+    "fontHeading": "Playfair Display",
+    "fontBody": "Poppins",
+    "background": {
+      "type": "template",
+      "value": "grad-forest"
+    },
+    "transition": {
+      "type": "blur",
+      "duration": 700
+    },
+    "theme": "forest-sage",
+    "tempReturn": "next",
+    "loop": false
+  },
+  "slides": [
+    {
+      "title": "Clean Water for Every Village",
+      "hidden": false,
+      "section": null,
+      "notes": "MC welcome. Thank the venue and the volunteers.",
+      "layout": "blank",
+      "background": null,
+      "transition": null,
+      "canvas": null,
+      "duration": null,
+      "elements": [
+        {
+          "type": "text",
+          "x": 160,
+          "y": 300,
+          "w": 1600,
+          "h": 70,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-accent)",
+            "fontSize": 36,
+            "align": "center",
+            "letterSpacing": 10,
+            "fontWeight": 600
+          },
+          "content": "ANNUAL GALA 2026",
+          "props": {},
+          "animations": [
+            {
+              "id": "npf1",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 160,
+          "y": 380,
+          "w": 1600,
+          "h": 130,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-heading)",
+            "color": "var(--deck-text)",
+            "fontSize": 96,
+            "align": "center",
+            "fontWeight": 700
+          },
+          "content": "Clean Water for Every Village",
+          "props": {},
+          "animations": [
+            {
+              "id": "npf2",
+              "kind": "entrance",
+              "effect": "zoom",
+              "trigger": "with",
+              "delay": 150,
+              "duration": 900,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 260,
+          "y": 540,
+          "w": 1400,
+          "h": 90,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 42,
+            "align": "center"
+          },
+          "content": "Thank you for joining us tonight",
+          "props": {},
+          "animations": [
+            {
+              "id": "npf3",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "after",
+              "delay": 100,
+              "duration": 700,
+              "path": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "people lack safe drinking water",
+      "hidden": false,
+      "section": null,
+      "notes": "Pause after the number. Let it land.",
+      "layout": "big-number",
+      "background": null,
+      "transition": null,
+      "canvas": null,
+      "duration": null,
+      "elements": [
+        {
+          "type": "text",
+          "x": 160,
+          "y": 200,
+          "w": 1600,
+          "h": 325,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-heading)",
+            "color": "var(--deck-text)",
+            "fontSize": 260,
+            "align": "center",
+            "fontWeight": 700,
+            "effect": "gradient"
+          },
+          "content": "2.2B",
+          "props": {},
+          "animations": [
+            {
+              "id": "npf4",
+              "kind": "entrance",
+              "effect": "zoom",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 900,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 160,
+          "y": 560,
+          "w": 1600,
+          "h": 110,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-text)",
+            "fontSize": 64,
+            "align": "center",
+            "fontWeight": 700
+          },
+          "content": "people lack safe drinking water",
+          "props": {},
+          "animations": [
+            {
+              "id": "npf5",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "after",
+              "delay": 100,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 260,
+          "y": 700,
+          "w": 1400,
+          "h": 140,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "top",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 38,
+            "align": "center",
+            "lineHeight": 1.35
+          },
+          "content": "One in four people worldwide. Most of them are children.",
+          "props": {},
+          "animations": [
+            {
+              "id": "npf6",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "after",
+              "delay": 100,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "What your gifts did last year",
+      "hidden": false,
+      "section": null,
+      "notes": "Reveal one number per click.",
+      "layout": "blank",
+      "background": null,
+      "transition": null,
+      "canvas": null,
+      "duration": null,
+      "elements": [
+        {
+          "type": "text",
+          "x": 160,
+          "y": 70,
+          "w": 1600,
+          "h": 130,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-heading)",
+            "color": "var(--deck-text)",
+            "fontSize": 72,
+            "align": "left",
+            "fontWeight": 700
+          },
+          "content": "What your gifts did last year",
+          "props": {},
+          "animations": [
+            {
+              "id": "npf7",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "shape",
+          "x": 160,
+          "y": 210,
+          "w": 140,
+          "h": 8,
+          "rotate": 0,
+          "z": 0,
+          "opacity": 1,
+          "style": {
+            "fill": "var(--deck-accent)",
+            "radius": 4
+          },
+          "content": "",
+          "props": {
+            "shape": "rect"
+          },
+          "animations": [
+            {
+              "id": "npf8",
+              "kind": "entrance",
+              "effect": "wipe",
+              "trigger": "with",
+              "delay": 150,
+              "duration": 500,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 160,
+          "y": 330,
+          "w": 533,
+          "h": 156,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-heading)",
+            "color": "var(--deck-text)",
+            "fontSize": 120,
+            "align": "center",
+            "fontWeight": 700,
+            "effect": "gradient"
+          },
+          "content": "48",
+          "props": {},
+          "animations": [
+            {
+              "id": "npf9",
+              "kind": "entrance",
+              "effect": "zoom",
+              "trigger": "click",
+              "delay": 0,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 180,
+          "y": 496,
+          "w": 493,
+          "h": 120,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "top",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 34,
+            "align": "center",
+            "lineHeight": 1.3
+          },
+          "content": "wells drilled",
+          "props": {},
+          "animations": [
+            {
+              "id": "npf10",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 150,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 693,
+          "y": 330,
+          "w": 533,
+          "h": 156,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-heading)",
+            "color": "var(--deck-text)",
+            "fontSize": 120,
+            "align": "center",
+            "fontWeight": 700,
+            "effect": "gradient"
+          },
+          "content": "31k",
+          "props": {},
+          "animations": [
+            {
+              "id": "npf11",
+              "kind": "entrance",
+              "effect": "zoom",
+              "trigger": "click",
+              "delay": 0,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 713,
+          "y": 496,
+          "w": 493,
+          "h": 120,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "top",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 34,
+            "align": "center",
+            "lineHeight": 1.3
+          },
+          "content": "people with safe water",
+          "props": {},
+          "animations": [
+            {
+              "id": "npf12",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 150,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 1226,
+          "y": 330,
+          "w": 533,
+          "h": 156,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-heading)",
+            "color": "var(--deck-text)",
+            "fontSize": 120,
+            "align": "center",
+            "fontWeight": 700,
+            "effect": "gradient"
+          },
+          "content": "92%",
+          "props": {},
+          "animations": [
+            {
+              "id": "npf13",
+              "kind": "entrance",
+              "effect": "zoom",
+              "trigger": "click",
+              "delay": 0,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 1246,
+          "y": 496,
+          "w": 493,
+          "h": 120,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "top",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 34,
+            "align": "center",
+            "lineHeight": 1.3
+          },
+          "content": "of every dollar spent in the field",
+          "props": {},
+          "animations": [
+            {
+              "id": "npf14",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 150,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        }
+      ],
+      "notesMode": "steps",
+      "stepNotes": [
+        "Introduce the impact report: everything here is audited.",
+        "48 wells: name one village (Kisumu district).",
+        "31,000 people. Compare: about the size of our town.",
+        "92 cents of every dollar. Thank the board who cover admin costs."
+      ]
+    },
+    {
+      "title": "Donations by year",
+      "hidden": false,
+      "section": null,
+      "notes": "Point at the trend; tonight we cross the half-million mark.",
+      "layout": "chart-focus",
+      "background": null,
+      "transition": null,
+      "canvas": null,
+      "duration": null,
+      "elements": [
+        {
+          "type": "text",
+          "x": 160,
+          "y": 70,
+          "w": 1600,
+          "h": 130,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-heading)",
+            "color": "var(--deck-text)",
+            "fontSize": 72,
+            "align": "left",
+            "fontWeight": 700
+          },
+          "content": "Donations by year",
+          "props": {},
+          "animations": [
+            {
+              "id": "npf15",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "shape",
+          "x": 160,
+          "y": 210,
+          "w": 140,
+          "h": 8,
+          "rotate": 0,
+          "z": 0,
+          "opacity": 1,
+          "style": {
+            "fill": "var(--deck-accent)",
+            "radius": 4
+          },
+          "content": "",
+          "props": {
+            "shape": "rect"
+          },
+          "animations": [
+            {
+              "id": "npf16",
+              "kind": "entrance",
+              "effect": "wipe",
+              "trigger": "with",
+              "delay": 150,
+              "duration": 500,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "chart",
+          "x": 160,
+          "y": 270,
+          "w": 1000,
+          "h": 600,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-text)"
+          },
+          "content": "",
+          "props": {
+            "kind": "bar",
+            "data": [
+              [
+                "2021",
+                120
+              ],
+              [
+                "2022",
+                185
+              ],
+              [
+                "2023",
+                240
+              ],
+              [
+                "2024",
+                310
+              ],
+              [
+                "2025",
+                402
+              ]
+            ]
+          },
+          "animations": [
+            {
+              "id": "npf17",
+              "kind": "entrance",
+              "effect": "rise",
+              "trigger": "with",
+              "delay": 200,
+              "duration": 800,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 1220,
+          "y": 300,
+          "w": 540,
+          "h": 540,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "top",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 36,
+            "align": "left",
+            "lineHeight": 1.4
+          },
+          "content": "Thousands of dollars raised. Tonight's goal: 500k.",
+          "props": {},
+          "animations": [
+            {
+              "id": "npf18",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "after",
+              "delay": 100,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Meet Amina",
+      "hidden": false,
+      "section": null,
+      "notes": "Read slowly. Replace the placeholder with the approved photo.",
+      "layout": "image-left",
+      "background": null,
+      "transition": null,
+      "canvas": null,
+      "duration": null,
+      "elements": [
+        {
+          "type": "text",
+          "x": 160,
+          "y": 70,
+          "w": 1600,
+          "h": 130,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-heading)",
+            "color": "var(--deck-text)",
+            "fontSize": 72,
+            "align": "left",
+            "fontWeight": 700
+          },
+          "content": "Meet Amina",
+          "props": {},
+          "animations": [
+            {
+              "id": "npf19",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "shape",
+          "x": 160,
+          "y": 210,
+          "w": 140,
+          "h": 8,
+          "rotate": 0,
+          "z": 0,
+          "opacity": 1,
+          "style": {
+            "fill": "var(--deck-accent)",
+            "radius": 4
+          },
+          "content": "",
+          "props": {
+            "shape": "rect"
+          },
+          "animations": [
+            {
+              "id": "npf20",
+              "kind": "entrance",
+              "effect": "wipe",
+              "trigger": "with",
+              "delay": 150,
+              "duration": 500,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "shape",
+          "x": 160,
+          "y": 280,
+          "w": 760,
+          "h": 560,
+          "rotate": 0,
+          "z": 0,
+          "opacity": 0.08,
+          "style": {
+            "fill": "var(--deck-accent)",
+            "radius": 24
+          },
+          "content": "",
+          "props": {
+            "shape": "rect"
+          },
+          "animations": []
+        },
+        {
+          "type": "svg",
+          "x": 160,
+          "y": 280,
+          "w": 760,
+          "h": 560,
+          "rotate": 0,
+          "z": 1,
+          "opacity": 0.8,
+          "style": {
+            "color": "var(--deck-accent)"
+          },
+          "content": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 760 560\"><rect x=\"4\" y=\"4\" width=\"752\" height=\"552\" rx=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\" stroke-dasharray=\"18 14\"/></svg>",
+          "props": {
+            "stretch": true
+          },
+          "animations": []
+        },
+        {
+          "type": "icon",
+          "x": 485,
+          "y": 461,
+          "w": 110,
+          "h": 110,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 0.7,
+          "style": {
+            "color": "var(--deck-accent)"
+          },
+          "content": "",
+          "props": {
+            "name": "camera"
+          },
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 180,
+          "y": 587.5,
+          "w": 720,
+          "h": 54.400000000000006,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 34,
+            "align": "center",
+            "fontWeight": 600
+          },
+          "content": "Photo of Amina",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 1000,
+          "y": 280,
+          "w": 760,
+          "h": 560,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "top",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-text)",
+            "fontSize": 38,
+            "align": "left",
+            "lineHeight": 1.4
+          },
+          "content": "Amina used to walk six kilometres for water every morning. Now the well is beside her school, and she is in class on time every day.<br><br>Her story is why we are here tonight.",
+          "props": {},
+          "animations": [
+            {
+              "id": "npf21",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 200,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Give tonight",
+      "hidden": false,
+      "section": null,
+      "notes": "Hold here during the pledge moment; MC announces the running total.",
+      "layout": "blank",
+      "background": null,
+      "transition": null,
+      "canvas": null,
+      "duration": null,
+      "elements": [
+        {
+          "type": "text",
+          "x": 160,
+          "y": 220,
+          "w": 900,
+          "h": 260,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-heading)",
+            "color": "var(--deck-text)",
+            "fontSize": 84,
+            "align": "left",
+            "fontWeight": 700,
+            "lineHeight": 1.15
+          },
+          "content": "Give tonight",
+          "props": {},
+          "animations": [
+            {
+              "id": "npf22",
+              "kind": "entrance",
+              "effect": "rise",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 160,
+          "y": 500,
+          "w": 900,
+          "h": 220,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "top",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 40,
+            "align": "left",
+            "lineHeight": 1.35
+          },
+          "content": "Every 50 dollars brings safe water to one person for ten years. Scan to give, or use the pledge card on your table.",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 160,
+          "y": 760,
+          "w": 900,
+          "h": 80,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-accent)",
+            "fontSize": 44,
+            "align": "left",
+            "fontWeight": 600
+          },
+          "content": "example.org/give",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "shape",
+          "x": 1200,
+          "y": 240,
+          "w": 520,
+          "h": 520,
+          "rotate": 0,
+          "z": 0,
+          "opacity": 0.95,
+          "style": {
+            "fill": "#ffffff",
+            "radius": 28
+          },
+          "content": "",
+          "props": {
+            "shape": "rect"
+          },
+          "animations": []
+        },
+        {
+          "type": "svg",
+          "x": 1236,
+          "y": 276,
+          "w": 448,
+          "h": 448,
+          "rotate": 0,
+          "z": 1,
+          "opacity": 1,
+          "style": {
+            "color": "#111827"
+          },
+          "content": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 480\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"16\"><rect x=\"16\" y=\"16\" width=\"120\" height=\"120\" rx=\"10\"/><rect x=\"344\" y=\"16\" width=\"120\" height=\"120\" rx=\"10\"/><rect x=\"16\" y=\"344\" width=\"120\" height=\"120\" rx=\"10\"/></g><g fill=\"currentColor\"><rect x=\"52\" y=\"52\" width=\"48\" height=\"48\"/><rect x=\"380\" y=\"52\" width=\"48\" height=\"48\"/><rect x=\"52\" y=\"380\" width=\"48\" height=\"48\"/></g><rect x=\"176\" y=\"176\" width=\"288\" height=\"288\" rx=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"5\" stroke-dasharray=\"16 12\"/></svg>",
+          "props": {
+            "stretch": true
+          },
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 1402.8,
+          "y": 442.8,
+          "w": 260,
+          "h": 260,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "#374151",
+            "fontSize": 29,
+            "align": "center",
+            "fontWeight": 600
+          },
+          "content": "Your QR code",
+          "props": {},
+          "animations": []
+        }
+      ]
+    },
+    {
+      "title": "Thank you",
+      "hidden": false,
+      "section": null,
+      "notes": "Thank donors, volunteers and sponsors. Then switch to the sponsor wall in the temp bin.",
+      "layout": "thank-you",
+      "background": null,
+      "transition": null,
+      "canvas": null,
+      "duration": null,
+      "elements": [
+        {
+          "type": "svg",
+          "x": 860,
+          "y": 140,
+          "w": 200,
+          "h": 200,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "color": "var(--deck-accent)"
+          },
+          "content": "",
+          "props": {
+            "graphic": "icon-heart"
+          },
+          "animations": [
+            {
+              "id": "npf23",
+              "kind": "entrance",
+              "effect": "pop",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 600,
+              "path": null
+            },
+            {
+              "id": "npf24",
+              "kind": "emphasis",
+              "effect": "heartbeat",
+              "trigger": "after",
+              "delay": 0,
+              "duration": 1000,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 160,
+          "y": 380,
+          "w": 1600,
+          "h": 156,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-heading)",
+            "color": "var(--deck-text)",
+            "fontSize": 120,
+            "align": "center",
+            "fontWeight": 700
+          },
+          "content": "Thank you",
+          "props": {},
+          "animations": [
+            {
+              "id": "npf25",
+              "kind": "entrance",
+              "effect": "zoom",
+              "trigger": "with",
+              "delay": 150,
+              "duration": 800,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 260,
+          "y": 556,
+          "w": 1400,
+          "h": 140,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "top",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 42,
+            "align": "center",
+            "lineHeight": 1.3
+          },
+          "content": "Together we raised more than ever before",
+          "props": {},
+          "animations": [
+            {
+              "id": "npf26",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "after",
+              "delay": 100,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 260,
+          "y": 820,
+          "w": 1400,
+          "h": 70,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-accent)",
+            "fontSize": 36,
+            "align": "center"
+          },
+          "content": "example.org · hello@example.org",
+          "props": {},
+          "animations": []
+        }
+      ]
+    }
+  ],
+  "tempSlides": [
+    {
+      "title": "Sponsor wall",
+      "hidden": false,
+      "section": null,
+      "notes": "Six logo slots. Drop a logo image on each slot, delete the ones you do not need.",
+      "layout": "temp-sponsor-wall",
+      "background": {
+        "type": "template",
+        "value": "grad-midnight"
+      },
+      "transition": null,
+      "canvas": null,
+      "duration": null,
+      "elements": [
+        {
+          "type": "text",
+          "x": 160,
+          "y": 110,
+          "w": 1600,
+          "h": 80,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 40,
+            "align": "center",
+            "letterSpacing": 10
+          },
+          "content": "THANK YOU TO OUR PARTNERS",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "shape",
+          "x": 220,
+          "y": 260,
+          "w": 440,
+          "h": 220,
+          "rotate": 0,
+          "z": 0,
+          "opacity": 0.08,
+          "style": {
+            "fill": "var(--deck-accent)",
+            "radius": 24
+          },
+          "content": "",
+          "props": {
+            "shape": "rect"
+          },
+          "animations": []
+        },
+        {
+          "type": "svg",
+          "x": 220,
+          "y": 260,
+          "w": 440,
+          "h": 220,
+          "rotate": 0,
+          "z": 1,
+          "opacity": 0.8,
+          "style": {
+            "color": "var(--deck-accent)"
+          },
+          "content": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 440 220\"><rect x=\"4\" y=\"4\" width=\"432\" height=\"212\" rx=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\" stroke-dasharray=\"18 14\"/></svg>",
+          "props": {
+            "stretch": true
+          },
+          "animations": []
+        },
+        {
+          "type": "icon",
+          "x": 405,
+          "y": 307,
+          "w": 70,
+          "h": 70,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 0.7,
+          "style": {
+            "color": "var(--deck-accent)"
+          },
+          "content": "",
+          "props": {
+            "name": "image"
+          },
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 240,
+          "y": 387.5,
+          "w": 400,
+          "h": 51.2,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 32,
+            "align": "center",
+            "fontWeight": 600
+          },
+          "content": "Logo",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "shape",
+          "x": 720,
+          "y": 260,
+          "w": 440,
+          "h": 220,
+          "rotate": 0,
+          "z": 0,
+          "opacity": 0.08,
+          "style": {
+            "fill": "var(--deck-accent)",
+            "radius": 24
+          },
+          "content": "",
+          "props": {
+            "shape": "rect"
+          },
+          "animations": []
+        },
+        {
+          "type": "svg",
+          "x": 720,
+          "y": 260,
+          "w": 440,
+          "h": 220,
+          "rotate": 0,
+          "z": 1,
+          "opacity": 0.8,
+          "style": {
+            "color": "var(--deck-accent)"
+          },
+          "content": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 440 220\"><rect x=\"4\" y=\"4\" width=\"432\" height=\"212\" rx=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\" stroke-dasharray=\"18 14\"/></svg>",
+          "props": {
+            "stretch": true
+          },
+          "animations": []
+        },
+        {
+          "type": "icon",
+          "x": 905,
+          "y": 307,
+          "w": 70,
+          "h": 70,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 0.7,
+          "style": {
+            "color": "var(--deck-accent)"
+          },
+          "content": "",
+          "props": {
+            "name": "image"
+          },
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 740,
+          "y": 387.5,
+          "w": 400,
+          "h": 51.2,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 32,
+            "align": "center",
+            "fontWeight": 600
+          },
+          "content": "Logo",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "shape",
+          "x": 1220,
+          "y": 260,
+          "w": 440,
+          "h": 220,
+          "rotate": 0,
+          "z": 0,
+          "opacity": 0.08,
+          "style": {
+            "fill": "var(--deck-accent)",
+            "radius": 24
+          },
+          "content": "",
+          "props": {
+            "shape": "rect"
+          },
+          "animations": []
+        },
+        {
+          "type": "svg",
+          "x": 1220,
+          "y": 260,
+          "w": 440,
+          "h": 220,
+          "rotate": 0,
+          "z": 1,
+          "opacity": 0.8,
+          "style": {
+            "color": "var(--deck-accent)"
+          },
+          "content": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 440 220\"><rect x=\"4\" y=\"4\" width=\"432\" height=\"212\" rx=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\" stroke-dasharray=\"18 14\"/></svg>",
+          "props": {
+            "stretch": true
+          },
+          "animations": []
+        },
+        {
+          "type": "icon",
+          "x": 1405,
+          "y": 307,
+          "w": 70,
+          "h": 70,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 0.7,
+          "style": {
+            "color": "var(--deck-accent)"
+          },
+          "content": "",
+          "props": {
+            "name": "image"
+          },
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 1240,
+          "y": 387.5,
+          "w": 400,
+          "h": 51.2,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 32,
+            "align": "center",
+            "fontWeight": 600
+          },
+          "content": "Logo",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "shape",
+          "x": 220,
+          "y": 540,
+          "w": 440,
+          "h": 220,
+          "rotate": 0,
+          "z": 0,
+          "opacity": 0.08,
+          "style": {
+            "fill": "var(--deck-accent)",
+            "radius": 24
+          },
+          "content": "",
+          "props": {
+            "shape": "rect"
+          },
+          "animations": []
+        },
+        {
+          "type": "svg",
+          "x": 220,
+          "y": 540,
+          "w": 440,
+          "h": 220,
+          "rotate": 0,
+          "z": 1,
+          "opacity": 0.8,
+          "style": {
+            "color": "var(--deck-accent)"
+          },
+          "content": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 440 220\"><rect x=\"4\" y=\"4\" width=\"432\" height=\"212\" rx=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\" stroke-dasharray=\"18 14\"/></svg>",
+          "props": {
+            "stretch": true
+          },
+          "animations": []
+        },
+        {
+          "type": "icon",
+          "x": 405,
+          "y": 587,
+          "w": 70,
+          "h": 70,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 0.7,
+          "style": {
+            "color": "var(--deck-accent)"
+          },
+          "content": "",
+          "props": {
+            "name": "image"
+          },
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 240,
+          "y": 667.5,
+          "w": 400,
+          "h": 51.2,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 32,
+            "align": "center",
+            "fontWeight": 600
+          },
+          "content": "Logo",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "shape",
+          "x": 720,
+          "y": 540,
+          "w": 440,
+          "h": 220,
+          "rotate": 0,
+          "z": 0,
+          "opacity": 0.08,
+          "style": {
+            "fill": "var(--deck-accent)",
+            "radius": 24
+          },
+          "content": "",
+          "props": {
+            "shape": "rect"
+          },
+          "animations": []
+        },
+        {
+          "type": "svg",
+          "x": 720,
+          "y": 540,
+          "w": 440,
+          "h": 220,
+          "rotate": 0,
+          "z": 1,
+          "opacity": 0.8,
+          "style": {
+            "color": "var(--deck-accent)"
+          },
+          "content": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 440 220\"><rect x=\"4\" y=\"4\" width=\"432\" height=\"212\" rx=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\" stroke-dasharray=\"18 14\"/></svg>",
+          "props": {
+            "stretch": true
+          },
+          "animations": []
+        },
+        {
+          "type": "icon",
+          "x": 905,
+          "y": 587,
+          "w": 70,
+          "h": 70,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 0.7,
+          "style": {
+            "color": "var(--deck-accent)"
+          },
+          "content": "",
+          "props": {
+            "name": "image"
+          },
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 740,
+          "y": 667.5,
+          "w": 400,
+          "h": 51.2,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 32,
+            "align": "center",
+            "fontWeight": 600
+          },
+          "content": "Logo",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "shape",
+          "x": 1220,
+          "y": 540,
+          "w": 440,
+          "h": 220,
+          "rotate": 0,
+          "z": 0,
+          "opacity": 0.08,
+          "style": {
+            "fill": "var(--deck-accent)",
+            "radius": 24
+          },
+          "content": "",
+          "props": {
+            "shape": "rect"
+          },
+          "animations": []
+        },
+        {
+          "type": "svg",
+          "x": 1220,
+          "y": 540,
+          "w": 440,
+          "h": 220,
+          "rotate": 0,
+          "z": 1,
+          "opacity": 0.8,
+          "style": {
+            "color": "var(--deck-accent)"
+          },
+          "content": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 440 220\"><rect x=\"4\" y=\"4\" width=\"432\" height=\"212\" rx=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\" stroke-dasharray=\"18 14\"/></svg>",
+          "props": {
+            "stretch": true
+          },
+          "animations": []
+        },
+        {
+          "type": "icon",
+          "x": 1405,
+          "y": 587,
+          "w": 70,
+          "h": 70,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 0.7,
+          "style": {
+            "color": "var(--deck-accent)"
+          },
+          "content": "",
+          "props": {
+            "name": "image"
+          },
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 1240,
+          "y": 667.5,
+          "w": 400,
+          "h": 51.2,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 32,
+            "align": "center",
+            "fontWeight": 600
+          },
+          "content": "Logo",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 160,
+          "y": 880,
+          "w": 1600,
+          "h": 60,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 32,
+            "align": "center"
+          },
+          "content": "Want to partner with us? partners@example.com",
+          "props": {},
+          "animations": []
+        }
+      ]
+    },
+    {
+      "title": "Raffle / giveaway",
+      "hidden": false,
+      "section": null,
+      "notes": "Click once (Next) to reveal the winning number. Type the number before going live.",
+      "layout": "temp-raffle",
+      "background": {
+        "type": "template",
+        "value": "lava-blobs"
+      },
+      "transition": null,
+      "canvas": null,
+      "duration": null,
+      "elements": [
+        {
+          "type": "icon",
+          "x": 870,
+          "y": 100,
+          "w": 180,
+          "h": 180,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "color": "var(--deck-accent)"
+          },
+          "content": "",
+          "props": {
+            "name": "gift"
+          },
+          "animations": [
+            {
+              "id": "trf1",
+              "kind": "entrance",
+              "effect": "pop",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 600,
+              "path": null
+            },
+            {
+              "id": "trf2",
+              "kind": "emphasis",
+              "effect": "rubber-band",
+              "trigger": "after",
+              "delay": 0,
+              "duration": 900,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 160,
+          "y": 300,
+          "w": 1600,
+          "h": 150,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-heading)",
+            "color": "var(--deck-text)",
+            "fontSize": 110,
+            "align": "center",
+            "fontWeight": 700
+          },
+          "content": "Raffle draw",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 160,
+          "y": 470,
+          "w": 1600,
+          "h": 80,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-text)",
+            "fontSize": 48,
+            "align": "center"
+          },
+          "content": "The winning ticket is…",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "shape",
+          "x": 660,
+          "y": 580,
+          "w": 600,
+          "h": 230,
+          "rotate": 0,
+          "z": 0,
+          "opacity": 0.18,
+          "style": {
+            "fill": "var(--deck-accent)",
+            "radius": 30
+          },
+          "content": "",
+          "props": {
+            "shape": "rect"
+          },
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 660,
+          "y": 590,
+          "w": 600,
+          "h": 210,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "Orbitron",
+            "color": "var(--deck-text)",
+            "fontSize": 140,
+            "align": "center",
+            "fontWeight": 700,
+            "effect": "neon"
+          },
+          "content": "#0427",
+          "props": {},
+          "animations": [
+            {
+              "id": "trf3",
+              "kind": "entrance",
+              "effect": "zoom",
+              "trigger": "click",
+              "delay": 0,
+              "duration": 700,
+              "path": null
+            },
+            {
+              "id": "trf4",
+              "kind": "emphasis",
+              "effect": "heartbeat",
+              "trigger": "after",
+              "delay": 0,
+              "duration": 1000,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 260,
+          "y": 870,
+          "w": 1400,
+          "h": 70,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-text)",
+            "fontSize": 36,
+            "align": "center"
+          },
+          "content": "Winners: come to the stage with your ticket",
+          "props": {},
+          "animations": []
+        }
+      ]
+    },
+    {
+      "title": "Award / winner announcement",
+      "hidden": false,
+      "section": null,
+      "notes": "Click once (Next) to reveal the winner, the award name follows.",
+      "layout": "temp-award-winner",
+      "background": {
+        "type": "template",
+        "value": "grad-deep-space"
+      },
+      "transition": null,
+      "canvas": null,
+      "duration": null,
+      "elements": [
+        {
+          "type": "svg",
+          "x": 820,
+          "y": 40,
+          "w": 280,
+          "h": 280,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 0.35,
+          "style": {
+            "color": "var(--deck-accent)"
+          },
+          "content": "",
+          "props": {
+            "graphic": "star-burst"
+          },
+          "animations": [
+            {
+              "id": "taw1",
+              "kind": "entrance",
+              "effect": "rotate-in",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 1200,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "icon",
+          "x": 870,
+          "y": 90,
+          "w": 180,
+          "h": 180,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "color": "var(--deck-accent)"
+          },
+          "content": "",
+          "props": {
+            "name": "trophy"
+          },
+          "animations": [
+            {
+              "id": "taw2",
+              "kind": "entrance",
+              "effect": "pop",
+              "trigger": "with",
+              "delay": 200,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 160,
+          "y": 340,
+          "w": 1600,
+          "h": 80,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-accent)",
+            "fontSize": 44,
+            "align": "center",
+            "letterSpacing": 12,
+            "fontWeight": 600
+          },
+          "content": "AND THE WINNER IS…",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 160,
+          "y": 440,
+          "w": 1600,
+          "h": 190,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-heading)",
+            "color": "var(--deck-text)",
+            "fontSize": 130,
+            "align": "center",
+            "fontWeight": 700,
+            "effect": "shimmer"
+          },
+          "content": "Winner name",
+          "props": {},
+          "animations": [
+            {
+              "id": "taw3",
+              "kind": "entrance",
+              "effect": "zoom",
+              "trigger": "click",
+              "delay": 0,
+              "duration": 800,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 160,
+          "y": 660,
+          "w": 1600,
+          "h": 80,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 48,
+            "align": "center"
+          },
+          "content": "Best Newcomer Award 2026",
+          "props": {},
+          "animations": [
+            {
+              "id": "taw4",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "after",
+              "delay": 200,
+              "duration": 700,
+              "path": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Coffee break",
+      "hidden": false,
+      "section": null,
+      "notes": "Countdown starts at 15 minutes when this goes on air (or follows the crew countdown overlay). Change the minutes on the studio card.",
+      "layout": "temp-coffee-break",
+      "background": {
+        "type": "template",
+        "value": "bokeh-float"
+      },
+      "transition": null,
+      "canvas": null,
+      "duration": null,
+      "elements": [
+        {
+          "type": "text",
+          "x": 160,
+          "y": 140,
+          "w": 1600,
+          "h": 70,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-accent)",
+            "fontSize": 40,
+            "align": "center",
+            "letterSpacing": 12,
+            "fontWeight": 600
+          },
+          "content": "COFFEE BREAK",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 160,
+          "y": 230,
+          "w": 1600,
+          "h": 120,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-heading)",
+            "color": "var(--deck-text)",
+            "fontSize": 60,
+            "align": "center",
+            "fontWeight": 700
+          },
+          "content": "Grab a coffee, stretch your legs",
+          "props": {},
+          "animations": [
+            {
+              "id": "tc1",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 410,
+          "y": 390,
+          "w": 1100,
+          "h": 280,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "Orbitron",
+            "color": "var(--deck-text)",
+            "fontSize": 220,
+            "align": "center",
+            "fontWeight": 700,
+            "effect": "neon"
+          },
+          "content": "15:00",
+          "props": {
+            "live": "countdown",
+            "minutes": 15
+          },
+          "animations": []
+        },
+        {
+          "type": "icon",
+          "x": 920,
+          "y": 700,
+          "w": 80,
+          "h": 80,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 0.8,
+          "style": {
+            "color": "var(--deck-accent)"
+          },
+          "content": "",
+          "props": {
+            "name": "clock"
+          },
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 260,
+          "y": 800,
+          "w": 1400,
+          "h": 90,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 38,
+            "align": "center"
+          },
+          "content": "Refreshments are in the foyer. We restart when the timer hits zero.",
+          "props": {},
+          "animations": []
+        }
+      ]
+    }
+  ],
+  "media": []
+}

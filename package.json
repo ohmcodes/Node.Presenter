@@ -1,6 +1,6 @@
 {
   "name": "stagesync",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "StageSync — online multi-control presenter: broadcast-style live studio, presenter console and projector output that stay in sync over the network.",
   "main": "server.js",
   "type": "module",
@@ -21,7 +21,8 @@
     "build:win": "cd deploy/electron && npm install && npm run dist",
     "build:android": "cd deploy/android && npm install && npm run build",
     "demo:video": "node deploy/scripts/demo-video/record.js",
-    "screenshots": "node deploy/scripts/screenshots.js"
+    "screenshots": "node deploy/scripts/screenshots.js",
+    "bible:fetch": "node deploy/scripts/fetch-bible.js"
   },
   "dependencies": {
     "compression": "^1.8.2",

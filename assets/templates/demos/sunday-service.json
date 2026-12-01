@@ -1,0 +1,2025 @@
+{
+  "title": "Sunday Service",
+  "description": "Modern Sunday service: welcome, announcements, hymn lyrics, scripture reading, sermon points with step notes, offering and blessing.",
+  "category": "Worship",
+  "settings": {
+    "width": 1920,
+    "height": 1080,
+    "mode": "slides",
+    "accent": "#ffd166",
+    "fontHeading": "Playfair Display",
+    "fontBody": "Poppins",
+    "background": {
+      "type": "template",
+      "value": "bokeh-float"
+    },
+    "transition": {
+      "type": "fade",
+      "duration": 900
+    },
+    "theme": "bokeh-night",
+    "tempReturn": "next",
+    "loop": false
+  },
+  "slides": [
+    {
+      "title": "Sunday Service",
+      "hidden": false,
+      "section": null,
+      "notes": "Loop this while people arrive. Worship leader starts at 10:00.",
+      "layout": "blank",
+      "background": null,
+      "transition": null,
+      "canvas": null,
+      "duration": null,
+      "elements": [
+        {
+          "type": "text",
+          "x": 160,
+          "y": 300,
+          "w": 1600,
+          "h": 70,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-accent)",
+            "fontSize": 36,
+            "align": "center",
+            "letterSpacing": 10,
+            "fontWeight": 600
+          },
+          "content": "WELCOME HOME",
+          "props": {},
+          "animations": [
+            {
+              "id": "sun1",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 160,
+          "y": 380,
+          "w": 1600,
+          "h": 176,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-heading)",
+            "color": "var(--deck-text)",
+            "fontSize": 130,
+            "align": "center",
+            "fontWeight": 700
+          },
+          "content": "Sunday Service",
+          "props": {},
+          "animations": [
+            {
+              "id": "sun2",
+              "kind": "entrance",
+              "effect": "slide-blur-in",
+              "trigger": "with",
+              "delay": 150,
+              "duration": 900,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 260,
+          "y": 586,
+          "w": 1400,
+          "h": 90,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 42,
+            "align": "center"
+          },
+          "content": "We are glad you are here",
+          "props": {},
+          "animations": [
+            {
+              "id": "sun3",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "after",
+              "delay": 100,
+              "duration": 700,
+              "path": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "This week",
+      "hidden": false,
+      "section": null,
+      "notes": "Host reads these in under two minutes.",
+      "layout": "blank",
+      "background": null,
+      "transition": null,
+      "canvas": null,
+      "duration": null,
+      "elements": [
+        {
+          "type": "text",
+          "x": 160,
+          "y": 70,
+          "w": 1600,
+          "h": 130,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-heading)",
+            "color": "var(--deck-text)",
+            "fontSize": 72,
+            "align": "left",
+            "fontWeight": 700
+          },
+          "content": "This week",
+          "props": {},
+          "animations": [
+            {
+              "id": "sun4",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "shape",
+          "x": 160,
+          "y": 210,
+          "w": 140,
+          "h": 8,
+          "rotate": 0,
+          "z": 0,
+          "opacity": 1,
+          "style": {
+            "fill": "var(--deck-accent)",
+            "radius": 4
+          },
+          "content": "",
+          "props": {
+            "shape": "rect"
+          },
+          "animations": [
+            {
+              "id": "sun5",
+              "kind": "entrance",
+              "effect": "wipe",
+              "trigger": "with",
+              "delay": 150,
+              "duration": 500,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "icon",
+          "x": 170,
+          "y": 313,
+          "w": 64,
+          "h": 64,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "color": "var(--deck-accent)"
+          },
+          "content": "",
+          "props": {
+            "name": "calendar"
+          },
+          "animations": [
+            {
+              "id": "sun6",
+              "kind": "entrance",
+              "effect": "pop",
+              "trigger": "with",
+              "delay": 80,
+              "duration": 400,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 270,
+          "y": 280,
+          "w": 1490,
+          "h": 130,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-text)",
+            "fontSize": 44,
+            "align": "left",
+            "lineHeight": 1.25
+          },
+          "content": "Wednesday 19:00: small groups in the hall",
+          "props": {},
+          "animations": [
+            {
+              "id": "sun7",
+              "kind": "entrance",
+              "effect": "fly-left",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 500,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "icon",
+          "x": 170,
+          "y": 463,
+          "w": 64,
+          "h": 64,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "color": "var(--deck-accent)"
+          },
+          "content": "",
+          "props": {
+            "name": "users"
+          },
+          "animations": [
+            {
+              "id": "sun8",
+              "kind": "entrance",
+              "effect": "pop",
+              "trigger": "after",
+              "delay": 80,
+              "duration": 400,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 270,
+          "y": 430,
+          "w": 1490,
+          "h": 130,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-text)",
+            "fontSize": 44,
+            "align": "left",
+            "lineHeight": 1.25
+          },
+          "content": "Saturday 09:00: community clean-up at the park",
+          "props": {},
+          "animations": [
+            {
+              "id": "sun9",
+              "kind": "entrance",
+              "effect": "fly-left",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 500,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "icon",
+          "x": 170,
+          "y": 613,
+          "w": 64,
+          "h": 64,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "color": "var(--deck-accent)"
+          },
+          "content": "",
+          "props": {
+            "name": "heart"
+          },
+          "animations": [
+            {
+              "id": "sun10",
+              "kind": "entrance",
+              "effect": "pop",
+              "trigger": "after",
+              "delay": 80,
+              "duration": 400,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 270,
+          "y": 580,
+          "w": 1490,
+          "h": 130,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-text)",
+            "fontSize": 44,
+            "align": "left",
+            "lineHeight": 1.25
+          },
+          "content": "Food bank drive: tins and dry goods by the door",
+          "props": {},
+          "animations": [
+            {
+              "id": "sun11",
+              "kind": "entrance",
+              "effect": "fly-left",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 500,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "icon",
+          "x": 170,
+          "y": 763,
+          "w": 64,
+          "h": 64,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "color": "var(--deck-accent)"
+          },
+          "content": "",
+          "props": {
+            "name": "gift"
+          },
+          "animations": [
+            {
+              "id": "sun12",
+              "kind": "entrance",
+              "effect": "pop",
+              "trigger": "after",
+              "delay": 80,
+              "duration": 400,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 270,
+          "y": 730,
+          "w": 1490,
+          "h": 130,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-text)",
+            "fontSize": 44,
+            "align": "left",
+            "lineHeight": 1.25
+          },
+          "content": "New here? Visit the welcome desk for a gift",
+          "props": {},
+          "animations": [
+            {
+              "id": "sun13",
+              "kind": "entrance",
+              "effect": "fly-left",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 500,
+              "path": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Verse 1",
+      "hidden": false,
+      "section": null,
+      "notes": "Crew: advance on the last word of each line group.",
+      "layout": "lyrics",
+      "background": null,
+      "transition": null,
+      "canvas": null,
+      "duration": null,
+      "elements": [
+        {
+          "type": "text",
+          "x": 160,
+          "y": 150,
+          "w": 1600,
+          "h": 70,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-accent)",
+            "fontSize": 34,
+            "align": "center",
+            "letterSpacing": 10,
+            "fontWeight": 600
+          },
+          "content": "VERSE 1",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 160,
+          "y": 250,
+          "w": 1600,
+          "h": 600,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-text)",
+            "fontSize": 56,
+            "align": "center",
+            "lineHeight": 1.45,
+            "fontWeight": 600
+          },
+          "content": "Holy, holy, holy! Lord God Almighty!<br>Early in the morning our song shall rise to Thee<br>Holy, holy, holy, merciful and mighty!<br>God in three Persons, blessed Trinity!",
+          "props": {},
+          "animations": [
+            {
+              "id": "sun14",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 700,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 160,
+          "y": 930,
+          "w": 1600,
+          "h": 50,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 28,
+            "align": "center"
+          },
+          "content": "Holy, Holy, Holy · Reginald Heber, 1826 (public domain)",
+          "props": {},
+          "animations": []
+        }
+      ]
+    },
+    {
+      "title": "Verse 2",
+      "hidden": false,
+      "section": null,
+      "notes": "Second verse. Band repeats verse 1 if the room is still singing.",
+      "layout": "lyrics",
+      "background": null,
+      "transition": null,
+      "canvas": null,
+      "duration": null,
+      "elements": [
+        {
+          "type": "text",
+          "x": 160,
+          "y": 150,
+          "w": 1600,
+          "h": 70,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-accent)",
+            "fontSize": 34,
+            "align": "center",
+            "letterSpacing": 10,
+            "fontWeight": 600
+          },
+          "content": "VERSE 2",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 160,
+          "y": 250,
+          "w": 1600,
+          "h": 600,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-text)",
+            "fontSize": 52,
+            "align": "center",
+            "lineHeight": 1.45,
+            "fontWeight": 600
+          },
+          "content": "Holy, holy, holy! All the saints adore Thee<br>Casting down their golden crowns around the glassy sea<br>Cherubim and seraphim falling down before Thee<br>Which wert, and art, and evermore shalt be.",
+          "props": {},
+          "animations": [
+            {
+              "id": "sun15",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 700,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 160,
+          "y": 930,
+          "w": 1600,
+          "h": 50,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 28,
+            "align": "center"
+          },
+          "content": "Holy, Holy, Holy · Reginald Heber, 1826 (public domain)",
+          "props": {},
+          "animations": []
+        }
+      ]
+    },
+    {
+      "title": "Psalm 23:1-3",
+      "hidden": false,
+      "section": null,
+      "notes": "Reader comes up during the last chorus. Use the 📖 Scripture picker in the studio for other passages.",
+      "layout": "blank",
+      "background": null,
+      "transition": null,
+      "canvas": null,
+      "duration": null,
+      "elements": [
+        {
+          "type": "text",
+          "x": 160,
+          "y": 140,
+          "w": 1600,
+          "h": 100,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-heading)",
+            "color": "var(--deck-accent)",
+            "fontSize": 64,
+            "align": "center",
+            "fontWeight": 700
+          },
+          "content": "Psalm 23:1-3",
+          "props": {},
+          "animations": [
+            {
+              "id": "sun16",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "shape",
+          "x": 880,
+          "y": 262,
+          "w": 160,
+          "h": 6,
+          "rotate": 0,
+          "z": 0,
+          "opacity": 1,
+          "style": {
+            "fill": "var(--deck-accent)",
+            "radius": 3
+          },
+          "content": "",
+          "props": {
+            "shape": "rect"
+          },
+          "animations": [
+            {
+              "id": "sun17",
+              "kind": "entrance",
+              "effect": "wipe",
+              "trigger": "with",
+              "delay": 200,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 200,
+          "y": 300,
+          "w": 1520,
+          "h": 520,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-text)",
+            "fontSize": 58,
+            "align": "center",
+            "lineHeight": 1.35
+          },
+          "content": "The LORD is my shepherd; I shall not want. He maketh me to lie down in green pastures: he leadeth me beside the still waters. He restoreth my soul.",
+          "props": {},
+          "animations": [
+            {
+              "id": "sun18",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 300,
+              "duration": 900,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 160,
+          "y": 860,
+          "w": 1600,
+          "h": 60,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 32,
+            "align": "center",
+            "letterSpacing": 6
+          },
+          "content": "KING JAMES VERSION",
+          "props": {},
+          "animations": []
+        }
+      ]
+    },
+    {
+      "title": "The Good Shepherd",
+      "hidden": false,
+      "section": null,
+      "notes": "Sermon outline, 25 minutes. Each point appears on a click.",
+      "layout": "blank",
+      "background": null,
+      "transition": null,
+      "canvas": null,
+      "duration": null,
+      "elements": [
+        {
+          "type": "text",
+          "x": 160,
+          "y": 70,
+          "w": 1600,
+          "h": 130,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-heading)",
+            "color": "var(--deck-text)",
+            "fontSize": 72,
+            "align": "left",
+            "fontWeight": 700
+          },
+          "content": "The Good Shepherd",
+          "props": {},
+          "animations": [
+            {
+              "id": "sun19",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "shape",
+          "x": 160,
+          "y": 210,
+          "w": 140,
+          "h": 8,
+          "rotate": 0,
+          "z": 0,
+          "opacity": 1,
+          "style": {
+            "fill": "var(--deck-accent)",
+            "radius": 4
+          },
+          "content": "",
+          "props": {
+            "shape": "rect"
+          },
+          "animations": [
+            {
+              "id": "sun20",
+              "kind": "entrance",
+              "effect": "wipe",
+              "trigger": "with",
+              "delay": 150,
+              "duration": 500,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "icon",
+          "x": 170,
+          "y": 313,
+          "w": 64,
+          "h": 64,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "color": "var(--deck-accent)"
+          },
+          "content": "",
+          "props": {
+            "name": "heart"
+          },
+          "animations": [
+            {
+              "id": "sun21",
+              "kind": "entrance",
+              "effect": "pop",
+              "trigger": "click",
+              "delay": 0,
+              "duration": 400,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 270,
+          "y": 280,
+          "w": 1490,
+          "h": 130,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-text)",
+            "fontSize": 44,
+            "align": "left",
+            "lineHeight": 1.25
+          },
+          "content": "He provides: “I shall not want”",
+          "props": {},
+          "animations": [
+            {
+              "id": "sun22",
+              "kind": "entrance",
+              "effect": "fly-left",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 500,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "icon",
+          "x": 170,
+          "y": 463,
+          "w": 64,
+          "h": 64,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "color": "var(--deck-accent)"
+          },
+          "content": "",
+          "props": {
+            "name": "sun"
+          },
+          "animations": [
+            {
+              "id": "sun23",
+              "kind": "entrance",
+              "effect": "pop",
+              "trigger": "click",
+              "delay": 0,
+              "duration": 400,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 270,
+          "y": 430,
+          "w": 1490,
+          "h": 130,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-text)",
+            "fontSize": 44,
+            "align": "left",
+            "lineHeight": 1.25
+          },
+          "content": "He gives rest: green pastures, still waters",
+          "props": {},
+          "animations": [
+            {
+              "id": "sun24",
+              "kind": "entrance",
+              "effect": "fly-left",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 500,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "icon",
+          "x": 170,
+          "y": 613,
+          "w": 64,
+          "h": 64,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "color": "var(--deck-accent)"
+          },
+          "content": "",
+          "props": {
+            "name": "star"
+          },
+          "animations": [
+            {
+              "id": "sun25",
+              "kind": "entrance",
+              "effect": "pop",
+              "trigger": "click",
+              "delay": 0,
+              "duration": 400,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 270,
+          "y": 580,
+          "w": 1490,
+          "h": 130,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-text)",
+            "fontSize": 44,
+            "align": "left",
+            "lineHeight": 1.25
+          },
+          "content": "He restores: the soul made new",
+          "props": {},
+          "animations": [
+            {
+              "id": "sun26",
+              "kind": "entrance",
+              "effect": "fly-left",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 500,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "icon",
+          "x": 170,
+          "y": 763,
+          "w": 64,
+          "h": 64,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "color": "var(--deck-accent)"
+          },
+          "content": "",
+          "props": {
+            "name": "arrow-right"
+          },
+          "animations": [
+            {
+              "id": "sun27",
+              "kind": "entrance",
+              "effect": "pop",
+              "trigger": "click",
+              "delay": 0,
+              "duration": 400,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 270,
+          "y": 730,
+          "w": 1490,
+          "h": 130,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-text)",
+            "fontSize": 44,
+            "align": "left",
+            "lineHeight": 1.25
+          },
+          "content": "He leads: paths of righteousness",
+          "props": {},
+          "animations": [
+            {
+              "id": "sun28",
+              "kind": "entrance",
+              "effect": "fly-left",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 500,
+              "path": null
+            }
+          ]
+        }
+      ],
+      "notesMode": "steps",
+      "stepNotes": [
+        "Open with the story of the lost lamb. Ask: who has ever felt they were not enough?",
+        "Point 1, provision. Philippians 4:19. Keep it personal: one example from this week.",
+        "Point 2, rest. Mention the Sabbath invitation; pause for a breath with the room.",
+        "Point 3, restoration. Tell the testimony (check consent first).",
+        "Point 4, guidance. Close with the challenge for the week, then hand over to the band."
+      ]
+    },
+    {
+      "title": "Quote",
+      "hidden": false,
+      "section": null,
+      "notes": "Hold here during the reflection song.",
+      "layout": "quote",
+      "background": null,
+      "transition": null,
+      "canvas": null,
+      "duration": null,
+      "elements": [
+        {
+          "type": "text",
+          "x": 160,
+          "y": 40,
+          "w": 260,
+          "h": 330,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 0.6,
+          "style": {
+            "valign": "top",
+            "fontFamily": "Playfair Display",
+            "color": "var(--deck-accent)",
+            "fontSize": 260,
+            "align": "left",
+            "fontWeight": 700
+          },
+          "content": "“",
+          "props": {},
+          "animations": [
+            {
+              "id": "sun29",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 260,
+          "y": 250,
+          "w": 1400,
+          "h": 440,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-text)",
+            "fontSize": 64,
+            "align": "center",
+            "lineHeight": 1.3,
+            "italic": true,
+            "fontWeight": 500
+          },
+          "content": "Surely goodness and mercy shall follow me all the days of my life.",
+          "props": {},
+          "animations": [
+            {
+              "id": "sun30",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 150,
+              "duration": 900,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 260,
+          "y": 730,
+          "w": 1400,
+          "h": 80,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 38,
+            "align": "center"
+          },
+          "content": "Psalm 23:6 (KJV)",
+          "props": {},
+          "animations": [
+            {
+              "id": "sun31",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "after",
+              "delay": 100,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Offering",
+      "hidden": false,
+      "section": null,
+      "notes": "Replace the QR placeholder with your giving link.",
+      "layout": "blank",
+      "background": null,
+      "transition": null,
+      "canvas": null,
+      "duration": null,
+      "elements": [
+        {
+          "type": "text",
+          "x": 160,
+          "y": 220,
+          "w": 900,
+          "h": 260,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-heading)",
+            "color": "var(--deck-text)",
+            "fontSize": 84,
+            "align": "left",
+            "fontWeight": 700,
+            "lineHeight": 1.15
+          },
+          "content": "Offering",
+          "props": {},
+          "animations": [
+            {
+              "id": "sun32",
+              "kind": "entrance",
+              "effect": "rise",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 160,
+          "y": 500,
+          "w": 900,
+          "h": 220,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "top",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 40,
+            "align": "left",
+            "lineHeight": 1.35
+          },
+          "content": "Thank you for your generosity. Give online by scanning the code, or use the giving envelopes.",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 160,
+          "y": 760,
+          "w": 900,
+          "h": 80,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-accent)",
+            "fontSize": 44,
+            "align": "left",
+            "fontWeight": 600
+          },
+          "content": "yourchurch.org/give",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "shape",
+          "x": 1200,
+          "y": 240,
+          "w": 520,
+          "h": 520,
+          "rotate": 0,
+          "z": 0,
+          "opacity": 0.95,
+          "style": {
+            "fill": "#ffffff",
+            "radius": 28
+          },
+          "content": "",
+          "props": {
+            "shape": "rect"
+          },
+          "animations": []
+        },
+        {
+          "type": "svg",
+          "x": 1236,
+          "y": 276,
+          "w": 448,
+          "h": 448,
+          "rotate": 0,
+          "z": 1,
+          "opacity": 1,
+          "style": {
+            "color": "#111827"
+          },
+          "content": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 480\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"16\"><rect x=\"16\" y=\"16\" width=\"120\" height=\"120\" rx=\"10\"/><rect x=\"344\" y=\"16\" width=\"120\" height=\"120\" rx=\"10\"/><rect x=\"16\" y=\"344\" width=\"120\" height=\"120\" rx=\"10\"/></g><g fill=\"currentColor\"><rect x=\"52\" y=\"52\" width=\"48\" height=\"48\"/><rect x=\"380\" y=\"52\" width=\"48\" height=\"48\"/><rect x=\"52\" y=\"380\" width=\"48\" height=\"48\"/></g><rect x=\"176\" y=\"176\" width=\"288\" height=\"288\" rx=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"5\" stroke-dasharray=\"16 12\"/></svg>",
+          "props": {
+            "stretch": true
+          },
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 1402.8,
+          "y": 442.8,
+          "w": 260,
+          "h": 260,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "#374151",
+            "fontSize": 29,
+            "align": "center",
+            "fontWeight": 600
+          },
+          "content": "Your QR code",
+          "props": {},
+          "animations": []
+        }
+      ]
+    },
+    {
+      "title": "Go in peace",
+      "hidden": false,
+      "section": null,
+      "notes": "Blessing, then loop the welcome slide.",
+      "layout": "thank-you",
+      "background": null,
+      "transition": null,
+      "canvas": null,
+      "duration": null,
+      "elements": [
+        {
+          "type": "svg",
+          "x": 860,
+          "y": 140,
+          "w": 200,
+          "h": 200,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "color": "var(--deck-accent)"
+          },
+          "content": "",
+          "props": {
+            "graphic": "icon-heart"
+          },
+          "animations": [
+            {
+              "id": "sun33",
+              "kind": "entrance",
+              "effect": "pop",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 600,
+              "path": null
+            },
+            {
+              "id": "sun34",
+              "kind": "emphasis",
+              "effect": "heartbeat",
+              "trigger": "after",
+              "delay": 0,
+              "duration": 1000,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 160,
+          "y": 380,
+          "w": 1600,
+          "h": 156,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-heading)",
+            "color": "var(--deck-text)",
+            "fontSize": 120,
+            "align": "center",
+            "fontWeight": 700
+          },
+          "content": "Go in peace",
+          "props": {},
+          "animations": [
+            {
+              "id": "sun35",
+              "kind": "entrance",
+              "effect": "zoom",
+              "trigger": "with",
+              "delay": 150,
+              "duration": 800,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 260,
+          "y": 556,
+          "w": 1400,
+          "h": 140,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "top",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 42,
+            "align": "center",
+            "lineHeight": 1.3
+          },
+          "content": "The Lord bless you and keep you · Numbers 6:24",
+          "props": {},
+          "animations": [
+            {
+              "id": "sun36",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "after",
+              "delay": 100,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "tempSlides": [
+    {
+      "title": "Prayer",
+      "hidden": false,
+      "section": null,
+      "notes": "Quiet slide for a time of prayer. Keep music soft.",
+      "layout": "temp-prayer",
+      "background": {
+        "type": "template",
+        "value": "starfield"
+      },
+      "transition": null,
+      "canvas": null,
+      "duration": null,
+      "elements": [
+        {
+          "type": "icon",
+          "x": 890,
+          "y": 160,
+          "w": 140,
+          "h": 140,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 0.9,
+          "style": {
+            "color": "var(--deck-accent)"
+          },
+          "content": "",
+          "props": {
+            "name": "sun"
+          },
+          "animations": [
+            {
+              "id": "tpr1",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 1200,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 160,
+          "y": 330,
+          "w": 1600,
+          "h": 170,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-heading)",
+            "color": "var(--deck-text)",
+            "fontSize": 120,
+            "align": "center",
+            "fontWeight": 700
+          },
+          "content": "Let us pray",
+          "props": {},
+          "animations": [
+            {
+              "id": "tpr2",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 200,
+              "duration": 1200,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 260,
+          "y": 540,
+          "w": 1400,
+          "h": 160,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 44,
+            "align": "center",
+            "lineHeight": 1.35
+          },
+          "content": "Take a quiet moment. The prayer team is available at the front after the service.",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "svg",
+          "x": 760,
+          "y": 760,
+          "w": 400,
+          "h": 60,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 0.7,
+          "style": {
+            "color": "var(--deck-accent)"
+          },
+          "content": "",
+          "props": {
+            "graphic": "divider-dots"
+          },
+          "animations": []
+        }
+      ]
+    },
+    {
+      "title": "Offering / giving",
+      "hidden": false,
+      "section": null,
+      "notes": "Replace the QR placeholder with your giving link (drop an image on it) and edit the web address.",
+      "layout": "temp-offering",
+      "background": {
+        "type": "template",
+        "value": "aurora-flow"
+      },
+      "transition": null,
+      "canvas": null,
+      "duration": null,
+      "elements": [
+        {
+          "type": "text",
+          "x": 160,
+          "y": 200,
+          "w": 900,
+          "h": 70,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-accent)",
+            "fontSize": 40,
+            "align": "left",
+            "letterSpacing": 12,
+            "fontWeight": 600
+          },
+          "content": "OFFERING",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 160,
+          "y": 290,
+          "w": 900,
+          "h": 240,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-heading)",
+            "color": "var(--deck-text)",
+            "fontSize": 84,
+            "align": "left",
+            "fontWeight": 700,
+            "lineHeight": 1.15
+          },
+          "content": "Thank you for your generosity",
+          "props": {},
+          "animations": [
+            {
+              "id": "tof1",
+              "kind": "entrance",
+              "effect": "rise",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 160,
+          "y": 560,
+          "w": 900,
+          "h": 160,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 40,
+            "align": "left",
+            "lineHeight": 1.35
+          },
+          "content": "Give online by scanning the code, use the giving envelopes, or visit our website.",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 160,
+          "y": 760,
+          "w": 900,
+          "h": 80,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-accent)",
+            "fontSize": 44,
+            "align": "left",
+            "fontWeight": 600
+          },
+          "content": "yourchurch.org/give",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "shape",
+          "x": 1200,
+          "y": 240,
+          "w": 520,
+          "h": 520,
+          "rotate": 0,
+          "z": 0,
+          "opacity": 0.95,
+          "style": {
+            "fill": "#ffffff",
+            "radius": 28
+          },
+          "content": "",
+          "props": {
+            "shape": "rect"
+          },
+          "animations": []
+        },
+        {
+          "type": "svg",
+          "x": 1236,
+          "y": 276,
+          "w": 448,
+          "h": 448,
+          "rotate": 0,
+          "z": 1,
+          "opacity": 1,
+          "style": {
+            "color": "#111827"
+          },
+          "content": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 480\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"16\"><rect x=\"16\" y=\"16\" width=\"120\" height=\"120\" rx=\"10\"/><rect x=\"344\" y=\"16\" width=\"120\" height=\"120\" rx=\"10\"/><rect x=\"16\" y=\"344\" width=\"120\" height=\"120\" rx=\"10\"/></g><g fill=\"currentColor\"><rect x=\"52\" y=\"52\" width=\"48\" height=\"48\"/><rect x=\"380\" y=\"52\" width=\"48\" height=\"48\"/><rect x=\"52\" y=\"380\" width=\"48\" height=\"48\"/></g><rect x=\"176\" y=\"176\" width=\"288\" height=\"288\" rx=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"5\" stroke-dasharray=\"16 12\"/></svg>",
+          "props": {
+            "stretch": true
+          },
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 1402.8,
+          "y": 442.8,
+          "w": 260,
+          "h": 260,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "#374151",
+            "fontSize": 29,
+            "align": "center",
+            "fontWeight": 600
+          },
+          "content": "Your QR code",
+          "props": {},
+          "animations": []
+        }
+      ]
+    },
+    {
+      "title": "Scripture reading",
+      "hidden": false,
+      "section": null,
+      "notes": "Classic scripture layout. The 📖 Scripture picker in the studio fills the reference, verse and version.",
+      "layout": "temp-scripture-reading",
+      "background": {
+        "type": "template",
+        "value": "starfield"
+      },
+      "transition": null,
+      "canvas": null,
+      "duration": null,
+      "elements": [
+        {
+          "type": "text",
+          "x": 160,
+          "y": 140,
+          "w": 1600,
+          "h": 100,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-heading)",
+            "color": "var(--deck-accent)",
+            "fontSize": 64,
+            "align": "center",
+            "fontWeight": 700
+          },
+          "content": "John 3:16",
+          "props": {
+            "slot": "reference"
+          },
+          "animations": [
+            {
+              "id": "tsr1",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "shape",
+          "x": 880,
+          "y": 262,
+          "w": 160,
+          "h": 6,
+          "rotate": 0,
+          "z": 0,
+          "opacity": 1,
+          "style": {
+            "fill": "var(--deck-accent)",
+            "radius": 3
+          },
+          "content": "",
+          "props": {
+            "shape": "rect"
+          },
+          "animations": [
+            {
+              "id": "tsr2",
+              "kind": "entrance",
+              "effect": "wipe",
+              "trigger": "with",
+              "delay": 200,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 200,
+          "y": 300,
+          "w": 1520,
+          "h": 520,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-text)",
+            "fontSize": 60,
+            "align": "center",
+            "lineHeight": 1.35
+          },
+          "content": "For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life.",
+          "props": {
+            "slot": "verse"
+          },
+          "animations": [
+            {
+              "id": "tsr3",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 300,
+              "duration": 900,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 160,
+          "y": 860,
+          "w": 1600,
+          "h": 60,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 32,
+            "align": "center",
+            "letterSpacing": 6
+          },
+          "content": "KING JAMES VERSION",
+          "props": {
+            "slot": "version"
+          },
+          "animations": []
+        }
+      ]
+    },
+    {
+      "title": "Song lyrics",
+      "hidden": false,
+      "section": null,
+      "notes": "One verse or chorus per slide. Change the label (VERSE 1, CHORUS, BRIDGE) and the lines. Amazing Grace (John Newton, 1779) is public domain.",
+      "layout": "temp-song-lyrics",
+      "background": {
+        "type": "template",
+        "value": "bokeh-float"
+      },
+      "transition": null,
+      "canvas": null,
+      "duration": null,
+      "elements": [
+        {
+          "type": "text",
+          "x": 160,
+          "y": 140,
+          "w": 1600,
+          "h": 70,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-accent)",
+            "fontSize": 36,
+            "align": "center",
+            "letterSpacing": 10,
+            "fontWeight": 600
+          },
+          "content": "VERSE 1",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 160,
+          "y": 250,
+          "w": 1600,
+          "h": 560,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-text)",
+            "fontSize": 64,
+            "align": "center",
+            "lineHeight": 1.45,
+            "fontWeight": 600
+          },
+          "content": "Amazing grace, how sweet the sound<br>That saved a wretch like me<br>I once was lost, but now am found<br>Was blind, but now I see",
+          "props": {},
+          "animations": [
+            {
+              "id": "tsg1",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 700,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 160,
+          "y": 930,
+          "w": 1600,
+          "h": 50,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 28,
+            "align": "center"
+          },
+          "content": "Amazing Grace · John Newton (public domain)",
+          "props": {},
+          "animations": []
+        }
+      ]
+    },
+    {
+      "title": "Back in 5",
+      "hidden": false,
+      "section": null,
+      "notes": "Five-minute countdown from the moment it goes on air.",
+      "layout": "temp-back-in-5",
+      "background": {
+        "type": "template",
+        "value": "synthwave-grid"
+      },
+      "transition": null,
+      "canvas": null,
+      "duration": null,
+      "elements": [
+        {
+          "type": "text",
+          "x": 160,
+          "y": 190,
+          "w": 1600,
+          "h": 170,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-heading)",
+            "color": "var(--deck-text)",
+            "fontSize": 120,
+            "align": "center",
+            "fontWeight": 700,
+            "effect": "neon"
+          },
+          "content": "BACK IN",
+          "props": {},
+          "animations": [
+            {
+              "id": "tb51",
+              "kind": "entrance",
+              "effect": "drop",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 410,
+          "y": 380,
+          "w": 1100,
+          "h": 300,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "Orbitron",
+            "color": "var(--deck-text)",
+            "fontSize": 240,
+            "align": "center",
+            "fontWeight": 700,
+            "effect": "neon"
+          },
+          "content": "05:00",
+          "props": {
+            "live": "countdown",
+            "minutes": 5
+          },
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 260,
+          "y": 740,
+          "w": 1400,
+          "h": 90,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 44,
+            "align": "center"
+          },
+          "content": "Stay close, we are about to start again",
+          "props": {},
+          "animations": []
+        }
+      ]
+    }
+  ],
+  "media": []
+}

@@ -1,0 +1,1937 @@
+{
+  "title": "Maple Street Residence",
+  "description": "Property showcase for an open house: key facts, room-by-room features, floor-plan table, neighbourhood and contact.",
+  "category": "Marketing",
+  "settings": {
+    "width": 1920,
+    "height": 1080,
+    "mode": "slides",
+    "accent": "#dc2626",
+    "fontHeading": "Abril Fatface",
+    "fontBody": "Poppins",
+    "background": {
+      "type": "template",
+      "value": "paper"
+    },
+    "transition": {
+      "type": "slide-left",
+      "duration": 600
+    },
+    "theme": "editorial",
+    "tempReturn": "next",
+    "loop": false
+  },
+  "slides": [
+    {
+      "title": "42 Maple Street",
+      "hidden": false,
+      "section": null,
+      "notes": "Agent intro: name, agency, how long the home has been listed.",
+      "layout": "blank",
+      "background": null,
+      "transition": null,
+      "canvas": null,
+      "duration": null,
+      "elements": [
+        {
+          "type": "text",
+          "x": 160,
+          "y": 300,
+          "w": 1600,
+          "h": 70,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-accent)",
+            "fontSize": 36,
+            "align": "center",
+            "letterSpacing": 10,
+            "fontWeight": 600
+          },
+          "content": "OPEN HOUSE · SATURDAY 11:00",
+          "props": {},
+          "animations": [
+            {
+              "id": "res1",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 160,
+          "y": 380,
+          "w": 1600,
+          "h": 162,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-heading)",
+            "color": "var(--deck-text)",
+            "fontSize": 120,
+            "align": "center",
+            "fontWeight": 700
+          },
+          "content": "42 Maple Street",
+          "props": {},
+          "animations": [
+            {
+              "id": "res2",
+              "kind": "entrance",
+              "effect": "rise",
+              "trigger": "with",
+              "delay": 150,
+              "duration": 900,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 260,
+          "y": 572,
+          "w": 1400,
+          "h": 90,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 42,
+            "align": "center"
+          },
+          "content": "A light-filled family home near the park",
+          "props": {},
+          "animations": [
+            {
+              "id": "res3",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "after",
+              "delay": 100,
+              "duration": 700,
+              "path": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "At a glance",
+      "hidden": false,
+      "section": null,
+      "notes": "Mention the 2023 renovation: roof, wiring and kitchen.",
+      "layout": "blank",
+      "background": null,
+      "transition": null,
+      "canvas": null,
+      "duration": null,
+      "elements": [
+        {
+          "type": "text",
+          "x": 160,
+          "y": 70,
+          "w": 1600,
+          "h": 130,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-heading)",
+            "color": "var(--deck-text)",
+            "fontSize": 72,
+            "align": "left",
+            "fontWeight": 700
+          },
+          "content": "At a glance",
+          "props": {},
+          "animations": [
+            {
+              "id": "res4",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "shape",
+          "x": 160,
+          "y": 210,
+          "w": 140,
+          "h": 8,
+          "rotate": 0,
+          "z": 0,
+          "opacity": 1,
+          "style": {
+            "fill": "var(--deck-accent)",
+            "radius": 4
+          },
+          "content": "",
+          "props": {
+            "shape": "rect"
+          },
+          "animations": [
+            {
+              "id": "res5",
+              "kind": "entrance",
+              "effect": "wipe",
+              "trigger": "with",
+              "delay": 150,
+              "duration": 500,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 160,
+          "y": 330,
+          "w": 400,
+          "h": 125,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-heading)",
+            "color": "var(--deck-text)",
+            "fontSize": 96,
+            "align": "center",
+            "fontWeight": 700,
+            "effect": "highlight"
+          },
+          "content": "4",
+          "props": {},
+          "animations": [
+            {
+              "id": "res6",
+              "kind": "entrance",
+              "effect": "zoom",
+              "trigger": "after",
+              "delay": 80,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 180,
+          "y": 465,
+          "w": 360,
+          "h": 120,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "top",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 34,
+            "align": "center",
+            "lineHeight": 1.3
+          },
+          "content": "bedrooms",
+          "props": {},
+          "animations": [
+            {
+              "id": "res7",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 150,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 560,
+          "y": 330,
+          "w": 400,
+          "h": 125,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-heading)",
+            "color": "var(--deck-text)",
+            "fontSize": 96,
+            "align": "center",
+            "fontWeight": 700,
+            "effect": "highlight"
+          },
+          "content": "2.5",
+          "props": {},
+          "animations": [
+            {
+              "id": "res8",
+              "kind": "entrance",
+              "effect": "zoom",
+              "trigger": "after",
+              "delay": 80,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 580,
+          "y": 465,
+          "w": 360,
+          "h": 120,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "top",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 34,
+            "align": "center",
+            "lineHeight": 1.3
+          },
+          "content": "bathrooms",
+          "props": {},
+          "animations": [
+            {
+              "id": "res9",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 150,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 960,
+          "y": 330,
+          "w": 400,
+          "h": 125,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-heading)",
+            "color": "var(--deck-text)",
+            "fontSize": 96,
+            "align": "center",
+            "fontWeight": 700,
+            "effect": "highlight"
+          },
+          "content": "210 m²",
+          "props": {},
+          "animations": [
+            {
+              "id": "res10",
+              "kind": "entrance",
+              "effect": "zoom",
+              "trigger": "after",
+              "delay": 80,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 980,
+          "y": 465,
+          "w": 360,
+          "h": 120,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "top",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 34,
+            "align": "center",
+            "lineHeight": 1.3
+          },
+          "content": "living space",
+          "props": {},
+          "animations": [
+            {
+              "id": "res11",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 150,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 1360,
+          "y": 330,
+          "w": 400,
+          "h": 125,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-heading)",
+            "color": "var(--deck-text)",
+            "fontSize": 96,
+            "align": "center",
+            "fontWeight": 700,
+            "effect": "highlight"
+          },
+          "content": "1962",
+          "props": {},
+          "animations": [
+            {
+              "id": "res12",
+              "kind": "entrance",
+              "effect": "zoom",
+              "trigger": "after",
+              "delay": 80,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 1380,
+          "y": 465,
+          "w": 360,
+          "h": 120,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "top",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 34,
+            "align": "center",
+            "lineHeight": 1.3
+          },
+          "content": "built, renovated 2023",
+          "props": {},
+          "animations": [
+            {
+              "id": "res13",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 150,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "The kitchen",
+      "hidden": false,
+      "section": null,
+      "notes": "Drop the kitchen photo on the placeholder.",
+      "layout": "image-left",
+      "background": null,
+      "transition": null,
+      "canvas": null,
+      "duration": null,
+      "elements": [
+        {
+          "type": "text",
+          "x": 160,
+          "y": 70,
+          "w": 1600,
+          "h": 130,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-heading)",
+            "color": "var(--deck-text)",
+            "fontSize": 72,
+            "align": "left",
+            "fontWeight": 700
+          },
+          "content": "The kitchen",
+          "props": {},
+          "animations": [
+            {
+              "id": "res14",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "shape",
+          "x": 160,
+          "y": 210,
+          "w": 140,
+          "h": 8,
+          "rotate": 0,
+          "z": 0,
+          "opacity": 1,
+          "style": {
+            "fill": "var(--deck-accent)",
+            "radius": 4
+          },
+          "content": "",
+          "props": {
+            "shape": "rect"
+          },
+          "animations": [
+            {
+              "id": "res15",
+              "kind": "entrance",
+              "effect": "wipe",
+              "trigger": "with",
+              "delay": 150,
+              "duration": 500,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "shape",
+          "x": 160,
+          "y": 280,
+          "w": 760,
+          "h": 560,
+          "rotate": 0,
+          "z": 0,
+          "opacity": 0.08,
+          "style": {
+            "fill": "var(--deck-accent)",
+            "radius": 24
+          },
+          "content": "",
+          "props": {
+            "shape": "rect"
+          },
+          "animations": []
+        },
+        {
+          "type": "svg",
+          "x": 160,
+          "y": 280,
+          "w": 760,
+          "h": 560,
+          "rotate": 0,
+          "z": 1,
+          "opacity": 0.8,
+          "style": {
+            "color": "var(--deck-accent)"
+          },
+          "content": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 760 560\"><rect x=\"4\" y=\"4\" width=\"752\" height=\"552\" rx=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\" stroke-dasharray=\"18 14\"/></svg>",
+          "props": {
+            "stretch": true
+          },
+          "animations": []
+        },
+        {
+          "type": "icon",
+          "x": 485,
+          "y": 461,
+          "w": 110,
+          "h": 110,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 0.7,
+          "style": {
+            "color": "var(--deck-accent)"
+          },
+          "content": "",
+          "props": {
+            "name": "camera"
+          },
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 180,
+          "y": 587.5,
+          "w": 720,
+          "h": 54.400000000000006,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 34,
+            "align": "center",
+            "fontWeight": 600
+          },
+          "content": "Kitchen photo",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 1000,
+          "y": 280,
+          "w": 760,
+          "h": 560,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "top",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-text)",
+            "fontSize": 38,
+            "align": "left",
+            "lineHeight": 1.4
+          },
+          "content": "<ul><li>Oak island with seating for four</li><li>Induction hob and double oven</li><li>Walk-in pantry</li><li>Doors open to the garden terrace</li></ul>",
+          "props": {},
+          "animations": [
+            {
+              "id": "res16",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 200,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Inside and out",
+      "hidden": false,
+      "section": null,
+      "notes": "Walk through the floor plan in order.",
+      "layout": "two-column",
+      "background": null,
+      "transition": null,
+      "canvas": null,
+      "duration": null,
+      "elements": [
+        {
+          "type": "text",
+          "x": 160,
+          "y": 70,
+          "w": 1600,
+          "h": 130,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-heading)",
+            "color": "var(--deck-text)",
+            "fontSize": 72,
+            "align": "left",
+            "fontWeight": 700
+          },
+          "content": "Inside and out",
+          "props": {},
+          "animations": [
+            {
+              "id": "res17",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "shape",
+          "x": 160,
+          "y": 210,
+          "w": 140,
+          "h": 8,
+          "rotate": 0,
+          "z": 0,
+          "opacity": 1,
+          "style": {
+            "fill": "var(--deck-accent)",
+            "radius": 4
+          },
+          "content": "",
+          "props": {
+            "shape": "rect"
+          },
+          "animations": [
+            {
+              "id": "res18",
+              "kind": "entrance",
+              "effect": "wipe",
+              "trigger": "with",
+              "delay": 150,
+              "duration": 500,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "shape",
+          "x": 160,
+          "y": 280,
+          "w": 760,
+          "h": 600,
+          "rotate": 0,
+          "z": 0,
+          "opacity": 0.08,
+          "style": {
+            "fill": "var(--deck-accent)",
+            "radius": 24
+          },
+          "content": "",
+          "props": {
+            "shape": "rect"
+          },
+          "animations": [
+            {
+              "id": "res19",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 500,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 200,
+          "y": 310,
+          "w": 680,
+          "h": 80,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-accent)",
+            "fontSize": 44,
+            "align": "left",
+            "fontWeight": 700
+          },
+          "content": "Inside",
+          "props": {},
+          "animations": [
+            {
+              "id": "res20",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 100,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 200,
+          "y": 410,
+          "w": 680,
+          "h": 440,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "top",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-text)",
+            "fontSize": 36,
+            "align": "left",
+            "lineHeight": 1.35
+          },
+          "content": "<ul><li>Open-plan living and dining</li><li>Home office with built-in shelves</li><li>Main suite with walk-in wardrobe</li><li>Underfloor heating downstairs</li></ul>",
+          "props": {},
+          "animations": [
+            {
+              "id": "res21",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 200,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "shape",
+          "x": 1000,
+          "y": 280,
+          "w": 760,
+          "h": 600,
+          "rotate": 0,
+          "z": 0,
+          "opacity": 0.08,
+          "style": {
+            "fill": "var(--deck-accent)",
+            "radius": 24
+          },
+          "content": "",
+          "props": {
+            "shape": "rect"
+          },
+          "animations": [
+            {
+              "id": "res22",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "after",
+              "delay": 0,
+              "duration": 500,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 1040,
+          "y": 310,
+          "w": 680,
+          "h": 80,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-accent)",
+            "fontSize": 44,
+            "align": "left",
+            "fontWeight": 700
+          },
+          "content": "Outside",
+          "props": {},
+          "animations": [
+            {
+              "id": "res23",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 100,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 1040,
+          "y": 410,
+          "w": 680,
+          "h": 440,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "top",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-text)",
+            "fontSize": 36,
+            "align": "left",
+            "lineHeight": 1.35
+          },
+          "content": "<ul><li>South-facing garden, 18 m</li><li>Garage with EV charger</li><li>Vegetable beds and shed</li><li>Quiet, tree-lined street</li></ul>",
+          "props": {},
+          "animations": [
+            {
+              "id": "res24",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 200,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Room sizes",
+      "hidden": false,
+      "section": null,
+      "notes": "Printed floor plans are at the door.",
+      "layout": "blank",
+      "background": null,
+      "transition": null,
+      "canvas": null,
+      "duration": null,
+      "elements": [
+        {
+          "type": "text",
+          "x": 160,
+          "y": 70,
+          "w": 1600,
+          "h": 130,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-heading)",
+            "color": "var(--deck-text)",
+            "fontSize": 72,
+            "align": "left",
+            "fontWeight": 700
+          },
+          "content": "Room sizes",
+          "props": {},
+          "animations": [
+            {
+              "id": "res25",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "shape",
+          "x": 160,
+          "y": 210,
+          "w": 140,
+          "h": 8,
+          "rotate": 0,
+          "z": 0,
+          "opacity": 1,
+          "style": {
+            "fill": "var(--deck-accent)",
+            "radius": 4
+          },
+          "content": "",
+          "props": {
+            "shape": "rect"
+          },
+          "animations": [
+            {
+              "id": "res26",
+              "kind": "entrance",
+              "effect": "wipe",
+              "trigger": "with",
+              "delay": 150,
+              "duration": 500,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "x": 160,
+          "y": 280,
+          "w": 1600,
+          "h": 560,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "fontFamily": "var(--deck-font-body)",
+            "fontSize": 34,
+            "color": "var(--deck-text)"
+          },
+          "content": "[[\"Room\",\"Size\",\"Floor\"],[\"Living / dining\",\"42 m²\",\"Ground\"],[\"Kitchen\",\"24 m²\",\"Ground\"],[\"Main bedroom\",\"19 m²\",\"First\"],[\"Bedrooms 2–4\",\"11–14 m²\",\"First\"],[\"Garden\",\"160 m²\",\"—\"]]",
+          "props": {},
+          "animations": [
+            {
+              "id": "res27",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 200,
+              "duration": 700,
+              "path": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "The neighbourhood",
+      "hidden": false,
+      "section": null,
+      "notes": "Answer questions about commuting here.",
+      "layout": "blank",
+      "background": null,
+      "transition": null,
+      "canvas": null,
+      "duration": null,
+      "elements": [
+        {
+          "type": "text",
+          "x": 160,
+          "y": 70,
+          "w": 1600,
+          "h": 130,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-heading)",
+            "color": "var(--deck-text)",
+            "fontSize": 72,
+            "align": "left",
+            "fontWeight": 700
+          },
+          "content": "The neighbourhood",
+          "props": {},
+          "animations": [
+            {
+              "id": "res28",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "shape",
+          "x": 160,
+          "y": 210,
+          "w": 140,
+          "h": 8,
+          "rotate": 0,
+          "z": 0,
+          "opacity": 1,
+          "style": {
+            "fill": "var(--deck-accent)",
+            "radius": 4
+          },
+          "content": "",
+          "props": {
+            "shape": "rect"
+          },
+          "animations": [
+            {
+              "id": "res29",
+              "kind": "entrance",
+              "effect": "wipe",
+              "trigger": "with",
+              "delay": 150,
+              "duration": 500,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "shape",
+          "x": 160,
+          "y": 290,
+          "w": 506,
+          "h": 560,
+          "rotate": 0,
+          "z": 0,
+          "opacity": 0.1,
+          "style": {
+            "fill": "var(--deck-accent)",
+            "radius": 28
+          },
+          "content": "",
+          "props": {
+            "shape": "rect"
+          },
+          "animations": [
+            {
+              "id": "res30",
+              "kind": "entrance",
+              "effect": "fly-up",
+              "trigger": "after",
+              "delay": 60,
+              "duration": 500,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "icon",
+          "x": 358,
+          "y": 340,
+          "w": 110,
+          "h": 110,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "color": "var(--deck-accent)"
+          },
+          "content": "",
+          "props": {
+            "name": "home"
+          },
+          "animations": [
+            {
+              "id": "res31",
+              "kind": "entrance",
+              "effect": "pop",
+              "trigger": "with",
+              "delay": 100,
+              "duration": 400,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 180,
+          "y": 480,
+          "w": 466,
+          "h": 110,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-text)",
+            "fontSize": 40,
+            "align": "center",
+            "fontWeight": 700,
+            "lineHeight": 1.2
+          },
+          "content": "Schools",
+          "props": {},
+          "animations": [
+            {
+              "id": "res32",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 100,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 190,
+          "y": 600,
+          "w": 446,
+          "h": 230,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "top",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 30,
+            "align": "center",
+            "lineHeight": 1.35
+          },
+          "content": "Two primary schools within a ten-minute walk.",
+          "props": {},
+          "animations": [
+            {
+              "id": "res33",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 200,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "shape",
+          "x": 706,
+          "y": 290,
+          "w": 506,
+          "h": 560,
+          "rotate": 0,
+          "z": 0,
+          "opacity": 0.1,
+          "style": {
+            "fill": "var(--deck-accent)",
+            "radius": 28
+          },
+          "content": "",
+          "props": {
+            "shape": "rect"
+          },
+          "animations": [
+            {
+              "id": "res34",
+              "kind": "entrance",
+              "effect": "fly-up",
+              "trigger": "after",
+              "delay": 60,
+              "duration": 500,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "icon",
+          "x": 904,
+          "y": 340,
+          "w": 110,
+          "h": 110,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "color": "var(--deck-accent)"
+          },
+          "content": "",
+          "props": {
+            "name": "map-pin"
+          },
+          "animations": [
+            {
+              "id": "res35",
+              "kind": "entrance",
+              "effect": "pop",
+              "trigger": "with",
+              "delay": 100,
+              "duration": 400,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 726,
+          "y": 480,
+          "w": 466,
+          "h": 110,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-text)",
+            "fontSize": 40,
+            "align": "center",
+            "fontWeight": 700,
+            "lineHeight": 1.2
+          },
+          "content": "Park",
+          "props": {},
+          "animations": [
+            {
+              "id": "res36",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 100,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 736,
+          "y": 600,
+          "w": 446,
+          "h": 230,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "top",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 30,
+            "align": "center",
+            "lineHeight": 1.35
+          },
+          "content": "Riverside park at the end of the street.",
+          "props": {},
+          "animations": [
+            {
+              "id": "res37",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 200,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "shape",
+          "x": 1252,
+          "y": 290,
+          "w": 506,
+          "h": 560,
+          "rotate": 0,
+          "z": 0,
+          "opacity": 0.1,
+          "style": {
+            "fill": "var(--deck-accent)",
+            "radius": 28
+          },
+          "content": "",
+          "props": {
+            "shape": "rect"
+          },
+          "animations": [
+            {
+              "id": "res38",
+              "kind": "entrance",
+              "effect": "fly-up",
+              "trigger": "after",
+              "delay": 60,
+              "duration": 500,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "icon",
+          "x": 1450,
+          "y": 340,
+          "w": 110,
+          "h": 110,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "color": "var(--deck-accent)"
+          },
+          "content": "",
+          "props": {
+            "name": "globe"
+          },
+          "animations": [
+            {
+              "id": "res39",
+              "kind": "entrance",
+              "effect": "pop",
+              "trigger": "with",
+              "delay": 100,
+              "duration": 400,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 1272,
+          "y": 480,
+          "w": 466,
+          "h": 110,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-text)",
+            "fontSize": 40,
+            "align": "center",
+            "fontWeight": 700,
+            "lineHeight": 1.2
+          },
+          "content": "Transport",
+          "props": {},
+          "animations": [
+            {
+              "id": "res40",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 100,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 1282,
+          "y": 600,
+          "w": 446,
+          "h": 230,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "top",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 30,
+            "align": "center",
+            "lineHeight": 1.35
+          },
+          "content": "Train to the city centre in 18 minutes.",
+          "props": {},
+          "animations": [
+            {
+              "id": "res41",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 200,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Book a viewing",
+      "hidden": false,
+      "section": null,
+      "notes": "Hand out viewing cards. Collect contact details for follow-up.",
+      "layout": "thank-you",
+      "background": null,
+      "transition": null,
+      "canvas": null,
+      "duration": null,
+      "elements": [
+        {
+          "type": "svg",
+          "x": 860,
+          "y": 140,
+          "w": 200,
+          "h": 200,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "color": "var(--deck-accent)"
+          },
+          "content": "",
+          "props": {
+            "graphic": "icon-home"
+          },
+          "animations": [
+            {
+              "id": "res42",
+              "kind": "entrance",
+              "effect": "pop",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 600,
+              "path": null
+            },
+            {
+              "id": "res43",
+              "kind": "emphasis",
+              "effect": "heartbeat",
+              "trigger": "after",
+              "delay": 0,
+              "duration": 1000,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 160,
+          "y": 380,
+          "w": 1600,
+          "h": 130,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-heading)",
+            "color": "var(--deck-text)",
+            "fontSize": 100,
+            "align": "center",
+            "fontWeight": 700
+          },
+          "content": "Book a viewing",
+          "props": {},
+          "animations": [
+            {
+              "id": "res44",
+              "kind": "entrance",
+              "effect": "zoom",
+              "trigger": "with",
+              "delay": 150,
+              "duration": 800,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 260,
+          "y": 530,
+          "w": 1400,
+          "h": 140,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "top",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 42,
+            "align": "center",
+            "lineHeight": 1.3
+          },
+          "content": "Offers invited by the end of the month",
+          "props": {},
+          "animations": [
+            {
+              "id": "res45",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "after",
+              "delay": 100,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 260,
+          "y": 820,
+          "w": 1400,
+          "h": 70,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-accent)",
+            "fontSize": 36,
+            "align": "center"
+          },
+          "content": "Your Agency · 555 0100 · agent@example.com",
+          "props": {},
+          "animations": []
+        }
+      ]
+    }
+  ],
+  "tempSlides": [
+    {
+      "title": "Wi-Fi details",
+      "hidden": false,
+      "section": null,
+      "notes": "Type the network name and password into the two cards.",
+      "layout": "temp-wifi",
+      "background": {
+        "type": "template",
+        "value": "hex-mesh"
+      },
+      "transition": null,
+      "canvas": null,
+      "duration": null,
+      "elements": [
+        {
+          "type": "icon",
+          "x": 860,
+          "y": 120,
+          "w": 200,
+          "h": 200,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "color": "var(--deck-accent)"
+          },
+          "content": "",
+          "props": {
+            "name": "wifi"
+          },
+          "animations": [
+            {
+              "id": "twf1",
+              "kind": "entrance",
+              "effect": "pop",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 160,
+          "y": 350,
+          "w": 1600,
+          "h": 130,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-heading)",
+            "color": "var(--deck-text)",
+            "fontSize": 96,
+            "align": "center",
+            "fontWeight": 700
+          },
+          "content": "Wi-Fi",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "shape",
+          "x": 360,
+          "y": 530,
+          "w": 560,
+          "h": 230,
+          "rotate": 0,
+          "z": 0,
+          "opacity": 0.12,
+          "style": {
+            "fill": "var(--deck-accent)",
+            "radius": 24
+          },
+          "content": "",
+          "props": {
+            "shape": "rect"
+          },
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 360,
+          "y": 560,
+          "w": 560,
+          "h": 50,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 30,
+            "align": "center",
+            "letterSpacing": 8
+          },
+          "content": "NETWORK",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 380,
+          "y": 630,
+          "w": 520,
+          "h": 100,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "JetBrains Mono",
+            "color": "var(--deck-text)",
+            "fontSize": 56,
+            "align": "center",
+            "fontWeight": 700
+          },
+          "content": "Event-Guest",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "shape",
+          "x": 1000,
+          "y": 530,
+          "w": 560,
+          "h": 230,
+          "rotate": 0,
+          "z": 0,
+          "opacity": 0.12,
+          "style": {
+            "fill": "var(--deck-accent)",
+            "radius": 24
+          },
+          "content": "",
+          "props": {
+            "shape": "rect"
+          },
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 1000,
+          "y": 560,
+          "w": 560,
+          "h": 50,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 30,
+            "align": "center",
+            "letterSpacing": 8
+          },
+          "content": "PASSWORD",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 1020,
+          "y": 630,
+          "w": 520,
+          "h": 100,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "JetBrains Mono",
+            "color": "var(--deck-text)",
+            "fontSize": 56,
+            "align": "center",
+            "fontWeight": 700
+          },
+          "content": "welcome2026",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 260,
+          "y": 850,
+          "w": 1400,
+          "h": 70,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 36,
+            "align": "center"
+          },
+          "content": "Please avoid streaming video on the guest network",
+          "props": {},
+          "animations": []
+        }
+      ]
+    },
+    {
+      "title": "Feedback survey QR",
+      "hidden": false,
+      "section": null,
+      "notes": "Replace the QR placeholder with your survey QR (drop an image on it) and edit the link.",
+      "layout": "temp-feedback-qr",
+      "background": {
+        "type": "template",
+        "value": "glass-blur"
+      },
+      "transition": null,
+      "canvas": null,
+      "duration": null,
+      "elements": [
+        {
+          "type": "text",
+          "x": 160,
+          "y": 200,
+          "w": 900,
+          "h": 70,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-accent)",
+            "fontSize": 40,
+            "align": "left",
+            "letterSpacing": 12,
+            "fontWeight": 600
+          },
+          "content": "FEEDBACK",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 160,
+          "y": 290,
+          "w": 900,
+          "h": 150,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-heading)",
+            "color": "var(--deck-text)",
+            "fontSize": 84,
+            "align": "left",
+            "fontWeight": 700
+          },
+          "content": "How did we do?",
+          "props": {},
+          "animations": [
+            {
+              "id": "tfb1",
+              "kind": "entrance",
+              "effect": "rise",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 160,
+          "y": 470,
+          "w": 900,
+          "h": 220,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 40,
+            "align": "left",
+            "lineHeight": 1.35
+          },
+          "content": "Scan the code to rate today's sessions. It takes under a minute and helps us plan the next one.",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 160,
+          "y": 740,
+          "w": 900,
+          "h": 80,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-accent)",
+            "fontSize": 44,
+            "align": "left",
+            "fontWeight": 600
+          },
+          "content": "example.com/feedback",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "shape",
+          "x": 1200,
+          "y": 240,
+          "w": 520,
+          "h": 520,
+          "rotate": 0,
+          "z": 0,
+          "opacity": 0.95,
+          "style": {
+            "fill": "#ffffff",
+            "radius": 28
+          },
+          "content": "",
+          "props": {
+            "shape": "rect"
+          },
+          "animations": []
+        },
+        {
+          "type": "svg",
+          "x": 1236,
+          "y": 276,
+          "w": 448,
+          "h": 448,
+          "rotate": 0,
+          "z": 1,
+          "opacity": 1,
+          "style": {
+            "color": "#111827"
+          },
+          "content": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 480\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"16\"><rect x=\"16\" y=\"16\" width=\"120\" height=\"120\" rx=\"10\"/><rect x=\"344\" y=\"16\" width=\"120\" height=\"120\" rx=\"10\"/><rect x=\"16\" y=\"344\" width=\"120\" height=\"120\" rx=\"10\"/></g><g fill=\"currentColor\"><rect x=\"52\" y=\"52\" width=\"48\" height=\"48\"/><rect x=\"380\" y=\"52\" width=\"48\" height=\"48\"/><rect x=\"52\" y=\"380\" width=\"48\" height=\"48\"/></g><rect x=\"176\" y=\"176\" width=\"288\" height=\"288\" rx=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"5\" stroke-dasharray=\"16 12\"/></svg>",
+          "props": {
+            "stretch": true
+          },
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 1402.8,
+          "y": 442.8,
+          "w": 260,
+          "h": 260,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "#374151",
+            "fontSize": 29,
+            "align": "center",
+            "fontWeight": 600
+          },
+          "content": "Your QR code",
+          "props": {},
+          "animations": []
+        }
+      ]
+    }
+  ],
+  "media": []
+}

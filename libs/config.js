@@ -25,4 +25,7 @@ export const config = {
   rateLimitCreatePerHour: Number(process.env.RATE_LIMIT_CREATE_PER_HOUR ?? 30),
   // Upload cap for the public (no key) POST /api/import. Crew imports use MAX_UPLOAD_MB.
   maxPublicImportMb: Number(process.env.MAX_PUBLIC_IMPORT_MB || 50),
+  // Admin page (/admin) and /api/admin/*. Empty = admin disabled (404). Read on every request so tests
+  // and hot config reloads can switch it.
+  get adminKey() { return String(process.env.ADMIN_KEY || ''); },
 };

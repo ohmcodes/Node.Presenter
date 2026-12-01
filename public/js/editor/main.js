@@ -17,6 +17,8 @@ import { openInsertMenu, openEmoji, insert } from './insert.js';
 import { openGallery } from './gallery.js';
 import { stopTextEdit } from './richtext.js';
 import { h, modal, popMenu, debounce } from './ui.js';
+import { rememberRecent } from './recent.js';
+import { mountNotes } from './notes.js';
 
 const $ = (s) => document.querySelector(s);
 document.body.dataset.mode = 'edit';
@@ -83,7 +85,7 @@ sync.on('deck', (p) => {
     const current = p.slideId === store.slideId && !!p.temp === store.temp;
     if (applied === 'added') store.emit('deck', { source: 'remote' });
     else if (applied) {
-      if (current) { const s = store.currentSlide(); store.selection = store.selection.filter((id) => s?.elements.some((e) => e.id === id)); syncNotes(); }
+      if (current) { const s = store.currentSlide(); store.selection = store.selection.filter((id) => s?.elements.some((e) => e.id === id)); notesPanel.draw(); }
       store.emit('slide', { id: p.slideId, temp: !!p.temp, render: true, remote: true });
     }
     if (current) flashRemote(p.by || {});
@@ -117,15 +119,9 @@ function askKey() {
   setTimeout(() => input.focus(), 30);
 }
 
-// Recent decks (landing page list).
-function rememberDeck(title) {
-  try {
-    const list = JSON.parse(localStorage.getItem('ss_recent') || '[]').filter((d) => d.token !== sync.token);
-    // No secrets here (no ?k= link, no PIN): the httpOnly cookie carries access.
-    list.unshift({ token: sync.token, title, at: Date.now(), editUrl: `/${sync.token}/editor` });
-    localStorage.setItem('ss_recent', JSON.stringify(list.slice(0, 20)));
-  } catch { /* ignore */ }
-}
+// Recent decks (landing page list + "Continue presentation" card): recorded on every open and rename,
+// with the time it was last opened. No secrets (the httpOnly cookie carries access).
+function rememberDeck(title) { rememberRecent({ token: sync.token, title, role: 'editor' }); }
 
 // ---- top bar -----------------------------------------------------------------------------------------
 $('#deck-title').addEventListener('change', (e) => { const t = e.target.value.trim() || 'Untitled presentation'; store.editSettings({}, t); document.title = `${t} · StageSync Editor`; rememberDeck(t); });
@@ -208,14 +204,13 @@ window.addEventListener('ss:edit-slide', async (e) => {
   showTab(temp ? 'temp' : 'slides');
   store.selectSlide(slideId, !!temp);
 });
-if (sessionStorage.getItem('ss_editor_mode') === 'studio' || location.hash === '#studio') setMode('studio');
+// #studio opens the studio, #edit the slide editor (landing page buttons); otherwise this tab's last mode.
+if (location.hash === '#studio' || (location.hash !== '#edit' && sessionStorage.getItem('ss_editor_mode') === 'studio')) setMode('studio');
+else if (location.hash === '#edit') setMode('edit');
+if (location.hash === '#edit' || location.hash === '#studio') window.history.replaceState(null, '', location.pathname + location.search);
 
-// Notes (bottom panel) for the current slide.
-const notes = $('#notes-input');
-const syncNotes = () => { const s = store.currentSlide(); if (document.activeElement !== notes) notes.value = s?.notes || ''; };
-store.on('select', syncNotes);
-store.on('deck', syncNotes);
-notes.addEventListener('input', () => store.editSlide((s) => { s.notes = notes.value; }, { coalesce: 'notes', render: false }));
+// Notes (bottom panel) for the current slide: whole-slide notes or per click step (editor/notes.js).
+const notesPanel = mountNotes($('#notes'));
 
 // On-air banner over the canvas.
 store.on('live', () => $('#canvas-onair').classList.toggle('hidden', !store.isOnAir()));

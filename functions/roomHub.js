@@ -89,28 +89,42 @@ export function evictRoom(token) {
   m.activeRooms.set(rooms.size);
 }
 
-// Kick every socket of a deck (it was deleted).
+// Kick every socket of a deck (it was deleted). They are told first (`deck:deleted`, so screens show
+// "This presentation was deleted" instead of looking disconnected), then dropped a moment later so
+// the packet arrives before the disconnect.
 export function disconnectDeck(token) {
-  io?.in(room(token)).disconnectSockets(true);
+  if (!io) return;
+  io.in(room(token)).emit('deck:deleted', { token });
+  const t = setTimeout(() => io?.in(room(token)).disconnectSockets(true), 150);
+  t.unref?.();
 }
 
-// Public screens never see speaker notes, crew/presenter messages or hidden slides. Temp slides
-// stay: /live may be told to show one.
-export function publicState(s) { const { message, crewMessage, ...rest } = s; return { ...rest, programSlide: stripNotes(s.programSlide) }; }
-export function stripNotes(slide) { if (!slide) return slide; const { notes, ...rest } = slide; return rest; }
+// Public screens never see speaker notes (whole-slide or per-step), crew/presenter messages, staged
+// preview overlays or hidden slides. Temp slides stay: /live may be told to show one.
+export function publicState(s) { const { message, crewMessage, previewOverlays, ...rest } = s; return { ...rest, programSlide: stripNotes(s.programSlide) }; }
+// Presenters get notes and messages, but not the crew's staged preview overlays.
+export function presenterState(s) { const { previewOverlays, ...rest } = s; return rest; }
+// The live state a socket / REST caller with `access` may see.
+export function stateFor(access, s) { return access === 'crew' ? s : access === 'presenter' ? presenterState(s) : publicState(s); }
+export function stripNotes(slide) { if (!slide) return slide; const { notes, stepNotes, ...rest } = slide; return rest; }
 export function publicDeck(deck) {
   return { ...deck, slides: deck.slides.filter((s) => !s.hidden).map(stripNotes), tempSlides: deck.tempSlides.map(stripNotes) };
 }
 
-// Send live state to everyone in the deck room, with notes/messages only for crew + presenter.
+// Send live state to everyone in the deck room: crew get everything, presenters everything but the
+// staged preview overlays, public screens no notes / messages / preview overlays.
 export function broadcastState(token, snapshot) {
   if (!io) return;
   persistSoon(token);
   const kind = snapshot.lastChange?.kind;
   if (snapshot.lastChange?.changedSlide) m.slideChanges.inc({ kind: kind || 'other' });
-  io.to(notesRoom(token)).emit('state', snapshot);
+  io.to(crewRoom(token)).emit('state', snapshot);
+  io.to(notesRoom(token)).except(crewRoom(token)).emit('state', presenterState(snapshot));
   io.to(room(token)).except(notesRoom(token)).emit('state', publicState(snapshot));
 }
+
+// The room's message log changed (a new message): save it with the live state.
+export function messagesChanged(token) { if (rooms.has(token)) persistSoon(token); }
 
 export function broadcastDeck(token, deck, version, { slideId = null, by = null } = {}) {
   if (!io) return;

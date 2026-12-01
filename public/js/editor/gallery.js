@@ -8,6 +8,7 @@ import { sanitizeSvg } from '../render/sanitize.js';
 import { store, withNewIds, blankSlide, clone } from './state.js';
 import { ops } from './ops.js';
 import { h, modal, toggle } from './ui.js';
+import { mountPager, pageSlice, remoteList } from './pager.js';
 
 const TABS = [['presentations', 'Presentations'], ['backgrounds', 'Backgrounds'], ['layouts', 'Layouts'], ['themes', 'Themes'], ['textStyles', 'Text styles'], ['graphics', 'Graphics'], ['media', 'Media']];
 
@@ -245,7 +246,7 @@ export function openGallery(tab = 'backgrounds', { onPick = null, title = 'Templ
 }
 
 // ---- Presentations tab: start a new deck (Blank, demos, community) or add a template's slides here ----
-const DECK_CATS = ['Blank', 'Business', 'Education', 'Events', 'Marketing', 'Tech', 'Personal', 'Creative', 'Community'];
+const DECK_CATS = ['Blank', 'Business', 'Education', 'Events', 'Marketing', 'Tech', 'Personal', 'Creative', 'Worship', 'Community'];
 
 async function templateDeck(id) {
   if (id.startsWith('demo:')) return fetch(`/assets/templates/demos/${encodeURIComponent(id.slice(5))}.json`).then((r) => (r.ok ? r.json() : null));
@@ -258,20 +259,42 @@ function thumbFrom(settings, slide) {
   return renderThumb({ id: 'p', ...slide, elements: (slide.elements || []).map((e, i) => ({ id: `e${i}`, rotate: 0, z: 1, opacity: 1, props: {}, animations: [], style: {}, content: '', ...e })) }, { settings: settings || {} });
 }
 
+// Built-ins (Blank + demos) are filtered and paged here; community templates are paged by the server
+// (GET /api/templates/community, pages of 100) and follow the built-ins in "All" and the category chips.
+// Page size 10/20/30/50/100 is shared with the landing page (localStorage ss_tpl_page_size).
 function renderPresentations({ extras, content, tile, chipFilter, close, dispose }) {
   const cat = store.catalog || {};
-  const items = [];
+  const builtins = [];   // { el, id, cat, text }
+  const communityEls = new Map(); // template id -> tile
   let selected = null;
   const info = h('span.muted.grow', { text: 'Choose a template.' });
   const openBtn = h('button.btn.primary', { text: 'Open as new presentation', disabled: true });
   const addBtn = h('button.btn', { text: 'Add its slides to this deck', disabled: true });
   const saveBtn = h('button.btn.ghost', { text: '★ Save this deck as a template…', on: { click: () => { close(); import('./usertemplates.js').then((mod) => mod.openSaveTemplate()); } } });
   const bar = h('div.row.g-actions', {}, info, saveBtn, addBtn, openBtn);
-  const more = h('button.btn.hidden', { text: 'Load more community templates' });
-  const filter = chipFilter(DECK_CATS, () => items, { onChange: ({ q }) => { if (q !== lastQ) { lastQ = q; clearTimeout(qt); qt = setTimeout(() => loadCommunity(true), 300); } } });
+  const pagerHost = h('div.g-pager');
+  let qt = null, lastQ = '', lastCat = 'All', seq = 0;
+  const pager = mountPager(pagerHost, { sizeKey: 'ss_tpl_page_size', defaultSize: 20, label: 'templates', onChange: () => draw() });
+  // chipFilter hides nothing itself (empty item list): draw() pages the filtered list instead.
+  const filter = chipFilter(DECK_CATS, () => [], {
+    onChange: ({ active, q }) => {
+      if (q !== lastQ) { lastQ = q; clearTimeout(qt); qt = setTimeout(() => { pager.reset(); draw(); }, 250); return; }
+      if (active !== lastCat) { lastCat = active; pager.reset(); }
+      draw();
+    },
+  });
   extras.after(bar);
-  content.after(more);
-  let lastQ = '', qt = null;
+  content.after(pagerHost);
+
+  const communityCategory = () => (['All', 'Community'].includes(filter.active) ? '' : filter.active);
+  const community = remoteList({
+    fetchPage: (page, limit) => {
+      const qs = new URLSearchParams({ page: String(page), limit: String(limit) });
+      if (filter.q) qs.set('q', filter.q);
+      if (communityCategory()) qs.set('category', communityCategory());
+      return api(`/api/templates/community?${qs}`);
+    },
+  });
 
   const select = (id, name, el) => {
     selected = { id, name };
@@ -281,49 +304,55 @@ function renderPresentations({ extras, content, tile, chipFilter, close, dispose
     openBtn.disabled = false;
     addBtn.disabled = id === 'blank' ? false : !/^(demo|user):/.test(id);
   };
-  const add = (id, name, preview, sub, { cat: c = 'Other', community = false, badge = null } = {}) => {
+  const make = (id, name, preview, sub, { badge = null } = {}) => {
     const el = tile(name, preview, () => select(id, name, el), sub, { badge });
     el.addEventListener('dblclick', () => { select(id, name, el); openBtn.click(); });
-    content.append(el);
-    items.push({ el, id, cat: c, community, text: `${name} ${sub || ''} ${c}`.toLowerCase() });
+    if (selected?.id === id) el.classList.add('chosen');
     return el;
+  };
+  const addBuiltin = (id, name, preview, sub, c) => {
+    const el = make(id, name, preview, sub);
+    builtins.push({ el, id, cat: c, text: `${name} ${sub || ''} ${c}`.toLowerCase() });
+    return el;
+  };
+  const communityTile = (t) => {
+    if (!communityEls.has(t.id)) communityEls.set(t.id, make(`user:${t.id}`, t.name, thumbFrom(t.preview?.settings, t.preview?.slide), `${t.category} · ${t.slides} slides${t.author ? ` · by ${t.author}` : ''}`, { badge: '★' }));
+    return communityEls.get(t.id);
   };
 
   const blank = cat.blank || { id: 'blank', name: 'Blank presentation', description: 'One empty slide, neutral theme' };
-  add('blank', blank.name, h('div.g-blank', { text: '＋' }), blank.description, { cat: 'Blank' });
+  addBuiltin('blank', blank.name, h('div.g-blank', { text: '＋' }), blank.description, 'Blank');
   for (const d of cat.demos || []) {
-    const el = add(d.id, d.name, h('div.g-svg', { text: '▦' }), `${d.category || 'Other'} · ${d.slides} slides`, { cat: d.category || 'Other' });
+    const el = addBuiltin(d.id, d.name, h('div.g-svg', { text: '▦' }), `${d.category || 'Other'} · ${d.slides} slides`, d.category || 'Other');
     templateDeck(d.id).then((deck) => { if (deck?.slides?.[0]) el.querySelector('.g-prev').replaceChildren(thumbFrom(deck.settings, deck.slides[0])); }).catch(() => {});
   }
 
-  const community = { page: 0, pages: 1, busy: false };
-  async function loadCommunity(reset = false) {
-    if (community.busy) return;
-    if (reset) {
-      community.page = 0; community.pages = 1;
-      for (let i = items.length - 1; i >= 0; i--) if (items[i].community) { items[i].el.remove(); items.splice(i, 1); }
+  async function draw() {
+    const my = ++seq;
+    const active = filter.active, q = filter.q;
+    const local = active === 'Community' ? [] : builtins.filter((b) => (active === 'All' || b.cat === active) && (!q || b.text.includes(q)));
+    const wantCommunity = active !== 'Blank';
+    const { page, limit } = pager;
+    const start = (page - 1) * limit, end = start + limit;
+    if (wantCommunity) {
+      await community.ensure(`${communityCategory()}|${q}`, Math.max(0, start - local.length), Math.max(0, end - local.length));
+      if (my !== seq) return;
     }
-    if (community.page >= community.pages) return;
-    community.busy = true;
-    try {
-      const qs = new URLSearchParams({ page: String(community.page + 1), limit: '12' });
-      if (filter.q) qs.set('q', filter.q);
-      const r = await api(`/api/templates/community?${qs}`);
-      community.page = r.page; community.pages = r.pages;
-      for (const t of r.items || []) {
-        add(`user:${t.id}`, t.name, thumbFrom(t.preview?.settings, t.preview?.slide), `${t.category} · ${t.slides} slides${t.author ? ` · by ${t.author}` : ''}`, { cat: t.category, community: true, badge: '★' });
-      }
-    } catch { /* optional */ }
-    community.busy = false;
-    more.classList.toggle('hidden', community.page >= community.pages);
-    filter.refresh();
+    const total = local.length + (wantCommunity ? community.total : 0);
+    const st = pager.update({ total });
+    if (st.page !== page) { draw(); return; }
+    const els = pageSlice(local, page, limit).map((b) => b.el);
+    for (let i = Math.max(start, local.length); i < Math.min(end, total); i++) {
+      const t = community.item(i - local.length);
+      if (t) els.push(communityTile(t));
+    }
+    content.replaceChildren(...(els.length ? els : [h('div.empty.muted', { text: 'No templates match.' })]));
+    content.scrollTop = 0;
   }
-  more.onclick = () => loadCommunity();
-  loadCommunity();
   filter.refresh();
 
-  // The action bar and "load more" live outside the grid: the caller removes them on tab change.
-  dispose(() => { bar.remove(); more.remove(); clearTimeout(qt); });
+  // The action bar and the pager live outside the grid: the caller removes them on tab change.
+  dispose(() => { bar.remove(); pagerHost.remove(); clearTimeout(qt); seq++; });
 
   openBtn.onclick = async () => {
     if (!selected) return;

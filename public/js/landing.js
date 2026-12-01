@@ -4,42 +4,133 @@
 import { mountThemeSwitcher } from '/public/js/core/theme.js';
 import { api, toast, esc, copyText, parseDeckToken } from '/public/js/core/api.js';
 import { renderThumb, loadCatalog } from '/public/js/render/renderer.js';
+import { loadRecent, saveRecent, rememberRecent, forgetRecent } from '/public/js/editor/recent.js';
+import { mountPager, pageSlice, remoteList } from '/public/js/editor/pager.js';
 
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
 mountThemeSwitcher($('#theme-switcher'));
 let template = 'theme:neon-future';
 
-// ---- recent decks (localStorage, this device only) ----
-const RKEY = 'ss_recent';
-const loadRecent = () => { try { return JSON.parse(localStorage.getItem(RKEY) || '[]'); } catch { return []; } };
-const saveRecent = (list) => { try { localStorage.setItem(RKEY, JSON.stringify(list.slice(0, 20))); } catch { /* private mode */ } };
-// Only the token, title and a plain editor URL are stored: the edit key lives in the httpOnly cookie the
-// create/import response set, so nothing secret sits in localStorage.
+// ---- recent decks + "Continue presentation" (localStorage, this device only) ----
+// Only the token, title, last-opened time and role are stored (public/js/editor/recent.js): the edit key
+// lives in the httpOnly cookie the create/import response set, so nothing secret sits in localStorage.
 function remember(res, title) {
-  const editUrl = `/${encodeURIComponent(res.token)}/editor`;
-  saveRecent([{ token: res.token, title: title || 'Untitled presentation', editUrl, at: Date.now() }, ...loadRecent().filter((d) => d.token !== res.token)]);
-  return editUrl;
+  rememberRecent({ token: res.token, title: title || 'Untitled presentation', role: 'editor' });
+  return `/${encodeURIComponent(res.token)}/editor`;
 }
-// Older versions stored ?k= links and the PIN here: scrub them.
-saveRecent(loadRecent().filter((d) => d && typeof d.token === 'string').map((d) => ({ token: d.token, title: d.title, editUrl: `/${encodeURIComponent(d.token)}/editor`, at: d.at })));
+saveRecent(loadRecent()); // scrub entries from older versions (?k= links, PINs)
 const ago = (t) => { const m = Math.round((Date.now() - t) / 60000); return m < 1 ? 'just now' : m < 60 ? `${m} min ago` : m < 1440 ? `${Math.round(m / 60)} h ago` : `${Math.round(m / 1440)} d ago`; };
+const deckLinks = (token) => {
+  const t = encodeURIComponent(token);
+  // #edit makes the editor open on the slide editor even if this tab last used the Studio.
+  return { editor: `/${t}/editor#edit`, studio: `/${t}/editor#studio`, presenter: `/${t}/presenter`, live: `/${t}/live` };
+};
+// GET /api/decks/:token/summary, cached per page load. null = the deck no longer exists.
+const summaries = new Map();
+function summary(token) {
+  if (!summaries.has(token)) {
+    summaries.set(token, api(`/api/decks/${encodeURIComponent(token)}/summary`).catch((e) => (e.status === 404 ? null : { error: true })));
+  }
+  return summaries.get(token);
+}
+
+async function deleteDeck(d) {
+  if (!(await confirmDelete(d.title))) return;
+  try {
+    await api(`/api/decks/${encodeURIComponent(d.token)}`, { method: 'DELETE' });
+    forgetRecent(d.token);
+    summaries.delete(d.token);
+    toast(`Deleted “${d.title}”`, 'ok');
+    drawRecent();
+  } catch (e) { toast(`Could not delete: ${e.message}`, 'error'); }
+}
+
+function confirmDelete(title) {
+  return new Promise((resolve) => {
+    const back = document.createElement('div');
+    back.className = 'modal-backdrop';
+    back.innerHTML = `<div class="modal glass confirm" role="dialog" aria-modal="true"><h2>Delete this presentation?</h2>
+      <p class="confirm-title"></p><p class="muted">Every slide, upload, temp slide and statistic is removed for good, and every open screen (editor, presenter, live) is disconnected. This cannot be undone.</p>
+      <div class="confirm-actions"><button class="btn" type="button" data-a="no">Cancel</button><button class="btn danger" type="button" data-a="yes">Delete for good</button></div></div>`;
+    back.querySelector('.confirm-title').textContent = title;
+    const done = (v) => { back.remove(); document.removeEventListener('keydown', onKey, true); resolve(v); };
+    const onKey = (e) => { if (e.key === 'Escape') done(false); };
+    back.addEventListener('click', (e) => { if (e.target === back) { done(false); return; } const a = e.target.closest('[data-a]')?.dataset.a; if (a) done(a === 'yes'); });
+    document.addEventListener('keydown', onKey, true);
+    document.body.append(back);
+    back.querySelector('[data-a="no"]').focus();
+  });
+}
+
+function drawContinue(d) {
+  const card = $('#continue');
+  if (!d) { card.classList.add('hidden'); return; }
+  const L = deckLinks(d.token);
+  const pres = d.role === 'presenter';
+  card.classList.remove('hidden');
+  card.innerHTML = `<div class="cont-thumb"><div class="ph"></div></div>
+    <div class="cont-body">
+      <div class="cont-kicker">Continue presentation</div>
+      <h3 class="cont-title"></h3>
+      <p class="muted cont-meta"><code></code> · last opened <span class="when"></span><span class="cont-slides"></span></p>
+      <div class="cont-btns">
+        <a class="btn${pres ? '' : ' primary'}" href="${L.editor}" title="Slide editor">✎ Editor</a>
+        <a class="btn" href="${L.studio}" title="Live studio (Preview → Take → Program)">🎛 Studio</a>
+        <a class="btn${pres ? ' primary' : ''}" href="${L.presenter}" title="Presenter console">🎤 Presenter</a>
+        <a class="btn" href="${L.live}" target="_blank" rel="noopener" title="Fullscreen projector / TV output (new tab)">📺 Live</a>
+      </div>
+    </div>`;
+  card.querySelector('.cont-title').textContent = d.title;
+  card.querySelector('code').textContent = d.token;
+  const when = card.querySelector('.when');
+  when.textContent = ago(d.at || Date.now());
+  when.title = new Date(d.at || Date.now()).toLocaleString();
+  summary(d.token).then((s) => {
+    if (s === null) {
+      const b = document.createElement('b');
+      b.className = 'gone-note';
+      b.textContent = ' · this deck no longer exists';
+      card.querySelector('.cont-meta').append(b);
+      card.classList.add('gone');
+      return;
+    }
+    if (!s || s.error) return;
+    if (s.title && s.title !== d.title) card.querySelector('.cont-title').textContent = s.title;
+    card.querySelector('.cont-slides').textContent = ` · ${s.slides} slide${s.slides === 1 ? '' : 's'}`;
+    const th = s.preview?.slide ? thumbOf({ settings: s.preview.settings || {} }, s.preview.slide) : null;
+    if (th) card.querySelector('.cont-thumb').replaceChildren(th);
+  });
+}
+
 function drawRecent() {
-  const list = loadRecent();
+  const list = loadRecent().sort((a, b) => (b.at || 0) - (a.at || 0));
+  drawContinue(list[0]);
   const box = $('#recent');
-  if (!list.length) return;
+  if (!list.length) { box.innerHTML = '<span class="muted">Decks you create or open on this device appear here.</span>'; return; }
   box.innerHTML = '';
   for (const d of list) {
+    const row = document.createElement('div');
+    row.className = 'recent-row';
     const a = document.createElement('a');
-    a.href = `/${encodeURIComponent(d.token)}/editor`;
-    a.innerHTML = `<span>${esc(d.title)}</span><code class="muted">${esc(d.token)}</code><span class="when">${ago(d.at || Date.now())}</span>`;
+    a.href = deckLinks(d.token).editor;
+    a.innerHTML = `<span class="t">${esc(d.title)}</span><code class="muted">${esc(d.token)}</code><span class="when" title="${esc(new Date(d.at || Date.now()).toLocaleString())}">${ago(d.at || Date.now())}</span>`;
+    const del = document.createElement('button');
+    del.type = 'button'; del.className = 'btn icon ghost del hidden'; del.title = 'Delete this presentation for good'; del.textContent = '🗑';
+    del.onclick = () => deleteDeck(d);
     const rm = document.createElement('button');
-    rm.className = 'btn icon ghost'; rm.title = 'Forget'; rm.textContent = '✕';
-    rm.onclick = (e) => { e.preventDefault(); saveRecent(loadRecent().filter((x) => x.token !== d.token)); a.remove(); };
-    a.append(rm);
-    box.append(a);
+    rm.type = 'button'; rm.className = 'btn icon ghost'; rm.title = 'Forget (remove from this list only)'; rm.textContent = '✕';
+    rm.onclick = () => { forgetRecent(d.token); drawRecent(); };
+    row.append(a, del, rm);
+    box.append(row);
+    // Delete is offered only where this device holds the edit key (summary.access === 'crew').
+    summary(d.token).then((s) => {
+      if (s === null) { row.classList.add('gone'); a.title = 'This deck no longer exists'; return; }
+      if (s?.access === 'crew') del.classList.remove('hidden');
+    });
   }
 }
+
 drawRecent();
 
 // ---- create ----
@@ -56,15 +147,28 @@ $('#create-form').addEventListener('submit', async (e) => {
 });
 
 // ---- template gallery ----
-// Blank + demos + themes (built-in catalogue) and community templates (GET /api/templates/community),
-// filterable by category chip and a search box. `?template=<id>` preselects a shared user template.
-const CATS = ['All', 'Blank', 'Business', 'Education', 'Events', 'Marketing', 'Tech', 'Personal', 'Creative', 'Community'];
+// Blank + demos + themes (built-in catalogue, filtered and paged in the browser) and community templates
+// (GET /api/templates/community, paged by the server), filterable by category chip and a search box, with
+// a page-size select (10/20/30/50/100, remembered). In "All" and the category chips the built-ins come
+// first, then matching community templates. `?template=<id>` preselects a shared user template.
+const CATS = ['All', 'Blank', 'Business', 'Education', 'Events', 'Marketing', 'Tech', 'Personal', 'Creative', 'Worship', 'Community'];
 let chosenName = 'Neon Future';
 let activeCat = 'All';
 let query = '';
 const tiles = new Map(); // id -> { el, cat, text, community }
+const builtins = [];     // ids of built-in tiles, in display order
 const box = $('#templates');
-const community = { page: 0, pages: 1, loading: false, q: null };
+// Community results for the current (category, query), loaded from the server in pages of 100.
+const community = remoteList({
+  fetchPage: (page, limit) => {
+    const qs = new URLSearchParams({ page: String(page), limit: String(limit) });
+    if (query) qs.set('q', query);
+    if (communityCategory()) qs.set('category', communityCategory());
+    return api(`/api/templates/community?${qs}`);
+  },
+});
+let drawSeq = 0;
+const pager = mountPager($('#tpl-pager'), { sizeKey: 'ss_tpl_page_size', defaultSize: 20, label: 'templates', onChange: () => draw() });
 
 function choose(id, name) {
   template = id; chosenName = name;
@@ -88,6 +192,7 @@ function tile(id, name, sub, { thumb = null, cat = 'Other', community: isCommuni
   b.onclick = pick;
   b.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } };
   b.ondblclick = () => { choose(id, name); $('#create-form').requestSubmit(); };
+  if (id === template) b.classList.add('sel');
   tiles.set(id, { el: b, cat, text: `${name} ${sub || ''} ${cat}`.toLowerCase(), community: isCommunity });
   return b;
 }
@@ -101,18 +206,51 @@ function thumbOf(deckLike, slide) {
   try { return renderThumb(s, deckLike); } catch { return null; }
 }
 
-function applyFilter() {
-  let shown = 0;
-  tiles.forEach((t) => {
-    const catOk = activeCat === 'All' || (activeCat === 'Community' ? t.community : t.cat === activeCat);
-    // Community tiles are already filtered by the server for the current query.
-    const qOk = t.community || !query || t.text.includes(query);
-    const on = catOk && qOk;
-    t.el.classList.toggle('hidden', !on);
-    if (on) shown++;
+// Built-in tiles matching the chip + search.
+function builtinMatches() {
+  return builtins.filter((id) => {
+    const t = tiles.get(id);
+    if (!t) return false;
+    if (id === sharedId) return activeCat === 'All' || activeCat === 'Community' || t.cat === activeCat; // always visible
+    if (activeCat === 'Community') return false;
+    const catOk = activeCat === 'All' || t.cat === activeCat;
+    return catOk && (!query || t.text.includes(query));
   });
-  $('#tpl-empty').classList.toggle('hidden', shown > 0 || community.loading);
-  $('#tpl-more').classList.toggle('hidden', !(activeCat === 'All' || activeCat === 'Community') || community.page >= community.pages);
+}
+// Does the current chip include community templates, and which server category filter?
+const communityWanted = () => activeCat !== 'Blank';
+const communityCategory = () => (['All', 'Community'].includes(activeCat) ? '' : activeCat);
+
+function communityTile(t) {
+  const id = `user:${t.id}`;
+  if (tiles.has(id)) return tiles.get(id).el;
+  const deckLike = { settings: t.preview?.settings || {} };
+  return tile(id, t.name, `${t.category} · ${t.slides} slide${t.slides === 1 ? '' : 's'}${t.author ? ` · by ${t.author}` : ''}${t.description ? ` · ${t.description}` : ''}`,
+    { thumb: thumbOf(deckLike, t.preview?.slide), cat: t.category, community: true, link: shareLink(t.id), badge: 'Community' });
+}
+
+// Draw the current page: built-ins first, then community templates, sliced by the pager.
+async function draw() {
+  const seq = ++drawSeq;
+  const local = builtinMatches();
+  const { page, limit } = pager;
+  const start = (page - 1) * limit, end = start + limit;
+  if (communityWanted()) {
+    // The community total is unknown until the first request: fetch what this page could need.
+    await community.ensure(`${communityCategory()}|${query}`, Math.max(0, start - local.length), Math.max(0, end - local.length));
+    if (seq !== drawSeq) return;
+  }
+  const ctotal = communityWanted() ? community.total : 0;
+  const total = local.length + ctotal;
+  const st = pager.update({ total });
+  if (st.page !== page) { draw(); return; } // page fell off the end (fewer results now)
+  const els = pageSlice(local, page, limit).map((id) => tiles.get(id).el);
+  for (let i = Math.max(start, local.length); i < Math.min(end, total); i++) {
+    const t = community.item(i - local.length);
+    if (t) els.push(communityTile(t));
+  }
+  box.replaceChildren(...els);
+  $('#tpl-empty').classList.toggle('hidden', total > 0);
   $$('#tpl-chips .chip').forEach((c) => { c.classList.toggle('on', c.dataset.cat === activeCat); c.setAttribute('aria-selected', String(c.dataset.cat === activeCat)); });
 }
 
@@ -122,43 +260,15 @@ function drawChips() {
   for (const c of CATS) {
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'chip'; b.dataset.cat = c; b.setAttribute('role', 'tab'); b.textContent = c;
-    b.onclick = () => { activeCat = c; applyFilter(); };
+    b.onclick = () => { activeCat = c; pager.reset(); draw(); };
     chips.append(b);
   }
 }
 
-async function loadCommunity({ reset = false } = {}) {
-  if (community.loading) return;
-  if (reset) {
-    community.page = 0; community.pages = 1;
-    tiles.forEach((t, k) => { if (t.community && k !== sharedId) { t.el.remove(); tiles.delete(k); } });
-  }
-  if (community.page >= community.pages) return;
-  community.loading = true;
-  try {
-    const qs = new URLSearchParams({ page: String(community.page + 1), limit: '12' });
-    if (query) qs.set('q', query);
-    const r = await api(`/api/templates/community?${qs}`);
-    community.page = r.page; community.pages = r.pages;
-    for (const t of r.items || []) {
-      const id = `user:${t.id}`;
-      if (tiles.has(id)) continue;
-      const deckLike = { settings: t.preview?.settings || {} };
-      box.append(tile(id, t.name, `${t.category} · ${t.slides} slide${t.slides === 1 ? '' : 's'}${t.author ? ` · by ${t.author}` : ''}${t.description ? ` · ${t.description}` : ''}`,
-        { thumb: thumbOf(deckLike, t.preview?.slide), cat: t.category, community: true, link: shareLink(t.id), badge: 'Community' }));
-    }
-  } catch { /* community gallery is optional */ }
-  community.loading = false;
-  applyFilter();
-}
-$('#tpl-more').onclick = () => loadCommunity();
-
 let searchTimer = null;
 $('#tpl-search').addEventListener('input', (e) => {
-  query = e.target.value.trim().toLowerCase();
-  applyFilter();
   clearTimeout(searchTimer);
-  searchTimer = setTimeout(() => loadCommunity({ reset: true }), 300);
+  searchTimer = setTimeout(() => { query = e.target.value.trim().toLowerCase(); pager.reset(); draw(); }, 250);
 });
 
 // A shared template link: /?template=<id>
@@ -170,7 +280,7 @@ async function loadShared() {
     const el = tile(sharedId, t.name, `Shared template · ${t.category} · ${t.slides} slide${t.slides === 1 ? '' : 's'}${t.author ? ` · by ${t.author}` : ''}`,
       { thumb: thumbOf({ settings: t.deck?.settings || t.preview?.settings || {} }, t.deck?.slides?.[0] || t.preview?.slide), cat: t.category, community: true, link: shareLink(t.id), badge: 'Shared' });
     el.classList.add('shared');
-    box.prepend(el);
+    builtins.unshift(sharedId);
     choose(sharedId, t.name);
     if (!$('#title').value) $('#title').value = t.name;
   } catch { toast('That shared template was not found (it may have been deleted).', 'error', 5000); }
@@ -180,15 +290,15 @@ async function loadShared() {
   drawChips();
   try {
     const cat = await loadCatalog();
-    box.innerHTML = '';
     // 1. Blank presentation (always first).
     const blank = cat.blank || { id: 'blank', name: 'Blank presentation', description: 'One empty slide, neutral theme' };
     const bph = document.createElement('div'); bph.className = 'blank-ph'; bph.textContent = '＋';
-    box.append(tile('blank', blank.name, blank.description, { thumb: bph, cat: 'Blank', badge: 'Blank' }));
+    tile('blank', blank.name, blank.description, { thumb: bph, cat: 'Blank', badge: 'Blank' });
+    builtins.push('blank');
     // 2. Demo decks (static JSON: render their first slide as the thumbnail).
     for (const d of cat.demos || []) {
       const t = tile(d.id, d.name, `${d.category && d.category !== 'Other' ? `${d.category} · ` : ''}${d.slides} slides${d.description ? ` · ${d.description}` : ''}`, { cat: d.category || 'Other', badge: d.category && d.category !== 'Other' ? d.category : 'Demo' });
-      box.append(t);
+      builtins.push(d.id);
       fetch(`/assets/templates/demos/${encodeURIComponent(d.id.slice(5))}.json`).then((r) => r.json()).then((deck) => {
         const th = thumbOf(deck, deck.slides?.[0]);
         if (th) t.querySelector('.ph')?.replaceWith(th);
@@ -201,13 +311,13 @@ async function loadShared() {
       const els = (titleL?.slide.elements || []).map((e, i) => ({ id: `e${i}`, ...structuredClone(e) }));
       if (els[0]) els[0].content = esc(th.name);
       if (els[1]) els[1].content = esc(th.description || '');
-      box.append(tile(`theme:${th.id}`, th.name, 'Theme · starter deck', { thumb: renderThumb({ id: 't', elements: els }, deck), cat: th.category || 'Theme' }));
+      tile(`theme:${th.id}`, th.name, 'Theme · starter deck', { thumb: renderThumb({ id: 't', elements: els }, deck), cat: th.category || 'Theme' });
+      builtins.push(`theme:${th.id}`);
     }
     choose(template, chosenName);
   } catch { box.innerHTML = '<div class="muted">Templates unavailable.</div>'; }
   await loadShared();
-  applyFilter();
-  loadCommunity();
+  draw();
 })();
 
 // ---- import ----

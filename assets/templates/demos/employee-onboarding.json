@@ -1,0 +1,2341 @@
+{
+  "title": "Welcome to the Team",
+  "description": "New-employee onboarding: welcome, company values, first-week plan, tools, who to ask, policies and a checklist QR.",
+  "category": "Business",
+  "settings": {
+    "width": 1920,
+    "height": 1080,
+    "mode": "slides",
+    "accent": "#2563eb",
+    "fontHeading": "Poppins",
+    "fontBody": "Inter",
+    "background": {
+      "type": "template",
+      "value": "grad-cloud"
+    },
+    "transition": {
+      "type": "slide-left",
+      "duration": 500
+    },
+    "theme": "corporate-clean",
+    "tempReturn": "next",
+    "loop": false
+  },
+  "slides": [
+    {
+      "title": "Welcome to the Team",
+      "hidden": false,
+      "section": null,
+      "notes": "HR welcome. Introduce yourself and today's schedule.",
+      "layout": "blank",
+      "background": null,
+      "transition": null,
+      "canvas": null,
+      "duration": null,
+      "elements": [
+        {
+          "type": "text",
+          "x": 160,
+          "y": 300,
+          "w": 1600,
+          "h": 70,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-accent)",
+            "fontSize": 36,
+            "align": "center",
+            "letterSpacing": 10,
+            "fontWeight": 600
+          },
+          "content": "NEW STARTER ONBOARDING",
+          "props": {},
+          "animations": [
+            {
+              "id": "onb1",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 160,
+          "y": 380,
+          "w": 1600,
+          "h": 149,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-heading)",
+            "color": "var(--deck-text)",
+            "fontSize": 110,
+            "align": "center",
+            "fontWeight": 700
+          },
+          "content": "Welcome to the Team",
+          "props": {},
+          "animations": [
+            {
+              "id": "onb2",
+              "kind": "entrance",
+              "effect": "rise",
+              "trigger": "with",
+              "delay": 150,
+              "duration": 900,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 260,
+          "y": 559,
+          "w": 1400,
+          "h": 90,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 42,
+            "align": "center"
+          },
+          "content": "Day one: let's get you set up",
+          "props": {},
+          "animations": [
+            {
+              "id": "onb3",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "after",
+              "delay": 100,
+              "duration": 700,
+              "path": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Our values",
+      "hidden": false,
+      "section": null,
+      "notes": "Share one story for each value.",
+      "layout": "blank",
+      "background": null,
+      "transition": null,
+      "canvas": null,
+      "duration": null,
+      "elements": [
+        {
+          "type": "text",
+          "x": 160,
+          "y": 70,
+          "w": 1600,
+          "h": 130,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-heading)",
+            "color": "var(--deck-text)",
+            "fontSize": 72,
+            "align": "left",
+            "fontWeight": 700
+          },
+          "content": "Our values",
+          "props": {},
+          "animations": [
+            {
+              "id": "onb4",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "shape",
+          "x": 160,
+          "y": 210,
+          "w": 140,
+          "h": 8,
+          "rotate": 0,
+          "z": 0,
+          "opacity": 1,
+          "style": {
+            "fill": "var(--deck-accent)",
+            "radius": 4
+          },
+          "content": "",
+          "props": {
+            "shape": "rect"
+          },
+          "animations": [
+            {
+              "id": "onb5",
+              "kind": "entrance",
+              "effect": "wipe",
+              "trigger": "with",
+              "delay": 150,
+              "duration": 500,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "shape",
+          "x": 160,
+          "y": 290,
+          "w": 506,
+          "h": 560,
+          "rotate": 0,
+          "z": 0,
+          "opacity": 0.1,
+          "style": {
+            "fill": "var(--deck-accent)",
+            "radius": 28
+          },
+          "content": "",
+          "props": {
+            "shape": "rect"
+          },
+          "animations": [
+            {
+              "id": "onb6",
+              "kind": "entrance",
+              "effect": "fly-up",
+              "trigger": "after",
+              "delay": 60,
+              "duration": 500,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "icon",
+          "x": 358,
+          "y": 340,
+          "w": 110,
+          "h": 110,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "color": "var(--deck-accent)"
+          },
+          "content": "",
+          "props": {
+            "name": "users"
+          },
+          "animations": [
+            {
+              "id": "onb7",
+              "kind": "entrance",
+              "effect": "pop",
+              "trigger": "with",
+              "delay": 100,
+              "duration": 400,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 180,
+          "y": 480,
+          "w": 466,
+          "h": 110,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-text)",
+            "fontSize": 40,
+            "align": "center",
+            "fontWeight": 700,
+            "lineHeight": 1.2
+          },
+          "content": "Customers first",
+          "props": {},
+          "animations": [
+            {
+              "id": "onb8",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 100,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 190,
+          "y": 600,
+          "w": 446,
+          "h": 230,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "top",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 30,
+            "align": "center",
+            "lineHeight": 1.35
+          },
+          "content": "Every decision starts with the people we serve.",
+          "props": {},
+          "animations": [
+            {
+              "id": "onb9",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 200,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "shape",
+          "x": 706,
+          "y": 290,
+          "w": 506,
+          "h": 560,
+          "rotate": 0,
+          "z": 0,
+          "opacity": 0.1,
+          "style": {
+            "fill": "var(--deck-accent)",
+            "radius": 28
+          },
+          "content": "",
+          "props": {
+            "shape": "rect"
+          },
+          "animations": [
+            {
+              "id": "onb10",
+              "kind": "entrance",
+              "effect": "fly-up",
+              "trigger": "after",
+              "delay": 60,
+              "duration": 500,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "icon",
+          "x": 904,
+          "y": 340,
+          "w": 110,
+          "h": 110,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "color": "var(--deck-accent)"
+          },
+          "content": "",
+          "props": {
+            "name": "bolt"
+          },
+          "animations": [
+            {
+              "id": "onb11",
+              "kind": "entrance",
+              "effect": "pop",
+              "trigger": "with",
+              "delay": 100,
+              "duration": 400,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 726,
+          "y": 480,
+          "w": 466,
+          "h": 110,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-text)",
+            "fontSize": 40,
+            "align": "center",
+            "fontWeight": 700,
+            "lineHeight": 1.2
+          },
+          "content": "Ship and learn",
+          "props": {},
+          "animations": [
+            {
+              "id": "onb12",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 100,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 736,
+          "y": 600,
+          "w": 446,
+          "h": 230,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "top",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 30,
+            "align": "center",
+            "lineHeight": 1.35
+          },
+          "content": "Small steps, fast feedback, honest reviews.",
+          "props": {},
+          "animations": [
+            {
+              "id": "onb13",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 200,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "shape",
+          "x": 1252,
+          "y": 290,
+          "w": 506,
+          "h": 560,
+          "rotate": 0,
+          "z": 0,
+          "opacity": 0.1,
+          "style": {
+            "fill": "var(--deck-accent)",
+            "radius": 28
+          },
+          "content": "",
+          "props": {
+            "shape": "rect"
+          },
+          "animations": [
+            {
+              "id": "onb14",
+              "kind": "entrance",
+              "effect": "fly-up",
+              "trigger": "after",
+              "delay": 60,
+              "duration": 500,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "icon",
+          "x": 1450,
+          "y": 340,
+          "w": 110,
+          "h": 110,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "color": "var(--deck-accent)"
+          },
+          "content": "",
+          "props": {
+            "name": "heart"
+          },
+          "animations": [
+            {
+              "id": "onb15",
+              "kind": "entrance",
+              "effect": "pop",
+              "trigger": "with",
+              "delay": 100,
+              "duration": 400,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 1272,
+          "y": 480,
+          "w": 466,
+          "h": 110,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-text)",
+            "fontSize": 40,
+            "align": "center",
+            "fontWeight": 700,
+            "lineHeight": 1.2
+          },
+          "content": "Be kind",
+          "props": {},
+          "animations": [
+            {
+              "id": "onb16",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 100,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 1282,
+          "y": 600,
+          "w": 446,
+          "h": 230,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "top",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 30,
+            "align": "center",
+            "lineHeight": 1.35
+          },
+          "content": "Assume good intent. Give credit generously.",
+          "props": {},
+          "animations": [
+            {
+              "id": "onb17",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 200,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Your first week",
+      "hidden": false,
+      "section": null,
+      "notes": "Hand out the printed schedule.",
+      "layout": "timeline",
+      "background": null,
+      "transition": null,
+      "canvas": null,
+      "duration": null,
+      "elements": [
+        {
+          "type": "text",
+          "x": 160,
+          "y": 70,
+          "w": 1600,
+          "h": 130,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-heading)",
+            "color": "var(--deck-text)",
+            "fontSize": 72,
+            "align": "left",
+            "fontWeight": 700
+          },
+          "content": "Your first week",
+          "props": {},
+          "animations": [
+            {
+              "id": "onb18",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "shape",
+          "x": 160,
+          "y": 210,
+          "w": 140,
+          "h": 8,
+          "rotate": 0,
+          "z": 0,
+          "opacity": 1,
+          "style": {
+            "fill": "var(--deck-accent)",
+            "radius": 4
+          },
+          "content": "",
+          "props": {
+            "shape": "rect"
+          },
+          "animations": [
+            {
+              "id": "onb19",
+              "kind": "entrance",
+              "effect": "wipe",
+              "trigger": "with",
+              "delay": 150,
+              "duration": 500,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "shape",
+          "x": 160,
+          "y": 538,
+          "w": 1600,
+          "h": 6,
+          "rotate": 0,
+          "z": 0,
+          "opacity": 0.5,
+          "style": {
+            "fill": "var(--deck-accent)",
+            "radius": 3
+          },
+          "content": "",
+          "props": {
+            "shape": "rect"
+          },
+          "animations": [
+            {
+              "id": "onb20",
+              "kind": "entrance",
+              "effect": "wipe",
+              "trigger": "with",
+              "delay": 200,
+              "duration": 900,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "shape",
+          "x": 298,
+          "y": 519,
+          "w": 44,
+          "h": 44,
+          "rotate": 0,
+          "z": 1,
+          "opacity": 1,
+          "style": {
+            "fill": "var(--deck-accent)"
+          },
+          "content": "",
+          "props": {
+            "shape": "ellipse"
+          },
+          "animations": [
+            {
+              "id": "onb21",
+              "kind": "entrance",
+              "effect": "pop",
+              "trigger": "click",
+              "delay": 0,
+              "duration": 400,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 170,
+          "y": 400,
+          "w": 300,
+          "h": 90,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-heading)",
+            "color": "var(--deck-accent)",
+            "fontSize": 48,
+            "align": "center",
+            "fontWeight": 700
+          },
+          "content": "Mon",
+          "props": {},
+          "animations": [
+            {
+              "id": "onb22",
+              "kind": "entrance",
+              "effect": "fly-down",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 500,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 180,
+          "y": 600,
+          "w": 280,
+          "h": 240,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "top",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-text)",
+            "fontSize": 32,
+            "align": "center",
+            "lineHeight": 1.3
+          },
+          "content": "Laptop, accounts, team lunch",
+          "props": {},
+          "animations": [
+            {
+              "id": "onb23",
+              "kind": "entrance",
+              "effect": "fly-up",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 500,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "shape",
+          "x": 618,
+          "y": 519,
+          "w": 44,
+          "h": 44,
+          "rotate": 0,
+          "z": 1,
+          "opacity": 1,
+          "style": {
+            "fill": "var(--deck-accent)"
+          },
+          "content": "",
+          "props": {
+            "shape": "ellipse"
+          },
+          "animations": [
+            {
+              "id": "onb24",
+              "kind": "entrance",
+              "effect": "pop",
+              "trigger": "click",
+              "delay": 0,
+              "duration": 400,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 490,
+          "y": 400,
+          "w": 300,
+          "h": 90,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-heading)",
+            "color": "var(--deck-accent)",
+            "fontSize": 48,
+            "align": "center",
+            "fontWeight": 700
+          },
+          "content": "Tue",
+          "props": {},
+          "animations": [
+            {
+              "id": "onb25",
+              "kind": "entrance",
+              "effect": "fly-down",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 500,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 500,
+          "y": 600,
+          "w": 280,
+          "h": 240,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "top",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-text)",
+            "fontSize": 32,
+            "align": "center",
+            "lineHeight": 1.3
+          },
+          "content": "Product deep-dive with your buddy",
+          "props": {},
+          "animations": [
+            {
+              "id": "onb26",
+              "kind": "entrance",
+              "effect": "fly-up",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 500,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "shape",
+          "x": 938,
+          "y": 519,
+          "w": 44,
+          "h": 44,
+          "rotate": 0,
+          "z": 1,
+          "opacity": 1,
+          "style": {
+            "fill": "var(--deck-accent)"
+          },
+          "content": "",
+          "props": {
+            "shape": "ellipse"
+          },
+          "animations": [
+            {
+              "id": "onb27",
+              "kind": "entrance",
+              "effect": "pop",
+              "trigger": "click",
+              "delay": 0,
+              "duration": 400,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 810,
+          "y": 400,
+          "w": 300,
+          "h": 90,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-heading)",
+            "color": "var(--deck-accent)",
+            "fontSize": 48,
+            "align": "center",
+            "fontWeight": 700
+          },
+          "content": "Wed",
+          "props": {},
+          "animations": [
+            {
+              "id": "onb28",
+              "kind": "entrance",
+              "effect": "fly-down",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 500,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 820,
+          "y": 600,
+          "w": 280,
+          "h": 240,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "top",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-text)",
+            "fontSize": 32,
+            "align": "center",
+            "lineHeight": 1.3
+          },
+          "content": "Shadow customer calls",
+          "props": {},
+          "animations": [
+            {
+              "id": "onb29",
+              "kind": "entrance",
+              "effect": "fly-up",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 500,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "shape",
+          "x": 1258,
+          "y": 519,
+          "w": 44,
+          "h": 44,
+          "rotate": 0,
+          "z": 1,
+          "opacity": 1,
+          "style": {
+            "fill": "var(--deck-accent)"
+          },
+          "content": "",
+          "props": {
+            "shape": "ellipse"
+          },
+          "animations": [
+            {
+              "id": "onb30",
+              "kind": "entrance",
+              "effect": "pop",
+              "trigger": "click",
+              "delay": 0,
+              "duration": 400,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 1130,
+          "y": 400,
+          "w": 300,
+          "h": 90,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-heading)",
+            "color": "var(--deck-accent)",
+            "fontSize": 48,
+            "align": "center",
+            "fontWeight": 700
+          },
+          "content": "Thu",
+          "props": {},
+          "animations": [
+            {
+              "id": "onb31",
+              "kind": "entrance",
+              "effect": "fly-down",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 500,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 1140,
+          "y": 600,
+          "w": 280,
+          "h": 240,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "top",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-text)",
+            "fontSize": 32,
+            "align": "center",
+            "lineHeight": 1.3
+          },
+          "content": "First small task",
+          "props": {},
+          "animations": [
+            {
+              "id": "onb32",
+              "kind": "entrance",
+              "effect": "fly-up",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 500,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "shape",
+          "x": 1578,
+          "y": 519,
+          "w": 44,
+          "h": 44,
+          "rotate": 0,
+          "z": 1,
+          "opacity": 1,
+          "style": {
+            "fill": "var(--deck-accent)"
+          },
+          "content": "",
+          "props": {
+            "shape": "ellipse"
+          },
+          "animations": [
+            {
+              "id": "onb33",
+              "kind": "entrance",
+              "effect": "pop",
+              "trigger": "click",
+              "delay": 0,
+              "duration": 400,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 1450,
+          "y": 400,
+          "w": 300,
+          "h": 90,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-heading)",
+            "color": "var(--deck-accent)",
+            "fontSize": 48,
+            "align": "center",
+            "fontWeight": 700
+          },
+          "content": "Fri",
+          "props": {},
+          "animations": [
+            {
+              "id": "onb34",
+              "kind": "entrance",
+              "effect": "fly-down",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 500,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 1460,
+          "y": 600,
+          "w": 280,
+          "h": 240,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "top",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-text)",
+            "fontSize": 32,
+            "align": "center",
+            "lineHeight": 1.3
+          },
+          "content": "Demo and retro with your manager",
+          "props": {},
+          "animations": [
+            {
+              "id": "onb35",
+              "kind": "entrance",
+              "effect": "fly-up",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 500,
+              "path": null
+            }
+          ]
+        }
+      ],
+      "notesMode": "steps",
+      "stepNotes": [
+        "A full plan is in the welcome pack.",
+        "Monday: IT desk at 9:30. Lunch is on us.",
+        "Tuesday: your buddy runs the product tour.",
+        "Wednesday: listen in on two customer calls.",
+        "Thursday: a small, real task. It is fine to ask lots of questions.",
+        "Friday: show what you did. No pressure!"
+      ]
+    },
+    {
+      "title": "Tools you will use",
+      "hidden": false,
+      "section": null,
+      "notes": "IT will check every account works today.",
+      "layout": "blank",
+      "background": null,
+      "transition": null,
+      "canvas": null,
+      "duration": null,
+      "elements": [
+        {
+          "type": "text",
+          "x": 160,
+          "y": 70,
+          "w": 1600,
+          "h": 130,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-heading)",
+            "color": "var(--deck-text)",
+            "fontSize": 72,
+            "align": "left",
+            "fontWeight": 700
+          },
+          "content": "Tools you will use",
+          "props": {},
+          "animations": [
+            {
+              "id": "onb36",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "shape",
+          "x": 160,
+          "y": 210,
+          "w": 140,
+          "h": 8,
+          "rotate": 0,
+          "z": 0,
+          "opacity": 1,
+          "style": {
+            "fill": "var(--deck-accent)",
+            "radius": 4
+          },
+          "content": "",
+          "props": {
+            "shape": "rect"
+          },
+          "animations": [
+            {
+              "id": "onb37",
+              "kind": "entrance",
+              "effect": "wipe",
+              "trigger": "with",
+              "delay": 150,
+              "duration": 500,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "x": 160,
+          "y": 280,
+          "w": 1600,
+          "h": 560,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "fontFamily": "var(--deck-font-body)",
+            "fontSize": 32,
+            "color": "var(--deck-text)"
+          },
+          "content": "[[\"Tool\",\"What for\",\"Where\"],[\"Chat\",\"Day-to-day messages\",\"#general, #help\"],[\"Wiki\",\"Docs and how-tos\",\"wiki.example.com\"],[\"Tickets\",\"Tasks and bugs\",\"Your team board\"],[\"Calendar\",\"Meetings and leave\",\"Shared calendar\"]]",
+          "props": {},
+          "animations": [
+            {
+              "id": "onb38",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 200,
+              "duration": 700,
+              "path": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Who to ask",
+      "hidden": false,
+      "section": null,
+      "notes": "Names are in the welcome pack.",
+      "layout": "blank",
+      "background": null,
+      "transition": null,
+      "canvas": null,
+      "duration": null,
+      "elements": [
+        {
+          "type": "text",
+          "x": 160,
+          "y": 70,
+          "w": 1600,
+          "h": 130,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-heading)",
+            "color": "var(--deck-text)",
+            "fontSize": 72,
+            "align": "left",
+            "fontWeight": 700
+          },
+          "content": "Who to ask",
+          "props": {},
+          "animations": [
+            {
+              "id": "onb39",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "shape",
+          "x": 160,
+          "y": 210,
+          "w": 140,
+          "h": 8,
+          "rotate": 0,
+          "z": 0,
+          "opacity": 1,
+          "style": {
+            "fill": "var(--deck-accent)",
+            "radius": 4
+          },
+          "content": "",
+          "props": {
+            "shape": "rect"
+          },
+          "animations": [
+            {
+              "id": "onb40",
+              "kind": "entrance",
+              "effect": "wipe",
+              "trigger": "with",
+              "delay": 150,
+              "duration": 500,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "icon",
+          "x": 170,
+          "y": 313,
+          "w": 64,
+          "h": 64,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "color": "var(--deck-accent)"
+          },
+          "content": "",
+          "props": {
+            "name": "user"
+          },
+          "animations": [
+            {
+              "id": "onb41",
+              "kind": "entrance",
+              "effect": "pop",
+              "trigger": "with",
+              "delay": 80,
+              "duration": 400,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 270,
+          "y": 280,
+          "w": 1490,
+          "h": 130,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-text)",
+            "fontSize": 44,
+            "align": "left",
+            "lineHeight": 1.25
+          },
+          "content": "Your buddy: anything, any time",
+          "props": {},
+          "animations": [
+            {
+              "id": "onb42",
+              "kind": "entrance",
+              "effect": "fly-left",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 500,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "icon",
+          "x": 170,
+          "y": 463,
+          "w": 64,
+          "h": 64,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "color": "var(--deck-accent)"
+          },
+          "content": "",
+          "props": {
+            "name": "users"
+          },
+          "animations": [
+            {
+              "id": "onb43",
+              "kind": "entrance",
+              "effect": "pop",
+              "trigger": "after",
+              "delay": 80,
+              "duration": 400,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 270,
+          "y": 430,
+          "w": 1490,
+          "h": 130,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-text)",
+            "fontSize": 44,
+            "align": "left",
+            "lineHeight": 1.25
+          },
+          "content": "Your manager: goals, feedback and leave",
+          "props": {},
+          "animations": [
+            {
+              "id": "onb44",
+              "kind": "entrance",
+              "effect": "fly-left",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 500,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "icon",
+          "x": 170,
+          "y": 613,
+          "w": 64,
+          "h": 64,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "color": "var(--deck-accent)"
+          },
+          "content": "",
+          "props": {
+            "name": "heart"
+          },
+          "animations": [
+            {
+              "id": "onb45",
+              "kind": "entrance",
+              "effect": "pop",
+              "trigger": "after",
+              "delay": 80,
+              "duration": 400,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 270,
+          "y": 580,
+          "w": 1490,
+          "h": 130,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-text)",
+            "fontSize": 44,
+            "align": "left",
+            "lineHeight": 1.25
+          },
+          "content": "People team: pay, benefits and policies",
+          "props": {},
+          "animations": [
+            {
+              "id": "onb46",
+              "kind": "entrance",
+              "effect": "fly-left",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 500,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "icon",
+          "x": 170,
+          "y": 763,
+          "w": 64,
+          "h": 64,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "color": "var(--deck-accent)"
+          },
+          "content": "",
+          "props": {
+            "name": "settings"
+          },
+          "animations": [
+            {
+              "id": "onb47",
+              "kind": "entrance",
+              "effect": "pop",
+              "trigger": "after",
+              "delay": 80,
+              "duration": 400,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 270,
+          "y": 730,
+          "w": 1490,
+          "h": 130,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-text)",
+            "fontSize": 44,
+            "align": "left",
+            "lineHeight": 1.25
+          },
+          "content": "IT help desk: laptops, access and passwords",
+          "props": {},
+          "animations": [
+            {
+              "id": "onb48",
+              "kind": "entrance",
+              "effect": "fly-left",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 500,
+              "path": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Onboarding checklist",
+      "hidden": false,
+      "section": null,
+      "notes": "Give everyone time to scan.",
+      "layout": "blank",
+      "background": null,
+      "transition": null,
+      "canvas": null,
+      "duration": null,
+      "elements": [
+        {
+          "type": "text",
+          "x": 160,
+          "y": 220,
+          "w": 900,
+          "h": 260,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-heading)",
+            "color": "var(--deck-text)",
+            "fontSize": 84,
+            "align": "left",
+            "fontWeight": 700,
+            "lineHeight": 1.15
+          },
+          "content": "Onboarding checklist",
+          "props": {},
+          "animations": [
+            {
+              "id": "onb49",
+              "kind": "entrance",
+              "effect": "rise",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 160,
+          "y": 500,
+          "w": 900,
+          "h": 220,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "top",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 40,
+            "align": "left",
+            "lineHeight": 1.35
+          },
+          "content": "Scan to open your checklist. Tick items off as you go; your manager sees your progress.",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 160,
+          "y": 760,
+          "w": 900,
+          "h": 80,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-accent)",
+            "fontSize": 44,
+            "align": "left",
+            "fontWeight": 600
+          },
+          "content": "example.com/onboarding",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "shape",
+          "x": 1200,
+          "y": 240,
+          "w": 520,
+          "h": 520,
+          "rotate": 0,
+          "z": 0,
+          "opacity": 0.95,
+          "style": {
+            "fill": "#ffffff",
+            "radius": 28
+          },
+          "content": "",
+          "props": {
+            "shape": "rect"
+          },
+          "animations": []
+        },
+        {
+          "type": "svg",
+          "x": 1236,
+          "y": 276,
+          "w": 448,
+          "h": 448,
+          "rotate": 0,
+          "z": 1,
+          "opacity": 1,
+          "style": {
+            "color": "#111827"
+          },
+          "content": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 480\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"16\"><rect x=\"16\" y=\"16\" width=\"120\" height=\"120\" rx=\"10\"/><rect x=\"344\" y=\"16\" width=\"120\" height=\"120\" rx=\"10\"/><rect x=\"16\" y=\"344\" width=\"120\" height=\"120\" rx=\"10\"/></g><g fill=\"currentColor\"><rect x=\"52\" y=\"52\" width=\"48\" height=\"48\"/><rect x=\"380\" y=\"52\" width=\"48\" height=\"48\"/><rect x=\"52\" y=\"380\" width=\"48\" height=\"48\"/></g><rect x=\"176\" y=\"176\" width=\"288\" height=\"288\" rx=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"5\" stroke-dasharray=\"16 12\"/></svg>",
+          "props": {
+            "stretch": true
+          },
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 1402.8,
+          "y": 442.8,
+          "w": 260,
+          "h": 260,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "#374151",
+            "fontSize": 29,
+            "align": "center",
+            "fontWeight": 600
+          },
+          "content": "Your QR code",
+          "props": {},
+          "animations": []
+        }
+      ]
+    },
+    {
+      "title": "Glad you are here",
+      "hidden": false,
+      "section": null,
+      "notes": "Point to the #new-starters channel. Next session after the coffee break.",
+      "layout": "thank-you",
+      "background": null,
+      "transition": null,
+      "canvas": null,
+      "duration": null,
+      "elements": [
+        {
+          "type": "svg",
+          "x": 860,
+          "y": 140,
+          "w": 200,
+          "h": 200,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "color": "var(--deck-accent)"
+          },
+          "content": "",
+          "props": {
+            "graphic": "icon-rocket"
+          },
+          "animations": [
+            {
+              "id": "onb50",
+              "kind": "entrance",
+              "effect": "pop",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 600,
+              "path": null
+            },
+            {
+              "id": "onb51",
+              "kind": "emphasis",
+              "effect": "heartbeat",
+              "trigger": "after",
+              "delay": 0,
+              "duration": 1000,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 160,
+          "y": 380,
+          "w": 1600,
+          "h": 143,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-heading)",
+            "color": "var(--deck-text)",
+            "fontSize": 110,
+            "align": "center",
+            "fontWeight": 700
+          },
+          "content": "Glad you are here",
+          "props": {},
+          "animations": [
+            {
+              "id": "onb52",
+              "kind": "entrance",
+              "effect": "zoom",
+              "trigger": "with",
+              "delay": 150,
+              "duration": 800,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 260,
+          "y": 543,
+          "w": 1400,
+          "h": 140,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "top",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 42,
+            "align": "center",
+            "lineHeight": 1.3
+          },
+          "content": "Questions? Ask in #new-starters",
+          "props": {},
+          "animations": [
+            {
+              "id": "onb53",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "after",
+              "delay": 100,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "tempSlides": [
+    {
+      "title": "Coffee break",
+      "hidden": false,
+      "section": null,
+      "notes": "Countdown starts at 15 minutes when this goes on air (or follows the crew countdown overlay). Change the minutes on the studio card.",
+      "layout": "temp-coffee-break",
+      "background": {
+        "type": "template",
+        "value": "bokeh-float"
+      },
+      "transition": null,
+      "canvas": null,
+      "duration": null,
+      "elements": [
+        {
+          "type": "text",
+          "x": 160,
+          "y": 140,
+          "w": 1600,
+          "h": 70,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-accent)",
+            "fontSize": 40,
+            "align": "center",
+            "letterSpacing": 12,
+            "fontWeight": 600
+          },
+          "content": "COFFEE BREAK",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 160,
+          "y": 230,
+          "w": 1600,
+          "h": 120,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-heading)",
+            "color": "var(--deck-text)",
+            "fontSize": 60,
+            "align": "center",
+            "fontWeight": 700
+          },
+          "content": "Grab a coffee, stretch your legs",
+          "props": {},
+          "animations": [
+            {
+              "id": "tc1",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 410,
+          "y": 390,
+          "w": 1100,
+          "h": 280,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "Orbitron",
+            "color": "var(--deck-text)",
+            "fontSize": 220,
+            "align": "center",
+            "fontWeight": 700,
+            "effect": "neon"
+          },
+          "content": "15:00",
+          "props": {
+            "live": "countdown",
+            "minutes": 15
+          },
+          "animations": []
+        },
+        {
+          "type": "icon",
+          "x": 920,
+          "y": 700,
+          "w": 80,
+          "h": 80,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 0.8,
+          "style": {
+            "color": "var(--deck-accent)"
+          },
+          "content": "",
+          "props": {
+            "name": "clock"
+          },
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 260,
+          "y": 800,
+          "w": 1400,
+          "h": 90,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 38,
+            "align": "center"
+          },
+          "content": "Refreshments are in the foyer. We restart when the timer hits zero.",
+          "props": {},
+          "animations": []
+        }
+      ]
+    },
+    {
+      "title": "Speaker intro",
+      "hidden": false,
+      "section": null,
+      "notes": "Drop the speaker photo on the round placeholder, then edit name, role and bio.",
+      "layout": "temp-speaker-intro",
+      "background": {
+        "type": "template",
+        "value": "glass-blur"
+      },
+      "transition": null,
+      "canvas": null,
+      "duration": null,
+      "elements": [
+        {
+          "type": "shape",
+          "x": 200,
+          "y": 240,
+          "w": 520,
+          "h": 520,
+          "rotate": 0,
+          "z": 0,
+          "opacity": 0.1,
+          "style": {
+            "fill": "var(--deck-accent)"
+          },
+          "content": "",
+          "props": {
+            "shape": "ellipse"
+          },
+          "animations": []
+        },
+        {
+          "type": "svg",
+          "x": 200,
+          "y": 240,
+          "w": 520,
+          "h": 520,
+          "rotate": 0,
+          "z": 1,
+          "opacity": 0.8,
+          "style": {
+            "color": "var(--deck-accent)"
+          },
+          "content": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 520 520\"><circle cx=\"260\" cy=\"260\" r=\"255\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\" stroke-dasharray=\"16 12\"/></svg>",
+          "props": {
+            "stretch": true
+          },
+          "animations": []
+        },
+        {
+          "type": "icon",
+          "x": 371.5,
+          "y": 369.9,
+          "w": 177,
+          "h": 177,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 0.7,
+          "style": {
+            "color": "var(--deck-accent)"
+          },
+          "content": "",
+          "props": {
+            "name": "user"
+          },
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 252,
+          "y": 562.4,
+          "w": 416,
+          "h": 48,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 30,
+            "align": "center",
+            "fontWeight": 600
+          },
+          "content": "Speaker photo",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 820,
+          "y": 250,
+          "w": 940,
+          "h": 60,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-accent)",
+            "fontSize": 36,
+            "align": "left",
+            "letterSpacing": 10,
+            "fontWeight": 600
+          },
+          "content": "NEXT SPEAKER",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 820,
+          "y": 330,
+          "w": 940,
+          "h": 130,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-heading)",
+            "color": "var(--deck-text)",
+            "fontSize": 84,
+            "align": "left",
+            "fontWeight": 700
+          },
+          "content": "Dr. Jane Rivera",
+          "props": {},
+          "animations": [
+            {
+              "id": "tsi1",
+              "kind": "entrance",
+              "effect": "fly-left",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 700,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 820,
+          "y": 470,
+          "w": 940,
+          "h": 70,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-text)",
+            "fontSize": 44,
+            "align": "left",
+            "fontWeight": 500
+          },
+          "content": "Head of Research, Example Labs",
+          "props": {},
+          "animations": [
+            {
+              "id": "tsi2",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 200,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 820,
+          "y": 570,
+          "w": 940,
+          "h": 200,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "top",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 34,
+            "align": "left",
+            "lineHeight": 1.4
+          },
+          "content": "Jane leads a team studying how people learn new tools. She has spoken at forty conferences and loves a good live demo.",
+          "props": {},
+          "animations": [
+            {
+              "id": "tsi3",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 350,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Wi-Fi details",
+      "hidden": false,
+      "section": null,
+      "notes": "Type the network name and password into the two cards.",
+      "layout": "temp-wifi",
+      "background": {
+        "type": "template",
+        "value": "hex-mesh"
+      },
+      "transition": null,
+      "canvas": null,
+      "duration": null,
+      "elements": [
+        {
+          "type": "icon",
+          "x": 860,
+          "y": 120,
+          "w": 200,
+          "h": 200,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "color": "var(--deck-accent)"
+          },
+          "content": "",
+          "props": {
+            "name": "wifi"
+          },
+          "animations": [
+            {
+              "id": "twf1",
+              "kind": "entrance",
+              "effect": "pop",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 160,
+          "y": 350,
+          "w": 1600,
+          "h": 130,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-heading)",
+            "color": "var(--deck-text)",
+            "fontSize": 96,
+            "align": "center",
+            "fontWeight": 700
+          },
+          "content": "Wi-Fi",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "shape",
+          "x": 360,
+          "y": 530,
+          "w": 560,
+          "h": 230,
+          "rotate": 0,
+          "z": 0,
+          "opacity": 0.12,
+          "style": {
+            "fill": "var(--deck-accent)",
+            "radius": 24
+          },
+          "content": "",
+          "props": {
+            "shape": "rect"
+          },
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 360,
+          "y": 560,
+          "w": 560,
+          "h": 50,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 30,
+            "align": "center",
+            "letterSpacing": 8
+          },
+          "content": "NETWORK",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 380,
+          "y": 630,
+          "w": 520,
+          "h": 100,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "JetBrains Mono",
+            "color": "var(--deck-text)",
+            "fontSize": 56,
+            "align": "center",
+            "fontWeight": 700
+          },
+          "content": "Event-Guest",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "shape",
+          "x": 1000,
+          "y": 530,
+          "w": 560,
+          "h": 230,
+          "rotate": 0,
+          "z": 0,
+          "opacity": 0.12,
+          "style": {
+            "fill": "var(--deck-accent)",
+            "radius": 24
+          },
+          "content": "",
+          "props": {
+            "shape": "rect"
+          },
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 1000,
+          "y": 560,
+          "w": 560,
+          "h": 50,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 30,
+            "align": "center",
+            "letterSpacing": 8
+          },
+          "content": "PASSWORD",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 1020,
+          "y": 630,
+          "w": 520,
+          "h": 100,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "JetBrains Mono",
+            "color": "var(--deck-text)",
+            "fontSize": 56,
+            "align": "center",
+            "fontWeight": 700
+          },
+          "content": "welcome2026",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 260,
+          "y": 850,
+          "w": 1400,
+          "h": 70,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 36,
+            "align": "center"
+          },
+          "content": "Please avoid streaming video on the guest network",
+          "props": {},
+          "animations": []
+        }
+      ]
+    }
+  ],
+  "media": []
+}

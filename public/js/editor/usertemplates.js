@@ -6,7 +6,7 @@ import { store } from './state.js';
 import { persist } from './persist.js';
 import { h, modal, confirmModal } from './ui.js';
 
-const CATEGORIES = ['Business', 'Education', 'Events', 'Marketing', 'Tech', 'Personal', 'Creative', 'Other'];
+const CATEGORIES = ['Business', 'Education', 'Events', 'Marketing', 'Tech', 'Personal', 'Creative', 'Worship', 'Other'];
 const linkFor = (id) => `${location.origin}/?template=${encodeURIComponent(id)}`;
 
 function shareButtons(url, name) {

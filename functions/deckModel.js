@@ -28,6 +28,8 @@ export function newSlide(partial = {}) {
     hidden: false,
     section: null,
     notes: '',
+    notesMode: 'slide',        // 'slide' = one notes field | 'steps' = stepNotes per click step (+ notes)
+    stepNotes: null,           // null | string[]; index = click step (0 = on entry, before the first click)
     layout: 'blank',
     background: null,          // null = inherit deck background
     transition: null,          // null = inherit deck transition
@@ -97,8 +99,31 @@ export function normalizeSlide(s) {
   const slide = newSlide({ ...(s || {}) });
   if (!slide.id) slide.id = newId();
   slide.elements = Array.isArray(slide.elements) ? slide.elements.map((e) => newElement(e?.type || 'text', e)) : [];
-  slide.elements.forEach((e) => { if (!e.id) e.id = newId(); if (!Array.isArray(e.animations)) e.animations = []; });
+  slide.elements.forEach(normalizeElementFlags);
+  slide.notes = typeof slide.notes === 'string' ? slide.notes : String(slide.notes ?? '');
+  slide.notesMode = slide.notesMode === 'steps' ? 'steps' : 'slide';
+  slide.stepNotes = normalizeStepNotes(slide.stepNotes);
   return slide;
+}
+
+export const MAX_STEP_NOTES = 200;
+
+// stepNotes: null or an array of strings (index = click step). Non-strings become ''; trailing empty
+// entries are kept (the editor may show them), but an all-empty array collapses to null.
+export function normalizeStepNotes(v) {
+  if (!Array.isArray(v)) return null;
+  const out = v.slice(0, MAX_STEP_NOTES).map((x) => (typeof x === 'string' ? x.slice(0, 20000) : x == null ? '' : String(x).slice(0, 20000)));
+  return out.some((x) => x.trim()) ? out : null;
+}
+
+// Element flags used by the editor's element list: `hidden` (skipped by every non-edit render) and an
+// optional display `name`. Both are omitted when unset so stored decks stay small.
+function normalizeElementFlags(e) {
+  if (!e.id) e.id = newId();
+  if (!Array.isArray(e.animations)) e.animations = [];
+  if (e.hidden) e.hidden = true; else delete e.hidden;
+  const name = typeof e.name === 'string' ? e.name.replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, 80) : '';
+  if (name) e.name = name; else delete e.name;
 }
 
 // Number of click "steps" a slide has = count of animations triggered 'click'.

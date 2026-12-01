@@ -1,0 +1,1942 @@
+{
+  "title": "Case Study: Northwind Coffee",
+  "description": "Customer case study: the challenge, the approach, results with a chart, a client quote and lessons learned.",
+  "category": "Marketing",
+  "settings": {
+    "width": 1920,
+    "height": 1080,
+    "mode": "slides",
+    "accent": "#0369a1",
+    "fontHeading": "Exo 2",
+    "fontBody": "Inter",
+    "background": {
+      "type": "template",
+      "value": "waves-flow-light"
+    },
+    "transition": {
+      "type": "wipe",
+      "duration": 600
+    },
+    "theme": "ocean-flow",
+    "tempReturn": "next",
+    "loop": false
+  },
+  "slides": [
+    {
+      "title": "Northwind Coffee",
+      "hidden": false,
+      "section": null,
+      "notes": "Client approved this story for public use.",
+      "layout": "blank",
+      "background": null,
+      "transition": null,
+      "canvas": null,
+      "duration": null,
+      "elements": [
+        {
+          "type": "text",
+          "x": 160,
+          "y": 300,
+          "w": 1600,
+          "h": 70,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-accent)",
+            "fontSize": 36,
+            "align": "center",
+            "letterSpacing": 10,
+            "fontWeight": 600
+          },
+          "content": "CASE STUDY",
+          "props": {},
+          "animations": [
+            {
+              "id": "cst1",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 160,
+          "y": 380,
+          "w": 1600,
+          "h": 162,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-heading)",
+            "color": "var(--deck-text)",
+            "fontSize": 120,
+            "align": "center",
+            "fontWeight": 700
+          },
+          "content": "Northwind Coffee",
+          "props": {},
+          "animations": [
+            {
+              "id": "cst2",
+              "kind": "entrance",
+              "effect": "rise",
+              "trigger": "with",
+              "delay": 150,
+              "duration": 900,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 260,
+          "y": 572,
+          "w": 1400,
+          "h": 90,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 42,
+            "align": "center"
+          },
+          "content": "How a 12-store chain doubled online orders in six months",
+          "props": {},
+          "animations": [
+            {
+              "id": "cst3",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "after",
+              "delay": 100,
+              "duration": 700,
+              "path": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "The challenge",
+      "hidden": false,
+      "section": null,
+      "notes": "Pain points from the discovery workshop.",
+      "layout": "blank",
+      "background": null,
+      "transition": null,
+      "canvas": null,
+      "duration": null,
+      "elements": [
+        {
+          "type": "text",
+          "x": 160,
+          "y": 70,
+          "w": 1600,
+          "h": 130,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-heading)",
+            "color": "var(--deck-text)",
+            "fontSize": 72,
+            "align": "left",
+            "fontWeight": 700
+          },
+          "content": "The challenge",
+          "props": {},
+          "animations": [
+            {
+              "id": "cst4",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "shape",
+          "x": 160,
+          "y": 210,
+          "w": 140,
+          "h": 8,
+          "rotate": 0,
+          "z": 0,
+          "opacity": 1,
+          "style": {
+            "fill": "var(--deck-accent)",
+            "radius": 4
+          },
+          "content": "",
+          "props": {
+            "shape": "rect"
+          },
+          "animations": [
+            {
+              "id": "cst5",
+              "kind": "entrance",
+              "effect": "wipe",
+              "trigger": "with",
+              "delay": 150,
+              "duration": 500,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "shape",
+          "x": 160,
+          "y": 290,
+          "w": 506,
+          "h": 560,
+          "rotate": 0,
+          "z": 0,
+          "opacity": 0.1,
+          "style": {
+            "fill": "var(--deck-accent)",
+            "radius": 28
+          },
+          "content": "",
+          "props": {
+            "shape": "rect"
+          },
+          "animations": [
+            {
+              "id": "cst6",
+              "kind": "entrance",
+              "effect": "fly-up",
+              "trigger": "after",
+              "delay": 60,
+              "duration": 500,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "icon",
+          "x": 358,
+          "y": 340,
+          "w": 110,
+          "h": 110,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "color": "var(--deck-accent)"
+          },
+          "content": "",
+          "props": {
+            "name": "alert"
+          },
+          "animations": [
+            {
+              "id": "cst7",
+              "kind": "entrance",
+              "effect": "pop",
+              "trigger": "with",
+              "delay": 100,
+              "duration": 400,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 180,
+          "y": 480,
+          "w": 466,
+          "h": 110,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-text)",
+            "fontSize": 40,
+            "align": "center",
+            "fontWeight": 700,
+            "lineHeight": 1.2
+          },
+          "content": "Slow ordering",
+          "props": {},
+          "animations": [
+            {
+              "id": "cst8",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 100,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 190,
+          "y": 600,
+          "w": 446,
+          "h": 230,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "top",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 30,
+            "align": "center",
+            "lineHeight": 1.35
+          },
+          "content": "The checkout took nine taps and lost a third of customers.",
+          "props": {},
+          "animations": [
+            {
+              "id": "cst9",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 200,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "shape",
+          "x": 706,
+          "y": 290,
+          "w": 506,
+          "h": 560,
+          "rotate": 0,
+          "z": 0,
+          "opacity": 0.1,
+          "style": {
+            "fill": "var(--deck-accent)",
+            "radius": 28
+          },
+          "content": "",
+          "props": {
+            "shape": "rect"
+          },
+          "animations": [
+            {
+              "id": "cst10",
+              "kind": "entrance",
+              "effect": "fly-up",
+              "trigger": "after",
+              "delay": 60,
+              "duration": 500,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "icon",
+          "x": 904,
+          "y": 340,
+          "w": 110,
+          "h": 110,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "color": "var(--deck-accent)"
+          },
+          "content": "",
+          "props": {
+            "name": "chart-line"
+          },
+          "animations": [
+            {
+              "id": "cst11",
+              "kind": "entrance",
+              "effect": "pop",
+              "trigger": "with",
+              "delay": 100,
+              "duration": 400,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 726,
+          "y": 480,
+          "w": 466,
+          "h": 110,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-text)",
+            "fontSize": 40,
+            "align": "center",
+            "fontWeight": 700,
+            "lineHeight": 1.2
+          },
+          "content": "Flat sales",
+          "props": {},
+          "animations": [
+            {
+              "id": "cst12",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 100,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 736,
+          "y": 600,
+          "w": 446,
+          "h": 230,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "top",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 30,
+            "align": "center",
+            "lineHeight": 1.35
+          },
+          "content": "Online orders stuck at 8% of revenue for two years.",
+          "props": {},
+          "animations": [
+            {
+              "id": "cst13",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 200,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "shape",
+          "x": 1252,
+          "y": 290,
+          "w": 506,
+          "h": 560,
+          "rotate": 0,
+          "z": 0,
+          "opacity": 0.1,
+          "style": {
+            "fill": "var(--deck-accent)",
+            "radius": 28
+          },
+          "content": "",
+          "props": {
+            "shape": "rect"
+          },
+          "animations": [
+            {
+              "id": "cst14",
+              "kind": "entrance",
+              "effect": "fly-up",
+              "trigger": "after",
+              "delay": 60,
+              "duration": 500,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "icon",
+          "x": 1450,
+          "y": 340,
+          "w": 110,
+          "h": 110,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "color": "var(--deck-accent)"
+          },
+          "content": "",
+          "props": {
+            "name": "users"
+          },
+          "animations": [
+            {
+              "id": "cst15",
+              "kind": "entrance",
+              "effect": "pop",
+              "trigger": "with",
+              "delay": 100,
+              "duration": 400,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 1272,
+          "y": 480,
+          "w": 466,
+          "h": 110,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-text)",
+            "fontSize": 40,
+            "align": "center",
+            "fontWeight": 700,
+            "lineHeight": 1.2
+          },
+          "content": "No loyalty",
+          "props": {},
+          "animations": [
+            {
+              "id": "cst16",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 100,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 1282,
+          "y": 600,
+          "w": 446,
+          "h": 230,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "top",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 30,
+            "align": "center",
+            "lineHeight": 1.35
+          },
+          "content": "No way to reward regulars across stores.",
+          "props": {},
+          "animations": [
+            {
+              "id": "cst17",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 200,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Our approach",
+      "hidden": false,
+      "section": null,
+      "notes": "Emphasise the pilot: it de-risked the rollout.",
+      "layout": "timeline",
+      "background": null,
+      "transition": null,
+      "canvas": null,
+      "duration": null,
+      "elements": [
+        {
+          "type": "text",
+          "x": 160,
+          "y": 70,
+          "w": 1600,
+          "h": 130,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-heading)",
+            "color": "var(--deck-text)",
+            "fontSize": 72,
+            "align": "left",
+            "fontWeight": 700
+          },
+          "content": "Our approach",
+          "props": {},
+          "animations": [
+            {
+              "id": "cst18",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "shape",
+          "x": 160,
+          "y": 210,
+          "w": 140,
+          "h": 8,
+          "rotate": 0,
+          "z": 0,
+          "opacity": 1,
+          "style": {
+            "fill": "var(--deck-accent)",
+            "radius": 4
+          },
+          "content": "",
+          "props": {
+            "shape": "rect"
+          },
+          "animations": [
+            {
+              "id": "cst19",
+              "kind": "entrance",
+              "effect": "wipe",
+              "trigger": "with",
+              "delay": 150,
+              "duration": 500,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "shape",
+          "x": 160,
+          "y": 538,
+          "w": 1600,
+          "h": 6,
+          "rotate": 0,
+          "z": 0,
+          "opacity": 0.5,
+          "style": {
+            "fill": "var(--deck-accent)",
+            "radius": 3
+          },
+          "content": "",
+          "props": {
+            "shape": "rect"
+          },
+          "animations": [
+            {
+              "id": "cst20",
+              "kind": "entrance",
+              "effect": "wipe",
+              "trigger": "with",
+              "delay": 200,
+              "duration": 900,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "shape",
+          "x": 338,
+          "y": 519,
+          "w": 44,
+          "h": 44,
+          "rotate": 0,
+          "z": 1,
+          "opacity": 1,
+          "style": {
+            "fill": "var(--deck-accent)"
+          },
+          "content": "",
+          "props": {
+            "shape": "ellipse"
+          },
+          "animations": [
+            {
+              "id": "cst21",
+              "kind": "entrance",
+              "effect": "pop",
+              "trigger": "after",
+              "delay": 60,
+              "duration": 400,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 170,
+          "y": 400,
+          "w": 380,
+          "h": 90,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-heading)",
+            "color": "var(--deck-accent)",
+            "fontSize": 48,
+            "align": "center",
+            "fontWeight": 700
+          },
+          "content": "Week 1",
+          "props": {},
+          "animations": [
+            {
+              "id": "cst22",
+              "kind": "entrance",
+              "effect": "fly-down",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 500,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 180,
+          "y": 600,
+          "w": 360,
+          "h": 240,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "top",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-text)",
+            "fontSize": 32,
+            "align": "center",
+            "lineHeight": 1.3
+          },
+          "content": "Interviews with 40 customers and staff",
+          "props": {},
+          "animations": [
+            {
+              "id": "cst23",
+              "kind": "entrance",
+              "effect": "fly-up",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 500,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "shape",
+          "x": 738,
+          "y": 519,
+          "w": 44,
+          "h": 44,
+          "rotate": 0,
+          "z": 1,
+          "opacity": 1,
+          "style": {
+            "fill": "var(--deck-accent)"
+          },
+          "content": "",
+          "props": {
+            "shape": "ellipse"
+          },
+          "animations": [
+            {
+              "id": "cst24",
+              "kind": "entrance",
+              "effect": "pop",
+              "trigger": "after",
+              "delay": 60,
+              "duration": 400,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 570,
+          "y": 400,
+          "w": 380,
+          "h": 90,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-heading)",
+            "color": "var(--deck-accent)",
+            "fontSize": 48,
+            "align": "center",
+            "fontWeight": 700
+          },
+          "content": "Week 3",
+          "props": {},
+          "animations": [
+            {
+              "id": "cst25",
+              "kind": "entrance",
+              "effect": "fly-down",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 500,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 580,
+          "y": 600,
+          "w": 360,
+          "h": 240,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "top",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-text)",
+            "fontSize": 32,
+            "align": "center",
+            "lineHeight": 1.3
+          },
+          "content": "Prototype of a three-tap checkout",
+          "props": {},
+          "animations": [
+            {
+              "id": "cst26",
+              "kind": "entrance",
+              "effect": "fly-up",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 500,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "shape",
+          "x": 1138,
+          "y": 519,
+          "w": 44,
+          "h": 44,
+          "rotate": 0,
+          "z": 1,
+          "opacity": 1,
+          "style": {
+            "fill": "var(--deck-accent)"
+          },
+          "content": "",
+          "props": {
+            "shape": "ellipse"
+          },
+          "animations": [
+            {
+              "id": "cst27",
+              "kind": "entrance",
+              "effect": "pop",
+              "trigger": "after",
+              "delay": 60,
+              "duration": 400,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 970,
+          "y": 400,
+          "w": 380,
+          "h": 90,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-heading)",
+            "color": "var(--deck-accent)",
+            "fontSize": 48,
+            "align": "center",
+            "fontWeight": 700
+          },
+          "content": "Week 6",
+          "props": {},
+          "animations": [
+            {
+              "id": "cst28",
+              "kind": "entrance",
+              "effect": "fly-down",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 500,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 980,
+          "y": 600,
+          "w": 360,
+          "h": 240,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "top",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-text)",
+            "fontSize": 32,
+            "align": "center",
+            "lineHeight": 1.3
+          },
+          "content": "Pilot in two stores",
+          "props": {},
+          "animations": [
+            {
+              "id": "cst29",
+              "kind": "entrance",
+              "effect": "fly-up",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 500,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "shape",
+          "x": 1538,
+          "y": 519,
+          "w": 44,
+          "h": 44,
+          "rotate": 0,
+          "z": 1,
+          "opacity": 1,
+          "style": {
+            "fill": "var(--deck-accent)"
+          },
+          "content": "",
+          "props": {
+            "shape": "ellipse"
+          },
+          "animations": [
+            {
+              "id": "cst30",
+              "kind": "entrance",
+              "effect": "pop",
+              "trigger": "after",
+              "delay": 60,
+              "duration": 400,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 1370,
+          "y": 400,
+          "w": 380,
+          "h": 90,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-heading)",
+            "color": "var(--deck-accent)",
+            "fontSize": 48,
+            "align": "center",
+            "fontWeight": 700
+          },
+          "content": "Week 10",
+          "props": {},
+          "animations": [
+            {
+              "id": "cst31",
+              "kind": "entrance",
+              "effect": "fly-down",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 500,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 1380,
+          "y": 600,
+          "w": 360,
+          "h": 240,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "top",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-text)",
+            "fontSize": 32,
+            "align": "center",
+            "lineHeight": 1.3
+          },
+          "content": "Rollout and loyalty launch",
+          "props": {},
+          "animations": [
+            {
+              "id": "cst32",
+              "kind": "entrance",
+              "effect": "fly-up",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 500,
+              "path": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Results after six months",
+      "hidden": false,
+      "section": null,
+      "notes": "Reveal one result per click.",
+      "layout": "blank",
+      "background": null,
+      "transition": null,
+      "canvas": null,
+      "duration": null,
+      "elements": [
+        {
+          "type": "text",
+          "x": 160,
+          "y": 70,
+          "w": 1600,
+          "h": 130,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-heading)",
+            "color": "var(--deck-text)",
+            "fontSize": 72,
+            "align": "left",
+            "fontWeight": 700
+          },
+          "content": "Results after six months",
+          "props": {},
+          "animations": [
+            {
+              "id": "cst33",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "shape",
+          "x": 160,
+          "y": 210,
+          "w": 140,
+          "h": 8,
+          "rotate": 0,
+          "z": 0,
+          "opacity": 1,
+          "style": {
+            "fill": "var(--deck-accent)",
+            "radius": 4
+          },
+          "content": "",
+          "props": {
+            "shape": "rect"
+          },
+          "animations": [
+            {
+              "id": "cst34",
+              "kind": "entrance",
+              "effect": "wipe",
+              "trigger": "with",
+              "delay": 150,
+              "duration": 500,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 160,
+          "y": 330,
+          "w": 533,
+          "h": 156,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-heading)",
+            "color": "var(--deck-text)",
+            "fontSize": 120,
+            "align": "center",
+            "fontWeight": 700,
+            "effect": "gradient"
+          },
+          "content": "2.1×",
+          "props": {},
+          "animations": [
+            {
+              "id": "cst35",
+              "kind": "entrance",
+              "effect": "zoom",
+              "trigger": "click",
+              "delay": 0,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 180,
+          "y": 496,
+          "w": 493,
+          "h": 120,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "top",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 34,
+            "align": "center",
+            "lineHeight": 1.3
+          },
+          "content": "online orders",
+          "props": {},
+          "animations": [
+            {
+              "id": "cst36",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 150,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 693,
+          "y": 330,
+          "w": 533,
+          "h": 156,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-heading)",
+            "color": "var(--deck-text)",
+            "fontSize": 120,
+            "align": "center",
+            "fontWeight": 700,
+            "effect": "gradient"
+          },
+          "content": "-64%",
+          "props": {},
+          "animations": [
+            {
+              "id": "cst37",
+              "kind": "entrance",
+              "effect": "zoom",
+              "trigger": "click",
+              "delay": 0,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 713,
+          "y": 496,
+          "w": 493,
+          "h": 120,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "top",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 34,
+            "align": "center",
+            "lineHeight": 1.3
+          },
+          "content": "checkout time",
+          "props": {},
+          "animations": [
+            {
+              "id": "cst38",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 150,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 1226,
+          "y": 330,
+          "w": 533,
+          "h": 156,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-heading)",
+            "color": "var(--deck-text)",
+            "fontSize": 120,
+            "align": "center",
+            "fontWeight": 700,
+            "effect": "gradient"
+          },
+          "content": "38%",
+          "props": {},
+          "animations": [
+            {
+              "id": "cst39",
+              "kind": "entrance",
+              "effect": "zoom",
+              "trigger": "click",
+              "delay": 0,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 1246,
+          "y": 496,
+          "w": 493,
+          "h": 120,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "top",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 34,
+            "align": "center",
+            "lineHeight": 1.3
+          },
+          "content": "of orders from loyalty members",
+          "props": {},
+          "animations": [
+            {
+              "id": "cst40",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 150,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        }
+      ],
+      "notesMode": "steps",
+      "stepNotes": [
+        "Results measured against the six months before launch.",
+        "Orders more than doubled.",
+        "Checkout went from 70 to 25 seconds.",
+        "Loyalty members now drive more than a third of orders."
+      ]
+    },
+    {
+      "title": "Online share of revenue",
+      "hidden": false,
+      "section": null,
+      "notes": "The jump starts with the Q3 rollout.",
+      "layout": "chart-focus",
+      "background": null,
+      "transition": null,
+      "canvas": null,
+      "duration": null,
+      "elements": [
+        {
+          "type": "text",
+          "x": 160,
+          "y": 70,
+          "w": 1600,
+          "h": 130,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-heading)",
+            "color": "var(--deck-text)",
+            "fontSize": 72,
+            "align": "left",
+            "fontWeight": 700
+          },
+          "content": "Online share of revenue",
+          "props": {},
+          "animations": [
+            {
+              "id": "cst41",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "shape",
+          "x": 160,
+          "y": 210,
+          "w": 140,
+          "h": 8,
+          "rotate": 0,
+          "z": 0,
+          "opacity": 1,
+          "style": {
+            "fill": "var(--deck-accent)",
+            "radius": 4
+          },
+          "content": "",
+          "props": {
+            "shape": "rect"
+          },
+          "animations": [
+            {
+              "id": "cst42",
+              "kind": "entrance",
+              "effect": "wipe",
+              "trigger": "with",
+              "delay": 150,
+              "duration": 500,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "chart",
+          "x": 160,
+          "y": 270,
+          "w": 1000,
+          "h": 600,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-text)"
+          },
+          "content": "",
+          "props": {
+            "kind": "bar",
+            "data": [
+              [
+                "Q1",
+                8
+              ],
+              [
+                "Q2",
+                9
+              ],
+              [
+                "Q3",
+                13
+              ],
+              [
+                "Q4",
+                17
+              ],
+              [
+                "Q1+1",
+                21
+              ]
+            ]
+          },
+          "animations": [
+            {
+              "id": "cst43",
+              "kind": "entrance",
+              "effect": "rise",
+              "trigger": "with",
+              "delay": 200,
+              "duration": 800,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 1220,
+          "y": 300,
+          "w": 540,
+          "h": 540,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "top",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 36,
+            "align": "left",
+            "lineHeight": 1.4
+          },
+          "content": "Percent of total revenue from online orders, by quarter.",
+          "props": {},
+          "animations": [
+            {
+              "id": "cst44",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "after",
+              "delay": 100,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Quote",
+      "hidden": false,
+      "section": null,
+      "notes": "Read the quote aloud, then pause.",
+      "layout": "quote",
+      "background": null,
+      "transition": null,
+      "canvas": null,
+      "duration": null,
+      "elements": [
+        {
+          "type": "text",
+          "x": 160,
+          "y": 40,
+          "w": 260,
+          "h": 330,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 0.6,
+          "style": {
+            "valign": "top",
+            "fontFamily": "Playfair Display",
+            "color": "var(--deck-accent)",
+            "fontSize": 260,
+            "align": "left",
+            "fontWeight": 700
+          },
+          "content": "“",
+          "props": {},
+          "animations": [
+            {
+              "id": "cst45",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 260,
+          "y": 250,
+          "w": 1400,
+          "h": 440,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-text)",
+            "fontSize": 56,
+            "align": "center",
+            "lineHeight": 1.3,
+            "italic": true,
+            "fontWeight": 500
+          },
+          "content": "Our regulars order before they leave the house now. The queue moves, and the baristas are happier.",
+          "props": {},
+          "animations": [
+            {
+              "id": "cst46",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 150,
+              "duration": 900,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 260,
+          "y": 730,
+          "w": 1400,
+          "h": 80,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 38,
+            "align": "center"
+          },
+          "content": "Operations Director, Northwind Coffee",
+          "props": {},
+          "animations": [
+            {
+              "id": "cst47",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "after",
+              "delay": 100,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "What we learned",
+      "hidden": false,
+      "section": null,
+      "notes": "Lead into the call to action.",
+      "layout": "blank",
+      "background": null,
+      "transition": null,
+      "canvas": null,
+      "duration": null,
+      "elements": [
+        {
+          "type": "text",
+          "x": 160,
+          "y": 70,
+          "w": 1600,
+          "h": 130,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-heading)",
+            "color": "var(--deck-text)",
+            "fontSize": 72,
+            "align": "left",
+            "fontWeight": 700
+          },
+          "content": "What we learned",
+          "props": {},
+          "animations": [
+            {
+              "id": "cst48",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "shape",
+          "x": 160,
+          "y": 210,
+          "w": 140,
+          "h": 8,
+          "rotate": 0,
+          "z": 0,
+          "opacity": 1,
+          "style": {
+            "fill": "var(--deck-accent)",
+            "radius": 4
+          },
+          "content": "",
+          "props": {
+            "shape": "rect"
+          },
+          "animations": [
+            {
+              "id": "cst49",
+              "kind": "entrance",
+              "effect": "wipe",
+              "trigger": "with",
+              "delay": 150,
+              "duration": 500,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "icon",
+          "x": 170,
+          "y": 313,
+          "w": 64,
+          "h": 64,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "color": "var(--deck-accent)"
+          },
+          "content": "",
+          "props": {
+            "name": "lightbulb"
+          },
+          "animations": [
+            {
+              "id": "cst50",
+              "kind": "entrance",
+              "effect": "pop",
+              "trigger": "with",
+              "delay": 80,
+              "duration": 400,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 270,
+          "y": 280,
+          "w": 1490,
+          "h": 130,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-text)",
+            "fontSize": 44,
+            "align": "left",
+            "lineHeight": 1.25
+          },
+          "content": "Pilot small, measure everything",
+          "props": {},
+          "animations": [
+            {
+              "id": "cst51",
+              "kind": "entrance",
+              "effect": "fly-left",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 500,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "icon",
+          "x": 170,
+          "y": 463,
+          "w": 64,
+          "h": 64,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "color": "var(--deck-accent)"
+          },
+          "content": "",
+          "props": {
+            "name": "chat"
+          },
+          "animations": [
+            {
+              "id": "cst52",
+              "kind": "entrance",
+              "effect": "pop",
+              "trigger": "after",
+              "delay": 80,
+              "duration": 400,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 270,
+          "y": 430,
+          "w": 1490,
+          "h": 130,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-text)",
+            "fontSize": 44,
+            "align": "left",
+            "lineHeight": 1.25
+          },
+          "content": "Staff feedback is product feedback",
+          "props": {},
+          "animations": [
+            {
+              "id": "cst53",
+              "kind": "entrance",
+              "effect": "fly-left",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 500,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "icon",
+          "x": 170,
+          "y": 613,
+          "w": 64,
+          "h": 64,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "color": "var(--deck-accent)"
+          },
+          "content": "",
+          "props": {
+            "name": "star"
+          },
+          "animations": [
+            {
+              "id": "cst54",
+              "kind": "entrance",
+              "effect": "pop",
+              "trigger": "after",
+              "delay": 80,
+              "duration": 400,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 270,
+          "y": 580,
+          "w": 1490,
+          "h": 130,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-text)",
+            "fontSize": 44,
+            "align": "left",
+            "lineHeight": 1.25
+          },
+          "content": "Loyalty works best when it is invisible",
+          "props": {},
+          "animations": [
+            {
+              "id": "cst55",
+              "kind": "entrance",
+              "effect": "fly-left",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 500,
+              "path": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Your turn?",
+      "hidden": false,
+      "section": null,
+      "notes": "Close with the offer. Leave the contact up during questions.",
+      "layout": "thank-you",
+      "background": null,
+      "transition": null,
+      "canvas": null,
+      "duration": null,
+      "elements": [
+        {
+          "type": "svg",
+          "x": 860,
+          "y": 140,
+          "w": 200,
+          "h": 200,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "color": "var(--deck-accent)"
+          },
+          "content": "",
+          "props": {
+            "graphic": "icon-chat"
+          },
+          "animations": [
+            {
+              "id": "cst56",
+              "kind": "entrance",
+              "effect": "pop",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 600,
+              "path": null
+            },
+            {
+              "id": "cst57",
+              "kind": "emphasis",
+              "effect": "heartbeat",
+              "trigger": "after",
+              "delay": 0,
+              "duration": 1000,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 160,
+          "y": 380,
+          "w": 1600,
+          "h": 156,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-heading)",
+            "color": "var(--deck-text)",
+            "fontSize": 120,
+            "align": "center",
+            "fontWeight": 700
+          },
+          "content": "Your turn?",
+          "props": {},
+          "animations": [
+            {
+              "id": "cst58",
+              "kind": "entrance",
+              "effect": "zoom",
+              "trigger": "with",
+              "delay": 150,
+              "duration": 800,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 260,
+          "y": 556,
+          "w": 1400,
+          "h": 140,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "top",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 42,
+            "align": "center",
+            "lineHeight": 1.3
+          },
+          "content": "Book a 30-minute discovery call",
+          "props": {},
+          "animations": [
+            {
+              "id": "cst59",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "after",
+              "delay": 100,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 260,
+          "y": 820,
+          "w": 1400,
+          "h": 70,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-accent)",
+            "fontSize": 36,
+            "align": "center"
+          },
+          "content": "hello@example.com",
+          "props": {},
+          "animations": []
+        }
+      ]
+    }
+  ],
+  "tempSlides": [],
+  "media": []
+}

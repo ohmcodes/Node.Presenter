@@ -3,8 +3,9 @@ import { Router } from 'express';
 import QRCode from 'qrcode';
 import { config } from '../libs/config.js';
 import { deckParam, requireAccess, keyCookie, pinCookie } from '../libs/auth.js';
-import { createDeck, getDeck, getMeta, saveDeck, deleteDeck } from '../functions/deckStore.js';
-import { notifyDeckChanged, publicDeck, publicState, dropRoom, snapshotFor, disconnectDeck } from '../functions/roomHub.js';
+import { createDeck, getDeck, getMeta, saveDeck } from '../functions/deckStore.js';
+import { notifyDeckChanged, publicDeck, snapshotFor, stateFor } from '../functions/roomHub.js';
+import { removeDeck } from '../functions/admin.js';
 import { limitCreate } from '../libs/ratelimit.js';
 import { deckFromTemplate } from '../functions/templates.js';
 import { slideStats } from '../functions/stats.js';
@@ -45,17 +46,31 @@ router.put('/api/decks/:token', deckParam, requireAccess('crew'), (req, res) => 
   res.json({ version });
 });
 
+// Owner delete (edit key). removeDeck unloads the live room, deletes the deck, its live state, stats and
+// media, and kicks every open screen of the deck (they show "Deck not found" on rejoin).
 router.delete('/api/decks/:token', deckParam, requireAccess('crew'), (req, res) => {
-  dropRoom(req.token);
-  deleteDeck(req.token);
-  disconnectDeck(req.token); // every open screen of this deck is kicked (they show "Deck not found" on rejoin)
+  removeDeck(req.token);
   res.clearCookie(keyCookie(req.token));
   res.json({ ok: true });
 });
 
+// Light summary for the landing page's "Continue presentation" card and recent list: title, slide count,
+// last update, the caller's access level (so the page knows whether it may offer Delete) and the first
+// visible slide for a thumbnail (never notes / step notes).
+router.get('/api/decks/:token/summary', deckParam, (req, res) => {
+  const { deck } = getDeck(req.token);
+  const meta = getMeta(req.token);
+  const first = deck.slides.find((s) => !s.hidden) || null;
+  let slide = null;
+  if (first) { const { notes, stepNotes, ...rest } = first; slide = rest; }
+  const preview = JSON.stringify(slide || '').length <= 300_000 ? slide : null; // skip huge inline images
+  res.set('Cache-Control', 'no-store');
+  res.json({ token: req.token, title: deck.title, access: req.access, slides: deck.slides.length, updatedAt: meta.updatedAt, preview: { settings: deck.settings, slide: preview } });
+});
+
 router.get('/api/decks/:token/state', deckParam, (req, res) => {
   const s = snapshotFor(req.token); // never loads a room just for a REST read
-  res.json(req.access === 'public' ? publicState(s) : s);
+  res.json(stateFor(req.access, s));
 });
 
 // Share info for the editor's Share panel (QR codes as data URLs).

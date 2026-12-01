@@ -4,6 +4,8 @@
 // - deck position helpers that mirror functions/liveState.js (used only for "next slide" previews).
 import { slideAt } from '../core/sync.js';
 
+export { stepNotesView, plainText } from './stepNotes.js';
+
 let rendererPromise = null;
 export function loadRenderer() {
   rendererPromise ||= import('/public/js/render/renderer.js')
@@ -68,6 +70,8 @@ export function createPlayer(stage, host, renderer, { kind = 'program', overlays
     if (cur.black !== !!state.blackout) { cur.black = !!state.blackout; stage.setBlackout?.(cur.black); }
     if (cur.hold !== !!state.hold) { cur.hold = !!state.hold; stage.setHold?.(cur.hold, last.deck); }
     if (overlays) {
+      // Full state.overlays objects go to the stage unfiltered (positions, images, ticker label…);
+      // state.previewOverlays is for the studio's Preview monitor only and is never rendered here.
       const ov = JSON.stringify(state.overlays || {});
       const ticking = state.overlays?.clock?.visible || state.overlays?.countdown?.visible;
       if (ov !== cur.ov || ticking) { cur.ov = ov; stage.setOverlays?.(state.overlays || {}, { now }); }

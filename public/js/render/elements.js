@@ -24,6 +24,12 @@ export function buildElement(el, ctx) {
   node.className = `ss-el ss-${el.type}`;
   node.dataset.id = el.id;
   placeElement(node, el);
+  // element.hidden: kept on the editor canvas (faded, see editor.css) but skipped by every other render
+  // (live, presenter, monitors, thumbnails, export).
+  if (el.hidden) {
+    node.dataset.elHidden = '1';
+    if (!ctx?.edit || ctx?.thumb) node.style.display = 'none';
+  }
   const anim = document.createElement('div');
   anim.className = 'ss-anim';
   node.appendChild(anim);

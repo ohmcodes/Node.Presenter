@@ -8,7 +8,7 @@ import { getDb } from '../libs/db.js';
 import { newId, newEditKey, hashKey, safeEqual } from './tokens.js';
 import { normalizeDeck } from './deckModel.js';
 
-export const TEMPLATE_CATEGORIES = ['Business', 'Education', 'Events', 'Marketing', 'Tech', 'Personal', 'Creative', 'Other'];
+export const TEMPLATE_CATEGORIES = ['Business', 'Education', 'Events', 'Marketing', 'Tech', 'Personal', 'Creative', 'Worship', 'Other'];
 // Max size of one template's deck JSON (bytes). Media should be uploaded, not inlined as data URLs.
 export const MAX_TEMPLATE_BYTES = Number(process.env.MAX_TEMPLATE_KB || 2048) * 1024;
 // Max templates one deck may save (keeps a single deck from flooding the table).
@@ -75,7 +75,7 @@ export function createUserTemplate({ ownerToken, deck, name, category, descripti
 
 // Public community list. q searches name/description/author; category filters (case-insensitive).
 export function listCommunityTemplates({ q = '', category = '', page = 1, limit = 24 } = {}) {
-  const lim = Math.max(1, Math.min(60, Number(limit) || 24));
+  const lim = Math.max(1, Math.min(100, Number(limit) || 24));
   const pg = Math.max(1, Math.floor(Number(page) || 1));
   const where = ['is_public = 1'];
   const args = [];
@@ -128,4 +128,30 @@ export function checkDeleteKey(id, key) {
 
 export function deleteUserTemplate(id) {
   return getDb().prepare('DELETE FROM user_templates WHERE id = ?').run(id).changes > 0;
+}
+
+// Admin moderation list: every template (public and private-link), newest first. q searches
+// name/description/author/owner deck; visibility = 'all' | 'public' | 'private'.
+export function listAllTemplates({ q = '', visibility = 'all', page = 1, limit = 20 } = {}) {
+  const lim = Math.max(1, Math.min(100, Number(limit) || 20));
+  const pg = Math.max(1, Math.floor(Number(page) || 1));
+  const where = ['1 = 1'];
+  const args = [];
+  const query = cleanText(q, 80);
+  if (query) {
+    const like = `%${query.replace(/[\%_]/g, (c) => `\${c}`)}%`;
+    where.push("(name LIKE ? ESCAPE '\' OR description LIKE ? ESCAPE '\' OR author LIKE ? ESCAPE '\' OR owner_token LIKE ? ESCAPE '\')");
+    args.push(like, like, like, like);
+  }
+  if (visibility === 'public') where.push('is_public = 1');
+  if (visibility === 'private') where.push('is_public = 0');
+  const db = getDb();
+  const w = where.join(' AND ');
+  const total = db.prepare(`SELECT COUNT(*) AS n FROM user_templates WHERE ${w}`).get(...args).n;
+  const rows = db.prepare(`SELECT id, name, category, description, author, is_public, slides, created_at, owner_token, length(data) AS size
+    FROM user_templates WHERE ${w} ORDER BY created_at DESC LIMIT ? OFFSET ?`).all(...args, lim, (pg - 1) * lim);
+  return {
+    items: rows.map((r) => ({ ...rowMeta(r), ownerToken: r.owner_token, size: r.size })),
+    total, page: pg, limit: lim, pages: Math.max(1, Math.ceil(total / lim)),
+  };
 }

@@ -106,23 +106,56 @@
 .ss-frame > .ss-bg { border-radius: 8px; }
 
 /* ---- Overlays ---- */
+/* Positions: overlays.js sets data-pos (9-grid; ticker: top|middle|bottom). Placement uses the
+   `translate` property, so the entrance animation (`transform`) composes with it. */
 .ss-overlays { position: absolute; inset: 0; pointer-events: none; z-index: 5000; font-family: 'Inter', system-ui, sans-serif; color: #fff; }
+.ss-overlays [hidden] { display: none !important; }
 .ss-ov { position: absolute; opacity: 0; transition: opacity .4s ease, transform .5s cubic-bezier(.2, .8, .2, 1); }
 .ss-ov.on { opacity: 1; transform: none; }
-.ss-ov-logo { top: 48px; left: 56px; width: 120px; height: 120px; filter: drop-shadow(0 0 18px rgba(0, 229, 255, .5)); }
-.ss-ov-logo img { width: 100%; height: 100%; }
-.ss-ov-clock, .ss-ov-countdown { top: 48px; right: 56px; padding: 14px 28px; border-radius: 18px; background: rgba(5, 8, 18, .78); border: 2px solid color-mix(in srgb, var(--deck-accent, #0ff) 60%, transparent); font: 700 54px/1 'Orbitron', 'Inter', sans-serif; letter-spacing: .06em; transform: translateY(-20px); }
-.ss-ov-countdown { top: 48px; left: 50%; right: auto; transform: translate(-50%, -20px); display: flex; gap: 20px; align-items: baseline; }
-.ss-ov-countdown.on { transform: translate(-50%, 0); }
+.ss-ov[data-pos^="top-"] { top: 48px; }
+.ss-ov[data-pos^="middle-"], .ss-ov[data-pos="center"] { top: 50%; translate: 0 -50%; }
+.ss-ov[data-pos^="bottom-"] { bottom: 48px; }
+.ss-ov[data-pos$="-left"] { left: 56px; }
+.ss-ov[data-pos$="-right"] { right: 56px; }
+.ss-ov[data-pos$="-center"] { left: 50%; translate: -50% 0; }
+.ss-ov[data-pos="center"] { left: 50%; translate: -50% -50%; }
+
+/* Make room for a visible ticker on the same edge (72px bar). */
+.ss-overlays[data-ticker="top"] .ss-ov[data-pos^="top-"]:not(.ss-ov-ticker) { margin-top: 84px; }
+.ss-overlays[data-ticker="bottom"] .ss-ov[data-pos^="bottom-"]:not(.ss-ov-ticker) { margin-bottom: 84px; }
+.ss-overlays[data-ticker="bottom"] .ss-ov-lower[data-pos^="bottom-"] { margin-bottom: 0; }
+.ss-ov-logo { width: 120px; height: 120px; filter: drop-shadow(0 0 18px rgba(0, 229, 255, .5)); }
+.ss-ov-logo img { width: 100%; height: 100%; object-fit: contain; }
+.ss-ov-logo.custom { width: 220px; height: 140px; filter: drop-shadow(0 4px 14px rgba(0, 0, 0, .5)); }
+.ss-ov-clock, .ss-ov-countdown { padding: 14px 28px; border-radius: 18px; background: rgba(5, 8, 18, .78); border: 2px solid color-mix(in srgb, var(--deck-accent, #0ff) 60%, transparent); font: 700 54px/1 'Orbitron', 'Inter', sans-serif; letter-spacing: .06em; transform: translateY(-20px); white-space: nowrap; }
+.ss-ov-countdown { display: flex; gap: 20px; align-items: baseline; }
 .ss-ov-countdown .ss-ov-label { font: 600 30px 'Inter', sans-serif; color: #b8c4e0; letter-spacing: .02em; }
-.ss-ov-clock + .ss-ov-countdown.on { top: 48px; }
-.ss-ov-lower { left: 80px; bottom: 120px; display: flex; min-width: 760px; max-width: 1400px; transform: translateX(-60px); }
-.ss-ov-lower-bar { width: 14px; background: var(--deck-accent, #00e5ff); box-shadow: 0 0 24px var(--deck-accent, #00e5ff); }
+.ss-ov-countdown.on { transform: none; }
+/* Clock and countdown in the same spot: the countdown sits just below (or above) the clock. */
+.ss-ov-countdown.stacked[data-pos^="top-"] { top: 150px; }
+.ss-ov-countdown.stacked[data-pos^="bottom-"] { bottom: 150px; }
+.ss-ov-countdown.stacked[data-pos^="middle-"], .ss-ov-countdown.stacked[data-pos="center"] { margin-top: 102px; }
+
+.ss-ov-lower { display: flex; min-width: 760px; max-width: 1400px; transform: translateX(-60px); }
+.ss-ov-lower[data-pos^="bottom-"] { bottom: 120px; }
+.ss-ov-lower[data-pos$="-left"] { left: 80px; }
+.ss-ov-lower[data-pos$="-right"] { right: 80px; flex-direction: row-reverse; transform: translateX(60px); }
+.ss-ov-lower[data-pos$="-center"], .ss-ov-lower[data-pos="center"] { transform: translateY(30px); }
+.ss-ov-lower.on { transform: none; }
+.ss-ov-lower[data-pos$="-right"] .ss-ov-lower-text { text-align: right; background: linear-gradient(270deg, rgba(5, 8, 18, .92), rgba(5, 8, 18, .7)); }
+.ss-ov-lower-bar { flex: none; width: 14px; background: var(--deck-accent, #00e5ff); box-shadow: 0 0 24px var(--deck-accent, #00e5ff); }
+.ss-ov-lower-img { flex: none; align-self: stretch; width: 170px; min-height: 150px; object-fit: cover; background: rgba(5, 8, 18, .92); }
 .ss-ov-lower-text { padding: 22px 36px; background: linear-gradient(90deg, rgba(5, 8, 18, .92), rgba(5, 8, 18, .7)); backdrop-filter: blur(8px); flex: 1; }
 .ss-ov-title { font: 700 56px/1.1 var(--deck-font-heading, 'Orbitron'), sans-serif; }
 .ss-ov-sub { font: 500 34px/1.3 'Inter', sans-serif; color: #c9d4ee; margin-top: 6px; }
+
 .ss-ov-ticker { left: 0; right: 0; bottom: 0; height: 72px; display: flex; background: rgba(5, 8, 18, .9); border-top: 3px solid var(--deck-accent, #00e5ff); transform: translateY(30px); overflow: hidden; }
+.ss-ov-ticker[data-pos="top"] { top: 0; bottom: auto; border-top: 0; border-bottom: 3px solid var(--deck-accent, #00e5ff); transform: translateY(-30px); }
+.ss-ov-ticker[data-pos="middle"] { top: 50%; bottom: auto; translate: 0 -50%; border-bottom: 3px solid var(--deck-accent, #00e5ff); transform: scaleY(.6); }
+.ss-ov-ticker.on { transform: none; }
 .ss-ov-ticker-tag { flex: none; display: grid; place-items: center; padding: 0 28px; background: #ff1744; font: 800 30px 'Orbitron', sans-serif; letter-spacing: .1em; }
+.ss-ov-ticker-tag.logo { padding: 6px 18px; background: rgba(255, 255, 255, .08); }
+.ss-ov-ticker-logo { height: 56px; width: auto; max-width: 220px; object-fit: contain; }
 .ss-ov-ticker-track { flex: 1; overflow: hidden; position: relative; }
 .ss-ov-ticker-text { position: absolute; top: 0; left: 0; white-space: nowrap; font: 600 36px/72px 'Inter', sans-serif; animation: ss-marquee 20s linear infinite; }
 .ss-ov-sep { margin: 0 48px; color: var(--deck-accent, #00e5ff); }

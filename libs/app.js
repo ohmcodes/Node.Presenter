@@ -19,6 +19,7 @@ import { router as share } from '../routes/share.js';
 import { router as importer } from '../routes/import.js';
 import { router as exporter } from '../routes/export.js';
 import { router as pages } from '../routes/pages.js';
+import { router as admin } from '../routes/admin.js';
 
 export async function createServer({ dbFile } = {}) {
   openDb(dbFile);
@@ -63,7 +64,9 @@ export async function createServer({ dbFile } = {}) {
   app.get('/api/config', (req, res) => res.json({ publicUrl: config.publicUrl, version: process.env.npm_package_version || '0.1.0' }));
 
   app.use(health);
+  app.use(admin);
   app.use(templates);
+  app.use((await import('../routes/bible.js')).router); // scripture lookup (public, read-only)
   app.use(share);
   app.use(decks);
   app.use(media);

@@ -17,6 +17,8 @@
 // A hidden returnTo is skipped by Next (the next visible slide after it); Prev may go back to it.
 // Deleting the on-air temp slide falls back to returnTo.
 import { slideSteps } from './deckModel.js';
+import { defaultOverlays, mergeOverlays, cleanOverlayPatch, OVERLAY_NAMES } from './overlayModel.js';
+import { MessageLog } from './messages.js';
 
 export function initialState() {
   return {
@@ -28,19 +30,14 @@ export function initialState() {
     programSince: null,        // server ms when the program slide went on air (synced live countdowns)
     returnTo: null,
     transition: null,          // override for the next Take; null → slide/deck transition
-    followMode: false,         // Auto-follow: selecting a preview takes it to program immediately
+    followMode: false,         // Auto-follow: selecting a preview (or stepping it) takes it to program immediately
     holdEdits: false,          // true → edits to the on-air slide wait for Take / "Push edits"
     pendingEdits: false,
     blackout: false,
     freeze: false,
     hold: false,               // hold / logo screen
-    overlays: {
-      lowerThird: { visible: false, title: '', subtitle: '' },
-      ticker: { visible: false, text: '' },
-      clock: { visible: false },
-      countdown: { visible: false, endsAt: null, label: '' },
-      logo: { visible: false },
-    },
+    overlays: defaultOverlays(),        // on air (program, /live, presenter ON AIR)
+    previewOverlays: defaultOverlays(), // staged by the crew; crew-only (roomHub strips it for others)
     message: null,             // { text, at, by } crew → presenter (notes room only)
     crewMessage: null,         // { text, at, by } presenter → crew (notes room only)
     // Presenter timer. target (ms) > 0 turns the presenter display into a countdown of that length
@@ -70,9 +67,11 @@ export class LiveRoom {
   constructor(deck, saved) {
     this.deck = deck;
     const base = initialState();
-    const { heldProgramSlide, ...rest } = saved || {};
+    const { heldProgramSlide, messages, ...rest } = saved || {};
     this.state = { ...base, ...rest };
-    this.state.overlays = { ...base.overlays, ...(saved?.overlays || {}) };
+    this.state.overlays = mergeOverlays(saved?.overlays);
+    this.state.previewOverlays = mergeOverlays(saved?.previewOverlays || saved?.overlays);
+    this.messages = new MessageLog(messages); // never part of state (functions/messages.js)
     this.state.timer = { ...base.timer, ...(saved?.timer || {}) };
     this.programSlide = null;          // frozen copy shown on /live
     this.programSlideStartedAt = Date.now();
@@ -205,18 +204,28 @@ export class LiveRoom {
   // ---- studio (preview / take) -----------------------------------------------------------
   setPreview(slideId, step = 0, by, { temp = false } = {}) {
     if (!findSlide(this.deck, slideId, temp)) throw notFound();
-    if (this.state.followMode) { this.state.onAir = true; return this.setProgram({ slideId, step, temp }, 'follow', by); }
+    if (this.state.followMode) return this.follow({ slideId, step, temp }, by);
     this.state.preview = { slideId, step, temp: !!temp };
     this.state.previewMode = 'manual';
     return this.bump('preview', by);
   }
+  // Auto-follow: the picked position goes straight to program, and preview goes back to showing
+  // what comes next.
+  follow(pos, by) {
+    this.state.onAir = true;
+    this.state.previewMode = 'next';
+    return this.setProgram(pos, 'follow', by);
+  }
   // On a temp preview these step through its animations, then move off it the way Next/Prev would.
+  // With auto-follow they step program itself (click steps included), so animations play live.
   previewNext(by) {
+    if (this.state.followMode) return this.follow(this.positionAfter(this.state.program), by);
     this.state.preview = this.positionAfter(this.state.preview);
     this.state.previewMode = 'manual';
     return this.bump('preview', by);
   }
   previewPrev(by) {
+    if (this.state.followMode) return this.follow(this.positionBefore(this.state.program), by);
     this.state.preview = this.positionBefore(this.state.preview);
     this.state.previewMode = 'manual';
     return this.bump('preview', by);
@@ -251,9 +260,18 @@ export class LiveRoom {
     this.state.transition = tr ? { type: String(tr.type || 'fade'), duration: Math.max(0, Math.min(5000, Number(tr.duration) || 0)) } : null;
     return this.bump('transition', by);
   }
-  setOverlay(name, data, by) {
-    if (!Object.hasOwn(this.state.overlays, name)) return this.snapshot();
-    this.state.overlays[name] = { ...this.state.overlays[name], ...(data || {}) };
+  // target 'program' (on air) or 'preview' (crew-only staging, shown in the studio's Preview monitor).
+  setOverlay(name, data, by, target = 'program') {
+    if (!OVERLAY_NAMES.includes(name)) return this.snapshot();
+    const key = target === 'preview' ? 'previewOverlays' : 'overlays';
+    const cur = this.state[key][name];
+    this.state[key][name] = { ...cur, ...cleanOverlayPatch(name, data, cur) };
+    return this.bump(target === 'preview' ? 'preview-overlay' : 'overlay', by);
+  }
+  // Copy staged overlay(s) to program: one by name, or all of them.
+  takeOverlays(name, by) {
+    if (name != null && !OVERLAY_NAMES.includes(name)) throw new Error('unknown overlay');
+    for (const n of name ? [name] : OVERLAY_NAMES) this.state.overlays[n] = structuredClone(this.state.previewOverlays[n]);
     return this.bump('overlay', by);
   }
   sendMessage(text, by) {
@@ -303,6 +321,7 @@ export class LiveRoom {
   // programSlide is kept too, so a restart doesn't push held edits to the projector.
   persistable() {
     const { lastChange, ...rest } = this.state;
-    return this.state.pendingEdits && this.programSlide ? { ...rest, heldProgramSlide: this.programSlide } : rest;
+    const out = { ...rest, messages: this.messages.toJSON() };
+    return this.state.pendingEdits && this.programSlide ? { ...out, heldProgramSlide: this.programSlide } : out;
   }
 }

@@ -35,13 +35,15 @@
         <option value="prompter">Notes only</option>
       </select>
       <button class="btn icon" id="mute" title="Mute / unmute the message beep">🔔</button>
+      <button class="btn icon" id="touchCfg" title="Touch gestures (phones and tablets)" aria-label="Touch gesture settings">👆</button>
       <a class="btn icon" id="help" href="/help" target="_blank" rel="noopener" title="Help (opens in a new tab)">?</a>
       <button class="btn icon" id="mode" title="Dark / light">☀</button>
     </header>
 
     <div class="pc-banner hidden" id="banner" role="alert" aria-live="assertive">
       <span class="pc-banner-icon" aria-hidden="true">✉</span>
-      <div class="txt"><div class="from">Message from crew</div><div id="msg"></div></div>
+      <div class="txt"><div class="from" id="msgFrom">Message from crew</div><div id="msg"></div></div>
+      <button class="btn" id="bannerOpen" title="Open messages">Reply</button>
       <button class="btn" id="dismiss">Dismiss</button>
     </div>
 
@@ -50,7 +52,7 @@
         <div class="mon live-tally"><span class="tag badge live">ON AIR</span><div class="host" id="cur"></div></div>
       </section>
       <section class="pc-next">
-        <div class="mon"><span class="tag badge">NEXT</span><div class="host" id="nxt"></div></div>
+        <div class="mon"><span class="tag badge">NEXT</span><div class="host" id="nxt"></div><div class="pc-next-note hidden" id="nxtNote"></div></div>
       </section>
       <section class="pc-notes glass">
         <div class="panel-title">Speaker notes <span class="grow"></span>
@@ -67,12 +69,25 @@
         <button class="btn pc-tog" data-toggle="blackout" title="Blackout the projector (B)">Blackout</button>
         <button class="btn pc-tog" data-toggle="freeze" title="Freeze the projector on the current frame (Z)">Freeze</button>
         <button class="btn pc-tog" data-toggle="hold" title="Show the hold / logo screen (H)">Hold</button>
-        <button class="btn" id="crewBtn" title="Send a message to the crew">✉ Crew</button>
+        <button class="btn pc-msg-btn" id="msgBtn" title="Messages: history and send to the crew (M)" aria-controls="msgDrawer" aria-expanded="false">✉<span class="pc-msg-lbl"> Messages</span><span class="pc-unread hidden" id="unread" aria-label="unread messages">0</span></button>
         <button class="btn" id="jump" title="Jump to slide">▦</button>
       </div>
       <button class="btn primary nav big" id="next">NEXT ▶</button>
     </footer>
   </div>
+
+  <div class="pc-drawer-back hidden" id="msgBack"></div>
+  <aside class="pc-drawer glass hidden" id="msgDrawer" role="dialog" aria-label="Messages" data-no-gesture data-no-hotkey>
+    <div class="pc-drawer-head"><h2>Messages</h2><span class="grow"></span><button class="btn icon" id="msgClose" title="Close (Esc)" aria-label="Close messages">✕</button></div>
+    <div class="pc-msg-list" id="msgList" aria-live="polite"></div>
+    <div class="pc-compose">
+      <label class="pc-to">To <select id="msgTo" aria-label="Recipient"></select></label>
+      <div id="msgQuick"></div>
+      <textarea id="msgText" rows="2" maxlength="500" placeholder="Type a message… (Enter sends)"></textarea>
+      <div class="row"><button class="btn primary" id="msgSend">Send</button><button class="btn ghost" id="msgClear" title="Remove the presenter message from the crew screens">Clear crew screen</button></div>
+      <div class="muted pc-crew-last" id="msgLast"></div>
+    </div>
+  </aside>
 
   <div class="pin-screen hidden" id="pinScreen">
     <form class="pin-card glass" id="pinForm">

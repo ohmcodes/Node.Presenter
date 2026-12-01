@@ -1,0 +1,269 @@
+// Bible / scripture lookup for temp slides (docs/ARCHITECTURE.md, contract §7).
+//
+//   listVersions()                  → [{ id, name, language, offline, online }]
+//   listBooks()                     → [{ id, name, chapters, abbr }]
+//   parseReference('1 Cor 13:4-7')  → { book, startChapter, startVerse, endChapter, endVerse }
+//   getPassage({ version, ref })    → { reference, version, verses: [{ book, chapter, verse, text }] }
+//   searchBible({ version, q })     → { version, query, results: [...] }   (offline versions only)
+//
+// Only public-domain translations are listed. A version is "offline" when
+// <DATA_DIR>/bible/<id>.json exists (written by `npm run bible:fetch -- <ids>`); otherwise passages
+// come from the public-domain bible-api.com service, cached in memory (LRU) with a timeout.
+//
+// Offline file format (our own, compact):
+//   { "id": "kjv", "name": "...", "language": "English", "license": "Public Domain", "source": "...",
+//     "books": [ { "id": "GEN", "name": "Genesis", "chapters": [ ["verse 1 text", "verse 2 text", ...], ... ] }, ... ] }
+// chapters[c-1][v-1] is the text of chapter c, verse v. Books may be missing (e.g. NT-only files).
+import fs from 'node:fs';
+import path from 'node:path';
+import { config } from '../libs/config.js';
+
+export const BIBLE_API = 'https://bible-api.com';
+const ONLINE_TIMEOUT_MS = 8000;
+const MAX_VERSES = 200;
+const MAX_CHAPTER_SPAN = 6;
+
+// Public-domain versions. `online` = bible-api.com translation id (null = offline file only).
+export const VERSIONS = [
+  { id: 'kjv', name: 'King James Version', language: 'English', online: 'kjv' },
+  { id: 'web', name: 'World English Bible', language: 'English', online: 'web' },
+  { id: 'asv', name: 'American Standard Version (1901)', language: 'English', online: 'asv' },
+  { id: 'bbe', name: 'Bible in Basic English', language: 'English', online: 'bbe' },
+  { id: 'ylt', name: "Young's Literal Translation", language: 'English', online: null },
+  { id: 'darby', name: 'Darby Bible', language: 'English', online: 'darby' },
+  { id: 'webbe', name: 'World English Bible, British Edition', language: 'English', online: 'webbe' },
+  { id: 'bsb', name: 'Berean Standard Bible', language: 'English', online: 'bsb' },
+];
+
+// Protestant canon, 66 books: [USFM id, name, chapters, ...extra abbreviations].
+const BOOK_TABLE = [
+  ['GEN', 'Genesis', 50, 'gn', 'ge'], ['EXO', 'Exodus', 40, 'ex', 'exod'], ['LEV', 'Leviticus', 27, 'lv', 'le'],
+  ['NUM', 'Numbers', 36, 'nm', 'nu'], ['DEU', 'Deuteronomy', 34, 'dt', 'deut'], ['JOS', 'Joshua', 24, 'jsh', 'josh'],
+  ['JDG', 'Judges', 21, 'jdg', 'judg', 'jg'], ['RUT', 'Ruth', 4, 'rth', 'ru'], ['1SA', '1 Samuel', 31, '1sam', '1sm', '1s'],
+  ['2SA', '2 Samuel', 24, '2sam', '2sm', '2s'], ['1KI', '1 Kings', 22, '1kgs', '1ki', '1k'], ['2KI', '2 Kings', 25, '2kgs', '2ki', '2k'],
+  ['1CH', '1 Chronicles', 29, '1chr', '1ch'], ['2CH', '2 Chronicles', 36, '2chr', '2ch'], ['EZR', 'Ezra', 10, 'ezr'],
+  ['NEH', 'Nehemiah', 13, 'ne', 'neh'], ['EST', 'Esther', 10, 'est', 'esth'], ['JOB', 'Job', 42, 'jb'],
+  ['PSA', 'Psalms', 150, 'ps', 'psa', 'psalm', 'pss', 'psm'], ['PRO', 'Proverbs', 31, 'pr', 'prov', 'prv'],
+  ['ECC', 'Ecclesiastes', 12, 'ec', 'eccl', 'eccles', 'qoh'], ['SNG', 'Song of Solomon', 8, 'song', 'sos', 'sng', 'songofsongs', 'canticles', 'ss'],
+  ['ISA', 'Isaiah', 66, 'is', 'isa'], ['JER', 'Jeremiah', 52, 'jer', 'je', 'jr'], ['LAM', 'Lamentations', 5, 'la', 'lam'],
+  ['EZK', 'Ezekiel', 48, 'eze', 'ezek', 'ezk'], ['DAN', 'Daniel', 12, 'dn', 'da'], ['HOS', 'Hosea', 14, 'ho', 'hos'],
+  ['JOL', 'Joel', 3, 'jl', 'joe'], ['AMO', 'Amos', 9, 'am'], ['OBA', 'Obadiah', 1, 'ob', 'obad'], ['JON', 'Jonah', 4, 'jnh', 'jon'],
+  ['MIC', 'Micah', 7, 'mi', 'mic'], ['NAM', 'Nahum', 3, 'na', 'nah'], ['HAB', 'Habakkuk', 3, 'hab', 'hb'],
+  ['ZEP', 'Zephaniah', 3, 'zep', 'zeph', 'zp'], ['HAG', 'Haggai', 2, 'hg', 'hag'], ['ZEC', 'Zechariah', 14, 'zec', 'zech', 'zc'],
+  ['MAL', 'Malachi', 4, 'ml', 'mal'],
+  ['MAT', 'Matthew', 28, 'mt', 'matt', 'mat'], ['MRK', 'Mark', 16, 'mk', 'mrk', 'mr'], ['LUK', 'Luke', 24, 'lk', 'luk'],
+  ['JHN', 'John', 21, 'jn', 'jhn', 'joh'], ['ACT', 'Acts', 28, 'ac', 'act'], ['ROM', 'Romans', 16, 'ro', 'rom', 'rm'],
+  ['1CO', '1 Corinthians', 16, '1cor', '1co'], ['2CO', '2 Corinthians', 13, '2cor', '2co'], ['GAL', 'Galatians', 6, 'ga', 'gal'],
+  ['EPH', 'Ephesians', 6, 'eph', 'ephes'], ['PHP', 'Philippians', 4, 'phil', 'php', 'pp'], ['COL', 'Colossians', 4, 'col'],
+  ['1TH', '1 Thessalonians', 5, '1thess', '1th', '1thes'], ['2TH', '2 Thessalonians', 3, '2thess', '2th', '2thes'],
+  ['1TI', '1 Timothy', 6, '1tim', '1ti', '1tm'], ['2TI', '2 Timothy', 4, '2tim', '2ti', '2tm'], ['TIT', 'Titus', 3, 'ti', 'tit'],
+  ['PHM', 'Philemon', 1, 'phm', 'philem', 'phlm'], ['HEB', 'Hebrews', 13, 'heb'], ['JAS', 'James', 5, 'jas', 'jm'],
+  ['1PE', '1 Peter', 5, '1pet', '1pe', '1pt'], ['2PE', '2 Peter', 3, '2pet', '2pe', '2pt'], ['1JN', '1 John', 5, '1jn', '1jo', '1jhn'],
+  ['2JN', '2 John', 1, '2jn', '2jo', '2jhn'], ['3JN', '3 John', 1, '3jn', '3jo', '3jhn'], ['JUD', 'Jude', 1, 'jud', 'jude'],
+  ['REV', 'Revelation', 22, 're', 'rev', 'rv', 'revelations', 'apocalypse'],
+];
+
+export const BOOKS = BOOK_TABLE.map(([id, name, chapters, ...abbr], i) => ({ id, name, chapters, abbr, order: i + 1 }));
+const BY_ID = new Map(BOOKS.map((b) => [b.id, b]));
+
+// Normalise a book name: lower case, no dots/spaces, roman numerals and "first/second/third" → digits.
+function normBook(s) {
+  let t = String(s || '').toLowerCase().replace(/\./g, ' ').replace(/\s+/g, ' ').trim();
+  t = t.replace(/^(iii|3rd|third)\s+/, '3 ').replace(/^(ii|2nd|second)\s+/, '2 ').replace(/^(i|1st|first)\s+/, '1 ');
+  return t.replace(/\s+/g, '').replace(/^thebookof/, '').replace(/^saint|^st(?=[a-z])/, '');
+}
+const ALIASES = new Map();
+for (const b of BOOKS) {
+  ALIASES.set(normBook(b.name), b);
+  ALIASES.set(b.id.toLowerCase(), b);
+  for (const a of b.abbr) ALIASES.set(a, b);
+}
+
+// Find a book by name, id or abbreviation (unique prefixes work too: "gen", "1 cor", "rev").
+export function findBook(name) {
+  const n = normBook(name);
+  if (!n) return null;
+  if (ALIASES.has(n)) return ALIASES.get(n);
+  const hits = BOOKS.filter((b) => normBook(b.name).startsWith(n));
+  if (hits.length === 1 && n.length >= 2) return hits[0];
+  return null;
+}
+
+const badRequest = (msg) => Object.assign(new Error(msg), { status: 400 });
+const notFound = (msg) => Object.assign(new Error(msg), { status: 404 });
+
+// "John 3:16", "jn 3:16-18", "1 Cor 13:4-7", "Psalm 23", "Gen 1:1-2:3", "Psalm 23-24", "Jude 3".
+// Returns { book, startChapter, startVerse, endChapter, endVerse } (verse null = whole chapter edge).
+export function parseReference(input) {
+  const s = String(input || '').trim().replace(/[–—]/g, '-').replace(/\s*([:.\-,])\s*/g, '$1').replace(/\s+/g, ' ');
+  if (!s) throw badRequest('Type a reference, e.g. John 3:16');
+  if (s.length > 80) throw badRequest('Reference is too long');
+  const m = s.match(/^((?:[1-3]|i{1,3})?\s?[a-z][a-z .]*?)\s?(\d{1,3})(?:[:.](\d{1,3}))?(?:-(\d{1,3})(?:[:.](\d{1,3}))?)?$/i);
+  if (!m) throw badRequest(`Could not read "${input}". Try a form like John 3:16-18`);
+  const book = findBook(m[1]);
+  if (!book) throw badRequest(`Unknown book "${m[1].trim()}"`);
+  let [sc, sv, ec, ev] = [m[2], m[3], m[4], m[5]].map((x) => (x == null ? null : Number(x)));
+  if (book.chapters === 1 && sv == null) {
+    // Single-chapter books: "Jude 3" and "Jude 3-5" are verses.
+    if (sc !== 1 || ec != null) { sv = sc; ev = ec ?? sc; sc = 1; ec = 1; }
+  }
+  if (sv == null) {
+    // "Psalm 23", "Psalm 23-24", "Psalm 23-24:2" (chapter ranges)
+    if (ec == null) ec = sc;
+    else if (ev == null) { /* whole chapters sc..ec */ }
+  } else if (ec == null) { ec = sc; ev = sv; } else if (ev == null) { ev = ec; ec = sc; } // "3:16-18"
+  if (sc < 1 || sc > book.chapters) throw badRequest(`${book.name} has ${book.chapters} chapter${book.chapters > 1 ? 's' : ''}`);
+  if (ec < sc || ec > book.chapters) throw badRequest(`${book.name} has ${book.chapters} chapter${book.chapters > 1 ? 's' : ''}`);
+  if (sv != null && sv < 1) throw badRequest('Verse numbers start at 1');
+  if (ec === sc && sv != null && ev != null && ev < sv) throw badRequest('The end verse comes before the start verse');
+  if (ec - sc + 1 > MAX_CHAPTER_SPAN) throw badRequest(`Pick at most ${MAX_CHAPTER_SPAN} chapters at a time`);
+  return { book, startChapter: sc, startVerse: sv, endChapter: ec, endVerse: ev };
+}
+
+// Canonical text form of a parsed reference: "John 3:16-18", "Genesis 1:1-2:3", "Psalm 23".
+export function formatReference(p) {
+  const name = p.book.id === 'PSA' && p.startChapter === p.endChapter ? 'Psalm' : p.book.name;
+  const single = p.book.chapters === 1;
+  const { startChapter: sc, startVerse: sv, endChapter: ec, endVerse: ev } = p;
+  if (sv == null && ev == null) return sc === ec ? `${name} ${sc}` : `${name} ${sc}-${ec}`;
+  const start = sv == null ? `${sc}` : single ? `${sv}` : `${sc}:${sv}`;
+  if (ec === sc) return ev == null || ev === sv ? `${name} ${start}` : `${name} ${start}-${ev}`;
+  return `${name} ${start}-${ev == null ? ec : `${ec}:${ev}`}`;
+}
+
+// ---------- offline files ----------
+export const bibleDir = () => path.join(config.dataDir, 'bible');
+const fileFor = (id) => path.join(bibleDir(), `${id}.json`);
+const loaded = new Map(); // id -> { mtimeMs, data, books: Map }
+
+function offlineData(id) {
+  const f = fileFor(id);
+  let st;
+  try { st = fs.statSync(f); } catch { loaded.delete(id); return null; }
+  const hit = loaded.get(id);
+  if (hit && hit.mtimeMs === st.mtimeMs) return hit;
+  try {
+    const data = JSON.parse(fs.readFileSync(f, 'utf8'));
+    const books = new Map((data.books || []).map((b) => [String(b.id).toUpperCase(), b]));
+    const entry = { mtimeMs: st.mtimeMs, data, books };
+    loaded.set(id, entry);
+    return entry;
+  } catch {
+    return null; // a corrupt file behaves as "not offline"
+  }
+}
+
+const versionInfo = (id) => VERSIONS.find((v) => v.id === String(id || '').toLowerCase());
+
+export function listVersions() {
+  return VERSIONS.map((v) => ({ id: v.id, name: v.name, language: v.language, offline: !!offlineData(v.id), online: !!v.online }));
+}
+
+export function listBooks() {
+  return BOOKS.map(({ id, name, chapters, abbr }) => ({ id, name, chapters, abbr }));
+}
+
+function resolveVersion(version) {
+  const v = versionInfo(version || 'kjv');
+  if (!v) throw badRequest(`Unknown version "${version}". Available: ${VERSIONS.map((x) => x.id).join(', ')}`);
+  return v;
+}
+
+const cleanText = (t) => String(t ?? '').replace(/\s+/g, ' ').trim();
+
+function offlinePassage(entry, p) {
+  const b = entry.books.get(p.book.id);
+  if (!b) throw notFound(`${p.book.name} is not in this version`);
+  const verses = [];
+  for (let c = p.startChapter; c <= p.endChapter; c++) {
+    const ch = b.chapters?.[c - 1];
+    if (!Array.isArray(ch)) throw notFound(`${p.book.name} ${c} is not in this version`);
+    const from = c === p.startChapter && p.startVerse != null ? p.startVerse : 1;
+    const to = c === p.endChapter && p.endVerse != null ? Math.min(p.endVerse, ch.length) : ch.length;
+    for (let v = from; v <= to; v++) {
+      const text = cleanText(ch[v - 1]);
+      if (text) verses.push({ book: p.book.name, chapter: c, verse: v, text });
+    }
+  }
+  return verses;
+}
+
+// ---------- online fallback (bible-api.com) ----------
+let fetchImpl = (...a) => globalThis.fetch(...a);
+export function _setFetch(fn) { fetchImpl = fn || ((...a) => globalThis.fetch(...a)); }
+
+// Small LRU: Map keeps insertion order; re-insert on hit.
+const CACHE_MAX = 300;
+const cache = new Map();
+function cacheGet(k) { if (!cache.has(k)) return undefined; const v = cache.get(k); cache.delete(k); cache.set(k, v); return v; }
+function cacheSet(k, v) { cache.set(k, v); while (cache.size > CACHE_MAX) cache.delete(cache.keys().next().value); }
+export function _clearCache() { cache.clear(); loaded.clear(); }
+export const _cacheSize = () => cache.size;
+
+// bible-api.com understands "John 3:16-18", "Genesis 1:31-2:2", "Psalms 117" (full book names).
+const onlineQuery = (p) => formatReference({ ...p, book: { ...p.book, id: p.book.id === 'PSA' ? 'PSALMS' : p.book.id } });
+
+async function onlinePassage(v, p) {
+  const url = `${BIBLE_API}/${encodeURIComponent(onlineQuery(p))}?translation=${encodeURIComponent(v.online)}`;
+  let res;
+  try {
+    res = await fetchImpl(url, { signal: AbortSignal.timeout(ONLINE_TIMEOUT_MS), headers: { accept: 'application/json' } });
+  } catch (e) {
+    const timeout = e?.name === 'TimeoutError' || e?.name === 'AbortError';
+    throw Object.assign(new Error(timeout ? 'The online scripture service timed out. Try again, or download this version for offline use (npm run bible:fetch).' : 'The online scripture service is unreachable. Download a version for offline use (npm run bible:fetch).'), { status: 502 });
+  }
+  if (res.status === 404) throw notFound(`${formatReference(p)} was not found in ${v.name}`);
+  if (res.status === 429) throw Object.assign(new Error('The online scripture service is busy. Wait a few seconds and try again.'), { status: 503 });
+  if (!res.ok) throw Object.assign(new Error(`The online scripture service answered ${res.status}`), { status: 502 });
+  let body;
+  try { body = await res.json(); } catch { throw Object.assign(new Error('The online scripture service sent an unreadable answer'), { status: 502 }); }
+  if (!Array.isArray(body?.verses) || !body.verses.length) throw notFound(`${formatReference(p)} was not found in ${v.name}`);
+  return body.verses.map((x) => ({ book: p.book.name, chapter: Number(x.chapter), verse: Number(x.verse), text: cleanText(x.text) })).filter((x) => x.text);
+}
+
+// Look up a passage. Offline file first, online fallback second. Results are cached per (version, ref).
+export async function getPassage({ version, ref } = {}) {
+  const v = resolveVersion(version);
+  const p = parseReference(ref);
+  const reference = formatReference(p);
+  const entry = offlineData(v.id);
+  const key = `${v.id}|${reference}|${entry ? entry.mtimeMs : 'online'}`;
+  const hit = cacheGet(key);
+  if (hit) return structuredClone(hit);
+  let verses;
+  if (entry) verses = offlinePassage(entry, p);
+  else if (v.online) verses = await onlinePassage(v, p);
+  else throw Object.assign(new Error(`${v.name} is available offline only. Download it with: npm run bible:fetch -- ${v.id}`), { status: 404 });
+  if (!verses.length) throw notFound(`${reference} was not found in ${v.name}`);
+  if (verses.length > MAX_VERSES) throw badRequest(`That passage has ${verses.length} verses; pick at most ${MAX_VERSES}`);
+  const out = { reference, version: { id: v.id, name: v.name, offline: !!entry }, verses };
+  cacheSet(key, out);
+  return structuredClone(out);
+}
+
+// Keyword search (all words must appear, case-insensitive). Offline versions only.
+export function searchBible({ version, q, limit = 50 } = {}) {
+  const v = resolveVersion(version);
+  const entry = offlineData(v.id);
+  if (!entry) throw badRequest(`Search needs an offline copy of ${v.name}. Download it with: npm run bible:fetch -- ${v.id}`);
+  const words = String(q || '').toLowerCase().split(/\s+/).map((w) => w.replace(/[^\p{L}\p{N}']/gu, '')).filter((w) => w.length >= 2).slice(0, 8);
+  if (!words.length) throw badRequest('Type at least one word (two letters or more) to search');
+  const max = Math.max(1, Math.min(200, Number(limit) || 50));
+  const results = [];
+  let total = 0;
+  for (const book of BOOKS) {
+    const b = entry.books.get(book.id);
+    if (!b) continue;
+    (b.chapters || []).forEach((ch, ci) => (ch || []).forEach((t, vi) => {
+      const text = String(t || '');
+      const lower = text.toLowerCase();
+      if (!words.every((w) => lower.includes(w))) return;
+      total++;
+      if (results.length < max) results.push({ reference: `${book.name} ${ci + 1}:${vi + 1}`, book: book.name, chapter: ci + 1, verse: vi + 1, text: cleanText(text) });
+    }));
+  }
+  return { version: { id: v.id, name: v.name }, query: words.join(' '), total, results };
+}
+
+// Book lookup by USFM id (used by the fetch script and tests).
+export const bookById = (id) => BY_ID.get(String(id || '').toUpperCase()) || null;

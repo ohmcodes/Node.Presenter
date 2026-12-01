@@ -1,9 +1,11 @@
 // Shared bootstrap for the full-screen outputs: /live (program) and /view (preview or program).
 // Display-only by default. ?control=1 enables click/keyboard navigation; crew/presenter cookies also
-// enable keyboard navigation. ?debug=1 shows a tiny connection dot.
+// enable keyboard navigation. ?debug=1 shows a tiny connection dot. Touch gestures (core/hotkeys.js
+// bindTouch) work on screens that may navigate; double tap for fullscreen works everywhere. /live also
+// offers a floating touch control bar (Prev / Next / Blackout / Hold) for presenter and crew access.
 import '../core/theme.js';
 import { connect, slideAt } from '../core/sync.js';
-import { bindHotkeys, toggleFullscreen } from '../core/hotkeys.js';
+import { bindHotkeys, toggleFullscreen, bindTouch, gestureFeedback, loadTouch } from '../core/hotkeys.js';
 import { toast, $ } from '../core/api.js';
 import { loadRenderer, createPlayer, preloadSlide, nextSlideFrom, keepAwake, idleCursor, qs } from './common.js';
 
@@ -26,7 +28,7 @@ export async function startOutput({ role, kind = 'program', onFrame = null } = {
   };
   sync.on('state', draw);
   sync.on('deck', draw);
-  sync.on('denied', (a) => { if (a?.error) toast(a.error, 'error', 6000); });
+  sync.on('denied', (a) => { if (a?.error && !a.blocked) toast(a.error, 'error', 6000); });
   setInterval(() => player.tick(sync.serverNow()), 1000);
 
   // ---- connection dot (debug only) ----------------------------------------------------------
@@ -48,16 +50,70 @@ export async function startOutput({ role, kind = 'program', onFrame = null } = {
   };
   // blackout / hold / freeze: crew and presenter (the server allows the presenter these three keys).
   const crewToggle = (key) => () => { if (sync.access !== 'public' && canNav()) sync.emit('studio:set', { key, value: !sync.state?.[key] }); };
-  bindHotkeys({
+  const handlers = {
     fullscreen: () => toggleFullscreen(),
     next: nav('nav:next'), prev: nav('nav:prev'), first: nav('nav:first'), last: nav('nav:last'),
     blackout: crewToggle('blackout'), hold: crewToggle('hold'), freeze: crewToggle('freeze'),
-  }, { mouse: control });
+  };
+  bindHotkeys(handlers, { mouse: control });
+
+  // ---- touch gestures: navigation needs nav access; toggles need presenter/crew access -----------
+  // The fullscreen hint covers the screen until fullscreen: swipes etc. pass through it, but a tap on
+  // it stays the hint's own click (enter fullscreen).
+  const hintUp = () => !hint.classList.contains('hidden') && getComputedStyle(hint).display !== 'none';
+  bindTouch(handlers, {
+    target: document.body,
+    zoneSelector: '#stage',
+    ignore: 'button, a, input, select, textarea, label, [data-no-gesture], .vw-menu, .vw-review',
+    allow: (g, action) => !(hintUp() && ['tapLeft', 'tapRight', 'doubleTap'].includes(g))
+      && (action === 'fullscreen' || (canNav() && (!['blackout', 'hold', 'freeze'].includes(action) || sync.access !== 'public'))),
+    onFire: gestureFeedback,
+  });
+  if (role === 'live') mountTouchBar(sync, handlers);
 
   keepAwake();
   idleCursor(2000);
   mountViewerMenu(sync, renderer, { autohide: role === 'live' });
   return { sync, stage, renderer, player, slideAt };
+}
+
+// ---- floating touch control bar (/live on tablets, presenter or crew access) ------------------------
+function mountTouchBar(sync, handlers) {
+  const bar = document.createElement('div');
+  bar.className = 'touch-bar hidden';
+  bar.dataset.noHotkey = '';
+  bar.dataset.noGesture = '';
+  bar.setAttribute('role', 'toolbar');
+  bar.setAttribute('aria-label', 'Touch controls');
+  bar.innerHTML = `<button type="button" data-tb="prev" aria-label="Previous">◀ Prev</button>
+    <button type="button" data-tb="blackout" aria-pressed="false">Blackout</button>
+    <button type="button" data-tb="hold" aria-pressed="false">Hold</button>
+    <button type="button" data-tb="next" class="primary" aria-label="Next">Next ▶</button>`;
+  document.body.appendChild(bar);
+  const coarse = matchMedia('(pointer: coarse)');
+  const refresh = () => {
+    const mode = loadTouch().bar;
+    const show = !sync.kicked && sync.ready && sync.access !== 'public' && (mode === 'on' || (mode === 'auto' && coarse.matches));
+    bar.classList.toggle('hidden', !show);
+    document.body.classList.toggle('has-touch-bar', show);
+    for (const k of ['blackout', 'hold']) {
+      const on = !!sync.state?.[k];
+      const b = bar.querySelector(`[data-tb=${k}]`);
+      b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on));
+    }
+  };
+  bar.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const k = e.target.closest('[data-tb]')?.dataset.tb;
+    if (k) handlers[k]?.();
+  });
+  ['pointerdown', 'mousedown', 'mouseup', 'touchstart', 'touchend'].forEach((ev) => bar.addEventListener(ev, (e) => e.stopPropagation()));
+  sync.on('joined', refresh);
+  sync.on('state', refresh);
+  sync.on('kicked', refresh);
+  coarse.addEventListener?.('change', refresh);
+  window.addEventListener('storage', (e) => { if (e.key === 'ss_touch') refresh(); });
+  refresh();
 }
 
 // ---- end-viewer menu: download, review mode, copy link --------------------------------------------

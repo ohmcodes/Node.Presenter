@@ -40,15 +40,37 @@
     .two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
     .card { padding: 18px; }
     .card h3 { margin: 0 0 10px; font-size: 15px; }
-    .drop { border: 2px dashed rgba(var(--accent-rgb), .45); border-radius: var(--radius); padding: 28px 16px; text-align: center; color: var(--muted); cursor: pointer; transition: var(--t); }
+    .drop { display: block; border: 2px dashed rgba(var(--accent-rgb), .45); border-radius: var(--radius); padding: 28px 16px; text-align: center; color: var(--muted); cursor: pointer; transition: var(--t); }
     .drop.over { background: rgba(var(--accent-rgb), .08); border-color: var(--accent); color: var(--text); }
     .progress { height: 6px; border-radius: 3px; background: var(--bg-2); overflow: hidden; margin-top: 10px; }
     .progress > div { height: 100%; width: 0; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: width .2s; }
     .recent { display: flex; flex-direction: column; gap: 6px; }
-    .recent a { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border); text-decoration: none; color: var(--text); background: var(--panel-2); }
+    .recent-row { display: flex; align-items: center; gap: 4px; }
+    .recent a { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border); text-decoration: none; color: var(--text); background: var(--panel-2); }
+    .recent a .t { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .recent a:hover { border-color: var(--accent); }
     .recent .when { margin-left: auto; color: var(--muted); font-size: 12px; white-space: nowrap; }
-    .recent button { margin-left: 4px; }
+    .recent .del:hover { color: var(--danger); border-color: var(--danger); }
+    .recent-row.gone a { opacity: .5; text-decoration: line-through; }
+    .continue { display: grid; grid-template-columns: minmax(200px, 340px) 1fr; gap: 20px; padding: 16px; align-items: center; border-color: rgba(var(--accent-rgb), .45); box-shadow: var(--shadow), var(--glow); }
+    .continue .cont-thumb { border-radius: 8px; overflow: hidden; background: var(--bg-2); aspect-ratio: 16 / 9; }
+    .continue .cont-thumb .ph { aspect-ratio: 16 / 9; }
+    .continue .cont-kicker { font: 700 11px var(--font-display); letter-spacing: .16em; text-transform: uppercase; color: var(--accent); }
+    .continue .cont-title { margin: 4px 0 2px; font-size: clamp(18px, 2.4vw, 26px); overflow-wrap: anywhere; }
+    .continue .cont-meta { margin: 0 0 12px; font-size: 13px; }
+    .continue .cont-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+    .continue .cont-btns .btn { text-decoration: none; }
+    .continue.gone .cont-btns { opacity: .45; pointer-events: none; }
+    .continue .gone-note { color: var(--danger); }
+    @media (max-width: 640px) { .continue { grid-template-columns: 1fr; } }
+    .confirm { max-width: 480px; } .confirm .confirm-title { font-weight: 700; } .confirm p.muted { font-size: 13px; }
+    .confirm-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
+    .pager { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+    .pager-info { font-size: 12px; margin-right: auto; }
+    .pager-nums { display: flex; gap: 4px; align-items: center; flex-wrap: wrap; }
+    .pager-btn { padding: 5px 10px; min-width: 34px; justify-content: center; }
+    .pager-gap { padding: 0 4px; }
+    .pager-size { padding: 5px 8px; }
     .join { display: flex; gap: 8px; flex-wrap: wrap; }
     .join input { flex: 1 1 140px; min-width: 0; }
     footer { padding: 30px 0; color: var(--muted); font-size: 12px; text-align: center; }
@@ -70,7 +92,6 @@
     .tpl .tpl-link { position: absolute; top: 12px; right: 12px; z-index: 1; padding: 4px 7px; font-size: 12px; }
     .tpl.shared { border-color: var(--accent); }
     .tpl .blank-ph { aspect-ratio: 16 / 9; border-radius: 6px; background: #fff; display: grid; place-items: center; color: #9aa3b5; font-size: 42px; border: 1px solid var(--border); }
-    .more-row { display: flex; justify-content: center; margin-top: 12px; }
     .open-btns { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 8px; }
     .open-btns .btn { justify-content: center; padding: 8px 6px; }
     @media (max-width: 560px) { .open-btns { grid-template-columns: 1fr 1fr; } .hide-sm { display: none; } }
@@ -111,6 +132,8 @@
       </div>
     </header>
 
+    <section class="block glass continue hidden" id="continue" aria-label="Continue presentation"></section>
+
     <section class="block" id="gallery">
       <div class="gal-head">
         <h2>Start from a template</h2>
@@ -118,8 +141,8 @@
       </div>
       <div class="chips" id="tpl-chips" role="tablist" aria-label="Template categories"></div>
       <div class="grid" id="templates"><div class="muted">Loading templates…</div></div>
-      <div class="more-row"><button class="btn hidden" id="tpl-more" type="button">Load more community templates</button></div>
       <p class="muted hidden" id="tpl-empty">No templates match.</p>
+      <div id="tpl-pager"></div>
     </section>
 
     <section class="block two">
@@ -146,7 +169,7 @@
         </div>
         <p class="muted" style="font-size:12px">Viewers don't need a PIN: open <code>/&lt;code&gt;/live</code>.</p>
         <h3 style="margin-top:18px">Recent decks</h3>
-        <div class="recent" id="recent"><span class="muted">Decks you create on this device appear here.</span></div>
+        <div class="recent" id="recent"><span class="muted">Decks you create or open on this device appear here.</span></div>
       </div>
     </section>
 

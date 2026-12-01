@@ -1,0 +1,2036 @@
+{
+  "title": "Game Launch: NEON DRIFT",
+  "description": "Game launch and esports showcase: glitchy title, trailer slot, feature cards, roadmap with step notes, tournament bracket table and a countdown to launch.",
+  "category": "Creative",
+  "settings": {
+    "width": 1920,
+    "height": 1080,
+    "mode": "slides",
+    "accent": "#00e5ff",
+    "fontHeading": "Russo One",
+    "fontBody": "Rajdhani",
+    "background": {
+      "type": "template",
+      "value": "neon-grid"
+    },
+    "transition": {
+      "type": "zoom",
+      "duration": 500
+    },
+    "theme": "neon-future",
+    "tempReturn": "next",
+    "loop": false
+  },
+  "slides": [
+    {
+      "title": "NEON DRIFT",
+      "hidden": false,
+      "section": null,
+      "notes": "Bass drop on the title. Lights down.",
+      "layout": "blank",
+      "background": {
+        "type": "template",
+        "value": "synthwave-grid"
+      },
+      "transition": null,
+      "canvas": null,
+      "duration": null,
+      "elements": [
+        {
+          "type": "text",
+          "x": 160,
+          "y": 300,
+          "w": 1600,
+          "h": 70,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-accent)",
+            "fontSize": 36,
+            "align": "center",
+            "letterSpacing": 10,
+            "fontWeight": 600
+          },
+          "content": "WORLD PREMIERE",
+          "props": {},
+          "animations": [
+            {
+              "id": "gml1",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 160,
+          "y": 380,
+          "w": 1600,
+          "h": 243,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-heading)",
+            "color": "var(--deck-text)",
+            "fontSize": 180,
+            "align": "center",
+            "fontWeight": 700,
+            "effect": "glitch"
+          },
+          "content": "NEON DRIFT",
+          "props": {},
+          "animations": [
+            {
+              "id": "gml2",
+              "kind": "entrance",
+              "effect": "zoom",
+              "trigger": "with",
+              "delay": 150,
+              "duration": 900,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 260,
+          "y": 653,
+          "w": 1400,
+          "h": 90,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 42,
+            "align": "center"
+          },
+          "content": "Arcade racing at the speed of light",
+          "props": {},
+          "animations": [
+            {
+              "id": "gml3",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "after",
+              "delay": 100,
+              "duration": 700,
+              "path": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Trailer",
+      "hidden": false,
+      "section": null,
+      "notes": "Insert the trailer as a video element and enable autoplay.",
+      "layout": "image-left",
+      "background": null,
+      "transition": null,
+      "canvas": null,
+      "duration": null,
+      "elements": [
+        {
+          "type": "text",
+          "x": 160,
+          "y": 70,
+          "w": 1600,
+          "h": 130,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-heading)",
+            "color": "var(--deck-text)",
+            "fontSize": 72,
+            "align": "left",
+            "fontWeight": 700
+          },
+          "content": "Trailer",
+          "props": {},
+          "animations": [
+            {
+              "id": "gml4",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "shape",
+          "x": 160,
+          "y": 210,
+          "w": 140,
+          "h": 8,
+          "rotate": 0,
+          "z": 0,
+          "opacity": 1,
+          "style": {
+            "fill": "var(--deck-accent)",
+            "radius": 4
+          },
+          "content": "",
+          "props": {
+            "shape": "rect"
+          },
+          "animations": [
+            {
+              "id": "gml5",
+              "kind": "entrance",
+              "effect": "wipe",
+              "trigger": "with",
+              "delay": 150,
+              "duration": 500,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "shape",
+          "x": 160,
+          "y": 280,
+          "w": 760,
+          "h": 560,
+          "rotate": 0,
+          "z": 0,
+          "opacity": 0.08,
+          "style": {
+            "fill": "var(--deck-accent)",
+            "radius": 24
+          },
+          "content": "",
+          "props": {
+            "shape": "rect"
+          },
+          "animations": []
+        },
+        {
+          "type": "svg",
+          "x": 160,
+          "y": 280,
+          "w": 760,
+          "h": 560,
+          "rotate": 0,
+          "z": 1,
+          "opacity": 0.8,
+          "style": {
+            "color": "var(--deck-accent)"
+          },
+          "content": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 760 560\"><rect x=\"4\" y=\"4\" width=\"752\" height=\"552\" rx=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\" stroke-dasharray=\"18 14\"/></svg>",
+          "props": {
+            "stretch": true
+          },
+          "animations": []
+        },
+        {
+          "type": "icon",
+          "x": 485,
+          "y": 461,
+          "w": 110,
+          "h": 110,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 0.7,
+          "style": {
+            "color": "var(--deck-accent)"
+          },
+          "content": "",
+          "props": {
+            "name": "play"
+          },
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 180,
+          "y": 587.5,
+          "w": 720,
+          "h": 54.400000000000006,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 34,
+            "align": "center",
+            "fontWeight": 600
+          },
+          "content": "Drop the trailer video here",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 1000,
+          "y": 280,
+          "w": 760,
+          "h": 560,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "top",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-text)",
+            "fontSize": 38,
+            "align": "left",
+            "lineHeight": 1.4
+          },
+          "content": "Ninety seconds of night-city racing, built in our own engine.<br><br>Replace the placeholder with the trailer video (autoplay on).",
+          "props": {},
+          "animations": [
+            {
+              "id": "gml6",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 200,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Features",
+      "hidden": false,
+      "section": null,
+      "notes": "Hype each feature in one line.",
+      "layout": "blank",
+      "background": null,
+      "transition": null,
+      "canvas": null,
+      "duration": null,
+      "elements": [
+        {
+          "type": "text",
+          "x": 160,
+          "y": 70,
+          "w": 1600,
+          "h": 130,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-heading)",
+            "color": "var(--deck-text)",
+            "fontSize": 72,
+            "align": "left",
+            "fontWeight": 700
+          },
+          "content": "Features",
+          "props": {},
+          "animations": [
+            {
+              "id": "gml7",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "shape",
+          "x": 160,
+          "y": 210,
+          "w": 140,
+          "h": 8,
+          "rotate": 0,
+          "z": 0,
+          "opacity": 1,
+          "style": {
+            "fill": "var(--deck-accent)",
+            "radius": 4
+          },
+          "content": "",
+          "props": {
+            "shape": "rect"
+          },
+          "animations": [
+            {
+              "id": "gml8",
+              "kind": "entrance",
+              "effect": "wipe",
+              "trigger": "with",
+              "delay": 150,
+              "duration": 500,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "shape",
+          "x": 160,
+          "y": 290,
+          "w": 506,
+          "h": 560,
+          "rotate": 0,
+          "z": 0,
+          "opacity": 0.1,
+          "style": {
+            "fill": "var(--deck-accent)",
+            "radius": 28
+          },
+          "content": "",
+          "props": {
+            "shape": "rect"
+          },
+          "animations": [
+            {
+              "id": "gml9",
+              "kind": "entrance",
+              "effect": "fly-up",
+              "trigger": "after",
+              "delay": 60,
+              "duration": 500,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "icon",
+          "x": 358,
+          "y": 340,
+          "w": 110,
+          "h": 110,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "color": "var(--deck-accent)"
+          },
+          "content": "",
+          "props": {
+            "name": "bolt"
+          },
+          "animations": [
+            {
+              "id": "gml10",
+              "kind": "entrance",
+              "effect": "pop",
+              "trigger": "with",
+              "delay": 100,
+              "duration": 400,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 180,
+          "y": 480,
+          "w": 466,
+          "h": 110,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-text)",
+            "fontSize": 40,
+            "align": "center",
+            "fontWeight": 700,
+            "lineHeight": 1.2
+          },
+          "content": "Boost combos",
+          "props": {},
+          "animations": [
+            {
+              "id": "gml11",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 100,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 190,
+          "y": 600,
+          "w": 446,
+          "h": 230,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "top",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 30,
+            "align": "center",
+            "lineHeight": 1.35
+          },
+          "content": "Chain drifts into boosts for huge speed.",
+          "props": {},
+          "animations": [
+            {
+              "id": "gml12",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 200,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "shape",
+          "x": 706,
+          "y": 290,
+          "w": 506,
+          "h": 560,
+          "rotate": 0,
+          "z": 0,
+          "opacity": 0.1,
+          "style": {
+            "fill": "var(--deck-accent)",
+            "radius": 28
+          },
+          "content": "",
+          "props": {
+            "shape": "rect"
+          },
+          "animations": [
+            {
+              "id": "gml13",
+              "kind": "entrance",
+              "effect": "fly-up",
+              "trigger": "after",
+              "delay": 60,
+              "duration": 500,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "icon",
+          "x": 904,
+          "y": 340,
+          "w": 110,
+          "h": 110,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "color": "var(--deck-accent)"
+          },
+          "content": "",
+          "props": {
+            "name": "users"
+          },
+          "animations": [
+            {
+              "id": "gml14",
+              "kind": "entrance",
+              "effect": "pop",
+              "trigger": "with",
+              "delay": 100,
+              "duration": 400,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 726,
+          "y": 480,
+          "w": 466,
+          "h": 110,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-text)",
+            "fontSize": 40,
+            "align": "center",
+            "fontWeight": 700,
+            "lineHeight": 1.2
+          },
+          "content": "8-player online",
+          "props": {},
+          "animations": [
+            {
+              "id": "gml15",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 100,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 736,
+          "y": 600,
+          "w": 446,
+          "h": 230,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "top",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 30,
+            "align": "center",
+            "lineHeight": 1.35
+          },
+          "content": "Cross-platform lobbies and ranked play.",
+          "props": {},
+          "animations": [
+            {
+              "id": "gml16",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 200,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "shape",
+          "x": 1252,
+          "y": 290,
+          "w": 506,
+          "h": 560,
+          "rotate": 0,
+          "z": 0,
+          "opacity": 0.1,
+          "style": {
+            "fill": "var(--deck-accent)",
+            "radius": 28
+          },
+          "content": "",
+          "props": {
+            "shape": "rect"
+          },
+          "animations": [
+            {
+              "id": "gml17",
+              "kind": "entrance",
+              "effect": "fly-up",
+              "trigger": "after",
+              "delay": 60,
+              "duration": 500,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "icon",
+          "x": 1450,
+          "y": 340,
+          "w": 110,
+          "h": 110,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "color": "var(--deck-accent)"
+          },
+          "content": "",
+          "props": {
+            "name": "settings"
+          },
+          "animations": [
+            {
+              "id": "gml18",
+              "kind": "entrance",
+              "effect": "pop",
+              "trigger": "with",
+              "delay": 100,
+              "duration": 400,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 1272,
+          "y": 480,
+          "w": 466,
+          "h": 110,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-text)",
+            "fontSize": 40,
+            "align": "center",
+            "fontWeight": 700,
+            "lineHeight": 1.2
+          },
+          "content": "Track editor",
+          "props": {},
+          "animations": [
+            {
+              "id": "gml19",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 100,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 1282,
+          "y": 600,
+          "w": 446,
+          "h": 230,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "top",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 30,
+            "align": "center",
+            "lineHeight": 1.35
+          },
+          "content": "Build and share your own neon circuits.",
+          "props": {},
+          "animations": [
+            {
+              "id": "gml20",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 200,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Roadmap",
+      "hidden": false,
+      "section": null,
+      "notes": "One milestone per click.",
+      "layout": "timeline",
+      "background": null,
+      "transition": null,
+      "canvas": null,
+      "duration": null,
+      "elements": [
+        {
+          "type": "text",
+          "x": 160,
+          "y": 70,
+          "w": 1600,
+          "h": 130,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-heading)",
+            "color": "var(--deck-text)",
+            "fontSize": 72,
+            "align": "left",
+            "fontWeight": 700
+          },
+          "content": "Roadmap",
+          "props": {},
+          "animations": [
+            {
+              "id": "gml21",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "shape",
+          "x": 160,
+          "y": 210,
+          "w": 140,
+          "h": 8,
+          "rotate": 0,
+          "z": 0,
+          "opacity": 1,
+          "style": {
+            "fill": "var(--deck-accent)",
+            "radius": 4
+          },
+          "content": "",
+          "props": {
+            "shape": "rect"
+          },
+          "animations": [
+            {
+              "id": "gml22",
+              "kind": "entrance",
+              "effect": "wipe",
+              "trigger": "with",
+              "delay": 150,
+              "duration": 500,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "shape",
+          "x": 160,
+          "y": 538,
+          "w": 1600,
+          "h": 6,
+          "rotate": 0,
+          "z": 0,
+          "opacity": 0.5,
+          "style": {
+            "fill": "var(--deck-accent)",
+            "radius": 3
+          },
+          "content": "",
+          "props": {
+            "shape": "rect"
+          },
+          "animations": [
+            {
+              "id": "gml23",
+              "kind": "entrance",
+              "effect": "wipe",
+              "trigger": "with",
+              "delay": 200,
+              "duration": 900,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "shape",
+          "x": 338,
+          "y": 519,
+          "w": 44,
+          "h": 44,
+          "rotate": 0,
+          "z": 1,
+          "opacity": 1,
+          "style": {
+            "fill": "var(--deck-accent)"
+          },
+          "content": "",
+          "props": {
+            "shape": "ellipse"
+          },
+          "animations": [
+            {
+              "id": "gml24",
+              "kind": "entrance",
+              "effect": "pop",
+              "trigger": "click",
+              "delay": 0,
+              "duration": 400,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 170,
+          "y": 400,
+          "w": 380,
+          "h": 90,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-heading)",
+            "color": "var(--deck-accent)",
+            "fontSize": 48,
+            "align": "center",
+            "fontWeight": 700
+          },
+          "content": "Launch",
+          "props": {},
+          "animations": [
+            {
+              "id": "gml25",
+              "kind": "entrance",
+              "effect": "fly-down",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 500,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 180,
+          "y": 600,
+          "w": 360,
+          "h": 240,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "top",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-text)",
+            "fontSize": 32,
+            "align": "center",
+            "lineHeight": 1.3
+          },
+          "content": "Twelve tracks, eight cars",
+          "props": {},
+          "animations": [
+            {
+              "id": "gml26",
+              "kind": "entrance",
+              "effect": "fly-up",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 500,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "shape",
+          "x": 738,
+          "y": 519,
+          "w": 44,
+          "h": 44,
+          "rotate": 0,
+          "z": 1,
+          "opacity": 1,
+          "style": {
+            "fill": "var(--deck-accent)"
+          },
+          "content": "",
+          "props": {
+            "shape": "ellipse"
+          },
+          "animations": [
+            {
+              "id": "gml27",
+              "kind": "entrance",
+              "effect": "pop",
+              "trigger": "click",
+              "delay": 0,
+              "duration": 400,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 570,
+          "y": 400,
+          "w": 380,
+          "h": 90,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-heading)",
+            "color": "var(--deck-accent)",
+            "fontSize": 48,
+            "align": "center",
+            "fontWeight": 700
+          },
+          "content": "Season 1",
+          "props": {},
+          "animations": [
+            {
+              "id": "gml28",
+              "kind": "entrance",
+              "effect": "fly-down",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 500,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 580,
+          "y": 600,
+          "w": 360,
+          "h": 240,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "top",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-text)",
+            "fontSize": 32,
+            "align": "center",
+            "lineHeight": 1.3
+          },
+          "content": "Ranked mode and new city",
+          "props": {},
+          "animations": [
+            {
+              "id": "gml29",
+              "kind": "entrance",
+              "effect": "fly-up",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 500,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "shape",
+          "x": 1138,
+          "y": 519,
+          "w": 44,
+          "h": 44,
+          "rotate": 0,
+          "z": 1,
+          "opacity": 1,
+          "style": {
+            "fill": "var(--deck-accent)"
+          },
+          "content": "",
+          "props": {
+            "shape": "ellipse"
+          },
+          "animations": [
+            {
+              "id": "gml30",
+              "kind": "entrance",
+              "effect": "pop",
+              "trigger": "click",
+              "delay": 0,
+              "duration": 400,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 970,
+          "y": 400,
+          "w": 380,
+          "h": 90,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-heading)",
+            "color": "var(--deck-accent)",
+            "fontSize": 48,
+            "align": "center",
+            "fontWeight": 700
+          },
+          "content": "Season 2",
+          "props": {},
+          "animations": [
+            {
+              "id": "gml31",
+              "kind": "entrance",
+              "effect": "fly-down",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 500,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 980,
+          "y": 600,
+          "w": 360,
+          "h": 240,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "top",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-text)",
+            "fontSize": 32,
+            "align": "center",
+            "lineHeight": 1.3
+          },
+          "content": "Track editor goes public",
+          "props": {},
+          "animations": [
+            {
+              "id": "gml32",
+              "kind": "entrance",
+              "effect": "fly-up",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 500,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "shape",
+          "x": 1538,
+          "y": 519,
+          "w": 44,
+          "h": 44,
+          "rotate": 0,
+          "z": 1,
+          "opacity": 1,
+          "style": {
+            "fill": "var(--deck-accent)"
+          },
+          "content": "",
+          "props": {
+            "shape": "ellipse"
+          },
+          "animations": [
+            {
+              "id": "gml33",
+              "kind": "entrance",
+              "effect": "pop",
+              "trigger": "click",
+              "delay": 0,
+              "duration": 400,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 1370,
+          "y": 400,
+          "w": 380,
+          "h": 90,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-heading)",
+            "color": "var(--deck-accent)",
+            "fontSize": 48,
+            "align": "center",
+            "fontWeight": 700
+          },
+          "content": "Year 2",
+          "props": {},
+          "animations": [
+            {
+              "id": "gml34",
+              "kind": "entrance",
+              "effect": "fly-down",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 500,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 1380,
+          "y": 600,
+          "w": 360,
+          "h": 240,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "top",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-text)",
+            "fontSize": 32,
+            "align": "center",
+            "lineHeight": 1.3
+          },
+          "content": "World championship",
+          "props": {},
+          "animations": [
+            {
+              "id": "gml35",
+              "kind": "entrance",
+              "effect": "fly-up",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 500,
+              "path": null
+            }
+          ]
+        }
+      ],
+      "notesMode": "steps",
+      "stepNotes": [
+        "Our roadmap for the first two years.",
+        "Launch day: free for the first weekend.",
+        "Season 1 adds ranked play and the Tokyo map.",
+        "Season 2: share tracks with everyone.",
+        "World championship with a prize pool. Tease the trophy!"
+      ]
+    },
+    {
+      "title": "Showmatch bracket",
+      "hidden": false,
+      "section": null,
+      "notes": "Update winners live between matches.",
+      "layout": "blank",
+      "background": null,
+      "transition": null,
+      "canvas": null,
+      "duration": null,
+      "elements": [
+        {
+          "type": "text",
+          "x": 160,
+          "y": 70,
+          "w": 1600,
+          "h": 130,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-heading)",
+            "color": "var(--deck-text)",
+            "fontSize": 72,
+            "align": "left",
+            "fontWeight": 700
+          },
+          "content": "Showmatch bracket",
+          "props": {},
+          "animations": [
+            {
+              "id": "gml36",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "shape",
+          "x": 160,
+          "y": 210,
+          "w": 140,
+          "h": 8,
+          "rotate": 0,
+          "z": 0,
+          "opacity": 1,
+          "style": {
+            "fill": "var(--deck-accent)",
+            "radius": 4
+          },
+          "content": "",
+          "props": {
+            "shape": "rect"
+          },
+          "animations": [
+            {
+              "id": "gml37",
+              "kind": "entrance",
+              "effect": "wipe",
+              "trigger": "with",
+              "delay": 150,
+              "duration": 500,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "x": 160,
+          "y": 280,
+          "w": 1600,
+          "h": 560,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "fontFamily": "var(--deck-font-body)",
+            "fontSize": 36,
+            "color": "var(--deck-text)"
+          },
+          "content": "[[\"Match\",\"Team A\",\"Team B\",\"Time\"],[\"Semi 1\",\"Volt\",\"Kinetic\",\"19:00\"],[\"Semi 2\",\"Nova\",\"Apex\",\"19:30\"],[\"Final\",\"TBD\",\"TBD\",\"20:15\"]]",
+          "props": {},
+          "animations": [
+            {
+              "id": "gml38",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "with",
+              "delay": 200,
+              "duration": 700,
+              "path": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "SERVERS OPEN IN",
+      "hidden": false,
+      "section": null,
+      "notes": "Ten-minute live countdown to launch.",
+      "layout": "blank",
+      "background": {
+        "type": "template",
+        "value": "synthwave-grid"
+      },
+      "transition": null,
+      "canvas": null,
+      "duration": null,
+      "elements": [
+        {
+          "type": "text",
+          "x": 160,
+          "y": 170,
+          "w": 1600,
+          "h": 150,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-heading)",
+            "color": "var(--deck-text)",
+            "fontSize": 100,
+            "align": "center",
+            "fontWeight": 700
+          },
+          "content": "SERVERS OPEN IN",
+          "props": {},
+          "animations": [
+            {
+              "id": "gml39",
+              "kind": "entrance",
+              "effect": "drop",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 410,
+          "y": 360,
+          "w": 1100,
+          "h": 300,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "Orbitron",
+            "color": "var(--deck-text)",
+            "fontSize": 240,
+            "align": "center",
+            "fontWeight": 700,
+            "effect": "glow-pulse"
+          },
+          "content": "10:00",
+          "props": {
+            "live": "countdown",
+            "minutes": 10
+          },
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 260,
+          "y": 720,
+          "w": 1400,
+          "h": 90,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 44,
+            "align": "center"
+          },
+          "content": "Download now: example.com/neondrift",
+          "props": {},
+          "animations": []
+        }
+      ]
+    },
+    {
+      "title": "GAME ON",
+      "hidden": false,
+      "section": null,
+      "notes": "Final hype moment. Crew: take the raffle temp slide next.",
+      "layout": "thank-you",
+      "background": {
+        "type": "template",
+        "value": "synthwave-grid"
+      },
+      "transition": null,
+      "canvas": null,
+      "duration": null,
+      "elements": [
+        {
+          "type": "svg",
+          "x": 860,
+          "y": 140,
+          "w": 200,
+          "h": 200,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "color": "var(--deck-accent)"
+          },
+          "content": "",
+          "props": {
+            "graphic": "icon-trophy"
+          },
+          "animations": [
+            {
+              "id": "gml40",
+              "kind": "entrance",
+              "effect": "pop",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 600,
+              "path": null
+            },
+            {
+              "id": "gml41",
+              "kind": "emphasis",
+              "effect": "heartbeat",
+              "trigger": "after",
+              "delay": 0,
+              "duration": 1000,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 160,
+          "y": 380,
+          "w": 1600,
+          "h": 208,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-heading)",
+            "color": "var(--deck-text)",
+            "fontSize": 160,
+            "align": "center",
+            "fontWeight": 700,
+            "effect": "neon-flicker"
+          },
+          "content": "GAME ON",
+          "props": {},
+          "animations": [
+            {
+              "id": "gml42",
+              "kind": "entrance",
+              "effect": "zoom",
+              "trigger": "with",
+              "delay": 150,
+              "duration": 800,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 260,
+          "y": 608,
+          "w": 1400,
+          "h": 140,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "top",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 42,
+            "align": "center",
+            "lineHeight": 1.3
+          },
+          "content": "Out now on PC and consoles",
+          "props": {},
+          "animations": [
+            {
+              "id": "gml43",
+              "kind": "entrance",
+              "effect": "fade",
+              "trigger": "after",
+              "delay": 100,
+              "duration": 600,
+              "path": null
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "tempSlides": [
+    {
+      "hidden": false,
+      "section": null,
+      "notes": "Put this on air before doors. The countdown runs from when it goes live; edit minutes in the studio.",
+      "layout": "temp-starting",
+      "background": {
+        "type": "template",
+        "value": "warp-starfield"
+      },
+      "transition": null,
+      "canvas": null,
+      "duration": null,
+      "elements": [
+        {
+          "type": "text",
+          "x": 160,
+          "y": 120,
+          "w": 1600,
+          "h": 90,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-heading)",
+            "fontWeight": 700,
+            "color": "var(--deck-accent)",
+            "fontSize": 44,
+            "letterSpacing": 16,
+            "align": "center"
+          },
+          "content": "WELCOME",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 160,
+          "y": 220,
+          "w": 1600,
+          "h": 270,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-heading)",
+            "fontWeight": 700,
+            "color": "var(--deck-text)",
+            "fontSize": 100,
+            "lineHeight": 1.1,
+            "align": "center",
+            "effect": "neon"
+          },
+          "content": "Starting soon",
+          "props": {},
+          "animations": [
+            {
+              "id": "a3",
+              "kind": "entrance",
+              "effect": "blur",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 900,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 460,
+          "y": 510,
+          "w": 1000,
+          "h": 240,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "Orbitron",
+            "fontWeight": 700,
+            "color": "var(--deck-text)",
+            "fontSize": 170,
+            "align": "center"
+          },
+          "content": "05:00",
+          "props": {
+            "live": "countdown",
+            "minutes": 5
+          },
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 260,
+          "y": 790,
+          "w": 1400,
+          "h": 100,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 40,
+            "align": "center"
+          },
+          "content": "Grab a seat, silence your phone and say hi to your neighbour",
+          "props": {},
+          "animations": []
+        }
+      ],
+      "title": "Starting soon"
+    },
+    {
+      "title": "We'll be right back",
+      "hidden": false,
+      "section": null,
+      "notes": "Use for unplanned pauses or stream hiccups. No timer.",
+      "layout": "temp-stand-by",
+      "background": {
+        "type": "template",
+        "value": "bokeh-float"
+      },
+      "transition": null,
+      "canvas": null,
+      "duration": null,
+      "elements": [
+        {
+          "type": "icon",
+          "x": 880,
+          "y": 180,
+          "w": 160,
+          "h": 160,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "color": "var(--deck-accent)"
+          },
+          "content": "",
+          "props": {
+            "name": "pause"
+          },
+          "animations": [
+            {
+              "id": "tsb1",
+              "kind": "entrance",
+              "effect": "pop",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 600,
+              "path": null
+            },
+            {
+              "id": "tsb2",
+              "kind": "emphasis",
+              "effect": "float",
+              "trigger": "after",
+              "delay": 0,
+              "duration": 2000,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 160,
+          "y": 390,
+          "w": 1600,
+          "h": 170,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-heading)",
+            "color": "var(--deck-text)",
+            "fontSize": 110,
+            "align": "center",
+            "fontWeight": 700
+          },
+          "content": "We'll be right back",
+          "props": {},
+          "animations": [
+            {
+              "id": "tsb3",
+              "kind": "entrance",
+              "effect": "slide-blur-in",
+              "trigger": "with",
+              "delay": 150,
+              "duration": 800,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 260,
+          "y": 590,
+          "w": 1400,
+          "h": 90,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 44,
+            "align": "center"
+          },
+          "content": "Stand by: the programme continues in a moment",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "shape",
+          "x": 810,
+          "y": 720,
+          "w": 300,
+          "h": 6,
+          "rotate": 0,
+          "z": 0,
+          "opacity": 1,
+          "style": {
+            "fill": "var(--deck-accent)",
+            "radius": 3
+          },
+          "content": "",
+          "props": {
+            "shape": "rect"
+          },
+          "animations": [
+            {
+              "id": "tsb4",
+              "kind": "entrance",
+              "effect": "wipe",
+              "trigger": "with",
+              "delay": 400,
+              "duration": 700,
+              "path": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Raffle / giveaway",
+      "hidden": false,
+      "section": null,
+      "notes": "Click once (Next) to reveal the winning number. Type the number before going live.",
+      "layout": "temp-raffle",
+      "background": {
+        "type": "template",
+        "value": "lava-blobs"
+      },
+      "transition": null,
+      "canvas": null,
+      "duration": null,
+      "elements": [
+        {
+          "type": "icon",
+          "x": 870,
+          "y": 100,
+          "w": 180,
+          "h": 180,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "color": "var(--deck-accent)"
+          },
+          "content": "",
+          "props": {
+            "name": "gift"
+          },
+          "animations": [
+            {
+              "id": "trf1",
+              "kind": "entrance",
+              "effect": "pop",
+              "trigger": "with",
+              "delay": 0,
+              "duration": 600,
+              "path": null
+            },
+            {
+              "id": "trf2",
+              "kind": "emphasis",
+              "effect": "rubber-band",
+              "trigger": "after",
+              "delay": 0,
+              "duration": 900,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 160,
+          "y": 300,
+          "w": 1600,
+          "h": 150,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-heading)",
+            "color": "var(--deck-text)",
+            "fontSize": 110,
+            "align": "center",
+            "fontWeight": 700
+          },
+          "content": "Raffle draw",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 160,
+          "y": 470,
+          "w": 1600,
+          "h": 80,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-text)",
+            "fontSize": 48,
+            "align": "center"
+          },
+          "content": "The winning ticket is…",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "shape",
+          "x": 660,
+          "y": 580,
+          "w": 600,
+          "h": 230,
+          "rotate": 0,
+          "z": 0,
+          "opacity": 0.18,
+          "style": {
+            "fill": "var(--deck-accent)",
+            "radius": 30
+          },
+          "content": "",
+          "props": {
+            "shape": "rect"
+          },
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 660,
+          "y": 590,
+          "w": 600,
+          "h": 210,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "Orbitron",
+            "color": "var(--deck-text)",
+            "fontSize": 140,
+            "align": "center",
+            "fontWeight": 700,
+            "effect": "neon"
+          },
+          "content": "#0427",
+          "props": {},
+          "animations": [
+            {
+              "id": "trf3",
+              "kind": "entrance",
+              "effect": "zoom",
+              "trigger": "click",
+              "delay": 0,
+              "duration": 700,
+              "path": null
+            },
+            {
+              "id": "trf4",
+              "kind": "emphasis",
+              "effect": "heartbeat",
+              "trigger": "after",
+              "delay": 0,
+              "duration": 1000,
+              "path": null
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 260,
+          "y": 870,
+          "w": 1400,
+          "h": 70,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-text)",
+            "fontSize": 36,
+            "align": "center"
+          },
+          "content": "Winners: come to the stage with your ticket",
+          "props": {},
+          "animations": []
+        }
+      ]
+    },
+    {
+      "title": "Ending in (countdown)",
+      "hidden": false,
+      "section": null,
+      "notes": "Three-minute countdown to the end of the session. Change the minutes on the studio card.",
+      "layout": "temp-ending-in",
+      "background": {
+        "type": "template",
+        "value": "warp-starfield"
+      },
+      "transition": null,
+      "canvas": null,
+      "duration": null,
+      "elements": [
+        {
+          "type": "text",
+          "x": 160,
+          "y": 220,
+          "w": 1600,
+          "h": 80,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-accent)",
+            "fontSize": 40,
+            "align": "center",
+            "letterSpacing": 12,
+            "fontWeight": 600
+          },
+          "content": "THIS SESSION ENDS IN",
+          "props": {},
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 410,
+          "y": 320,
+          "w": 1100,
+          "h": 290,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "Orbitron",
+            "color": "var(--deck-text)",
+            "fontSize": 220,
+            "align": "center",
+            "fontWeight": 700,
+            "effect": "neon"
+          },
+          "content": "03:00",
+          "props": {
+            "live": "countdown",
+            "minutes": 3
+          },
+          "animations": []
+        },
+        {
+          "type": "text",
+          "x": 260,
+          "y": 690,
+          "w": 1400,
+          "h": 90,
+          "rotate": 0,
+          "z": 2,
+          "opacity": 1,
+          "style": {
+            "valign": "middle",
+            "fontFamily": "var(--deck-font-body)",
+            "color": "var(--deck-muted)",
+            "fontSize": 42,
+            "align": "center"
+          },
+          "content": "Final questions, please make your way to the microphone",
+          "props": {},
+          "animations": []
+        }
+      ]
+    }
+  ],
+  "media": []
+}
