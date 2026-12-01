@@ -1,6 +1,6 @@
 {
   "name": "stagesync-android",
-  "version": "0.1.0",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
   "description": "StageSync Android app (Capacitor). Loads the StageSync server; the bundled launcher is the offline/error page and the 'launcher' build mode.",

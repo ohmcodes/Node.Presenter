@@ -23,13 +23,19 @@ This file is the **contract** between the server and every client screen. If you
 
 | Credential | Level | Can |
 |---|---|---|
-| none | `public` | Read the program/preview output (`/live`, `/view`). Gets the deck and state **without notes or crew messages**. |
-| PIN (6 digits) | `presenter` | Everything public, plus `nav:*`, `timer` (start, pause, reset and the countdown target), notes, and `message:crew` (presenter → crew). From `studio:set` it may toggle only `blackout`, `freeze` and `hold` (`PRESENTER_SET_KEYS` in `libs/auth.js`). Any other key answers `{ ok: false, error: 'not allowed' }`. |
-| editKey | `crew` | Everything: deck edits, studio, overlays, media, import/export. |
+| none | `public` | Read the program/preview output (`/live`, `/view`). Gets the deck and state **without notes, crew messages or `previewOverlays`**. |
+| PIN (6 digits) | `presenter` | Everything public, plus `nav:*`, `timer` (start, pause, reset and the countdown target), notes, `msg:send` and `msg:history` (presenter recipients), and `message:crew` (presenter → crew). From `studio:set` it may toggle only `blackout`, `freeze` and `hold` (`PRESENTER_SET_KEYS` in `libs/auth.js`). Any other key answers `{ ok: false, error: 'not allowed' }`. |
+| editKey | `crew` | Everything: deck edits, studio, overlays (including `previewOverlays`), media, import/export, messages to any recipient, `crew:kick`, `crew:blocks`, `crew:unblock`, `deck:rotate`. |
+
+Messages: `msg:send` and `msg:history` are open to crew and presenter access. A message goes to a group (`all`, `crew`, `presenter`) or to one socket (§5). Public sockets never receive or read messages, and a socket always gets a copy of what it sent. `crew:kick`, `crew:blocks`, `crew:unblock` and `deck:rotate` are **crew only** (`can.studio`). Blocks never apply to edit-key holders: a socket with crew access always gets through, so the crew cannot lock itself out.
 
 Opening `/:token/editor?k=KEY` or `/:token/presenter?pin=PIN` stores an httpOnly cookie (`ss_key_<token>` / `ss_pin_<token>`) and redirects to the clean URL. The Socket.IO handshake sends these cookies, so `join` picks them up automatically. Clients may also pass `key`/`pin` explicitly; they are kept in `sessionStorage` (see `public/js/core/sync.js`).
 
 Wrong PINs and keys are counted per (token, client IP). Ten failures lock that pair for 15 minutes. REST answers `429` with `Retry-After`, and socket joins are refused with `locked: true`. `?k=` is read only by the page routes. The API and the socket never take a key from a URL.
+
+**Kick and block.** The crew can remove a connected screen (`crew:kick`). With `block: true` the server also refuses that client's joins to the deck for `minutes` (1 minute to 7 days, default 60). The block is keyed on (token, client IP) and held in memory, so a restart clears it. A socket cannot kick itself.
+
+**Rotate.** `deck:rotate { what: 'pin' | 'editKey' }` writes a new PIN or edit key to the deck row and returns it to the caller. A new PIN removes every presenter-access socket. A new edit key removes every other crew socket. The caller stays connected.
 
 ## 3. Deck schema (JSON, stored per token)
 
@@ -58,6 +64,8 @@ Deck {
 Slide {
   "id": "string", "title": "", "hidden": false, "section": null | "string",
   "notes": "speaker notes (plain text / simple html)",
+  "notesMode": "slide" | "steps",         // steps = the presenter shows stepNotes[step] (falls back to notes)
+  "stepNotes": null | ["string", ...],    // index = click step; 0 = on entry, before the first click. Max 200 entries
   "layout": "blank" | "<layout id>",
   "background": null | Background,        // null = inherit deck
   "transition": null | Transition,        // null = inherit deck
@@ -75,6 +83,8 @@ Element {
   "id", "type": "text" | "shape" | "image" | "video" | "audio" | "embed" | "code" | "chart" | "table" | "icon" | "svg",
   "x", "y", "w", "h", "rotate": deg, "z": int, "opacity": 0..1, "locked": false,
   "group": null | "string",                // optional: shared id of elements grouped in the editor (Ctrl+G)
+  "hidden": false,                         // true = the renderer skips it outside the editor. The editor shows it faded
+  "name": "string",                        // optional display name in the element list (max 80 characters)
   "style": {                               // css-like; every key optional
     "fontFamily", "fontSize" (px at 1920 stage), "fontWeight", "italic", "underline", "color",
     "align": "left|center|right|justify", "valign": "top|middle|bottom", "lineHeight", "letterSpacing",
@@ -131,24 +141,33 @@ Animation {
   "programSince": epochMs,            // server time the program slide went on air (live countdowns)
   "returnTo": slideId | null,         // deck slide to come back to after a temp slide
   "transition": null | Transition,    // override for the next take
-  "followMode": bool,                 // auto-follow: selecting preview goes straight to program
+  "followMode": bool,                 // auto-follow: selecting or stepping preview also moves program (see below)
   "holdEdits": bool, "pendingEdits": bool,
   "blackout": bool, "freeze": bool, "hold": bool,
-  "overlays": {
-    "lowerThird": { "visible", "title", "subtitle" },
-    "ticker":     { "visible", "text" },
-    "clock":      { "visible" },
-    "countdown":  { "visible", "endsAt": epochMs, "label" },
-    "logo":       { "visible" }
+  "overlays": {                       // ON AIR. The projector, /live and the presenter's ON AIR monitor draw these
+    "lowerThird": { "visible", "title", "subtitle", "image": null | url, "position": pos9 /* default bottom-left */ },
+    "ticker":     { "visible", "text", "label": "LIVE", "showLabel": true, "useLogo": false, "position": "top" | "middle" | "bottom" /* default bottom */ },
+    "clock":      { "visible", "position": pos9 /* default top-right */ },
+    "countdown":  { "visible", "endsAt": epochMs, "label", "position": pos9 /* default center */ },
+    "logo":       { "visible", "image": null | url, "position": pos9 /* default top-left */ }
   },
-  "message": null | { "text", "at", "by" },     // crew → presenter (stripped for public)
-  "crewMessage": null | { "text", "at", "by" }, // presenter → crew, text ≤ 500 chars (stripped for public)
+  "previewOverlays": { /* same shape as overlays */ },  // staged by the crew. CREW ONLY: stripped for presenter and public sockets
+  "message": null | { "text", "at", "by": { "id", "role", "name" } },     // crew → presenter banner (stripped for public)
+  "crewMessage": null | { "text", "at", "by": { "id", "role", "name" } }, // presenter → crew banner, text ≤ 500 chars (stripped for public)
   "timer": { "running", "startedAt", "elapsed", "target": null | ms },
   // timer.target > 0 is a presenter countdown: remaining = target − elapsed. Negative remaining is overtime (+m:ss).
   // Clamped to 24 h. A reset keeps the target. 0 or null clears it.
   "lastChange": { "kind", "by": {id, role, name}, "at", "transition": Transition|null, "changedSlide": bool }
 }
 ```
+
+`pos9` is one of `top-left top-center top-right middle-left center middle-right bottom-left bottom-center bottom-right`. The server sanitises every overlay field (`functions/overlayModel.js`). Images must be a site path (`/…`) or `http(s)://`. A `javascript:` or `data:` value is dropped. Unknown positions fall back to the field's default.
+
+- **Overlay stacking.** A top or bottom ticker pushes overlays on that edge out of the way. A clock and a countdown that share a position stack.
+- **Preview before live.** `overlay:set` with `target: 'preview'` writes `previewOverlays`. The studio's Preview monitor draws them. `overlay:take { name? }` copies one overlay (or all five when `name` is omitted) to `overlays`, which is the live copy.
+- **Auto-follow.** While `followMode` is on, selecting a preview, stepping it (`studio:previewNext` / `studio:previewPrev`, including click steps inside a slide) also moves program, so click-step animations play live. The preview then becomes `previewMode: 'next'`. The Temp bin warns when auto-follow is on, because a temp Preview then goes straight to air.
+
+**Messages are not in `state`.** The message log (`LiveRoom.messages`, the last 200 messages) is saved with the live state under `messages`. It is sent only to recipients through `msg` and `msg:history` (§5). `state.message` and `state.crewMessage` remain as the banner fields. `by` is an object (`{ id, role, name }`), not a string.
 
 **Temp slide rule.** Taking a temp slide (`studio:temp`, or taking a preview with `temp: true`) stores `returnTo` = the deck slide that was on air. If a temp slide is already on air, `returnTo` is kept. `nav:next` from a temp slide goes to the next visible deck slide after `returnTo` (or to `returnTo` itself when `settings.tempReturn === 'resume'`). `nav:prev` goes to `returnTo`, even when it is hidden.
 - A temp slide has click steps like any slide. Next plays them before it leaves the temp slide.
@@ -164,7 +183,7 @@ Every client → server event takes `(payload, ack)`. The ack is `{ ok: true, ..
 
 | Event | Who | Payload |
 |---|---|---|
-| `join` | all | `{ token, role: 'editor'|'presenter'|'view'|'live', key?, pin?, name? }` → ack `{ ok, access, role, deck, deckVersion, state, serverTime }` (`needKey` / `needPin` on refusal; `locked: true` and `retryAfter` in seconds while the pair is locked out) |
+| `join` | all | `{ token, role: 'editor'|'presenter'|'view'|'live', key?, pin?, name? }` → ack `{ ok, access, role, deck, deckVersion, state, serverTime, messages? }`. `messages` is the message history for crew and presenter only. A refusal carries `needKey` / `needPin`. `locked: true` and `retryAfter` (seconds) show a PIN or key lockout. `blocked: true`, `error: 'Blocked by the crew'`, `retryAfter` and `minutes` show a crew block (never for edit-key holders) |
 | `nav:next` `nav:prev` `nav:first` `nav:last` | crew, presenter | `{}` |
 | `nav:goto` | crew, presenter | `{ slideId, step?, temp? }` |
 | `studio:preview` | crew | `{ slideId, step?, temp? }` |
@@ -174,9 +193,16 @@ Every client → server event takes `(payload, ack)`. The ack is `{ ok: true, ..
 | `studio:pushEdits` | crew | `{}`: push held edits of the on-air slide |
 | `studio:set` | crew; presenter for `blackout`/`freeze`/`hold` only | `{ key: 'blackout'|'freeze'|'hold'|'followMode'|'holdEdits'|'onAir', value: bool }`. A presenter sending any other key gets `{ ok: false, error: 'not allowed' }` |
 | `studio:transition` | crew | `{ transition: Transition | null }` |
-| `overlay:set` | crew | `{ name: 'lowerThird'|'ticker'|'clock'|'countdown'|'logo', data: {...} }` |
-| `message:send` | crew | `{ text }` (empty clears). Crew → presenter message, stored as `state.message` |
-| `message:crew` | crew, presenter | `{ text }` (empty clears). Presenter → crew message, stored as `state.crewMessage`. `lastChange.kind = 'crew-message'` |
+| `overlay:set` | crew | `{ name: 'lowerThird'|'ticker'|'clock'|'countdown'|'logo', data: {...}, target?: 'program'|'preview' }`. `target` defaults to `program`. `'preview'` writes `previewOverlays` (crew only) |
+| `overlay:take` | crew | `{ name? }`: copy the preview overlay `name` to program. Without `name` it copies all five |
+| `msg:send` | crew, presenter | `{ text, to = 'all' }` with `to` = `all`, `crew`, `presenter` or a socket id. Text is trimmed and max 500. Ack `{ ok, message }`. Empty text → `empty message`. An unknown or public recipient → `recipient not found`. Limit 20 sends per 10 s per socket. Also fills `state.message` when the sender is crew and `to` is `presenter` or `all`, and `state.crewMessage` when the sender is presenter and `to` is `crew` or `all` |
+| `msg:history` | crew, presenter | `{}` → ack `{ ok, messages }`: the last messages visible to the caller (same recipient rule as `msg`) |
+| `message:send` | crew | `{ text }` (empty clears the banner). Crew → presenter. Still works: it is logged as `to: 'presenter'` and sets `state.message` |
+| `message:crew` | crew, presenter | `{ text }` (empty clears the banner). Presenter → crew. Still works: it is logged as `to: 'crew'` and sets `state.crewMessage`. `lastChange.kind = 'crew-message'` |
+| `crew:kick` | crew | `{ id, block = false, minutes = 60 }`. Removes that socket (`kicked`). With `block`, joins from its (token, IP) are refused for `minutes` (1 min to 7 days). Ack `{ ok, blocked, block? }`. Cannot target self or an unconnected socket |
+| `crew:blocks` | crew | `{}` → ack `{ ok, blocks: [{ id, name, role, until }] }`. `id` is an opaque hash |
+| `crew:unblock` | crew | `{ id }` → ack `{ ok, blocks }`. `Not blocked` if the id is unknown |
+| `deck:rotate` | crew | `{ what: 'pin' | 'editKey' }` → ack `{ ok, pin }` or `{ ok, editKey }`. See §2 for who is removed |
 | `timer` | crew, presenter | `{ action: 'start'|'pause'|'reset'|'target', target?: ms }`. `action: 'target'` sets `timer.target` (`0` or `null` clears it). Stored in `state.timer.target` |
 | `deck:slide` | crew | `{ slide, temp? }`: upsert one slide (main editing path, debounced ~250 ms client side). `slide.id` is required. Ack `{ ok, version }` |
 | `deck:replace` | crew | `{ deck, baseVersion? }`: whole deck (reorder, delete, settings). `deck.slides` must be an array. A `baseVersion` that is no longer current is refused with `{ ok: false, error: 'stale', version }`. A client-sent `media` is ignored: the server keeps its own list |
@@ -184,6 +210,12 @@ Every client → server event takes `(payload, ack)`. The ack is `{ ok: true, ..
 | `metrics:pong` | all | echo of `metrics:ping` payload `{ t }` |
 
 Server → client: `state`, `deck` (`{ deck, version, slideId, by }`), `deck:slide` (`{ slideId, temp, slide, version, by }`), `presence` (`[{ id, role, name, access, rtt, joinedAt }]`, crew/presenter only), `metrics:ping`.
+
+| Event | Payload | Who receives it |
+|---|---|---|
+| `msg` | one message `{ id, text, at, from: { id, role, name }, to }` | only the sockets the message is addressed to (`all` = crew and presenter, `crew`, `presenter`, or one socket id). The sender always gets a copy. Never public sockets |
+| `kicked` | `{ blocked, minutes, reason }`, `reason` = `kicked`, `pin-rotated` or `key-rotated` | the removed socket, just before it is disconnected. The client shows a "You were removed" screen and stops reconnecting. `minutes` is set only with `blocked` |
+| `deck:deleted` | `{ token }` | every socket of the deck, sent before they are disconnected. The client shows "This presentation was deleted" with a link home |
 
 `deck` carries the full deck, and only `deck:replace`, `deck:settings` and REST writes send it. `deck:slide` carries the one changed slide. Crew and presenter get it with notes. Public screens get it without notes, and only when the slide is temp or visible. When a visible slide becomes hidden, public screens get a full `deck` instead. `public/js/core/sync.js` applies the patch to its copy and re-fires `deck` with `patch: true`.
 
@@ -193,6 +225,9 @@ Guarded events answer `{ ok: false, error: 'Deck deleted' }` once the deck no lo
 
 * `POST /api/decks` `{ title?, template? }` → `{ token, editKey, pin, urls }`. `template` may be `blank`, `demo:<name>`, `theme:<id>` or `user:<id>` (a saved user template)
 * `GET|PUT|DELETE /api/decks/:token`, `GET /api/decks/:token/state`, `GET /api/decks/:token/share` (QR codes)
+* `GET /api/decks/:token/summary` (any access): title, slide count, `updatedAt`, `access` and a first-slide `preview` with no notes. It feeds the landing page's "Continue presentation" card. The preview is `null` above 300 KB
+* `GET /api/bible/versions`, `GET /api/bible/books`, `GET /api/bible/passage?version=&ref=`, `GET /api/bible/search?version=&q=` (public, read-only, rate limited by `RATE_LIMIT_BIBLE_PER_MIN`). Public-domain translations only. Search needs an offline copy
+* `GET /api/admin/decks`, `DELETE /api/admin/decks/:token`, `GET /api/admin/templates`, `DELETE /api/admin/templates/:id`, `POST /api/admin/login`, `POST /api/admin/logout`, `GET /api/admin/me`. The whole admin surface answers `404` unless `ADMIN_KEY` is set, and `/admin` is the page for it
 * `GET /api/decks/:token/share-kit?pin=1` (crew): live, view and presenter links with QR codes for the Share dialog. Never includes the editor link
 * `GET /api/decks/:token/public/html` (public): one self-contained HTML copy for viewers. `403` when `settings.publicDownload` is false
 * `POST /api/decks/:token/templates` (crew) save the deck as a user template. `GET /api/decks/:token/templates` (crew) lists the templates saved from this deck
@@ -262,11 +297,13 @@ Background catalogue entries carry two more fields:
 * `kind`: `"svg"` (the `src` is a file under `/assets/templates/backgrounds/`) or `"css"` (the `src` is a CSS gradient, applied directly as the layer's `background`). The shipped `grad-*` entries are CSS gradients.
 * `tone`: `"dark"` or `"light"`. It is a label: the gallery shows it next to the category. It does not change rendering.
 
-**Categories.** Demos (`demos/*.json`, 26 in total), themes, backgrounds, temp slides and layouts each carry a `category`. Demo categories are Business, Education, Events, Marketing, Tech, Personal and Creative. Temp slides use Breaks, Info, Sponsor and Closing. A demo's `description` is shown in the gallery.
+**Categories.** Demos (`demos/*.json`, 42 in total), themes, backgrounds, temp slides and layouts each carry a `category`. Demo categories are Business, Education, Events, Marketing, Tech, Personal, Creative and Worship. Temp slides (34 in total) use Breaks, Info, Sponsor, Closing, Worship and Interactive. Community templates (`user_templates.category`) accept Business, Education, Events, Marketing, Tech, Personal, Creative, Worship and Other. A demo's `description` is shown in the gallery.
+
+**Counts (0.3.0).** 24 themes (10 in category `Animated`), 39 backgrounds (10 animated), 25 layouts, 32 text styles, 34 temp slides, 42 demo decks.
 
 **Animated backgrounds.** Ten entries have `category: "animated"` and `animated: true` (aurora-flow, warp-starfield, synthwave-grid, bokeh-float, lava-blobs, data-rain, waves-flow-light, pastel-mesh, light-rays, confetti-gentle). They are `kind: "svg"` and carry CSS keyframes and/or SMIL motion inside the file. `paintBackground` and `paintTemplate` in `public/js/render/deckTheme.js` inline the SVG text (an `<img>` would not run its motion) and add the `ss-bg-animated` class. `uniquifySvgIds` (`public/js/render/sanitize.js`) gives the ids of each inlined SVG a per-instance suffix (`-s<n>`) and rewrites their `url(#…)` and `href="#…"` references, so two animated backgrounds on one page never clash. Thumbnails and `prefers-reduced-motion` hold the motion still: `render.css` pauses CSS animations, and `holdStill()` pauses SMIL.
 
-**Themes.** `themes.json` has 17 new entries, 10 of them with `category: "Animated"`. Every theme has a `category`.
+**Themes.** `themes.json` has 24 entries, 10 of them with `category: "Animated"`. Every theme has a `category`.
 
 **Layouts and text styles.** `layouts.json` adds `blank` and eight new layouts. `text-styles.json` adds ten.
 
@@ -277,9 +314,14 @@ Background catalogue entries carry two more fields:
 | Area | Files |
 |---|---|
 | Server core | `server.js`, `libs/*`, `functions/{tokens,deckModel,deckStore,liveState,roomHub,stats,templates,userTemplates,cleanup}.js`, `libs/ratelimit.js`, `routes/{decks,media,pages,health,templates,share}.js` |
-| Editor + renderer + templates | `public/js/render/*`, `public/js/editor/*` (including `share.js`, `usertemplates.js`, `transitionpreview.js`), `public/css/{editor,render}.css`, `screens/{landing,editor}.html`, `assets/templates/**`, `assets/fonts/**`, `deploy/scripts/fetch-fonts.js` |
-| Live screens + studio | `public/js/studio/*`, `public/js/screens/*` (including `quickMessages.js`), `public/js/help.js`, `public/css/{studio,screens}.css`, `screens/{presenter,view,live,notfound,help}.html` |
+| Messages and crew safety | `functions/messages.js` (message log, recipient rule `canSee`), `functions/credentials.js` (`rotatePin`, `rotateEditKey`), the message and kick handlers in `libs/socket.js`, `libs/ratelimit.js` (`blockJoin`, `joinBlocked`) |
+| Overlays | `functions/overlayModel.js` (defaults, sanitising, `pos9` positions), `public/js/render/overlays.js`, the overlay controls in `public/js/studio/*` |
+| Scripture | `functions/bible.js` (versions, references, passages, search, cache), `routes/bible.js`, `deploy/scripts/fetch-bible.js` (`npm run bible:fetch`), `public/js/studio/bible.js` (the picker), offline files in `DATA_DIR/bible/<id>.json` |
+| Admin | `functions/admin.js` (key check, lockout, deck list, delete), `routes/admin.js`, `screens/admin.html`, `public/js/admin.js`, `public/css/admin.css`. The `/admin` page exists only when `ADMIN_KEY` is set |
+| Editor + renderer + templates | `public/js/render/*`, `public/js/editor/*` (including `share.js`, `usertemplates.js`, `transitionpreview.js`, `pager.js` for template pages, `recent.js` for the recent-decks list, `notes.js` for per-step notes, `elementlist.js` for the element list), `public/css/{editor,render}.css`, `screens/{landing,editor}.html`, `assets/templates/**` (including `demos/*.json`), `assets/fonts/**`, `deploy/scripts/fetch-fonts.js` |
+| Live screens + studio | `public/js/studio/*`, `public/js/screens/*` (including `quickMessages.js`, `messages.js` for the presenter's message drawer, `stepNotes.js` for per-step notes), `public/js/help.js`, `public/css/{studio,screens}.css`, `screens/{presenter,view,live,notfound,help}.html` |
 | Import / export | `functions/importers/*`, `functions/exporters/*` (including `htmlSingle.js`, the public single-file HTML), `routes/{import,export}.js`, `public/js/io/*` |
 | Demo video (recording only, not shipped to clients) | `deploy/scripts/demo-video/**` |
 | Screenshots (docs only) | `deploy/scripts/screenshots.js`, `docs/screenshots/**` |
+| Tests | `test/*.test.js` (including `admin.test.js`, `bible.test.js`, `liveRound2.test.js`, `presenterControls.test.js`, `screenHelpers.test.js`, `userTemplates.test.js`), `test/fixtures/**` |
 | Platforms | `public/{manifest.webmanifest,sw.js}`, `deploy/{electron,android}/**`, `deploy/caddy/**`, `deploy/nginx/**` |

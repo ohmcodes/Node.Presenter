@@ -140,7 +140,7 @@ export function listAllTemplates({ q = '', visibility = 'all', page = 1, limit =
   const query = cleanText(q, 80);
   if (query) {
     const like = `%${query.replace(/[\%_]/g, (c) => `\${c}`)}%`;
-    where.push("(name LIKE ? ESCAPE '\' OR description LIKE ? ESCAPE '\' OR author LIKE ? ESCAPE '\' OR owner_token LIKE ? ESCAPE '\')");
+    where.push("(name LIKE ? ESCAPE '\\' OR description LIKE ? ESCAPE '\\' OR author LIKE ? ESCAPE '\\' OR owner_token LIKE ? ESCAPE '\\')");
     args.push(like, like, like, like);
   }
   if (visibility === 'public') where.push('is_public = 1');

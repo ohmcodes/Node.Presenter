@@ -1,7 +1,7 @@
 {
   "name": "stagesync-desktop",
   "productName": "StageSync",
-  "version": "0.1.0",
+  "version": "0.3.0",
   "description": "StageSync desktop app: connect to a StageSync server or run one locally, with true multi-monitor projector output.",
   "main": "main.js",
   "type": "commonjs",

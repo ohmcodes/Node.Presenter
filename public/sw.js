@@ -11,7 +11,7 @@
  *
  * Bump VERSION with every release: all caches are named after it and old ones are deleted on activate.
  */
-const VERSION = 'stagesync-v0.1.0';
+const VERSION = 'stagesync-v0.3.0';
 const STATIC_CACHE = `${VERSION}-static`;
 const PAGE_CACHE = `${VERSION}-pages`;
 const OFFLINE_URL = '/__offline';

@@ -6,7 +6,7 @@
 - 🧪 built, but needs testing on real hardware or with the platform SDK (the Electron build, the Android APK and the Trusted Web Activity)
 - ❌ not built yet (listed so the gap is visible)
 
-Status reflects the code at version 0.2.0. A ✅ means the feature exists and is wired end to end. It does not mean every browser, device or file has been checked by hand. See `docs/DEVELOPER.md` §8 for what the tests cover and what they do not.
+Status reflects the code at version 0.3.0. A ✅ means the feature exists and is wired end to end. It does not mean every browser, device or file has been checked by hand. See `docs/DEVELOPER.md` §8 for what the tests cover and what they do not.
 
 ---
 
@@ -28,8 +28,14 @@ Status reflects the code at version 0.2.0. A ✅ means the feature exists and is
 - ✅ Presence list of connected screens (role, name, access, latency)
 - ✅ Presenter may toggle blackout, freeze and hold only (server-enforced key list, `PRESENTER_SET_KEYS`)
 - ✅ Presenter → crew messages (`message:crew`), stored as `crewMessage` and stripped for public clients
+- ✅ Crew ↔ presenter message log (`msg:send`, `msg:history`), delivered only to recipients, last 200 kept
+- ✅ Crew kick, timed network block and unblock (`crew:kick`, `crew:blocks`, `crew:unblock`); edit-key holders are never blocked
+- ✅ Rotate the presenter PIN or the edit key from the Crew tab (`deck:rotate`), removing the affected screens
+- ✅ Removed and deleted screens get a clear notice (`kicked`, `deck:deleted`)
 - ✅ Viewer download switch: `settings.publicDownload` (crew can turn the download off)
-- ❌ Changing the PIN after creation (no endpoint yet)
+- ✅ Continue presentation card and deleting a deck from the recent list (this device only)
+- ✅ Site admin page `/admin` (enabled by `ADMIN_KEY`): list and delete decks, moderate community templates
+- ❌ Changing the PIN by REST (only the socket `deck:rotate` exists)
 - ✅ Deck expiry: `DECK_TTL_DAYS` deletes idle decks hourly (a deck with a screen connected is kept)
 
 ## 2. Slide editor
@@ -65,6 +71,10 @@ Status reflects the code at version 0.2.0. A ✅ means the feature exists and is
 - ✅ Icons and SVG graphics from the graphics catalogue
 - ✅ Emoji and stickers
 - ✅ Element group id (editor grouping)
+- ✅ Element list (Design tab): select, show or hide, lock, reorder, duplicate, delete and rename
+- ✅ Hidden elements: faded in the editor, skipped everywhere else
+- ✅ Per-step speaker notes (`notesMode: 'steps'`, `stepNotes`), shown on the presenter console
+- ✅ Overlay preview and take (`previewOverlays`, `overlay:take`), with 3 × 3 positions and images for lower third and logo
 
 ## 4. Animations and transitions
 
@@ -75,6 +85,7 @@ Status reflects the code at version 0.2.0. A ✅ means the feature exists and is
 - ✅ Exit effects, leaving in the opposite direction of the fly effects
 - ✅ Motion along a path (offsets in stage pixels)
 - ✅ Triggers: on click (a new step), with previous and after previous, with delay and duration
+- ✅ Collapsible animation rows grouped by click step (Collapse all, Expand all)
 - ✅ Play order in the animation panel (`order`)
 - ✅ Click steps shown in the presenter counter and step tracking
 - ✅ Preview animations in the editor
@@ -94,20 +105,21 @@ Status reflects the code at version 0.2.0. A ✅ means the feature exists and is
 ## 6. Templates and gallery
 
 - ✅ Seven themes
-- ✅ Seventeen themes added, ten animated (categories on every theme)
-- ✅ 29 backgrounds (SVG and CSS gradients), with category and tone
-- ✅ 16 layouts
-- ✅ Seven temp-slide templates (four are added with a theme)
+- ✅ 24 themes, ten animated (categories on every theme)
+- ✅ 39 backgrounds (SVG and CSS gradients), with category and tone
+- ✅ 25 layouts
+- ✅ 34 temp-slide templates in Breaks, Info, Sponsor, Closing, Worship and Interactive (four are added with a theme)
+- ✅ Scripture temp slides: passage and keyword picker, public-domain translations, online or downloaded for offline use
 - ✅ Text-style presets
 - ✅ Graphics catalogue (callouts, arrows, badges, frames, dividers, HUD elements, icons)
-- ✅ Demo decks (a canvas-mode demo, a tour and a live-event demo)
-- ✅ 26 demo decks with categories (Business, Education, Events, Marketing, Tech, Personal, Creative) and descriptions
+- ✅ 42 demo decks with categories (Business, Education, Events, Marketing, Tech, Personal, Creative, Worship) and descriptions
 - ✅ Blank presentation as the first gallery choice
 - ✅ Media library per deck (upload, list and delete, with a size limit)
 - ✅ Template gallery from the editor's File menu
 - ✅ Presentations tab: blank, demos and community templates, with category chips and search
 - ✅ Save a deck as a template (private link or public), with a one-time delete key
-- ✅ Community gallery: search, category filter, pages of 24 (max 60), first-slide previews
+- ✅ Community gallery: search, category filter, pages of 24 (max 100), first-slide previews
+- ✅ Template pagination (10, 20, 30, 50 or 100 per page), remembered per device
 - ✅ Shared template links (`/?template=<id>`) and `user:<id>` as a deck template id
 - ✅ Ten animated SVG backgrounds (category animated, paused in thumbnails and for reduced motion), with Try on, Apply and Cancel
 - ✅ Open a deck by code or link from the home page
@@ -128,6 +140,8 @@ Status reflects the code at version 0.2.0. A ✅ means the feature exists and is
 - ✅ Stacked temp slides keep the original return point
 - ✅ Banner in the studio and presenter showing where Next goes
 - ✅ Copy a slide to the temp bin, and copy a temp slide into the running order
+- ✅ Insert into running order from a temp card (after the slide on air, or after a chosen number), with a fresh id
+- ✅ Scripture picker in the Temp bin (📖 Scripture): versions, passage, keyword search, layout, verses per slide
 - ✅ Click steps on temp slides (Next plays them before leaving)
 - ✅ Temp bin cards: Edit (opens the slide in the editor), inline main text and countdown minutes (1, 5, 10, 15)
 - ✅ Take + countdown overlay for countdown temp slides
@@ -143,10 +157,14 @@ Status reflects the code at version 0.2.0. A ✅ means the feature exists and is
 - ✅ Preview previous and next, and program first, previous, next and last
 - ✅ Slide strip: click to preview, double-click to take
 - ✅ ON AIR flag (stats recorded only while on air)
-- ✅ Auto-follow: a preview pick goes straight to program
+- ✅ Auto-follow: a preview pick, or a click step in preview, goes straight to program (with a warning in the Temp bin)
+- ✅ TAKE (with transition) and CUT (instant), with a ? How it works panel
+- ✅ Messages tab: history, recipient picker (everyone, crew or one person), flash and beep for presenter messages
+- ✅ Crew tab: kick, timed block and unblock, and rotate the PIN or the edit key
 - ✅ Hold edits, with Push edits and a pending indicator
 - ✅ Blackout, freeze and hold screen, with keys (B, Z and H)
-- ✅ Overlays: lower third, ticker, countdown, clock and logo
+- ✅ Overlays: lower third, ticker, countdown, clock and logo, each with Preview, Live and Hide, and 3 × 3 positions
+- ✅ Take all overlays to live
 - ✅ Crew messages to the presenter, with canned replies
 - ✅ Canned crew messages editable per deck (add, edit, remove, reset)
 - ✅ Presenter messages to the crew: pulsing banner and highlighted Presenter tab
@@ -167,6 +185,9 @@ Status reflects the code at version 0.2.0. A ✅ means the feature exists and is
 - ✅ Countdown with presets (5 to 60 minutes) and custom length; last 10 percent turns red and pulses
 - ✅ Blackout, freeze and hold buttons, with B, Z and H
 - ✅ Message banner, with dismiss
+- ✅ Message drawer (M key): history, recipient picker, unread badge
+- ✅ Per-step notes: the current step's note, with whole-slide notes collapsed beneath
+- ✅ Touch gestures (swipes, two-finger tap, long press, double tap, optional tap zones), configurable
 - ✅ Layouts saved per device: balanced, notes focus, live focus, next focus, notes only (teleprompter)
 - ✅ ✉ Crew button with the quick messages and free text
 - ✅ Optional beep for new crew messages, with a mute bell
@@ -195,6 +216,7 @@ Status reflects the code at version 0.2.0. A ✅ means the feature exists and is
 - ✅ Default bindings for next, previous, first, last, blackout, fullscreen, take, hold and freeze
 - ✅ Rebind per browser (keys and mouse buttons), reset to defaults
 - ✅ Presentation clickers (Page Up and Page Down) work out of the box
+- ✅ Touch settings in the Hotkeys tab: each gesture on or off, with its action, and a touch bar setting
 - ✅ Keys ignored while typing in a text field
 
 ## 13. Import
@@ -260,11 +282,14 @@ Status reflects the code at version 0.2.0. A ✅ means the feature exists and is
 - ✅ Backup and restore commands for the data volume (`deploy/README.md`)
 - ✅ Environment variables documented (`.env.example`, `docs/DEVELOPER.md`)
 - ✅ Template limits: `MAX_TEMPLATE_KB`, `MAX_TEMPLATES_PER_DECK`, `RATE_LIMIT_TEMPLATES_PER_HOUR`
+- ✅ Scripture: `RATE_LIMIT_BIBLE_PER_MIN`; offline translations with `npm run bible:fetch`
+- ✅ Site admin behind `ADMIN_KEY` (disabled and `404` when unset)
 - ✅ LibreOffice optional in the image (build argument)
 
 ## 19. Testing and documentation
 
-- ✅ Live engine tests (`test/liveState.test.js`)
+- ✅ Live engine tests (`test/liveState.test.js`, `test/liveRound2.test.js`, `test/presenterControls.test.js`)
+- ✅ Admin, scripture, user template and client helper tests (`test/admin.test.js`, `test/bible.test.js`, `test/userTemplates.test.js`, `test/screenHelpers.test.js`)
 - ✅ Hardening tests (`test/hardening.test.js`): PIN lockout, join limits, stale writes, unknown ids, deck patches, deleted decks, room eviction, zip size guard
 - ✅ REST and socket integration tests (`test/api.test.js`)
 - ✅ Import and export tests, including a LibreOffice round trip when installed (`test/importexport.test.js`)

@@ -108,7 +108,7 @@ Several screens show the same show at the same time: an editor, a studio, a pres
 **Why these choices.**
 - *Token public, not secret.* It appears in every URL, including the projector's. Making it secret would mean the projector needs a secret too.
 - *Edit key hashed.* `functions/tokens.js` stores a SHA-256 hash of the key. A leaked database does not reveal keys. Comparisons use `timingSafeEqual`, so the check does not leak through timing.
-- *PIN is 6 digits and random.* It is short enough to type on a presenter's phone. It is only a navigation key, so guessing it cannot edit the deck. Wrong PINs and keys are counted per (deck, client IP): after 10 failures the pair is locked for 15 minutes (`libs/ratelimit.js`, `libs/auth.js`). That slows a brute force down but does not stop a botnet, so treat a leaked PIN as low-value and rotate the deck if it leaks. There is no endpoint that changes a PIN, which is a known gap.
+- *PIN is 6 digits and random.* It is short enough to type on a presenter's phone. It is only a navigation key, so guessing it cannot edit the deck. Wrong PINs and keys are counted per (deck, client IP): after 10 failures the pair is locked for 15 minutes (`libs/ratelimit.js`, `libs/auth.js`). That slows a brute force down but does not stop a botnet, so treat a leaked PIN as low-value. If it leaks, the crew rotates it with `deck:rotate` (§12 has the details). The PIN is kept in the deck row and checked on every join, so a new PIN takes effect at once.
 - *httpOnly cookies.* The key and PIN live in cookies (`ss_key_<token>`, `ss_pin_<token>`). JavaScript on the page cannot read them, so a script injected into a slide cannot copy the key. The socket handshake sends the cookies, so `join` picks up access without the key in the page.
 - *Secrets leave the address bar.* A link such as `/editor?k=KEY` sets the cookie and redirects to `/editor`, so the key does not stay in the history or the copied URL on screen (`routes/pages.js`). The API never reads `?k=`, so a key in a URL works only on the page routes. Share links are the exception: the presenter link carries `?pin=` until the first load moves it into a cookie.
 - *Notes and messages are stripped for public.* `publicDeck`, `publicState` and `stripNotes` in `functions/roomHub.js` remove speaker notes and crew messages before anything reaches a public client. Presence is sent only to the notes room, so public clients do not see who is connected.
@@ -169,11 +169,13 @@ These are real limits in the current code. Each has a note so nobody assumes oth
 
 - **Whole-deck writes.** Every save rewrites the deck JSON in SQLite. Broadcasts are per slide, but the row is still written in full. Fine for normal decks, slow for very large ones.
 - **Stats outlive manual deletes.** `slide_views` gets one row per slide change. `DELETE /api/decks/:token` does not remove a deck's rows. Only the `DECK_TTL_DAYS` cleanup does, so a long-lived busy deck keeps growing its rows.
-- **No PIN rotation.** The PIN is set at creation. There is no endpoint to change it. Recreate the deck or add a route.
+- **Rotation is socket-only.** The crew can rotate the PIN or the edit key with `deck:rotate`, which is a socket event. There is no REST endpoint for it. A script cannot rotate without a live socket. The caller gets the new value in the ack and must open its editor link with the new key.
+- **Blocks are in memory.** Crew blocks (`crew:kick` with `block`) are keyed on (deck, client IP) and reset on restart. A blocked client behind a shared NAT can block everyone on that address (§21).
 - **Single process.** Live state is in memory, one room per deck. Run one process per data directory.
 - **Duplicated temp-return rule.** `liveState.js` and `screens/common.js` both implement it. Keep them in sync (§4).
 - **Client label differs for a hidden return point.** When `returnTo` is hidden, `nextSlideFrom` in `screens/common.js` falls back to the first visible slide, but `liveState.js` goes to the next visible slide after `returnTo`. The presenter's "Next → N" label can show a different slide from the one the server takes.
-- **Limits live in memory.** The creation limit and the PIN and key lockouts are per process. They reset on restart and are not shared between processes.
+- **Limits live in memory.** The creation limit, the PIN and key lockouts, the crew blocks, the template and scripture rate limits, and the admin lockout are per process. They reset on restart and are not shared between processes.
+- **Messages are kept in the room.** The message log lives in the `LiveRoom` and in `live_state`. It is not in a table of its own, so it is capped at the last 200 messages per deck (chapter 20).
 - **Legacy formats need LibreOffice.** Without it, `.ppt .key .odp` import and `.odp` export return `415`.
 - **Desktop and Android shells are not yet verified on real hardware.** Their status is 🧪 in `FEATURES.md`.
 
@@ -203,6 +205,11 @@ These are real limits in the current code. Each has a note so nobody assumes oth
 | The `DECK_TTL_DAYS` cleanup or the delete path | `functions/cleanup.js`, `functions/deckStore.js` (`deleteDeck`), `routes/decks.js` and `libs/socket.js` (disconnects), `docs/DEVELOPER.md` §3 |
 | The port or volume | the list in §11 |
 | The deck-level default `background` or `transition` | `defaultSettings` in `deckModel.js`, the themes in `themes.json`, and `functions/templates.js` when a theme is applied |
+| A message field or recipient group | `functions/messages.js` (`makeMessage`, `canSee`, `isGroup`), `libs/socket.js` (`msg:send`, `msg:history`, the join ack), `public/js/screens/messages.js`, `public/js/studio/*` (the Messages tab), `docs/ARCHITECTURE.md` §5 and §4 |
+| The overlay fields or positions | `functions/overlayModel.js` (`defaultOverlays`, `cleanOverlayPatch`, `POS9`), `public/js/render/overlays.js`, the studio's overlay pickers, `docs/ARCHITECTURE.md` §4, `test/liveRound2.test.js` |
+| A step note or element flag | `functions/deckModel.js` (`normalizeStepNotes`, element `hidden` and `name`), `functions/roomHub.js` (`stripNotes` removes `stepNotes` too), `public/js/render/elements.js` (hidden elements), `public/js/editor/notes.js`, `public/js/editor/elementlist.js` |
+| Scripture | `functions/bible.js` (`VERSIONS`, the cache), `routes/bible.js` (rate limit), `deploy/scripts/fetch-bible.js` (sources and licences), `public/js/studio/bible.js`, the scripture layouts in `assets/templates/temp-slides.json`, `docs/API.md` §2.9 |
+| The admin surface | `functions/admin.js` (`checkAdmin`, lockout), `routes/admin.js`, `routes/pages.js` (the `/admin` route), `public/js/admin.js`, `docs/API.md` §2.10. Keep the 404 when `ADMIN_KEY` is empty |
 
 ## 14. Reading order for a new contributor
 
@@ -235,6 +242,8 @@ If you add a switch, decide first whether a presenter needs it during a talk. If
 
 **Rule for new fields.** Build the public copy from an explicit allow-list, or remove the crew-only fields from a copy. Never send the full state and expect the client to hide it. Add the field to the stripping function and to the test that checks a public join.
 
+The message log (`msg`, `msg:history`, and the join ack) follows the same rule through `canSee` in `functions/messages.js`. A public socket is never a recipient, and `msg:history` answers only the caller's visible messages. Chapter 20 explains why the log is kept out of `state`.
+
 ## 17. Why user templates have hashed delete keys and their own rate limit
 
 **Decision.** Saving a template (`functions/userTemplates.js`) returns a random `deleteKey` once. Only `hashKey(deleteKey)` is stored in `user_templates.delete_key_hash`. Deleting checks the hash with `safeEqual`. The crew of the source deck can also delete the template, through its edit key.
@@ -264,3 +273,86 @@ If you add a switch, decide first whether a presenter needs it during a talk. If
 **Limits.** The cache is per process, like the live rooms (`docs/DEVELOPER.md` §10, single process). A second process builds its own copy, which is correct but slower. The response is `Cache-Control: no-store`, so the browser never serves an old file. Warnings about skipped media are sent in `X-Export-Warnings`, not in the file, so the file stays clean.
 
 **Access.** The route is `public`, because the viewers who download it have no key. The deck setting `settings.publicDownload` (default `true`) is the switch. The crew turns it off, and the route then answers `403` before it reads the cache.
+
+## 20. Why messages are kept out of `state`
+
+**Decision.** Messages between the crew and the presenter are a separate log (`LiveRoom.messages`, the last 200 per deck, in `functions/messages.js`). They travel as `msg` events to their recipients, and `msg:history` and the join ack return the caller's visible part. The log is saved with the live state, but it is never a field of `state`. The two banner fields, `state.message` and `state.crewMessage`, stay for the banners.
+
+**Why.**
+- *`state` goes to the whole room.* A `state` broadcast reaches every socket of the deck, and public sockets get a filtered copy. A message addressed to one crew member, or to the presenter only, would have to be filtered out of every broadcast. A per-recipient log is simpler and cannot leak through a missed filter.
+- *`state` is a show snapshot.* Clients ignore a `state` whose `version` is older than theirs (§1). A chat message is not a change to the show. Putting it in `state` would bump the version on every note and make the screens redraw for nothing.
+- *The size.* Two hundred messages in every snapshot would be sent on every navigation, timer tick and overlay change.
+- *History after a reconnect.* The join ack returns the visible history, so a presenter who refreshes the console keeps the conversation. Messages addressed to one socket id are tied to that socket, so after a reconnect they are not in the history. That is the rule, not a bug.
+
+**Cost.** Two delivery paths (`msg` and the banner fields) must agree. `msg:send` updates the banner field when crew sends to `presenter` or `all`, and when the presenter sends to `crew` or `all`. The older `message:send` and `message:crew` events still work, and they also log. The 20-messages-per-10-seconds limit is per socket and in memory.
+
+**Checklist when you add a recipient or a message rule.**
+- Change `canSee` and `isGroup` in `functions/messages.js`. The live `msg` event and `msg:history` both use it, so they cannot disagree.
+- Public sockets are never recipients. Keep that when you change the rule.
+- Add a test in `test/liveRound2.test.js` for the routing rule and the 200-message cap.
+
+## 21. Why blocks never apply to edit-key holders
+
+**Decision.** `crew:kick` with `block` refuses future joins from that client's (deck, IP) for `minutes`. The join check skips every socket with crew access (`libs/socket.js`, the `c.access !== 'crew'` test). A crew member can be removed and blocked, but a crew member who holds the edit key is never refused a join.
+
+**Why.**
+- *The key is the owner's proof.* Whoever holds the edit key owns the deck. A block that could lock out the owner would let one crew member lock out the others, or lock themselves out by mistake, in the middle of a show.
+- *The IP is often shared.* Venue Wi-Fi, a phone hotspot and a corporate proxy put many people on one address. A block on one screen would then block every screen on that address, including the crew's own laptop. Crew access is never blocked, so this affects only presenter and viewer sockets.
+- *A block is for a disruptive screen.* It is meant for a presenter or viewer link that is misbehaving or was shared by mistake. It should not be a tool for the crew to fight each other.
+
+**Cost.** A removed crew member who still holds the edit key can come straight back. That is intended. If a device must lose access, the crew rotates the edit key with `deck:rotate`, which removes every other crew socket. The block is in memory, so a restart clears it.
+
+**Checklist.** Keep the crew check first in the join path. If you change how blocks are keyed, check the shared-IP case above. Add a test that a crew socket with the key is not refused.
+
+## 22. Why previewOverlays is crew only
+
+**Decision.** `state.previewOverlays` is the overlay set the crew has staged but not yet put on air. The server removes it for presenter and public sockets (`presenterState` and `publicState` in `functions/roomHub.js`). Only the crew sees it. The crew moves it on air with `overlay:take`.
+
+**Why.**
+- *Public screens would show staged text.* `/view` and `/live` are public, so a lower third or ticker that the crew has written but not taken would appear on the public pages before it is on air.
+- *The presenter does not need it.* The presenter console shows what is on air. The staged overlay is the crew's work, and the presenter sees the result when it goes to air.
+- *The preview monitor is a crew tool.* Only the crew's Preview monitor draws it, the same as the slide preview.
+
+**Cost.** Two overlay sets exist (`previewOverlays` and `overlays`). The sanitiser in `functions/overlayModel.js` runs on both. A new overlay field must be added to both.
+
+**Checklist.** Any new overlay field goes through `cleanOverlayPatch`, `defaultOverlays` and `mergeOverlays`. Check that the public and presenter `state` omit `previewOverlays` in `test/liveRound2.test.js`.
+
+## 23. Why the Bible is online first, with an opt-in offline download
+
+**Decision.** A translation is served from `DATA_DIR/bible/<id>.json` when that file exists. Otherwise the passage comes from the public-domain online service, with a timeout and an in-memory cache. The offline files are not in the repository or the image. The operator downloads them with `npm run bible:fetch -- <ids>`. Keyword search works only on the offline files. Only public-domain translations are offered.
+
+**Why.**
+- *Nothing to set up.* A fresh install can look up a passage with no download, which is the common case.
+- *The files are big.* Each translation is several megabytes. Shipping them in every install and image would bloat both, for users who never use scripture.
+- *Venues without internet.* A church or conference room with no network on the day needs the offline files. So the download exists, but it is an explicit step taken before the event.
+- *Licences.* Only public-domain translations are listed, so the repository needs no licence file beyond the sources named in `deploy/scripts/fetch-bible.js`.
+
+**Cost.** Search needs the offline step, and the error message says so. The online path depends on a third-party service, which can be slow or down. The 8-second timeout and the rate limit (`RATE_LIMIT_BIBLE_PER_MIN`) protect that service and this server. `ylt` has no online copy, so it is offline only.
+
+**Checklist.** Keep the offline file format (described at the top of `functions/bible.js`) and the converter in `deploy/scripts/fetch-bible.js` in step. Add a new public-domain translation to `VERSIONS` and to the fetch script's `SOURCES` together. Test with the fixture in `test/fixtures/bible`, and keep the online path stubbed in tests.
+
+## 24. Why deck:deleted is sent before disconnecting
+
+**Decision.** Deleting a deck (`DELETE /api/decks/:token`, or the admin page) first emits `deck:deleted { token }` to every socket of the deck, then disconnects them (`functions/roomHub.js`, `disconnectDeck`).
+
+**Why.**
+- *A reason on screen.* A disconnected screen would otherwise retry and show "connection lost" for ever. With the event first, it shows "This presentation was deleted" and a link home. It stops reconnecting, so no screen keeps asking the server for a deck that no longer exists.
+- *The order matters.* The event must go before the disconnect, because a disconnected socket receives nothing.
+- *Kicks work the same way.* A removed socket gets `kicked` before its disconnect, for the same reason.
+
+**Cost.** The event is best effort. A screen that is already offline when the deck is deleted learns of it only when it reconnects, and then the join returns "Deck not found". That is correct, just less informative.
+
+**Checklist.** Any new code path that removes a deck must go through `removeDeck` or `disconnectDeck`, so the event is sent. Test that a connected screen receives `deck:deleted`, as `test/liveRound2.test.js` does.
+
+## 25. Why hidden elements still show faded in the editor
+
+**Decision.** An element with `hidden: true` is skipped by every render except the editor's canvas (`public/js/render/elements.js`). In the editor it is drawn faded (`editor.css`), so it can still be selected, unhidden and found. The audience, the presenter, the monitors, the thumbnails and the exports never draw it.
+
+**Why.**
+- *A hidden element must stay findable.* If the editor skipped it too, the crew could hide an element and then lose it. The element list in the Design tab can select it, but a faded element on the canvas is the obvious way back.
+- *Hidden is not secret.* Hidden elements are still in the deck JSON, and the public download may still contain them. Hidden means "not drawn", not "not sent". Do not put secrets in a hidden element.
+- *One renderer.* The `el.hidden` check is one line in the shared renderer, so every screen gets the same rule without its own copy. The editor keeps drawing them faded through its own `edit` mode.
+
+**Cost.** A hidden element is still in the data sent to clients. The fade is an editor style, so a change to it must be checked in the editor only.
+
+**Checklist.** New render paths must skip `hidden` elements. The editor path must keep drawing them faded. Check the offline export (`functions/exporters/htmlPlayer.js`) too, since it embeds the renderer.

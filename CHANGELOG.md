@@ -4,6 +4,48 @@ All notable changes to StageSync are recorded here. The format follows [Keep a C
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-01
+
+### Added
+
+- Messages between the crew and the presenter, with a **Messages** tab in the studio and a message drawer (M key) on the presenter console. Choose everyone, the crew, or one person. The last 200 messages are kept for the deck and sent only to their recipients (`msg:send`, `msg:history`, `msg` events). Public screens never receive them. Messages can be up to 500 characters, with a limit of 20 per 10 seconds per socket.
+- Crew safety: **Kick** a connected screen, **Block** its network for 15 minutes, 1 hour or 24 hours, and **Unblock** from the Crew tab (`crew:kick`, `crew:blocks`, `crew:unblock`). Blocks never apply to edit-key holders.
+- Rotate the presenter PIN or the edit key from the Crew tab (`deck:rotate`). A new PIN removes the presenters who used the old one. A new edit key removes the other crew screens.
+- Screens removed or blocked get a notice (`kicked`). A deleted deck tells its screens first (`deck:deleted`) and shows "This presentation was deleted".
+- Overlay preview: `overlay:set` with `target: 'preview'` stages an overlay for the crew only (`state.previewOverlays`). Preview, Live and Hide buttons per overlay, and **Take all overlays to live** (`overlay:take`).
+- Overlay positions: a 3 × 3 picker for each overlay. Lower third and logo can take a picture from the media library or a web address. The ticker can run at the top, middle or bottom, with its own label. Clock and countdown in the same place stack.
+- Step notes: a slide can use **Per click step** notes (`notesMode: 'steps'`, `stepNotes`). The presenter shows the note for the current step, with the whole-slide notes collapsed beneath.
+- Element list in the Design tab: select, show or hide, lock, reorder, duplicate, delete and rename elements. Hidden elements stay visible and faded on the editor canvas, and are skipped everywhere else.
+- Collapsible animation rows grouped by click step, with Collapse all and Expand all.
+- **Insert into running order** on a temp slide card. It copies the slide after the slide on air, or after a chosen slide number, with a fresh id.
+- The studio explains TAKE (with the transition) and CUT (instant), with a **? How it works** panel.
+- Touch gestures on the presenter console, `/live` and `/view`: swipes, two-finger tap, long press, double tap and optional tap zones. Each can be turned on or off and assigned an action in the Hotkeys tab (Touch section). A touch bar on `/live` with an auto, on or off setting.
+- Template pagination (10, 20, 30, 50 or 100 per page) on the home gallery and the editor's Presentations tab. The choice is remembered on the device.
+- **Continue presentation** card on the home page for the most recent deck, with Editor, Studio, Presenter and Live buttons. Decks you can administer on this device can be deleted from the recent list.
+- Scripture for temp slides: a **📖 Scripture** picker in the Temp bin, with versions KJV, WEB, ASV, BBE, YLT, Darby, WEB British and BSB (public-domain only), a passage or reference search, keyword search on downloaded versions, a layout choice, verses per slide, and **Add to temp bin** or **Add & take now**.
+- Scripture API: `GET /api/bible/versions`, `/books`, `/passage` and `/search`, rate limited by `RATE_LIMIT_BIBLE_PER_MIN`. Offline translations are downloaded with `npm run bible:fetch`.
+- `GET /api/decks/:token/summary` for the home page card.
+- Site admin page at `/admin` and `/api/admin/*`, enabled by `ADMIN_KEY`. It lists and deletes decks, and moderates community templates.
+- 16 new demo decks (42 in total) and a Worship category. 22 new temp slides (34 in total) in the Worship and Interactive categories.
+- Environment variables `ADMIN_KEY` and `RATE_LIMIT_BIBLE_PER_MIN`.
+
+### Changed
+
+- `state.message.by` and `state.crewMessage.by` are objects (`{ id, role, name }`), not strings.
+- The public and presenter views of `state` are built by one function (`stateFor`). `previewOverlays` is removed for presenter and public screens.
+- Auto-follow also moves program when a click step is stepped in preview, so the animations play live.
+- The Design tab shows the quick-insert buttons when nothing is selected, instead of repeating the Slide tab.
+- The community template list accepts up to 100 per page.
+- The community template categories and the demo categories include Worship.
+
+### Fixed
+
+- Temp bin cards overlapped each other. The grid now lays them out without overlap.
+- Auto-follow ignored click steps in a slide. Stepping now moves program as well.
+- The presenter's REST state (`GET /api/decks/:token/state`) could include `previewOverlays`. It no longer does.
+- The Design tab duplicated the Slide tab.
+- A temp slide could appear on air from **Preview**. This happens while Auto-follow is on, and is now explained by a warning in the Temp bin and in the docs.
+
 ## [0.2.0] - 2026-11-30
 
 ### Added

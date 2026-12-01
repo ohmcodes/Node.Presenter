@@ -7,10 +7,11 @@
 ## Feature highlights
 
 - **Slide editor.** Text, shapes, images, video, audio, charts, tables, code, icons and SVG. Groups, animations (entrance, emphasis, exit, motion), transitions with a preview, and a canvas (zoom world) mode.
-- **Templates.** A blank deck, 26 demo decks in seven categories, community templates you can save and share, ten animated backgrounds and animated themes, layouts, temp slides, text styles and graphics. Fonts are self-hosted.
-- **Back-crew studio.** Preview → Take → Program with transitions, auto-follow, hold edits, blackout, freeze, hold screen, lower third, ticker, countdown, clock and logo overlays, editable crew messages and a presenter timer.
-- **Temp slides.** Breaks, sponsor, Q&A and closing screens outside the running order, with a clear Next/Prev return rule. Edit them from the studio and set countdown minutes.
-- **Presenter console.** Current and next slide, notes, a countdown timer with a target, five layouts (including a teleprompter view), blackout, freeze and hold buttons, two-way messages with the crew, swipe, jump-to-slide, PIN protected.
+- **Templates.** A blank deck, 42 demo decks in eight categories (including Worship), community templates you can save and share, ten animated backgrounds and animated themes, layouts, temp slides, text styles and graphics. Fonts are self-hosted.
+- **Back-crew studio.** Preview → Take → Program with transitions, auto-follow, hold edits, blackout, freeze, hold screen, overlays (lower third, ticker, countdown, clock and logo) that you preview before they go live, with 3 × 3 positions, editable crew messages, a messages tab and a presenter timer. The Crew tab can remove or block a screen, and rotate the PIN or the edit key.
+- **Temp slides.** Breaks, sponsor, Q&A, worship and closing screens outside the running order, with a clear Next/Prev return rule. Edit them, insert them into the running order, set countdown minutes, or add Bible scripture with the 📖 picker.
+- **Presenter console.** Current and next slide, notes (including per-click-step notes), a countdown timer with a target, five layouts (including a teleprompter view), blackout, freeze and hold, two-way messages with the crew, touch gestures, jump-to-slide, PIN protected.
+- **Site admin.** An optional `/admin` page (enabled by `ADMIN_KEY`) to list and delete decks and moderate community templates.
 - **Projector output.** `/live` is a clean full-screen output. The Windows app can put it on any display.
 - **Sharing.** A share dialog with QR codes and copy and social buttons. Viewers can download a self-contained HTML copy of the presentation, or review it on their own screen.
 - **Import and export.** PowerPoint, OpenDocument, Keynote, PDF, Markdown, images and StageSync files in; PowerPoint, OpenDocument, PDF, offline HTML player, StageSync backup and JSON out.
@@ -69,7 +70,7 @@ npm install
 npm run dev
 ```
 
-Open **http://localhost:3018**, or open `/help` for a quick start. Decks are stored in `./stagesync-data/`. Copy `.env.example` to `.env` to change the port, the public URL, upload and import limits, creation and template limits, deck expiry (`DECK_TTL_DAYS`) or the LibreOffice path.
+Open **http://localhost:3018**, or open `/help` for a quick start. Decks are stored in `./stagesync-data/`. Copy `.env.example` to `.env` to change the port, the public URL, upload and import limits, creation and template limits, scripture rate limit, the admin key (`ADMIN_KEY`, which turns on `/admin`), deck expiry (`DECK_TTL_DAYS`) or the LibreOffice path.
 
 ## Docker
 
@@ -109,7 +110,11 @@ Bindings are per browser and can be changed in the studio's **Hotkeys** tab.
 | Toggle hold screen | H |
 | Toggle freeze | Z |
 
-The presenter console uses the same B, Z and H keys for blackout, freeze and hold.
+The presenter console uses the same B, Z and H keys for blackout, freeze and hold. Touch gestures (swipes, two-finger tap, long press) on the presenter console and the live screen can be set in the Touch section of the Hotkeys tab.
+
+## Scripture
+
+The 📖 Scripture picker in the studio's Temp bin builds Bible temp slides. It uses only public-domain translations, read online by default. To read and search offline, download them once on the server: `npm run bible:fetch -- kjv web`.
 
 Presentation clickers that send Page Up and Page Down work out of the box.
 

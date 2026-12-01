@@ -17,6 +17,7 @@ Every REST route is defined in `routes/*.js`. Every socket event is handled in `
 | `public` | anyone | no credential |
 | `presenter` | presenter console or better | the deck PIN (6 digits) |
 | `crew` | editor / studio | the edit key |
+| `admin` | site operator | `ADMIN_KEY` (header `x-admin-key`, or the `ss_admin` cookie from `POST /api/admin/login`). Not a deck credential |
 
 A route marked `crew` answers `403 {"error":"Not allowed — open the editor link with its key, or enter the PIN."}` when the credential is missing or wrong.
 
@@ -31,7 +32,9 @@ A route marked `crew` answers `403 {"error":"Not allowed — open the editor lin
 
 Cookies are `SameSite=Lax`, last 90 days, and are `Secure` when `PUBLIC_URL` starts with `https`. The API reads a key from the header or the cookie, and a PIN from the header, query string, body or cookie. A `?k=` on an API call is ignored. The page routes accept `?k=` and `?pin=` once, move them into the cookie and redirect (§3).
 
-**Lockout.** Wrong PINs and keys are counted per (deck token, client IP). After 10 wrong attempts within 15 minutes the pair is locked for 15 minutes. While it is locked, a request that carries a credential gets `429` with `Retry-After` (seconds), even when the credential is right. Socket joins are refused with `locked: true` and `retryAfter`. A socket that fails five joins is disconnected. The counters are in memory and reset on restart.
+**Lockout.** Wrong PINs and keys are counted per (deck token, client IP). After 10 wrong attempts within 15 minutes the pair is locked for 15 minutes. While it is locked, a request that carries a credential gets `429` with `Retry-After` (seconds), even when the credential is right. Socket joins are refused with `locked: true` and `retryAfter`. A socket that fails five joins is disconnected. The counters are in memory and reset on restart. Admin key failures count towards the same lockout, keyed by client IP.
+
+**Crew blocks.** A crew member can block a screen's client IP from joining one deck (`crew:kick` with `block: true`). A blocked join gets `{ ok: false, blocked: true, error: 'Blocked by the crew', retryAfter, minutes }` on the socket. Edit-key holders are never blocked. Blocks are in memory and reset on restart.
 
 **Errors.** Every error body is `{ "error": "message" }`.
 
@@ -49,7 +52,7 @@ Cookies are `SameSite=Lax`, last 90 days, and are `Secure` when `PUBLIC_URL` sta
 
 **Body limits.** JSON bodies are capped at 25 MB. Uploads are capped at `MAX_UPLOAD_MB` (default 200) per file. The public `POST /api/import`, which takes no key, is capped at `MAX_PUBLIC_IMPORT_MB` (default 50).
 
-**Public versus crew data.** A `public` caller never receives speaker notes (`slide.notes`) or crew messages (`state.message`). A presenter or crew caller receives both. Public decks also leave out hidden slides.
+**Public versus crew data.** A `public` caller never receives speaker notes (`slide.notes`, `slide.stepNotes`), crew messages (`state.message`, `state.crewMessage`, the `msg` event and `msg:history`), or staged overlays (`state.previewOverlays`). A presenter caller receives notes and messages but not `previewOverlays`. Crew receives everything. Public decks also leave out hidden slides.
 
 ## 2. REST endpoints
 
@@ -57,7 +60,7 @@ Cookies are `SameSite=Lax`, last 90 days, and are `Secure` when `PUBLIC_URL` sta
 
 #### `GET /healthz`
 Access: `public`.
-Response `200`: `{ "ok": true, "uptime": 1234, "version": "0.1.0" }`. The Dockerfile health check calls this.
+Response `200`: `{ "ok": true, "uptime": 1234, "version": "0.3.0" }`. The Dockerfile health check calls this.
 
 #### `GET /metrics`
 Access: `public`, unless `METRICS_TOKEN` is set. Then send `Authorization: Bearer <METRICS_TOKEN>`. Only the header is read, so the token never sits in a URL or an access log. A missing or wrong token gets `401`.
@@ -79,7 +82,7 @@ Default Node process metrics are included.
 
 #### `GET /api/config`
 Access: `public`.
-Response: `{ "publicUrl": "https://…", "version": "0.1.0" }`.
+Response: `{ "publicUrl": "https://…", "version": "0.3.0" }`.
 
 ### 2.2 Templates
 
@@ -102,7 +105,7 @@ Response:
 }
 ```
 
-`blank` is the empty one-slide deck that the gallery offers first. `animated: true` marks the ten animated SVG backgrounds (`category: "animated"`). Demo `category` is one of Business, Education, Events, Marketing, Tech, Personal or Creative.
+`blank` is the empty one-slide deck that the gallery offers first. `animated: true` marks the ten animated SVG backgrounds (`category: "animated"`). Demo `category` is one of Business, Education, Events, Marketing, Tech, Personal, Creative or Worship. Temp slides use Breaks, Info, Sponsor, Closing, Worship or Interactive.
 
 The catalogue is read from `assets/templates/` (see `docs/ARCHITECTURE.md` §8).
 
@@ -133,7 +136,7 @@ Rate limited: each IP may create `RATE_LIMIT_CREATE_PER_HOUR` decks an hour (def
 
 #### `GET /api/decks/:token`
 Access: `any` (`public` gets the public view).
-Response: `{ "deck": Deck, "version": 12, "access": "public" | "presenter" | "crew" }`. For `public`, every slide's `notes` is removed (including temp slides) and hidden slides are left out of `deck.slides`.
+Response: `{ "deck": Deck, "version": 12, "access": "public" | "presenter" | "crew" }`. For `public`, every slide's `notes` and `stepNotes` are removed (including temp slides) and hidden slides are left out of `deck.slides`.
 
 #### `PUT /api/decks/:token`
 Access: `crew`.
@@ -142,12 +145,28 @@ Response: `{ "version": 13 }`. `400` when `deck` is missing.
 
 #### `DELETE /api/decks/:token`
 Access: `crew`.
-Deletes the deck row, its live state, its media folder and its in-memory room, and clears the key cookie. Every open screen of the deck is disconnected. Its `slide_views` stats rows are kept until the `DECK_TTL_DAYS` cleanup removes them.
+Deletes the deck row, its live state, its media folder and its in-memory room, and clears the key cookie. Every open screen of the deck first receives `deck:deleted { token }` (its screen shows "This presentation was deleted"), then is disconnected. Its `slide_views` stats rows are kept until the `DECK_TTL_DAYS` cleanup removes them.
 Response: `{ "ok": true }`.
 
 #### `GET /api/decks/:token/state`
 Access: `any`.
-Response: the live state snapshot (`docs/ARCHITECTURE.md` §4). For `public`, `message` is removed and `programSlide` has no notes. The route never loads a room: it reads the loaded room if there is one, or builds a snapshot from the saved state.
+Response: the live state snapshot (`docs/ARCHITECTURE.md` §4). For `public`, `message`, `crewMessage` and `previewOverlays` are removed and `programSlide` has no notes or step notes. For `presenter`, `previewOverlays` is removed. The route never loads a room: it reads the loaded room if there is one, or builds a snapshot from the saved state.
+
+#### `GET /api/decks/:token/summary`
+Access: `any`. A light read for the landing page's **Continue presentation** card and the recent-decks list. Sent with `Cache-Control: no-store`.
+
+```json
+{
+  "token": "k7m2x9p4qa",
+  "title": "Quarterly review",
+  "access": "public" | "presenter" | "crew",
+  "slides": 12,
+  "updatedAt": 1764460800000,
+  "preview": { "settings": { … }, "slide": { … } | null }
+}
+```
+
+`slides` is the running-order count. `preview.slide` is the first visible slide with its `notes` and `stepNotes` removed. It is `null` when that slide would be larger than 300 KB. Unknown tokens answer `404`.
 
 #### `GET /api/decks/:token/share`
 Access: `crew`.
@@ -293,7 +312,7 @@ Body:
 ```
 
 * `name` is required, up to 80 characters. `description` is up to 300 and `author` up to 60 characters. Text is stripped of HTML.
-* `category` is one of `Business`, `Education`, `Events`, `Marketing`, `Tech`, `Personal`, `Creative`, `Other`. Any other value is stored as `Other`.
+* `category` is one of `Business`, `Education`, `Events`, `Marketing`, `Tech`, `Personal`, `Creative`, `Worship`, `Other`. Any other value is stored as `Other`.
 * `public`: `true` lists the template in the community gallery. Omitted or `false` keeps it private-link (reachable only through its share link).
 
 Response `201`:
@@ -321,7 +340,7 @@ Access: `crew`. Response: `{ "items": [ meta… ] }`, newest first. Includes pri
 
 #### `GET /api/templates/community`
 Access: `public`. Sent with `Cache-Control: no-cache`. Lists public templates only, newest first.
-Query: `q` (matches name, description or author), `category` (one of the categories above, or `all`), `page` (default 1), `limit` (default 24, max 60).
+Query: `q` (matches name, description or author), `category` (one of the categories above, or `all`), `page` (default 1), `limit` (default 24, max 100).
 
 ```json
 {
@@ -344,6 +363,127 @@ Access: a delete key, or crew of the deck the template was saved from. Credentia
 
 Response `{ "ok": true }`. `403` when neither works. `404` for an unknown id. `429` when the source deck's key pair is locked (see §1, Lockout).
 
+### 2.9 Scripture (public, read-only)
+
+Logic is in `functions/bible.js`, routes in `routes/bible.js`. Only public-domain translations are listed.
+
+A version is **offline** when `DATA_DIR/bible/<id>.json` exists (see `npm run bible:fetch -- kjv web`). Otherwise passages come from the online public-domain service (bible-api.com, 8 s timeout, cached in memory). Keyword search needs an offline copy. Passages are read from the offline file when there is one, so a downloaded version never needs the network.
+
+Available versions: `kjv`, `web`, `asv`, `bbe`, `ylt` (offline only), `darby`, `webbe`, `bsb`. The `version` parameter defaults to `kjv`.
+
+Per-IP limit: `RATE_LIMIT_BIBLE_PER_MIN` lookups per minute on `passage` and `search` (default 60; `0` turns it off). Over the limit the response is `429` with `Retry-After`. The list routes are not limited.
+
+#### `GET /api/bible/versions`
+Access: `public`. Response: an array, one entry per version.
+
+```json
+[ { "id": "kjv", "name": "King James Version", "language": "English", "offline": true, "online": true } ]
+```
+
+`offline` is true when the file is downloaded. `online` is true when the online service carries the translation (`ylt` is offline only).
+
+#### `GET /api/bible/books`
+Access: `public`. Cached for an hour. Response: the 66 books in canon order.
+
+```json
+[ { "id": "GEN", "name": "Genesis", "chapters": 50, "abbr": ["gn", "ge"] } ]
+```
+
+`id` is the USFM book code. `abbr` lists the accepted short names.
+
+#### `GET /api/bible/passage?version=&ref=`
+Access: `public`. Cached for an hour. `ref` is a reference such as `John 3:16`, `John 3:16-18`, `1 Cor 13:4-7` or `Psalm 23`. Up to 200 verses. Longer passages answer `400`, so split them.
+
+```json
+{
+  "reference": "John 3:16-18",
+  "version": { "id": "kjv", "name": "King James Version", "offline": true },
+  "verses": [ { "book": "John", "chapter": 3, "verse": 16, "text": "For God so loved the world…" } ]
+}
+```
+
+| Status | Meaning |
+|---|---|
+| 400 | `ref` is missing, too long (over 80 characters) or does not parse (`Unknown book`), or the passage is over 200 verses |
+| 404 | the book, chapter or verse is not in this version, or the version is offline only and not downloaded |
+| 429 | per-IP limit reached (`Retry-After`) |
+
+#### `GET /api/bible/search?version=&q=&limit=`
+Access: `public`. Offline versions only. Every word of `q` must appear (case-insensitive). Words under two letters are ignored, and only the first eight words are used. `limit` defaults to 50 and is capped at 200.
+
+```json
+{
+  "version": { "id": "kjv", "name": "King James Version" },
+  "query": "light",
+  "total": 143,
+  "results": [ { "reference": "Genesis 1:3", "book": "Genesis", "chapter": 1, "verse": 3, "text": "And God said, Let there be light…" } ]
+}
+```
+
+`total` counts every match. `results` holds up to `limit` of them. A version without a download answers `400` with the `npm run bible:fetch` hint.
+
+### 2.10 Admin (site operator)
+
+Disabled unless the `ADMIN_KEY` environment variable is set. When it is unset, every route below and the `/admin` page answer `404 {"error":"Not found"}`. Logic is in `functions/admin.js`, routes in `routes/admin.js`. Responses to authenticated calls carry `Cache-Control: no-store`.
+
+**Auth.** Send `x-admin-key: <ADMIN_KEY>` on each call, or log in once with `POST /api/admin/login` to get the httpOnly `ss_admin` cookie (SameSite strict, 12 hours, `Secure` on https). The cookie holds a hash of the key, not the key. No credential answers `401 {"error":"Admin key required"}`, and a wrong one answers `403 {"error":"Wrong admin key"}`. Wrong keys count towards the lockout for the client IP, the same as PINs: `429` with `Retry-After` after too many.
+
+#### `POST /api/admin/login`
+Body: `{ "key": "<ADMIN_KEY>" }`. Sets the `ss_admin` cookie. Response: `{ "ok": true }`.
+
+#### `POST /api/admin/logout`
+Clears the `ss_admin` cookie. Response: `{ "ok": true }`.
+
+#### `GET /api/admin/me`
+Response: `{ "ok": true, "stats": { "decks": 120, "templates": 14, "publicTemplates": 9 } }`. Use it to check a login.
+
+#### `GET /api/admin/decks?q=&page=&limit=&sort=`
+Lists decks, newest first by default.
+
+| Query | Meaning |
+|---|---|
+| `q` | matches the title or the token (up to 100 characters) |
+| `page` | from 1 |
+| `limit` | 1 to 100, default 20 |
+| `sort` | `updated` (default), `created`, `title` or `size` |
+
+```json
+{
+  "items": [
+    { "token": "k7m2x9p4qa", "title": "Quarterly review", "createdAt": 1764000000000, "updatedAt": 1764460800000,
+      "version": 12, "slides": 12, "tempSlides": 3, "size": 48213, "viewers": 2 }
+  ],
+  "total": 120, "page": 1, "limit": 20, "pages": 6
+}
+```
+
+`size` is the length of the stored deck JSON (characters, not media). `viewers` is the number of screens connected now.
+
+#### `DELETE /api/admin/decks/:token`
+Permanently deletes the deck: its row, live state, stats, media and any open screens (which receive `deck:deleted`). This cannot be undone. Response: `{ "ok": true }`, or `404 {"error":"Deck not found"}`.
+
+#### `GET /api/admin/templates?q=&visibility=&page=&limit=`
+Lists every user template, public or private.
+
+| Query | Meaning |
+|---|---|
+| `q` | matches name, description, author or the owner's deck token (up to 80 characters) |
+| `visibility` | `all` (default), `public` or `private` |
+| `page`, `limit` | as above (`limit` up to 100, default 20) |
+
+```json
+{
+  "items": [
+    { "id": "f3c2…", "name": "Pitch deck", "category": "Business", "description": "…", "author": "…",
+      "isPublic": true, "slides": 12, "createdAt": 1764460800000, "ownerToken": "k7m2x9p4qa", "size": 96001 }
+  ],
+  "total": 14, "page": 1, "limit": 20, "pages": 1
+}
+```
+
+#### `DELETE /api/admin/templates/:id`
+Deletes a user template, public or private, without its delete key. Response: `{ "ok": true }`, or `404 {"error":"Template not found"}`.
+
 ## 3. Page routes
 
 These are HTML screens, not API calls. They are listed so the URL scheme is in one place.
@@ -357,6 +497,7 @@ These are HTML screens, not API calls. They are listed so the URL scheme is in o
 | `GET /:token/view` | crew monitor | public |
 | `GET /:token/live` | projector / TV output | public |
 | `GET /:token` | — | redirects to `/:token/live` |
+| `GET /admin` | site admin | only when `ADMIN_KEY` is set (otherwise `404`). The page calls §2.10 |
 | `GET /:token/<screen>?k=KEY` or `?pin=PIN` | — | sets the matching cookie and redirects to the clean URL |
 
 Every HTML screen is sent with a `Content-Security-Policy` that allows scripts only from the app origin (`script-src 'self'`). Inline scripts and inline event handlers do not run. The full policy is `PAGE_CSP` in `routes/pages.js`.
@@ -371,7 +512,7 @@ Socket.IO runs on the default `/socket.io` path. Every client event takes `(payl
 
 | Event | Who | Payload |
 |---|---|---|
-| `join` | all | `{ token, role: 'editor'|'presenter'|'view'|'live', key?, pin?, name? }` → ack `{ ok, access, role, deck, deckVersion, state, serverTime }` (`needKey` / `needPin` on refusal; `locked: true` and `retryAfter` in seconds while the PIN or key pair is locked out) |
+| `join` | all | `{ token, role: 'editor'|'presenter'|'view'|'live', key?, pin?, name? }` → ack `{ ok, access, role, deck, deckVersion, state, serverTime, messages? }`. `messages` (last 200, visible to the caller) is sent to crew and presenter only. A refusal carries `needKey` / `needPin`. `locked: true` and `retryAfter` (seconds) show a PIN or key lockout. `blocked: true`, `error: 'Blocked by the crew'`, `retryAfter` and `minutes` show a crew block |
 | `nav:next` `nav:prev` `nav:first` `nav:last` | crew, presenter | `{}` |
 | `nav:goto` | crew, presenter | `{ slideId, step?, temp? }` |
 | `studio:preview` | crew | `{ slideId, step?, temp? }` |
@@ -381,9 +522,16 @@ Socket.IO runs on the default `/socket.io` path. Every client event takes `(payl
 | `studio:pushEdits` | crew | `{}`: push held edits of the on-air slide |
 | `studio:set` | crew; presenter for `blackout`, `freeze`, `hold` only | `{ key: 'blackout'|'freeze'|'hold'|'followMode'|'holdEdits'|'onAir', value: bool }`. A presenter sending another key gets `{ ok: false, error: 'not allowed' }` |
 | `studio:transition` | crew | `{ transition: Transition | null }` |
-| `overlay:set` | crew | `{ name: 'lowerThird'|'ticker'|'clock'|'countdown'|'logo', data: {...} }` |
-| `message:send` | crew | `{ text }` (empty clears). Crew to presenter, stored as `state.message` |
-| `message:crew` | crew, presenter | `{ text }` (empty clears). Presenter to crew, stored as `state.crewMessage` (max 500 characters). `lastChange.kind` becomes `crew-message` |
+| `overlay:set` | crew | `{ name: 'lowerThird'|'ticker'|'clock'|'countdown'|'logo', data: {...}, target?: 'program'|'preview' }`. `target` defaults to `program`. `'preview'` stages the overlay in `state.previewOverlays`, which only crew receives. Positions and images are sanitised (`docs/ARCHITECTURE.md` §4) |
+| `overlay:take` | crew | `{ name? }`. Copies the staged overlay `name` (or all five overlays when `name` is omitted) to program. Ack `{ ok: true }`; the new state arrives in a `state` event |
+| `msg:send` | crew, presenter | `{ text, to? }`. `to` is `all` (default), `crew`, `presenter` or a socket id from `presence`. Text is trimmed and max 500 characters. Ack `{ ok, message }`. Errors: `empty message`, `message too long (max 500)`, `recipient not found` (unknown id or a public socket), `Too many messages: slow down` (more than 20 in 10 s per socket). Fills `state.message` when crew sends to `presenter` or `all`, and `state.crewMessage` when the presenter sends to `crew` or `all` |
+| `msg:history` | crew, presenter | `{}`. Ack `{ ok, messages }`: the last 200 messages visible to the caller |
+| `message:send` | crew | `{ text }` (empty clears the banner). Crew to presenter, logged as `to: 'presenter'` and stored as `state.message`. Kept for older clients |
+| `message:crew` | crew, presenter | `{ text }` (empty clears the banner). Presenter to crew, logged as `to: 'crew'` and stored as `state.crewMessage` (max 500 characters). `lastChange.kind` becomes `crew-message`. Kept for older clients |
+| `crew:kick` | crew | `{ id, block?: bool, minutes?: number }`. `minutes` defaults to 60 and is clamped to 1 minute to 7 days. Removes the socket `id` (it receives `kicked`), and with `block` refuses that client's joins for `minutes`. Ack `{ ok, blocked, block? }`. Errors: `You cannot remove yourself`, `Not connected` |
+| `crew:blocks` | crew | `{}`. Ack `{ ok, blocks: [{ id, name, role, until }] }`. `id` is an opaque hash used by `crew:unblock`. `until` is epoch ms |
+| `crew:unblock` | crew | `{ id }`. Ack `{ ok, blocks }`. Error `Not blocked` for an unknown id |
+| `deck:rotate` | crew | `{ what: 'pin' | 'editKey' }`. Ack `{ ok, pin }` or `{ ok, editKey }`. A new PIN removes every presenter-access socket. A new edit key removes every other crew socket. The caller stays connected and should open its editor link with the new key. Error `what must be 'pin' or 'editKey'` |
 | `timer` | crew, presenter | `{ action: 'start'|'pause'|'reset'|'target', target?: ms }`. `action: 'target'` sets the countdown target in ms (clamped to 24 h). `0` or `null` clears it |
 | `deck:slide` | crew | `{ slide, temp? }`: upsert one slide (main editing path, debounced ~250 ms client side). `slide.id` is required. Ack `{ ok, version }` |
 | `deck:replace` | crew | `{ deck, baseVersion? }`: whole deck (reorder, delete, settings). `deck.slides` must be an array. A `baseVersion` that is no longer current is refused with `{ ok: false, error: 'stale', version }`. A client-sent `media` is ignored: the server keeps its own list |
@@ -396,11 +544,14 @@ Server to client:
 
 | Event | Payload | Who receives it |
 |---|---|---|
-| `state` | live state snapshot | everyone in the deck room. Crew and presenter get notes and messages. Others get the public view |
+| `state` | live state snapshot | everyone in the deck room. Crew and presenter get notes and messages. Presenter access gets no `previewOverlays`. Public screens get the public view (no messages, no `previewOverlays`, no step notes) |
 | `deck` | `{ deck, version, slideId, by }` | everyone in the deck room, with the same public or full split. Sent in full only for `deck:replace`, `deck:settings` and REST changes |
 | `deck:slide` | `{ slideId, temp, slide, version, by }` | crew and presenter get the slide with notes. Public screens get it without notes, and only for temp slides or visible slides. When a visible slide becomes hidden, public screens get a full `deck` instead |
 | `presence` | `[{ id, role, name, access, rtt, joinedAt }]` | crew and presenter only |
 | `metrics:ping` | `{ t }` | everyone, every 5 seconds |
+| `msg` | `{ id, text, at, from: { id, role, name }, to }`. `from.role` is `crew` or `presenter`. `to` is `all`, `crew`, `presenter` or a socket id | only the sockets the message is addressed to. The sender always gets its own copy. Public sockets never receive it |
+| `kicked` | `{ blocked, minutes, reason }`. `reason` is `kicked`, `pin-rotated` or `key-rotated`. `minutes` is 0 unless `blocked` | the removed socket, just before it is disconnected. The client shows "You were removed" and does not reconnect |
+| `deck:deleted` | `{ token }` | every socket of the deck, before it is disconnected. The client shows "This presentation was deleted" |
 
 A `join` ack carries `state` and `deck` with the same public or full split, and `serverTime` for clock sync. Access on join comes from the `key` and `pin` in the payload, or from the httpOnly cookies on the handshake.
 
