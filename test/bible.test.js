@@ -181,3 +181,51 @@ test('scripture temp-slide layouts carry reference / verse / version slots', () 
   assert.ok(styles.length >= 3);
   for (const s of styles) for (const slot of ['reference', 'verse', 'version']) assert.ok(s.slide.elements.some((e) => e.props?.slot === slot), `${s.id} has ${slot}`);
 });
+
+// ---------- scripture bank (NIV and other licensed versions) ----------
+const { parseScripture } = await import('../functions/scriptureBank.js');
+
+test('NIV is listed, bank-only, and empty until verses are added', async () => {
+  const niv = listVersions().find((v) => v.id === 'niv');
+  assert.ok(niv && niv.licensed && !niv.online && !niv.offline);
+  await assert.rejects(getPassage({ version: 'niv', ref: 'John 3:16' }), (e) => e.status === 404 && /scripture bank/.test(e.message));
+});
+
+test('parseScripture: pasted verse with reference and version tag', () => {
+  const r = parseScripture('"For God so loved the world that he gave his one and only Son." — John 3:16 (NIV)');
+  assert.equal(r.version, 'niv');
+  assert.equal(r.reference, 'John 3:16');
+  assert.equal(r.verses.length, 1);
+  assert.match(r.verses[0].text, /^For God so loved the world/);
+  assert.ok(!/NIV|John/.test(r.verses[0].text));
+  const lead = parseScripture('John 3:16 NIV\n16 For God so loved the world');
+  assert.equal(lead.verses[0].text, 'For God so loved the world');
+  const range = parseScripture('Romans 8:28-29 ESV 28 And we know that all things work together for good. 29 For those whom he foreknew he also predestined.');
+  assert.equal(range.version, 'esv');
+  assert.deepEqual(range.verses.map((v) => v.verse), [28, 29]);
+  assert.throws(() => parseScripture('Romans 8:28-29 some text with no numbers'), /Number each one/);
+  assert.throws(() => parseScripture('just words'), /No reference/);
+  assert.equal(parseScripture('hello world', { ref: 'Psalm 23:1', version: 'NIV' }).reference, 'Psalm 23:1');
+});
+
+test('POST scripture: crew only, saves to the bank and the passage then resolves', async () => {
+  const d = (await request(base).post('/api/decks').send({ title: 'Bank deck' })).body;
+  const url = `/api/decks/${d.token}/scripture`;
+  assert.equal((await request(base).post(url).send({ text: 'x', ref: 'John 3:16', version: 'niv' })).status, 403);
+  const r = await request(base).post(url).set('x-edit-key', d.editKey).send({ text: 'For God so loved the world that he gave his one and only Son (NIV) John 3:16' });
+  assert.equal(r.status, 201);
+  assert.equal(r.body.version, 'niv');
+  assert.deepEqual(r.body.saved, { added: 1, updated: 0 });
+  const p = await request(base).get('/api/bible/passage?version=niv&ref=John 3:16');
+  assert.equal(p.status, 200);
+  assert.match(p.body.verses[0].text, /one and only Son/);
+  // A second add of the same verse updates it; a range request returns what the bank has.
+  await request(base).post(url).set('x-edit-key', d.editKey).send({ text: 'For God so loved the world.', ref: 'John 3:16', version: 'niv' });
+  assert.match((await request(base).get('/api/bible/passage?version=niv&ref=John 3:16')).body.verses[0].text, /^For God so loved the world\.$/);
+  assert.equal((await request(base).get('/api/bible/search?version=niv&q=loved')).body.total, 1);
+  // No version → 400; unknown custom version appears in the list.
+  assert.equal((await request(base).post(url).set('x-edit-key', d.editKey).send({ text: 'Be still.', ref: 'Psalm 46:10' })).status, 400);
+  await request(base).post(url).set('x-edit-key', d.editKey).send({ text: 'Be still, and know that I am God.', ref: 'Psalm 46:10', version: 'esv' });
+  assert.ok((await request(base).get('/api/bible/versions')).body.some((v) => v.id === 'esv' && v.bank === 1));
+  assert.equal((await request(base).post(url).set('x-edit-key', d.editKey).send({ text: 'x', ref: 'John 3:16', version: 'niv', save: false })).status, 200);
+});

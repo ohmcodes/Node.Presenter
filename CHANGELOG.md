@@ -4,6 +4,14 @@ All notable changes to StageSync are recorded here. The format follows [Keep a C
 
 ## [Unreleased]
 
+### Added
+
+- **NIV** in the scripture picker. The NIV is licensed, so StageSync cannot bundle or download it. Instead it is a "bank" version: you add the verses you use and they appear in the picker, with search.
+- **Scripture bank.** Verses typed or pasted by the crew are stored on the server (`stagesync-data/bible/bank.json`) for any version tag (NIV, ESV, NLT …). Banked text wins over other sources for the verses it covers, and versions that exist only in the bank are listed automatically.
+- **Add scripture in the editor** (Insert → Scripture…): choose version, book, chapter and verse, type or paste the message, and it is saved to the bank and placed on the slide. Pasting a whole quote ("… John 3:16 NIV") fills the fields. The studio picker has an **➕ Add verse** button too.
+- Pasting a scripture that names its version into a slide's text box saves it to the bank automatically.
+- API: `POST /api/decks/:token/scripture` (crew only) parses and saves typed or pasted verses.
+
 ## [0.3.0] - 2026-12-01
 
 ### Added

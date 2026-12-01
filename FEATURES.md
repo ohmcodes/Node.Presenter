@@ -142,6 +142,8 @@ Status reflects the code at version 0.3.0. A ✅ means the feature exists and is
 - ✅ Copy a slide to the temp bin, and copy a temp slide into the running order
 - ✅ Insert into running order from a temp card (after the slide on air, or after a chosen number), with a fresh id
 - ✅ Scripture picker in the Temp bin (📖 Scripture): versions, passage, keyword search, layout, verses per slide
+- ✅ NIV and other licensed versions through the scripture bank: type or paste verses once, reuse them in the picker and search
+- ✅ Editor Insert → Scripture…: version, book, chapter, verse and message; saved to the bank and placed on the slide. Pasted scripture that names its version is banked automatically
 - ✅ Click steps on temp slides (Next plays them before leaving)
 - ✅ Temp bin cards: Edit (opens the slide in the editor), inline main text and countdown minutes (1, 5, 10, 15)
 - ✅ Take + countdown overlay for countdown temp slides

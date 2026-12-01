@@ -4,9 +4,10 @@
 import { api, toast } from '../core/api.js';
 import { store } from './state.js';
 import { ops } from './ops.js';
-import { h, popMenu, promptModal, closeMenu } from './ui.js';
+import { h, popMenu, promptModal, closeMenu, esc } from './ui.js';
 import { openGallery, insertMedia } from './gallery.js';
 import { embedUrl } from '../render/elements.js';
+import { openScriptureForm } from '../core/scriptureForm.js';
 
 const SHAPES = [['rect', '▭'], ['ellipse', '◯'], ['triangle', '△'], ['star', '☆'], ['arrow', '➜'], ['line', '─'], ['callout', '💬'], ['hexagon', '⬡']];
 const EMOJI = '😀 😂 😍 🤩 😎 🤔 😮 😢 😡 👍 👎 👏 🙌 🙏 💪 👀 🔥 ✨ ⭐ 🌟 💡 🎉 🎊 🎯 🏆 🚀 💯 ✅ ❌ ⚠️ ❤️ 💙 💚 💜 🧡 📈 📉 📊 📣 🔔 🎤 🎬 🎵 🎮 💻 📱 🌍 ⏰ ☕ 🍕'.split(' ');
@@ -47,6 +48,17 @@ export const insert = {
   text: () => ops.add('text', { w: 1200, h: 300, content: '<p>Body text</p>', style: { fontFamily: 'var(--deck-font-body)', fontSize: 40, color: 'var(--deck-text)', lineHeight: 1.35 } }),
   bullets: () => ops.add('text', { w: 1200, h: 400, content: '<ul><li>First point</li><li>Second point</li><li>Third point</li></ul>', style: { fontFamily: 'var(--deck-font-body)', fontSize: 44, color: 'var(--deck-text)', lineHeight: 1.35 } }),
   shape: (shape) => ops.add('shape', { w: shape === 'line' ? 600 : 400, h: shape === 'line' ? 20 : 400, style: shape === 'line' ? { fill: 'var(--deck-accent)', strokeWidth: 8 } : { fill: 'var(--deck-accent)' }, props: { shape } }),
+  // Scripture: pick version / book / chapter / verse and type or paste the message. It is saved to the
+  // scripture bank and placed on the slide as the message with its reference underneath.
+  scripture: () => openScriptureForm({
+    token: store.sync.token,
+    insertLabel: 'Save & add to slide',
+    onInsert: ({ reference, version, text }) => ops.add('text', {
+      w: 1500, h: 480,
+      content: `<p>${esc(text)}</p><p><b>${esc(reference)} (${esc(version.toUpperCase())})</b></p>`,
+      style: { fontFamily: 'var(--deck-font-body)', fontSize: 52, color: 'var(--deck-text)', lineHeight: 1.4, align: 'center', valign: 'middle' },
+    }),
+  }),
   image: () => uploadAndInsert('image/*'),
   video: () => uploadAndInsert('video/*'),
   audio: () => uploadAndInsert('audio/*'),
@@ -74,6 +86,7 @@ export function openInsertMenu(anchor) {
     { label: 'Heading', icon: 'H', action: insert.heading },
     { label: 'Text box', icon: 'T', action: insert.text },
     { label: 'Bulleted list', icon: '•', action: insert.bullets },
+    { label: 'Scripture… (version, chapter, verse)', icon: '📖', action: insert.scripture },
     { label: 'Text style presets…', icon: 'Aa', action: () => openGallery('textStyles') },
     { header: 'Shapes' },
     { node: shapeRow },

@@ -6,7 +6,9 @@
 //   getPassage({ version, ref })    → { reference, version, verses: [{ book, chapter, verse, text }] }
 //   searchBible({ version, q })     → { version, query, results: [...] }   (offline versions only)
 //
-// Only public-domain translations are listed. A version is "offline" when
+// Public-domain translations are bundled/downloadable. Licensed ones (NIV) are "bank only": the crew types
+// or pastes the verses it uses into the scripture bank (functions/scriptureBank.js), then they work like any version.
+// Only public-domain translations are listed otherwise. A version is "offline" when
 // <DATA_DIR>/bible/<id>.json exists (written by `npm run bible:fetch -- <ids>`); otherwise passages
 // come from the public-domain bible-api.com service, cached in memory (LRU) with a timeout.
 //
@@ -17,6 +19,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { config } from '../libs/config.js';
+import { bankVerses, bankVersions, bankAll, bankRev } from './scriptureBank.js';
 
 export const BIBLE_API = 'https://bible-api.com';
 const ONLINE_TIMEOUT_MS = 8000;
@@ -33,6 +36,7 @@ export const VERSIONS = [
   { id: 'darby', name: 'Darby Bible', language: 'English', online: 'darby' },
   { id: 'webbe', name: 'World English Bible, British Edition', language: 'English', online: 'webbe' },
   { id: 'bsb', name: 'Berean Standard Bible', language: 'English', online: 'bsb' },
+  { id: 'niv', name: 'New International Version (NIV)', language: 'English', online: null, licensed: true },
 ];
 
 // Protestant canon, 66 books: [USFM id, name, chapters, ...extra abbreviations].
@@ -156,7 +160,12 @@ function offlineData(id) {
 const versionInfo = (id) => VERSIONS.find((v) => v.id === String(id || '').toLowerCase());
 
 export function listVersions() {
-  return VERSIONS.map((v) => ({ id: v.id, name: v.name, language: v.language, offline: !!offlineData(v.id), online: !!v.online }));
+  const counts = new Map(bankVersions().map((b) => [b.id, b.count]));
+  const list = VERSIONS.map((v) => ({ id: v.id, name: v.name, language: v.language, offline: !!offlineData(v.id), online: !!v.online, bank: counts.get(v.id) || 0, licensed: !!v.licensed }));
+  for (const [id, count] of counts) { // versions that only exist in the bank (ESV, NLT, …)
+    if (!VERSIONS.some((v) => v.id === id)) list.push({ id, name: `${id.toUpperCase()} (your scripture bank)`, language: 'English', offline: false, online: false, bank: count, licensed: true });
+  }
+  return list;
 }
 
 export function listBooks() {
@@ -164,8 +173,9 @@ export function listBooks() {
 }
 
 function resolveVersion(version) {
-  const v = versionInfo(version || 'kjv');
-  if (!v) throw badRequest(`Unknown version "${version}". Available: ${VERSIONS.map((x) => x.id).join(', ')}`);
+  const id = String(version || 'kjv').toLowerCase();
+  const v = versionInfo(id) || (bankVersions().some((b) => b.id === id) ? { id, name: `${id.toUpperCase()} (your scripture bank)`, language: 'English', online: null, licensed: true } : null);
+  if (!v) throw badRequest(`Unknown version "${version}". Available: ${listVersions().map((x) => x.id).join(', ')}`);
   return v;
 }
 
@@ -227,12 +237,16 @@ export async function getPassage({ version, ref } = {}) {
   const p = parseReference(ref);
   const reference = formatReference(p);
   const entry = offlineData(v.id);
-  const key = `${v.id}|${reference}|${entry ? entry.mtimeMs : 'online'}`;
+  const key = `${v.id}|${reference}|${entry ? entry.mtimeMs : 'online'}|b${bankRev()}`;
   const hit = cacheGet(key);
   if (hit) return structuredClone(hit);
   let verses;
-  if (entry) verses = offlinePassage(entry, p);
+  const banked = bankVerses(v.id, p);
+  const wanted = p.startVerse != null && p.startChapter === p.endChapter ? (p.endVerse ?? p.startVerse) - p.startVerse + 1 : 0;
+  if (banked.length && (wanted ? banked.length === wanted : !entry && !v.online)) verses = banked; // user-supplied text wins when it covers the request
+  else if (entry) verses = offlinePassage(entry, p);
   else if (v.online) verses = await onlinePassage(v, p);
+  else if (v.licensed) throw notFound(`${formatReference(p)} is not in your ${v.id.toUpperCase()} scripture bank yet. Add it with “Add verse” (type it or paste it); ${v.name.replace(/ \(NIV\)/, '')} text is licensed so it can't be downloaded.`);
   else throw Object.assign(new Error(`${v.name} is available offline only. Download it with: npm run bible:fetch -- ${v.id}`), { status: 404 });
   if (!verses.length) throw notFound(`${reference} was not found in ${v.name}`);
   if (verses.length > MAX_VERSES) throw badRequest(`That passage has ${verses.length} verses; pick at most ${MAX_VERSES}`);
@@ -245,6 +259,7 @@ export async function getPassage({ version, ref } = {}) {
 export function searchBible({ version, q, limit = 50 } = {}) {
   const v = resolveVersion(version);
   const entry = offlineData(v.id);
+  if (!entry && bankVersions().some((b) => b.id === v.id)) return searchBank(v, q, limit);
   if (!entry) throw badRequest(`Search needs an offline copy of ${v.name}. Download it with: npm run bible:fetch -- ${v.id}`);
   const words = String(q || '').toLowerCase().split(/\s+/).map((w) => w.replace(/[^\p{L}\p{N}']/gu, '')).filter((w) => w.length >= 2).slice(0, 8);
   if (!words.length) throw badRequest('Type at least one word (two letters or more) to search');
@@ -263,6 +278,15 @@ export function searchBible({ version, q, limit = 50 } = {}) {
     }));
   }
   return { version: { id: v.id, name: v.name }, query: words.join(' '), total, results };
+}
+
+function searchBank(v, q, limit) {
+  const words = String(q || '').toLowerCase().split(/\s+/).map((w) => w.replace(/[^\p{L}\p{N}']/gu, '')).filter((w) => w.length >= 2).slice(0, 8);
+  if (!words.length) throw badRequest('Type at least one word (two letters or more) to search');
+  const max = Math.max(1, Math.min(200, Number(limit) || 50));
+  const hits = bankAll(v.id).filter((x) => words.every((w) => x.text.toLowerCase().includes(w)));
+  const results = hits.slice(0, max).map((x) => ({ reference: `${x.book} ${x.chapter}:${x.verse}`, ...x }));
+  return { version: { id: v.id, name: v.name }, query: words.join(' '), total: hits.length, results };
 }
 
 // Book lookup by USFM id (used by the fetch script and tests).

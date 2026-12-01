@@ -7,6 +7,7 @@
 // reference | verse | version) and adds them to deck.tempSlides with deck:replace (crew).
 // "Add & take now" then puts the first new slide on air (studio:temp).
 import { api, deckUrl, toast, esc, uid } from '../core/api.js';
+import { openScriptureForm } from '../core/scriptureForm.js';
 
 const STYLE_ID = 'ss-bible-css';
 const CSS = `
@@ -212,6 +213,7 @@ export async function openBiblePicker({ sync, deck, onInsert } = {}) {
     </div>
     <div class="bb-actions">
       <span class="muted grow" data-out="count"></span>
+      <button class="btn" data-act="bank" title="Type or paste a verse (e.g. NIV) into your scripture bank">➕ Add verse</button>
       <button class="btn" data-close>Cancel</button>
       <button class="btn primary" data-act="add" disabled>Add to temp bin</button>
       <button class="btn live" data-act="take" disabled title="Add the slides and put the first one on air">Add &amp; take now</button>
@@ -228,7 +230,7 @@ export async function openBiblePicker({ sync, deck, onInsert } = {}) {
   const style = () => styles.find((s) => s.id === f('style').value) || styles[0];
 
   function updateSearchRow() {
-    const offline = !!version().offline;
+    const offline = !!version().offline || version().bank > 0;
     out('searchRow').classList.toggle('hidden', !offline);
     if (!offline) out('results').innerHTML = '';
   }
@@ -364,6 +366,19 @@ export async function openBiblePicker({ sync, deck, onInsert } = {}) {
     const act = e.target.closest('[data-act]')?.dataset.act;
     if (act === 'lookup') { clearTimeout(typeTimer); lookup(f('ref').value); }
     if (act === 'search') search();
+    if (act === 'bank') {
+      openScriptureForm({ token: sync.token, initial: { version: version().id }, onSaved: (r) => {
+        // Refresh the version list (new counts / new versions), then look the verse up.
+        api('/api/bible/versions').then((vs) => {
+          versions = vs;
+          f('version').innerHTML = versions.map((v) => opt(v.id, `${v.id.toUpperCase()} · ${v.name} (${v.offline ? 'offline' : v.online ? 'online' : v.bank ? `${v.bank} saved` : 'add verses'})`, v.id === r.version)).join('');
+          updateSearchRow();
+          f('ref').value = r.reference;
+          lookup(r.reference);
+        }).catch(() => {});
+      } });
+      return;
+    }
     if (act !== 'add' && act !== 'take') return;
     if (!passage) return;
     const parts = chunks();

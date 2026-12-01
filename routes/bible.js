@@ -2,10 +2,15 @@
 //   GET /api/bible/versions                         → [{ id, name, language, offline, online }]
 //   GET /api/bible/books?version=                   → [{ id, name, chapters, abbr }]
 //   GET /api/bible/passage?version=&ref=John 3:16   → { reference, version, verses: [{ book, chapter, verse, text }] }
-//   GET /api/bible/search?version=&q=&limit=        → { version, query, total, results } (offline versions only)
+//   GET /api/bible/search?version=&q=&limit=        → { version, query, total, results } (offline / bank versions)
+//   POST /api/decks/:token/scripture                 (crew) body { text, version?, ref?, save? = true }
+//        → { version, reference, verses, saved: { added, updated } | null }  Parses typed/pasted verse text and stores it in the
+//        scripture bank (functions/scriptureBank.js). save:false only parses. 400 when it can't be understood.
 // Per-IP limit: RATE_LIMIT_BIBLE_PER_MIN (default 60, 0 = off). Off when NODE_ENV=test unless set explicitly.
 import { Router } from 'express';
 import { listVersions, listBooks, getPassage, searchBible } from '../functions/bible.js';
+import { parseScripture, addToBank } from '../functions/scriptureBank.js';
+import { deckParam, requireAccess } from '../libs/auth.js';
 import { WindowLimiter } from '../libs/ratelimit.js';
 
 export const router = Router();
@@ -42,5 +47,15 @@ router.get('/api/bible/passage', limitBible, async (req, res) => {
 router.get('/api/bible/search', limitBible, (req, res) => {
   try {
     res.json(searchBible({ version: String(req.query.version || 'kjv'), q: String(req.query.q || ''), limit: req.query.limit }));
+  } catch (e) { send(res, e); }
+});
+
+router.post('/api/decks/:token/scripture', deckParam, requireAccess('crew'), limitBible, (req, res) => {
+  try {
+    const b = req.body || {};
+    const r = parseScripture(b.text, { version: b.version, ref: b.ref });
+    if (!r.version && b.save !== false) throw Object.assign(new Error('Which Bible version is this? Choose one (for example NIV).'), { status: 400 });
+    const saved = b.save === false ? null : addToBank({ version: r.version, bookId: r.parsed.book.id, verses: r.verses });
+    res.status(saved ? 201 : 200).json({ version: r.version, book: r.parsed.book.id, reference: r.reference, verses: r.verses, saved });
   } catch (e) { send(res, e); }
 });

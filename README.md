@@ -116,6 +116,8 @@ The presenter console uses the same B, Z and H keys for blackout, freeze and hol
 
 The 📖 Scripture picker in the studio's Temp bin builds Bible temp slides. It uses only public-domain translations, read online by default. To read and search offline, download them once on the server: `npm run bible:fetch -- kjv web`.
 
+Licensed versions such as the **NIV** cannot be bundled, so they work through the **scripture bank**: add verses with **➕ Add verse** in the picker or Insert → Scripture… in the editor (type or paste). They are stored in `stagesync-data/bible/bank.json` and then behave like any other version, including keyword search. Make sure your church licence covers this use.
+
 Presentation clickers that send Page Up and Page Down work out of the box.
 
 ## Supported formats

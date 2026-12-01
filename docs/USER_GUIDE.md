@@ -213,6 +213,8 @@ Use scripture for readings, prayers and talks. In the studio's **Temp bin**, pre
 4. **Slides.** Choose a **Style** (the layout of the slide), and **Verses per slide** for a long passage. A long passage is split across several slides, and **Verse numbers** can be turned on or off.
 5. Press **Add to temp bin**, or **Add & take now** to add the slides and put the first one on air.
 
+**NIV and other licensed versions.** The NIV (and ESV, NLT and similar) are copyrighted, so they are not built in. Add the verses you need to your **scripture bank**: press **➕ Add verse** in the picker, or in the editor use **Insert → Scripture…**. Choose the version, book, chapter and verse and type or paste the message. You can paste a whole quote such as `"For God so loved the world…" John 3:16 NIV` and the fields fill themselves. Pasting a scripture that names its version into any slide text box also saves it. Saved verses show up in the picker under that version, with keyword search, for every deck on this server. Use only text your licence allows.
+
 Scripture slides are ordinary temp slides afterwards. You can edit them, insert them into the running order, or take them like any other.
 
 **For the server operator.** Online lookup works with no setup. To read and search without internet access, download the translations on the server once: `npm run bible:fetch -- kjv web`. Run `npm run bible:fetch -- --list` to see what is available. The files are stored in the data folder and used without a restart. The rate limit for lookups is `RATE_LIMIT_BIBLE_PER_MIN`.

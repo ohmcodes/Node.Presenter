@@ -369,7 +369,12 @@ Logic is in `functions/bible.js`, routes in `routes/bible.js`. Only public-domai
 
 A version is **offline** when `DATA_DIR/bible/<id>.json` exists (see `npm run bible:fetch -- kjv web`). Otherwise passages come from the online public-domain service (bible-api.com, 8 s timeout, cached in memory). Keyword search needs an offline copy. Passages are read from the offline file when there is one, so a downloaded version never needs the network.
 
-Available versions: `kjv`, `web`, `asv`, `bbe`, `ylt` (offline only), `darby`, `webbe`, `bsb`. The `version` parameter defaults to `kjv`.
+Available versions: `kjv`, `web`, `asv`, `bbe`, `ylt` (offline only), `darby`, `webbe`, `bsb`, and `niv` (licensed: bank only), plus any other tag present in the scripture bank (the list marks them `licensed: true`, with `bank` = verse count).
+
+**Scripture bank.** `functions/scriptureBank.js` stores verses typed or pasted by the crew in `DATA_DIR/bible/bank.json` (`{ version, verses: { <id>: { <USFM book>: { <chapter>: { <verse>: text } } } } }`). Banked verses win when they cover the requested verses; bank-only versions return what is banked, or `404` with a hint.
+
+#### `POST /api/decks/:token/scripture`
+Access: `crew`. Body: `{ "text": "…", "version"?: "niv", "ref"?: "John 3:16", "save"?: true }`. The text may contain the reference and a version tag (`… John 3:16 (NIV)`); `ref` and `version` override them. For several verses, number each one (`28 … 29 …`). One chapter at a time. Response `201` (or `200` with `save:false`): `{ version, book, reference, verses: [{ chapter, verse, text }], saved: { added, updated } | null }`. `400` when it cannot be read or no version is known. Shares the `RATE_LIMIT_BIBLE_PER_MIN` limit. The `version` parameter defaults to `kjv`.
 
 Per-IP limit: `RATE_LIMIT_BIBLE_PER_MIN` lookups per minute on `passage` and `search` (default 60; `0` turns it off). Over the limit the response is `429` with `Retry-After`. The list routes are not limited.
 

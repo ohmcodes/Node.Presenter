@@ -3,6 +3,7 @@
 import { store } from './state.js';
 import { sanitizeHtml } from '../render/sanitize.js';
 import { h, debounce, promptModal } from './ui.js';
+import { saveScriptureFromPaste } from '../core/scriptureForm.js';
 
 let session = null; // { id, body, toolbar, stage, save }
 
@@ -124,6 +125,8 @@ function onPaste(e) {
   e.preventDefault();
   const t = e.clipboardData?.getData('text/plain') || '';
   document.execCommand('insertText', false, t);
+  // A pasted scripture that names its version (… John 3:16 NIV) goes into the scripture bank too.
+  if (store.sync?.token) saveScriptureFromPaste(store.sync.token, t);
 }
 
 function onBlur(e) {
