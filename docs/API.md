@@ -4,7 +4,7 @@ Every REST route is defined in `routes/*.js`. Every socket event is handled in `
 
 ## 1. Conventions
 
-**Base URL.** Production is `https://stagesync.ohmcodes.com`. Local development is `http://localhost:3017`. Share links are built from `PUBLIC_URL`.
+**Base URL.** Production is `https://stagesync.ohmcodes.com`. Local development is `http://localhost:3018`. Share links are built from `PUBLIC_URL`.
 
 **Format.** Requests and responses are JSON unless noted. Multipart uploads use the field names listed for each route.
 

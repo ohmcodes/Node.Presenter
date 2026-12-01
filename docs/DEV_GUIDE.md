@@ -155,9 +155,9 @@ Several screens show the same show at the same time: an editor, a studio, a pres
 - A new kind of uploaded file must be added to the `ALLOWED` pattern in `routes/media.js` on purpose, and you must check it renders in the sandbox.
 - Any new place that renders user HTML must go through `sanitize.js` or `notesHtml`, never raw `innerHTML`.
 
-## 11. The project-named volume and port 3017
+## 11. The project-named volume and port 3018
 
-**Decision.** Data lives in `stagesync-data/` locally and in the Docker volume `stagesync_data`, mounted at `/app/stagesync-data`. The port is always 3017.
+**Decision.** Data lives in `stagesync-data/` locally and in the Docker volume `stagesync_data`, mounted at `/app/stagesync-data`. The port is always 3018.
 
 **Why.** Many containers on one host use generic names such as `data`. A generic volume name can attach to someone else's data or be pruned with theirs. A project name is unique and easy to spot in `docker volume ls`. A fixed port means the Dockerfile, the compose files, the Caddy and nginx upstreams, Electron's local server and the Android launcher all point at the same address, and the docs can name it once.
 

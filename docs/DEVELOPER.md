@@ -19,7 +19,7 @@ cp .env.example .env          # optional, the defaults work
 npm run dev                   # node --watch server.js
 ```
 
-Open http://localhost:3017. Create a deck from the landing page. The server stores decks in `./stagesync-data/` (`DATA_DIR`).
+Open http://localhost:3018. Create a deck from the landing page. The server stores decks in `./stagesync-data/` (`DATA_DIR`).
 
 The server reloads on file changes under `npm run dev`. Client files under `public/` are read from disk on each request, so a browser refresh is enough. The service worker is network-first for `/public/js/` and `/public/css/`, and stale-while-revalidate for other `/public/` files. Bump `VERSION` in `public/sw.js` on every release (it is `stagesync-v0.1.0` now) so clients drop old caches.
 
@@ -29,7 +29,7 @@ The server reloads on file changes under `npm run dev`. Client files under `publ
 
 | Variable | Default | Used by | Purpose |
 |---|---|---|---|
-| `PORT` | `3017` | `libs/config.js` | HTTP port. StageSync always uses 3017 unless you change it. |
+| `PORT` | `3018` | `libs/config.js` | HTTP port. StageSync always uses 3018 unless you change it. |
 | `HOST` | `0.0.0.0` | `libs/config.js` | Bind address. Use `127.0.0.1` behind a reverse proxy on the same host. |
 | `PUBLIC_URL` | `http://localhost:<PORT>` | `libs/config.js`, share links, cookies | Public base URL. It builds share links and QR codes. Cookies are `Secure` when it starts with `https`. Trailing slash is removed. |
 | `TRUST_PROXY` | `0` | `libs/app.js` | Set to `1` behind Caddy or nginx so client IPs and secure cookies work. It also sets the client IP that the rate limits and PIN lockouts use. |
@@ -48,7 +48,7 @@ Read only by the environment, not by `config.js`:
 
 - `npm_package_version`: set by npm. It fills the `version` field of `/healthz` and `/api/config`.
 
-The Docker image sets `NODE_ENV=production`, `PORT=3017` and `DATA_DIR=/app/stagesync-data`.
+The Docker image sets `NODE_ENV=production`, `PORT=3018` and `DATA_DIR=/app/stagesync-data`.
 
 ## 4. npm scripts
 
@@ -219,17 +219,17 @@ Manual checks that the tests do not cover: the renderer's look and animations, t
 3. **Tests.** Run `npm test`. All suites should pass. A skipped LibreOffice test is acceptable only if LibreOffice is not installed.
 4. **Smoke test.** `npm run dev`, create a deck from a template, edit a slide, open `/live` in a second window, take a slide, and check the console for errors.
 5. **Assets.** If the logo changed, run `node deploy/scripts/make-icons.js`. If fonts changed, run `npm run fonts:fetch` and update `CREDITS.md`.
-6. **Docker.** `docker compose up -d --build`, then `curl http://localhost:3017/healthz`. The image health check does the same.
+6. **Docker.** `docker compose up -d --build`, then `curl http://localhost:3018/healthz`. The image health check does the same.
 7. **Desktop and Android** (only when shipping them): `npm run build:win` and `npm run build:android`. Test the installer or APK on real hardware and record the result in `FEATURES.md`.
 8. **Tag and push** according to the repo's branch policy. Do not push untested builds to the production server.
 
 ## 10. Docker and production notes
 
-- **Dev image.** `docker-compose.yaml` builds the root `Dockerfile` and publishes `3017:3017`. The data volume is `stagesync_data` mounted at `/app/stagesync-data`.
+- **Dev image.** `docker-compose.yaml` builds the root `Dockerfile` and publishes `3018:3018`. The data volume is `stagesync_data` mounted at `/app/stagesync-data`.
 - **Image.** `node:24-bookworm-slim`, runs as the `node` user, installs production dependencies only, and includes headless LibreOffice by default (`--build-arg WITH_LIBREOFFICE=false` removes it, saving about 600 MB). The health check calls `/healthz`.
 - **Prod stack.** `deploy/docker-compose.prod.yaml` runs StageSync plus Caddy. StageSync is not published to the host. Caddy handles HTTPS for `stagesync.ohmcodes.com` on ports 80 and 443. The compose file sets `PUBLIC_URL`, `TRUST_PROXY=1`, `NODE_ENV=production` and the data volume. Values under `environment:` win over the same keys in `.env`.
 - **Volume naming.** The data volume is `stagesync_data` (Docker name) and `stagesync-data` (folder name). Do not rename it to a generic name such as `data`. Other containers on the same host use generic names, and a clash would expose or overwrite StageSync data.
-- **Port.** 3017 everywhere: the app, the Dockerfile, the compose files, Electron's local server and the Caddy and nginx upstreams.
+- **Port.** 3018 everywhere: the app, the Dockerfile, the compose files, Electron's local server and the Caddy and nginx upstreams.
 - **Backups.** Back up the `stagesync_data` volume. `deploy/README.md` §1 has the commands. Stop the app first for a consistent SQLite copy.
 - **Proxy.** Behind Caddy or nginx, set `TRUST_PROXY=1`. Without it, client IPs are wrong and secure cookies may not be set. The rate limits and PIN lockouts also key on the client IP, so without it every client shares the proxy's limit. nginx needs WebSocket upgrade headers and a long read timeout (`deploy/nginx/stagesync.conf` already sets both).
 - **Single process.** Live state lives in memory, one `LiveRoom` per deck, in the server process. Run one StageSync process per data directory. Running two processes against the same data would give each its own live state.

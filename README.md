@@ -48,7 +48,7 @@ npm install
 npm run dev
 ```
 
-Open **http://localhost:3017**. Decks are stored in `./stagesync-data/`. Copy `.env.example` to `.env` to change the port, the public URL, upload and import limits, creation limits, deck expiry (`DECK_TTL_DAYS`) or the LibreOffice path.
+Open **http://localhost:3018**. Decks are stored in `./stagesync-data/`. Copy `.env.example` to `.env` to change the port, the public URL, upload and import limits, creation limits, deck expiry (`DECK_TTL_DAYS`) or the LibreOffice path.
 
 ## Docker
 
@@ -56,7 +56,7 @@ Open **http://localhost:3017**. Decks are stored in `./stagesync-data/`. Copy `.
 docker compose up -d --build
 ```
 
-Open **http://localhost:3017**. Data lives in the named volume **`stagesync_data`**, mounted at `/app/stagesync-data`. The image includes headless LibreOffice for legacy formats. Build without it with `--build-arg WITH_LIBREOFFICE=false`.
+Open **http://localhost:3018**. Data lives in the named volume **`stagesync_data`**, mounted at `/app/stagesync-data`. The image includes headless LibreOffice for legacy formats. Build without it with `--build-arg WITH_LIBREOFFICE=false`.
 
 ## Production deploy
 

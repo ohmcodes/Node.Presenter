@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
-const port = Number(process.env.PORT || 3017);
+const port = Number(process.env.PORT || 3018);
 
 export const config = {
   root: ROOT,

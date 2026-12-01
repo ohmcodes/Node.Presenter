@@ -216,7 +216,7 @@ Status reflects the code at version 0.1.0. A ✅ means the feature exists and is
 ## 18. Deployment and operations
 
 - ✅ Dockerfile (Node 24, non-root user, health check)
-- ✅ `docker-compose.yaml` with the named volume `stagesync_data` and port 3017
+- ✅ `docker-compose.yaml` with the named volume `stagesync_data` and port 3018
 - ✅ Production compose stack with Caddy (automatic HTTPS)
 - ✅ nginx alternative configuration (WebSocket upgrade, 200 MB uploads, long timeouts)
 - ✅ Content-Security-Policy on HTML screens (scripts from the app origin only); media served under a sandbox CSP

@@ -1,4 +1,4 @@
-# Development / single-host run:  docker compose up -d --build   →  http://localhost:3017
+# Development / single-host run:  docker compose up -d --build   →  http://localhost:3018
 # Production behind Caddy + TLS:  see deploy/docker-compose.prod.yaml
 name: stagesync
 services:
@@ -10,10 +10,10 @@ services:
       - path: .env
         required: false
     environment:
-      PORT: 3017
+      PORT: 3018
       DATA_DIR: /app/stagesync-data
     ports:
-      - "3017:3017"
+      - "3018:3018"
     volumes:
       - stagesync_data:/app/stagesync-data
 

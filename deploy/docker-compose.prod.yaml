@@ -15,13 +15,13 @@ services:
         required: false
     environment:
       NODE_ENV: production
-      PORT: 3017
+      PORT: 3018
       PUBLIC_URL: https://stagesync.ohmcodes.com
       TRUST_PROXY: 1
       DATA_DIR: /app/stagesync-data
     # Not published to the host: only Caddy reaches it on the internal network.
     expose:
-      - "3017"
+      - "3018"
     volumes:
       - stagesync_data:/app/stagesync-data
     networks:

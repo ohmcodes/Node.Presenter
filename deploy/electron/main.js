@@ -2,7 +2,7 @@
 //
 // Two modes (Settings window, stored in <userData>/settings.json):
 //   remote : load a StageSync server (default https://stagesync.ohmcodes.com)
-//   local  : start the bundled StageSync server (Electron's Node via ELECTRON_RUN_AS_NODE) on PORT 3017
+//   local  : start the bundled StageSync server (Electron's Node via ELECTRON_RUN_AS_NODE) on PORT 3018
 //            with DATA_DIR in userData, for offline / LAN shows. "Share on LAN" binds 0.0.0.0.
 //
 // Extras: one window per role, "Open Live on display" = frameless kiosk window on a chosen monitor
@@ -20,7 +20,7 @@ const TOKEN_RE = /^[a-z0-9]{4,40}$/i;
 const ICON = app.isPackaged ? path.join(process.resourcesPath, 'icon.png') : path.join(__dirname, '..', '..', 'assets', 'icons', 'icon.png');
 
 // ---------- settings ----------
-const DEFAULTS = { mode: 'remote', serverUrl: 'https://stagesync.ohmcodes.com', localPort: 3017, lanShare: false, lastToken: '' };
+const DEFAULTS = { mode: 'remote', serverUrl: 'https://stagesync.ohmcodes.com', localPort: 3018, lanShare: false, lastToken: '' };
 const settingsFile = () => path.join(app.getPath('userData'), 'settings.json');
 let settings = { ...DEFAULTS };
 function loadSettings() {

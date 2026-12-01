@@ -13,7 +13,7 @@ All four stay in sync over Socket.IO. Production runs at `https://stagesync.ohmc
 | Task | Command |
 |---|---|
 | Install | `npm install` |
-| Run (dev, auto-reload) | `npm run dev` → http://localhost:3017 |
+| Run (dev, auto-reload) | `npm run dev` → http://localhost:3018 |
 | Run | `npm start` |
 | Tests | `npm test` (node:test) |
 | Fetch self-hosted fonts | `npm run fonts:fetch` |
@@ -42,7 +42,7 @@ All four stay in sync over Socket.IO. Production runs at `https://stagesync.ohmc
 - The server is authoritative for live state. Clients send intents and render the `state` they receive.
 - One slide renderer (`public/js/render/renderer.js`) is used everywhere: editor, monitors, live, export.
 - No front-end build step; vanilla ES modules only. Vendor libraries are served from `node_modules` via static routes.
-- Port **3017**. Data lives in **`stagesync-data/`** (Docker volume `stagesync_data`), never a generic `/data`.
+- Port **3018**. Data lives in **`stagesync-data/`** (Docker volume `stagesync_data`), never a generic `/data`.
 - Keep `README.md`, `CHANGELOG.md`, `FEATURES.md`, `CREDITS.md`, `docs/*` current with every feature.
 - Fonts and graphics must be open-licensed (SIL OFL / MIT) and listed in `CREDITS.md`.
 

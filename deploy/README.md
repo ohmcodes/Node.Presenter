@@ -35,7 +35,7 @@ docker compose -f deploy/docker-compose.prod.yaml logs -f
 ```
 - Ports **80** and **443** (TCP and UDP) must be open. Caddy redirects HTTP to HTTPS and renews the certificate itself.
 - The app container is **not** published to the host. Only Caddy reaches it on the `stagesync_net` network.
-- The compose file sets `PUBLIC_URL=https://stagesync.ohmcodes.com`, `TRUST_PROXY=1` and `PORT=3017`. These override `.env`.
+- The compose file sets `PUBLIC_URL=https://stagesync.ohmcodes.com`, `TRUST_PROXY=1` and `PORT=3018`. These override `.env`.
 - Data (SQLite + uploaded media) lives in the named volume **`stagesync_data`**, mounted at `/app/stagesync-data`. It is project-named on purpose, never a generic `/data`.
 - Caddy's certificates live in `stagesync_caddy_data` and its config in `stagesync_caddy_config`.
 
@@ -71,7 +71,7 @@ The Docker image installs headless LibreOffice by default (`WITH_LIBREOFFICE=tru
 - On bare-metal / Windows, install LibreOffice and StageSync detects `soffice` automatically. You can also set `SOFFICE_PATH`, for example `C:\Program Files\LibreOffice\program\soffice.exe`.
 
 ### nginx instead of Caddy
-Run the app on the host (`HOST=127.0.0.1 PORT=3017 TRUST_PROXY=1 PUBLIC_URL=https://stagesync.ohmcodes.com node server.js`, for example under systemd or pm2). Then use `nginx/stagesync.conf` and `certbot --nginx -d stagesync.ohmcodes.com`. The config already sets the WebSocket `Upgrade`/`Connection` headers, `proxy_read_timeout 3600s` and `client_max_body_size 200m`.
+Run the app on the host (`HOST=127.0.0.1 PORT=3018 TRUST_PROXY=1 PUBLIC_URL=https://stagesync.ohmcodes.com node server.js`, for example under systemd or pm2). Then use `nginx/stagesync.conf` and `certbot --nginx -d stagesync.ohmcodes.com`. The config already sets the WebSocket `Upgrade`/`Connection` headers, `proxy_read_timeout 3600s` and `client_max_body_size 200m`.
 
 ---
 
@@ -142,7 +142,7 @@ Development run (uses the repo's server files directly): `cd deploy/electron && 
 
 **Modes** (File > Settings, stored in `%APPDATA%\StageSync\settings.json`):
 - **Connect to a server** (default `https://stagesync.ohmcodes.com`).
-- **Local server**: starts the bundled server with Electron's own Node (`ELECTRON_RUN_AS_NODE`) on port 3017, with data in `%APPDATA%\StageSync\stagesync-data`. Tick *Share on LAN* to bind `0.0.0.0` so phones and tablets on the same network can join at `http://<pc-ip>:3017`. The log is in `server.log` in the same folder.
+- **Local server**: starts the bundled server with Electron's own Node (`ELECTRON_RUN_AS_NODE`) on port 3018, with data in `%APPDATA%\StageSync\stagesync-data`. Tick *Share on LAN* to bind `0.0.0.0` so phones and tablets on the same network can join at `http://<pc-ip>:3018`. The log is in `server.log` in the same folder.
 
 **Menus:**
 - Window > New Editor / Presenter / View / Live window (`Ctrl+Shift+1..4`). These use the token of the focused window.

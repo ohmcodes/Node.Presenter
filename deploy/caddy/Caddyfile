@@ -12,7 +12,7 @@ stagesync.ohmcodes.com {
 		max_size 200MB
 	}
 
-	reverse_proxy stagesync:3017 {
+	reverse_proxy stagesync:3018 {
 		# keep long-lived socket.io connections open
 		flush_interval -1
 		transport http {
