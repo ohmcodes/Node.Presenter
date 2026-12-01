@@ -2,7 +2,10 @@
 // survive scaling; curved text swaps the body for an SVG textPath.
 import { escapeHtml, textOf, safeColor } from './sanitize.js';
 
-export const EFFECTS = ['neon', 'gradient', 'outline', 'extrude', 'chrome', 'glitch', 'long-shadow', 'curved', 'typewriter', 'highlight'];
+export const EFFECTS = ['neon', 'gradient', 'outline', 'extrude', 'chrome', 'glitch', 'long-shadow', 'curved', 'typewriter', 'highlight',
+  'rainbow', 'shimmer', 'neon-flicker', 'glow-pulse'];
+// Effects that use effectColor2 (the inspector shows a second colour for these).
+export const TWO_COLOR_EFFECTS = ['gradient', 'glitch', 'shimmer'];
 
 const c1 = (s) => safeColor(s.effectColor, 'var(--deck-accent)');
 const c2 = (s) => safeColor(s.effectColor2, 'var(--deck-accent-2)');
@@ -60,6 +63,20 @@ export function applyTextEffect(body, style, { animate = true, w = 0, h = 0 } = 
     case 'curved':
       curved(body, style, w, h);
       break;
+    // Animated effects: CSS keyframes in render.css (paused in thumbnails and for prefers-reduced-motion).
+    case 'rainbow':
+      break;
+    case 'shimmer':
+      s.setProperty('--fx-c1', safeColor(style.effectColor, 'var(--deck-text)'));
+      s.setProperty('--fx-c2', safeColor(style.effectColor2, '#ffffff'));
+      break;
+    case 'neon-flicker':
+    case 'glow-pulse': {
+      const c = c1(style);
+      s.setProperty('--fx-c1', c);
+      if (fx === 'neon-flicker') s.textShadow = `0 0 .04em #fff, 0 0 .12em ${c}, 0 0 .3em ${c}, 0 0 .6em ${c}, 0 0 1.1em ${c}`;
+      break;
+    }
     default:
   }
 }

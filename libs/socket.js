@@ -116,11 +116,17 @@ export function attachSockets(httpServer, { app } = {}) {
     studio('studio:take', (p, l) => l.take(who(), p.transition));
     studio('studio:temp', (p, l) => l.takeTemp(p.slideId, who(), p.transition));
     studio('studio:pushEdits', (p, l) => l.pushEdits(who()));
-    studio('studio:set', (p, l) => l.set(p.key, p.value, who()));
+    // Crew may set every key; the presenter only blackout / freeze / hold (auth.PRESENTER_SET_KEYS).
+    guard('studio:set', can.screen, (p, live) => {
+      if (!can.setKey(access, p.key)) throw new Error('not allowed');
+      broadcastState(token, live.set(p.key, p.value, who()));
+    });
     studio('studio:transition', (p, l) => l.setTransition(p.transition, who()));
     studio('overlay:set', (p, l) => l.setOverlay(p.name, p.data, who()));
     studio('message:send', (p, l) => l.sendMessage(p.text, who()));
-    guard('timer', can.timer, (p, live) => { broadcastState(token, live.timer(p.action, who())); });
+    guard('timer', can.timer, (p, live) => { broadcastState(token, live.timer(p.action, who(), { target: p.target })); });
+    // Presenter (or crew) → crew message. Empty text clears.
+    guard('message:crew', can.crewMessage, (p, live) => { broadcastState(token, live.sendCrewMessage(p.text, who())); });
 
     // ---- deck edits (crew) --------------------------------------------------------------
     // One slide: everyone gets a small `deck:slide` patch, not the whole deck.

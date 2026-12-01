@@ -88,7 +88,7 @@ export function paintBackground(layer, bg, { thumb = false, muted = true } = {})
       }
       break;
     }
-    case 'template': paintTemplate(layer, b.value); break;
+    case 'template': paintTemplate(layer, b.value, { thumb }); break;
     default: layer.style.background = String(b.value || 'var(--deck-bg)');
   }
   if (b.dim > 0) {
@@ -100,13 +100,26 @@ export function paintBackground(layer, bg, { thumb = false, muted = true } = {})
   void muted;
 }
 
-function paintTemplate(layer, id) {
+// Animated template backgrounds (backgrounds.json `animated: true`, category "animated") are SVGs with
+// internal CSS keyframes and/or SMIL. They are inlined like every template SVG, so both play. Thumbnails
+// and prefers-reduced-motion hold them still: CSS animations are paused by render.css, SMIL here.
+const reducedMotion = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+function holdStill(layer) {
+  layer.querySelectorAll('svg').forEach((svg) => { try { svg.pauseAnimations?.(); svg.setCurrentTime?.(0); } catch { /* not an SVGSVGElement */ } });
+}
+
+function paintTemplate(layer, id, { thumb = false } = {}) {
   layer.style.background = 'var(--deck-bg)';
   const meta = catalogSync()?.byId.backgrounds.get(id);
+  if (meta?.animated) layer.classList.add('ss-bg-animated');
   if (meta?.kind === 'css') { layer.style.background = meta.src; return; }
   // Convention fallback lets the renderer work before the catalogue has loaded.
   const url = meta?.src || `/assets/templates/backgrounds/${String(id).replace(/[^a-z0-9_-]/gi, '')}.svg`;
-  const put = (text) => { if (text) layer.insertAdjacentHTML('afterbegin', uniquifySvgIds(text)); };
+  const put = (text) => {
+    if (!text) return;
+    layer.insertAdjacentHTML('afterbegin', uniquifySvgIds(text));
+    if (thumb || reducedMotion()) holdStill(layer);
+  };
   const cached = getSvgText(url);
   if (cached) put(cached);
   else fetchSvgText(url).then((t) => { if (layer.dataset.bgId === id) put(t); });

@@ -2,16 +2,17 @@
 // into click steps, and lets the crew add / reorder / tweak / preview them.
 // Reordering writes an explicit `order` to every animation on the slide (the renderer sorts by it).
 import { store, uid } from './state.js';
-import { buildTimeline } from '../render/animate.js';
+import { buildTimeline, ANIMATION_EFFECTS } from '../render/animate.js';
 import { createStage } from '../render/renderer.js';
 import { h, selectInput, numInput, textInput, section, modal } from './ui.js';
 
-const EFFECTS = {
-  entrance: ['fade', 'fly-left', 'fly-right', 'fly-up', 'fly-down', 'zoom', 'pop', 'spin', 'bounce', 'wipe', 'blur', 'typewriter'],
-  emphasis: ['pulse', 'shake', 'spin', 'bounce', 'zoom', 'fade', 'blur'],
-  exit: ['fade', 'fly-left', 'fly-right', 'fly-up', 'fly-down', 'zoom', 'pop', 'spin', 'wipe', 'blur'],
-  motion: ['path'],
+// Effect ids come from the renderer (single source of truth); labels are for the dropdown only.
+const EFFECTS = ANIMATION_EFFECTS;
+const EFFECT_LABEL = {
+  'slide-blur-in': 'slide + blur', 'flip-in': 'flip', 'rotate-in': 'rotate', 'letter-by-letter': 'letter by letter (text)',
+  wave: 'wave (text)', 'glow-pulse': 'glow pulse', 'rubber-band': 'rubber band',
 };
+const effectOptions = (kind) => (EFFECTS[kind] || EFFECTS.entrance).map((e) => [e, EFFECT_LABEL[e] || e]);
 const KIND_ICON = { entrance: '↘', emphasis: '✦', exit: '↗', motion: '〰' };
 
 const label = (el) => {
@@ -100,7 +101,7 @@ export function mountAnimPanel() {
           h('button.btn.icon.ghost.tiny', { text: '✕', title: 'Remove', on: { click: () => remove(a.id) } })),
         h('div.anim-fields', {},
           selectInput(a.kind, Object.keys(EFFECTS), (v) => { patch(a.id, 'kind', v); patch(a.id, 'effect', EFFECTS[v][0], true); }),
-          selectInput(a.effect, EFFECTS[a.kind] || EFFECTS.entrance, (v) => patch(a.id, 'effect', v)),
+          selectInput(a.effect, effectOptions(a.kind), (v) => patch(a.id, 'effect', v)),
           selectInput(a.trigger || 'click', [['click', 'On click'], ['with', 'With previous'], ['after', 'After previous']], (v) => patch(a.id, 'trigger', v, true)),
           h('label.mini', {}, 'ms', numInput(a.duration ?? 600, (v) => patch(a.id, 'duration', v ?? 600), { min: 50, step: 50 })),
           h('label.mini', {}, 'delay', numInput(a.delay ?? 0, (v) => patch(a.id, 'delay', v ?? 0), { min: 0, step: 50 }))),

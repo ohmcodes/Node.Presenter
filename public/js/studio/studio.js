@@ -1,4 +1,4 @@
-// Back-crew studio (OBS-style, Preview → Take → Program). Mounted by the editor inside #studio-root:
+// Back-crew live studio (broadcast-style Preview → Take → Program). Mounted by the editor inside #studio-root:
 //   const studio = mountStudio(rootEl, sync);   // sync = the editor's connect() ctx
 //   studio.destroy();
 // The server is authoritative: every control sends an intent and the UI redraws from `state`.
@@ -6,14 +6,34 @@ import { loadBindings } from '../core/hotkeys.js';
 import { toast, esc } from '../core/api.js';
 import { slideAt } from '../core/sync.js';
 import {
-  loadRenderer, createPlayer, visibleSlides, slideIndex, slideSteps, tempReturnNumber, fmtDuration, timerElapsed,
+  loadRenderer, createPlayer, visibleSlides, slideIndex, slideSteps, tempReturnNumber, fmtDuration,
+  timerView, timerTargetOptions, pickTimerTarget,
 } from '../screens/common.js';
+import { mountQuickList } from '../screens/quickMessages.js';
 import { openShare, openLiveWindow } from './share.js';
 import { mountStats } from './stats.js';
 import { mountHotkeySettings, capture } from './hotkey-settings.js';
 
 const TRANSITIONS = ['cut', 'fade', 'slide-left', 'slide-up', 'zoom', 'flip', 'blur', 'wipe'];
 const CANNED = ['Wrap up', '5 min left', 'Slow down', 'Speak up', 'Q&A next'];
+const CD_PRESETS = [1, 5, 10, 15];
+
+// Temp-card quick edits. The "main text" is the largest non-live text element; countdown elements
+// are text elements with props.live === 'countdown'.
+const plainText = (html) => { const d = new DOMParser().parseFromString(`<div>${html || ''}</div>`, 'text/html'); return d.body.textContent.trim(); };
+const mainTextEl = (s) => (s.elements || []).filter((e) => e.type === 'text' && !e.props?.live && plainText(e.content))
+  .sort((a, b) => (Number(b.style?.fontSize) || 0) - (Number(a.style?.fontSize) || 0) || (b.w * b.h) - (a.w * a.h))[0] || null;
+const countdownEls = (s) => (s.elements || []).filter((e) => e.type === 'text' && e.props?.live === 'countdown');
+// Replace the text of rich-text HTML: keeps the wrapper when there is exactly one text node.
+function withText(html, text) {
+  const d = new DOMParser().parseFromString(`<div>${html || ''}</div>`, 'text/html');
+  const root = d.body.firstChild;
+  const nodes = [];
+  const w = d.createTreeWalker(root, 4); // NodeFilter.SHOW_TEXT
+  while (w.nextNode()) if (w.currentNode.data.trim()) nodes.push(w.currentNode);
+  if (nodes.length === 1) { nodes[0].data = text; return root.innerHTML; }
+  return esc(text);
+}
 const TOGGLES = [
   ['onAir', 'ON AIR', 'Records stats and marks the show live'],
   ['followMode', 'Auto-follow', 'Selecting a slide puts it straight on air'],
@@ -45,9 +65,11 @@ export function mountStudio(root, sync) {
     <span class="st-sep"></span>
     <button class="btn" data-act="popup" title="Open the live output in a window you can drag to a projector">⧉ Live window</button>
     <button class="btn primary" data-act="share">Share</button>
+    <a class="btn icon" href="/help" target="_blank" rel="noopener" title="Help (opens in a new tab)">?</a>
     <span class="dot" data-out="conn" title="Connection"></span>
   </div>
 
+  <div class="st-crew-msg hidden" data-out="crewMsg" role="alert" aria-live="assertive"></div>
   <div class="st-temp-banner hidden" data-out="tempBanner"></div>
 
   <div class="st-monitors">
@@ -121,14 +143,17 @@ export function mountStudio(root, sync) {
     <div class="st-pane" data-pane="presenter">
       <div class="st-two">
         <fieldset><legend>Message to presenter</legend>
-          <div class="st-canned">${CANNED.map((c) => `<button class="btn" data-canned="${esc(c)}">${esc(c)}</button>`).join('')}</div>
+          <div class="st-canned" data-out="canned"></div>
           <textarea data-in="msg" rows="2" maxlength="500" placeholder="Type a message… (Enter sends)"></textarea>
           <div class="row"><button class="btn primary" data-act="msgSend">Send</button><button class="btn ghost" data-act="msgClear">Clear</button></div>
           <div class="st-msg-cur" data-out="msgCur"></div>
+          <div class="st-msg-cur" data-out="crewMsgCur"></div>
         </fieldset>
         <fieldset><legend>Presenter timer</legend>
           <div class="st-timer" data-out="timer">0:00</div>
+          <div class="muted" data-out="timerMode" style="font-size:12px"></div>
           <div class="row"><button class="btn" data-timer="start">▶ Start</button><button class="btn" data-timer="pause">❚❚ Pause</button><button class="btn ghost" data-timer="reset">↺ Reset</button></div>
+          <label class="field">Countdown <select data-in="tTarget" title="Elapsed = count up; a length = count down, shared with the presenter"></select></label>
         </fieldset>
       </div>
     </div>
@@ -141,6 +166,9 @@ export function mountStudio(root, sync) {
   const out = (k) => q(`[data-out="${k}"]`);
   const stats = mountStats(q('[data-pane=stats]'), sync);
   mountHotkeySettings(q('[data-pane=keys]'));
+  mountQuickList(out('canned'), { storageKey: `ss_canned_${sync.token}`, defaults: CANNED, onPick: (t) => sendMsg(t) });
+  const CREW_DISMISS = `ss_cmsg_${sync.token}`;
+  const crewDismissed = () => { try { return sessionStorage.getItem(CREW_DISMISS); } catch { return null; } };
 
   // ---------- actions ----------
   const emit = async (ev, payload) => {
@@ -178,7 +206,11 @@ export function mountStudio(root, sync) {
     if (d.emit) return emit(d.emit);
     if (d.tab) return setTab(d.tab);
     if (d.timer) return emit('timer', { action: d.timer });
-    if (d.canned) return sendMsg(d.canned);
+    if (d.crewDismiss) { try { sessionStorage.setItem(CREW_DISMISS, d.crewDismiss); } catch { /* ignore */ } return drawState(); }
+    if (d.crewClear != null) return emit('message:crew', { text: '' });
+    if (d.tempEdit) return window.dispatchEvent(new CustomEvent('ss:edit-slide', { detail: { slideId: d.tempEdit, temp: true } }));
+    if (d.cdPreset) return setTempMinutes(d.cdId, Number(d.cdPreset));
+    if (d.tempTakeCd) return takeWithCountdown(d.tempTakeCd);
     if (d.ovtoggle) return overlay(d.ovtoggle, { visible: !sync.state?.overlays?.[d.ovtoggle]?.visible });
     if (d.ovact) return overlayAct(d.ovact);
     if (d.tempPreview) return emit('studio:preview', { slideId: d.tempPreview, temp: true });
@@ -202,6 +234,48 @@ export function mountStudio(root, sync) {
     take();
   });
   q('[data-in=msg]').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); q('[data-act=msgSend]').click(); } });
+  q('[data-in=tTarget]').addEventListener('change', (e) => {
+    const ms = pickTimerTarget(e.target, sync.state?.timer?.target || 0);
+    e.target.blur();
+    if (ms != null) emit('timer', { action: 'target', target: ms });
+  });
+
+  // ---------- temp slide quick edits (deck:slide, crew) ----------
+  const tempSlide = (id) => (sync.deck?.tempSlides || []).find((s) => s.id === id);
+  const saveTemp = (slide) => emit('deck:slide', { slide, temp: true });
+  function setTempMinutes(id, minutes) {
+    const s = tempSlide(id);
+    const min = Math.max(0.1, Math.min(600, Number(minutes) || 0));
+    if (!s || !min) return null;
+    const next = structuredClone(s);
+    countdownEls(next).forEach((el) => { el.props = { ...el.props, minutes: min }; });
+    return saveTemp(next);
+  }
+  function setTempText(id, text) {
+    const s = tempSlide(id);
+    if (!s) return null;
+    const next = structuredClone(s);
+    const el = next.elements.find((e) => e.id === mainTextEl(s)?.id);
+    if (!el || !text.trim()) return null;
+    el.content = withText(el.content, text.trim());
+    return saveTemp(next);
+  }
+  // Starts the countdown overlay with the card's minutes, then puts the slide on air. Countdown
+  // elements on the slide follow the overlay's endsAt, so slide and overlay show the same time.
+  async function takeWithCountdown(id) {
+    const s = tempSlide(id);
+    const min = Number(countdownEls(s || {})[0]?.props?.minutes) || 5;
+    if (!(await flushed())) return;
+    const r = await emit('overlay:set', { name: 'countdown', data: { visible: true, endsAt: sync.serverNow() + Math.round(min * 60000), label: s?.title || '' } });
+    if (r?.ok) emit('studio:temp', { slideId: id, transition: pickedTransition() });
+  }
+  out('tempGrid').addEventListener('change', (e) => {
+    const t = e.target;
+    if (t.dataset.cdMin != null) setTempMinutes(t.dataset.cdMin, t.value);
+    else if (t.dataset.tempText != null) setTempText(t.dataset.tempText, t.value);
+  });
+  out('tempGrid').addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.matches('input')) { e.preventDefault(); e.target.blur(); } });
+
   q('[data-in=trType]').addEventListener('change', () => emit('studio:transition', { transition: pickedTransition() || null }));
   q('[data-in=trDuration]').addEventListener('input', (e) => { out('trDur').textContent = `${e.target.value} ms`; });
   q('[data-in=trDuration]').addEventListener('change', () => { if (q('[data-in=trType]').value) emit('studio:transition', { transition: pickedTransition() }); });
@@ -286,7 +360,9 @@ export function mountStudio(root, sync) {
       Change this in deck settings (<i>Temp return</i>).`;
     const sig = JSON.stringify(list) + !!R;
     const grid = out('tempGrid');
-    if (grid.dataset.sig !== sig) {
+    // Don't rebuild under the cursor: a re-render would drop what the crew member is typing.
+    const typing = document.activeElement?.tagName === 'INPUT' && grid.contains(document.activeElement);
+    if (grid.dataset.sig !== sig && !typing) {
       grid.dataset.sig = sig;
       grid.innerHTML = list.length ? '' : '<div class="muted">No temp slides yet. Add them in the editor\'s Temp bin (templates: Break, Q&amp;A, Sponsor, Technical difficulties…).</div>';
       for (const s of list) {
@@ -294,8 +370,16 @@ export function mountStudio(root, sync) {
         card.className = 'st-temp-card';
         card.dataset.id = s.id;
         card.append(thumbOf(s, deck));
-        card.insertAdjacentHTML('beforeend', `<div class="ttl">${esc(s.title || 'Temp slide')}</div>
-          <div class="row"><button class="btn" data-temp-preview="${esc(s.id)}">Preview</button><button class="btn live grow" data-temp-take="${esc(s.id)}">Take now</button></div>`);
+        const id = esc(s.id);
+        const main = mainTextEl(s);
+        const cds = countdownEls(s);
+        const min = Number(cds[0]?.props?.minutes) || 5;
+        card.insertAdjacentHTML('beforeend', `<div class="row"><div class="ttl grow">${esc(s.title || 'Temp slide')}</div><button class="btn ghost icon" data-temp-edit="${id}" title="Edit this slide in the editor">✎ Edit</button></div>
+          ${main ? `<input class="st-temp-text" data-temp-text="${id}" value="${esc(plainText(main.content))}" maxlength="300" title="Main text (Enter or leave the field to save)" aria-label="Main text">` : ''}
+          ${cds.length ? `<div class="st-temp-cd"><span class="muted">Countdown</span><input type="number" min="0.1" max="600" step="0.5" value="${min}" data-cd-min="${id}" aria-label="Countdown minutes"><span class="muted">min</span>
+            ${CD_PRESETS.map((p) => `<button class="btn tiny${p === min ? ' on' : ''}" data-cd-preset="${p}" data-cd-id="${id}">${p}</button>`).join('')}</div>` : ''}
+          <div class="row"><button class="btn" data-temp-preview="${id}">Preview</button><button class="btn live grow" data-temp-take="${id}" title="Put on air now${cds.length ? ' (its countdown restarts unless the countdown overlay is running)' : ''}">Take now</button></div>
+          ${cds.length ? `<button class="btn" data-temp-take-cd="${id}" title="Start the countdown overlay with these minutes and take this slide">Take + countdown overlay</button>` : ''}`);
         grid.appendChild(card);
       }
     }
@@ -374,6 +458,31 @@ export function mountStudio(root, sync) {
       lastStateMsg = m?.at;
       out('msgCur').innerHTML = m ? `<span class="muted">On presenter screen:</span> <b>${esc(m.text)}</b>` : '<span class="muted">No message on the presenter screen.</span>';
     }
+
+    // presenter → crew message: pulsing banner + tab badge until dismissed (per browser tab)
+    const cm = state.crewMessage;
+    const fresh = cm && String(cm.at) !== crewDismissed();
+    const cb = out('crewMsg');
+    if (fresh) {
+      if (cb.dataset.at !== String(cm.at)) {
+        cb.dataset.at = String(cm.at);
+        const when = new Date(cm.at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        cb.innerHTML = `<span class="st-crew-icon" aria-hidden="true">✉</span><span class="st-crew-from">From ${esc(cm.by?.name || 'presenter')} · ${when}</span>
+          <b class="grow st-crew-text">${esc(cm.text)}</b><button class="btn" data-crew-dismiss="${esc(String(cm.at))}">Dismiss</button>`;
+      }
+    } else cb.dataset.at = '';
+    cb.classList.toggle('hidden', !fresh);
+    q('[data-tab=presenter]').classList.toggle('alert', !!fresh);
+    q('[data-count=presenter]').textContent = fresh ? ' ●' : '';
+    out('crewMsgCur').innerHTML = cm ? `<span class="muted">From presenter:</span> <b>${esc(cm.text)}</b> <button class="btn ghost tiny" data-crew-clear>Clear</button>` : '';
+
+    const tgt = state.timer?.target || 0;
+    const sel = q('[data-in=tTarget]');
+    if (document.activeElement !== sel && sel.dataset.v !== String(tgt)) {
+      sel.dataset.v = String(tgt);
+      sel.innerHTML = timerTargetOptions(tgt);
+      sel.value = String(tgt / 60000);
+    }
     drawStrip(deck, state);
     drawTemp(deck, state);
     tick();
@@ -395,8 +504,14 @@ export function mountStudio(root, sync) {
     const now = sync.serverNow();
     pg?.player.tick(now);
     const t = sync.state?.timer;
-    out('timer').textContent = fmtDuration(timerElapsed(t, now));
+    const v = timerView(t, now);
+    out('timer').textContent = v.text;
     out('timer').classList.toggle('running', !!t?.running);
+    out('timer').classList.toggle('warn', v.warn && !v.over);
+    out('timer').classList.toggle('over', v.over);
+    out('timerMode').textContent = v.mode === 'countdown'
+      ? `${v.over ? 'Over time' : 'Time left'} of ${fmtDuration(t.target)} · elapsed ${fmtDuration(v.elapsed)}`
+      : 'Elapsed (no countdown set)';
     const cd = sync.state?.overlays?.countdown;
     const s = q('[data-ovstate=countdown]');
     if (cd?.visible && cd.endsAt) s.textContent = `ON AIR · ${fmtDuration(cd.endsAt - now)}`;

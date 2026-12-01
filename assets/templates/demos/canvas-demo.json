@@ -1,6 +1,7 @@
 {
   "title": "Canvas Mode Demo",
   "description": "Prezi-style zooming canvas: frames on one big world.",
+  "category": "Creative",
   "settings": {
     "accent": "#00e5ff",
     "fontHeading": "Orbitron",

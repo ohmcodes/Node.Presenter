@@ -2,6 +2,7 @@
   {
     "id": "neon-future",
     "name": "Neon Future",
+    "category": "Futuristic",
     "description": "Dark cyber grid, cyan glow, Orbitron headings.",
     "settings": {
       "accent": "#00e5ff",
@@ -27,6 +28,7 @@
   {
     "id": "corporate-clean",
     "name": "Corporate Clean",
+    "category": "Business",
     "description": "Calm navy and white, Poppins + Inter.",
     "settings": {
       "accent": "#2563eb",
@@ -52,6 +54,7 @@
   {
     "id": "minimal-light",
     "name": "Minimal Light",
+    "category": "Minimal",
     "description": "Whitespace, one accent, nothing extra.",
     "settings": {
       "accent": "#111827",
@@ -77,6 +80,7 @@
   {
     "id": "conference-event",
     "name": "Conference / Event",
+    "category": "Events",
     "description": "Bold magenta stage look for keynotes.",
     "settings": {
       "accent": "#ff2bd6",
@@ -102,6 +106,7 @@
   {
     "id": "pitch-deck",
     "name": "Pitch Deck",
+    "category": "Business",
     "description": "Investor-ready: strong numbers, warm accent.",
     "settings": {
       "accent": "#ff7a3d",
@@ -127,6 +132,7 @@
   {
     "id": "worship-lyrics",
     "name": "Worship / Lyrics",
+    "category": "Worship",
     "description": "Big readable lyrics on soft starfield.",
     "settings": {
       "accent": "#ffd166",
@@ -152,6 +158,7 @@
   {
     "id": "classroom",
     "name": "Classroom",
+    "category": "Education",
     "description": "Friendly paper look with handwritten touches.",
     "settings": {
       "accent": "#16a34a",
@@ -172,6 +179,448 @@
       "--deck-muted": "#6b5f4b",
       "--deck-accent": "#16a34a",
       "--deck-accent-2": "#f59e0b"
+    }
+  },
+  {
+    "id": "aurora-motion",
+    "name": "Aurora Motion",
+    "category": "Animated",
+    "description": "Slow-moving aurora ribbons behind crisp Exo 2 type.",
+    "settings": {
+      "accent": "#00e5ff",
+      "fontHeading": "Exo 2",
+      "fontBody": "Inter",
+      "background": {
+        "type": "template",
+        "value": "aurora-flow"
+      },
+      "transition": {
+        "type": "fade",
+        "duration": 700
+      }
+    },
+    "vars": {
+      "--deck-bg": "#030713",
+      "--deck-text": "#eef6ff",
+      "--deck-muted": "#93a7c7",
+      "--deck-accent": "#00e5ff",
+      "--deck-accent-2": "#7c4dff"
+    }
+  },
+  {
+    "id": "synthwave-retro",
+    "name": "Synthwave Retro",
+    "category": "Animated",
+    "description": "80s sunset with a scrolling neon grid floor.",
+    "settings": {
+      "accent": "#ff2bd6",
+      "fontHeading": "Audiowide",
+      "fontBody": "Rajdhani",
+      "background": {
+        "type": "template",
+        "value": "synthwave-grid"
+      },
+      "transition": {
+        "type": "zoom",
+        "duration": 550
+      }
+    },
+    "vars": {
+      "--deck-bg": "#0b0221",
+      "--deck-text": "#fff4ff",
+      "--deck-muted": "#c9a7e8",
+      "--deck-accent": "#ff2bd6",
+      "--deck-accent-2": "#00e5ff"
+    }
+  },
+  {
+    "id": "warp-drive",
+    "name": "Warp Drive",
+    "category": "Animated",
+    "description": "Flying through a starfield. Big launches, big reveals.",
+    "settings": {
+      "accent": "#7cf3ff",
+      "fontHeading": "Orbitron",
+      "fontBody": "Exo 2",
+      "background": {
+        "type": "template",
+        "value": "warp-starfield"
+      },
+      "transition": {
+        "type": "blur",
+        "duration": 600
+      }
+    },
+    "vars": {
+      "--deck-bg": "#02030a",
+      "--deck-text": "#f4f8ff",
+      "--deck-muted": "#9aa8c8",
+      "--deck-accent": "#7cf3ff",
+      "--deck-accent-2": "#b388ff"
+    }
+  },
+  {
+    "id": "pastel-flow",
+    "name": "Pastel Flow",
+    "category": "Animated",
+    "description": "Light, friendly pastel mesh that slowly turns.",
+    "settings": {
+      "accent": "#c026d3",
+      "fontHeading": "Poppins",
+      "fontBody": "Inter",
+      "background": {
+        "type": "template",
+        "value": "pastel-mesh"
+      },
+      "transition": {
+        "type": "slide-left",
+        "duration": 500
+      }
+    },
+    "vars": {
+      "--deck-bg": "#fbf8ff",
+      "--deck-text": "#1e1b3a",
+      "--deck-muted": "#6b6790",
+      "--deck-accent": "#c026d3",
+      "--deck-accent-2": "#0284c7"
+    }
+  },
+  {
+    "id": "celebration",
+    "name": "Celebration",
+    "category": "Animated",
+    "description": "Gentle falling confetti for parties and milestones.",
+    "settings": {
+      "accent": "#e11d74",
+      "fontHeading": "Pacifico",
+      "fontBody": "Poppins",
+      "background": {
+        "type": "template",
+        "value": "confetti-gentle"
+      },
+      "transition": {
+        "type": "zoom",
+        "duration": 600
+      }
+    },
+    "vars": {
+      "--deck-bg": "#fffdf8",
+      "--deck-text": "#3b1d2b",
+      "--deck-muted": "#8a6475",
+      "--deck-accent": "#e11d74",
+      "--deck-accent-2": "#f59e0b"
+    }
+  },
+  {
+    "id": "morning-light",
+    "name": "Morning Light",
+    "category": "Animated",
+    "description": "Warm swaying light rays, serif headings. Calm and bright.",
+    "settings": {
+      "accent": "#c2410c",
+      "fontHeading": "Playfair Display",
+      "fontBody": "Inter",
+      "background": {
+        "type": "template",
+        "value": "light-rays"
+      },
+      "transition": {
+        "type": "fade",
+        "duration": 600
+      }
+    },
+    "vars": {
+      "--deck-bg": "#fffaf0",
+      "--deck-text": "#3a2414",
+      "--deck-muted": "#86644a",
+      "--deck-accent": "#c2410c",
+      "--deck-accent-2": "#d97706"
+    }
+  },
+  {
+    "id": "matrix-code",
+    "name": "Matrix Code",
+    "category": "Animated",
+    "description": "Green data rain for engineering talks.",
+    "settings": {
+      "accent": "#00ff88",
+      "fontHeading": "Russo One",
+      "fontBody": "JetBrains Mono",
+      "background": {
+        "type": "template",
+        "value": "data-rain"
+      },
+      "transition": {
+        "type": "wipe",
+        "duration": 450
+      }
+    },
+    "vars": {
+      "--deck-bg": "#010805",
+      "--deck-text": "#e8fff2",
+      "--deck-muted": "#7fb89a",
+      "--deck-accent": "#00ff88",
+      "--deck-accent-2": "#00b3ff"
+    }
+  },
+  {
+    "id": "lava-lounge",
+    "name": "Lava Lounge",
+    "category": "Animated",
+    "description": "Warm lava-lamp blobs, rounded Righteous headings.",
+    "settings": {
+      "accent": "#ff9f1c",
+      "fontHeading": "Righteous",
+      "fontBody": "Poppins",
+      "background": {
+        "type": "template",
+        "value": "lava-blobs"
+      },
+      "transition": {
+        "type": "slide-up",
+        "duration": 500
+      }
+    },
+    "vars": {
+      "--deck-bg": "#14061a",
+      "--deck-text": "#fff3ea",
+      "--deck-muted": "#d0a8b8",
+      "--deck-accent": "#ff9f1c",
+      "--deck-accent-2": "#ff3d6e"
+    }
+  },
+  {
+    "id": "ocean-flow",
+    "name": "Ocean Flow",
+    "category": "Animated",
+    "description": "Light background with slowly rolling waves.",
+    "settings": {
+      "accent": "#0369a1",
+      "fontHeading": "Exo 2",
+      "fontBody": "Inter",
+      "background": {
+        "type": "template",
+        "value": "waves-flow-light"
+      },
+      "transition": {
+        "type": "slide-left",
+        "duration": 450
+      }
+    },
+    "vars": {
+      "--deck-bg": "#f8fbff",
+      "--deck-text": "#0c2340",
+      "--deck-muted": "#557090",
+      "--deck-accent": "#0369a1",
+      "--deck-accent-2": "#14b8a6"
+    }
+  },
+  {
+    "id": "bokeh-night",
+    "name": "Bokeh Night",
+    "category": "Animated",
+    "description": "Soft floating lights for weddings and evenings.",
+    "settings": {
+      "accent": "#ffd166",
+      "fontHeading": "Dancing Script",
+      "fontBody": "Playfair Display",
+      "background": {
+        "type": "template",
+        "value": "bokeh-float"
+      },
+      "transition": {
+        "type": "fade",
+        "duration": 900
+      }
+    },
+    "vars": {
+      "--deck-bg": "#070a18",
+      "--deck-text": "#fff8ef",
+      "--deck-muted": "#cbbfae",
+      "--deck-accent": "#ffd166",
+      "--deck-accent-2": "#ff7aa2"
+    }
+  },
+  {
+    "id": "editorial",
+    "name": "Editorial",
+    "category": "Creative",
+    "description": "Magazine-style paper, Abril Fatface display type.",
+    "settings": {
+      "accent": "#dc2626",
+      "fontHeading": "Abril Fatface",
+      "fontBody": "Inter",
+      "background": {
+        "type": "template",
+        "value": "paper"
+      },
+      "transition": {
+        "type": "wipe",
+        "duration": 500
+      }
+    },
+    "vars": {
+      "--deck-bg": "#f6f1e7",
+      "--deck-text": "#1c1917",
+      "--deck-muted": "#78716c",
+      "--deck-accent": "#dc2626",
+      "--deck-accent-2": "#1d4ed8"
+    }
+  },
+  {
+    "id": "blueprint-tech",
+    "name": "Blueprint",
+    "category": "Tech",
+    "description": "Engineering blueprint grid with mono accents.",
+    "settings": {
+      "accent": "#4fc3f7",
+      "fontHeading": "Rajdhani",
+      "fontBody": "Inter",
+      "background": {
+        "type": "template",
+        "value": "blueprint"
+      },
+      "transition": {
+        "type": "slide-left",
+        "duration": 400
+      }
+    },
+    "vars": {
+      "--deck-bg": "#0b2545",
+      "--deck-text": "#e8f1ff",
+      "--deck-muted": "#9cb6d8",
+      "--deck-accent": "#4fc3f7",
+      "--deck-accent-2": "#ffd166"
+    }
+  },
+  {
+    "id": "arcade",
+    "name": "Arcade",
+    "category": "Personal",
+    "description": "Electric gradient and chunky Bungee type for games.",
+    "settings": {
+      "accent": "#ffe600",
+      "fontHeading": "Bungee",
+      "fontBody": "Poppins",
+      "background": {
+        "type": "template",
+        "value": "grad-electric"
+      },
+      "transition": {
+        "type": "flip",
+        "duration": 600
+      }
+    },
+    "vars": {
+      "--deck-bg": "#120838",
+      "--deck-text": "#ffffff",
+      "--deck-muted": "#c3b8ff",
+      "--deck-accent": "#ffe600",
+      "--deck-accent-2": "#ff2bd6"
+    }
+  },
+  {
+    "id": "kitchen-warm",
+    "name": "Warm Kitchen",
+    "category": "Creative",
+    "description": "Peachy gradient with Lobster headings.",
+    "settings": {
+      "accent": "#e8590c",
+      "fontHeading": "Lobster",
+      "fontBody": "Poppins",
+      "background": {
+        "type": "template",
+        "value": "grad-peach"
+      },
+      "transition": {
+        "type": "slide-up",
+        "duration": 450
+      }
+    },
+    "vars": {
+      "--deck-bg": "#fff4ec",
+      "--deck-text": "#3d2316",
+      "--deck-muted": "#8c6450",
+      "--deck-accent": "#e8590c",
+      "--deck-accent-2": "#2f9e44"
+    }
+  },
+  {
+    "id": "sunset-travel",
+    "name": "Sunset Travel",
+    "category": "Creative",
+    "description": "Scenic sunset backdrop for photo stories.",
+    "settings": {
+      "accent": "#ffb36b",
+      "fontHeading": "Righteous",
+      "fontBody": "Poppins",
+      "background": {
+        "type": "template",
+        "value": "sunset"
+      },
+      "transition": {
+        "type": "morph",
+        "duration": 700
+      }
+    },
+    "vars": {
+      "--deck-bg": "#1a0b2e",
+      "--deck-text": "#fff7ef",
+      "--deck-muted": "#e3c3b5",
+      "--deck-accent": "#ffb36b",
+      "--deck-accent-2": "#ff5e8a"
+    }
+  },
+  {
+    "id": "fresh-mint",
+    "name": "Fresh Mint",
+    "category": "Education",
+    "description": "Clean mint gradient, playful Righteous headings.",
+    "settings": {
+      "accent": "#059669",
+      "fontHeading": "Righteous",
+      "fontBody": "Poppins",
+      "background": {
+        "type": "template",
+        "value": "grad-mint"
+      },
+      "transition": {
+        "type": "slide-left",
+        "duration": 450
+      }
+    },
+    "vars": {
+      "--deck-bg": "#f0fdf7",
+      "--deck-text": "#0f2e22",
+      "--deck-muted": "#4f7564",
+      "--deck-accent": "#059669",
+      "--deck-accent-2": "#2563eb"
+    }
+  },
+  {
+    "id": "forest-sage",
+    "name": "Forest Sage",
+    "category": "Business",
+    "description": "Deep green gradient, Playfair headings. Trustworthy.",
+    "settings": {
+      "accent": "#7bd389",
+      "fontHeading": "Playfair Display",
+      "fontBody": "Inter",
+      "background": {
+        "type": "template",
+        "value": "grad-forest"
+      },
+      "transition": {
+        "type": "fade",
+        "duration": 500
+      }
+    },
+    "vars": {
+      "--deck-bg": "#0c1f17",
+      "--deck-text": "#f1f7f2",
+      "--deck-muted": "#9fb9a8",
+      "--deck-accent": "#7bd389",
+      "--deck-accent-2": "#f4d35e"
     }
   }
 ]

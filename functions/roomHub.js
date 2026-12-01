@@ -94,9 +94,9 @@ export function disconnectDeck(token) {
   io?.in(room(token)).disconnectSockets(true);
 }
 
-// Public screens never see speaker notes, crew messages or hidden slides. Temp slides stay: /live
-// may be told to show one.
-export function publicState(s) { const { message, ...rest } = s; return { ...rest, programSlide: stripNotes(s.programSlide) }; }
+// Public screens never see speaker notes, crew/presenter messages or hidden slides. Temp slides
+// stay: /live may be told to show one.
+export function publicState(s) { const { message, crewMessage, ...rest } = s; return { ...rest, programSlide: stripNotes(s.programSlide) }; }
 export function stripNotes(slide) { if (!slide) return slide; const { notes, ...rest } = slide; return rest; }
 export function publicDeck(deck) {
   return { ...deck, slides: deck.slides.filter((s) => !s.hidden).map(stripNotes), tempSlides: deck.tempSlides.map(stripNotes) };

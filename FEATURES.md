@@ -6,7 +6,7 @@
 - 🧪 built, but needs testing on real hardware or with the platform SDK (the Electron build, the Android APK and the Trusted Web Activity)
 - ❌ not built yet (listed so the gap is visible)
 
-Status reflects the code at version 0.1.0. A ✅ means the feature exists and is wired end to end. It does not mean every browser, device or file has been checked by hand. See `docs/DEVELOPER.md` §8 for what the tests cover and what they do not.
+Status reflects the code at version 0.2.0. A ✅ means the feature exists and is wired end to end. It does not mean every browser, device or file has been checked by hand. See `docs/DEVELOPER.md` §8 for what the tests cover and what they do not.
 
 ---
 
@@ -24,7 +24,11 @@ Status reflects the code at version 0.1.0. A ✅ means the feature exists and is
 - ✅ Join as presenter from the home page (code and PIN)
 - ✅ Delete a deck (crew, removes its data and media)
 - ✅ Share dialog with live, monitor and presenter links, QR codes and the PIN (the editor link is never shown)
+- ✅ Share dialog: optional PIN in the presenter link (`share-kit`), copy link, native share and social buttons
 - ✅ Presence list of connected screens (role, name, access, latency)
+- ✅ Presenter may toggle blackout, freeze and hold only (server-enforced key list, `PRESENTER_SET_KEYS`)
+- ✅ Presenter → crew messages (`message:crew`), stored as `crewMessage` and stripped for public clients
+- ✅ Viewer download switch: `settings.publicDownload` (crew can turn the download off)
 - ❌ Changing the PIN after creation (no endpoint yet)
 - ✅ Deck expiry: `DECK_TTL_DAYS` deletes idle decks hourly (a deck with a screen connected is kept)
 
@@ -49,6 +53,7 @@ Status reflects the code at version 0.1.0. A ✅ means the feature exists and is
 
 - ✅ Text (rich text, headings, bullet lists), with effects: neon, gradient, outline, extrude, chrome, glitch, long shadow, curved, typewriter and highlight
 - ✅ Text styles (preset list), text transform (uppercase, lowercase, capitalize)
+- ✅ Text effects added: rainbow, shimmer, neon flicker and glow pulse
 - ✅ Live text: clock and countdown (`props.live`)
 - ✅ Shapes: rectangle, ellipse, triangle, star, arrow, line, callout, hexagon and polygon
 - ✅ Images, with fit options
@@ -64,13 +69,16 @@ Status reflects the code at version 0.1.0. A ✅ means the feature exists and is
 ## 4. Animations and transitions
 
 - ✅ Entrance effects: fade, fly (by direction), zoom, pop, spin, bounce, wipe, blur and typewriter
+- ✅ New entrance effects: slide with blur, rise, drop, flip in, swing, rotate in, letter by letter and wave
 - ✅ Emphasis effects: shake, pulse, spin, bounce, zoom, fade and blur
+- ✅ New emphasis effects: glow pulse, heartbeat, float, rubber band, swing and wave
 - ✅ Exit effects, leaving in the opposite direction of the fly effects
 - ✅ Motion along a path (offsets in stage pixels)
 - ✅ Triggers: on click (a new step), with previous and after previous, with delay and duration
 - ✅ Play order in the animation panel (`order`)
 - ✅ Click steps shown in the presenter counter and step tracking
 - ✅ Preview animations in the editor
+- ✅ Transition preview (▶ Preview transition) in the Slide and Deck panels
 - ✅ Transitions: cut, fade, slide left and up, zoom, flip, blur, wipe and morph
 - ✅ Transition override for the next take (studio)
 
@@ -86,14 +94,23 @@ Status reflects the code at version 0.1.0. A ✅ means the feature exists and is
 ## 6. Templates and gallery
 
 - ✅ Seven themes
+- ✅ Seventeen themes added, ten animated (categories on every theme)
 - ✅ 29 backgrounds (SVG and CSS gradients), with category and tone
 - ✅ 16 layouts
 - ✅ Seven temp-slide templates (four are added with a theme)
 - ✅ Text-style presets
 - ✅ Graphics catalogue (callouts, arrows, badges, frames, dividers, HUD elements, icons)
 - ✅ Demo decks (a canvas-mode demo, a tour and a live-event demo)
+- ✅ 26 demo decks with categories (Business, Education, Events, Marketing, Tech, Personal, Creative) and descriptions
+- ✅ Blank presentation as the first gallery choice
 - ✅ Media library per deck (upload, list and delete, with a size limit)
 - ✅ Template gallery from the editor's File menu
+- ✅ Presentations tab: blank, demos and community templates, with category chips and search
+- ✅ Save a deck as a template (private link or public), with a one-time delete key
+- ✅ Community gallery: search, category filter, pages of 24 (max 60), first-slide previews
+- ✅ Shared template links (`/?template=<id>`) and `user:<id>` as a deck template id
+- ✅ Ten animated SVG backgrounds (category animated, paused in thumbnails and for reduced motion), with Try on, Apply and Cancel
+- ✅ Open a deck by code or link from the home page
 
 ## 7. Fonts
 
@@ -104,12 +121,17 @@ Status reflects the code at version 0.1.0. A ✅ means the feature exists and is
 ## 8. Temp slides (interruptions)
 
 - ✅ Temp bin in the editor, kept outside the running order
+- ✅ Built-in temp slides in categories (Breaks, Info, Sponsor, Closing), with new starting-soon, lunch, welcome back, thank you and poll slides
+- ✅ Sponsor card with a clean logo placeholder
 - ✅ Take a temp slide now, or preview it and take it
 - ✅ Next and Prev return rule (`returnTo`), with the `next` and `resume` settings
 - ✅ Stacked temp slides keep the original return point
 - ✅ Banner in the studio and presenter showing where Next goes
 - ✅ Copy a slide to the temp bin, and copy a temp slide into the running order
 - ✅ Click steps on temp slides (Next plays them before leaving)
+- ✅ Temp bin cards: Edit (opens the slide in the editor), inline main text and countdown minutes (1, 5, 10, 15)
+- ✅ Take + countdown overlay for countdown temp slides
+- ✅ Temp bin layout fixed: cards no longer overflow the studio panel
 - ✅ Deleting the on-air temp slide returns to the slide it interrupted
 - 🧪 Hidden return point: the server skips it, but the presenter's "Next → N" label can disagree (see DEV_GUIDE §12)
 
@@ -126,7 +148,11 @@ Status reflects the code at version 0.1.0. A ✅ means the feature exists and is
 - ✅ Blackout, freeze and hold screen, with keys (B, Z and H)
 - ✅ Overlays: lower third, ticker, countdown, clock and logo
 - ✅ Crew messages to the presenter, with canned replies
+- ✅ Canned crew messages editable per deck (add, edit, remove, reset)
+- ✅ Presenter messages to the crew: pulsing banner and highlighted Presenter tab
+- ✅ Presenter countdown target shown in the Presenter tab
 - ✅ Presenter timer control
+- ✅ Countdown target from the studio (server-side, clamped to 24 h), overtime shown as +m:ss
 - ✅ Crew presence with latency colours
 - ✅ Stats tab
 - ✅ Hotkeys tab (rebind keys and mouse buttons)
@@ -138,7 +164,12 @@ Status reflects the code at version 0.1.0. A ✅ means the feature exists and is
 - ✅ Current and next slide, with the counter and steps
 - ✅ Speaker notes with text size control
 - ✅ Timer (start, pause and reset) and a clock
+- ✅ Countdown with presets (5 to 60 minutes) and custom length; last 10 percent turns red and pulses
+- ✅ Blackout, freeze and hold buttons, with B, Z and H
 - ✅ Message banner, with dismiss
+- ✅ Layouts saved per device: balanced, notes focus, live focus, next focus, notes only (teleprompter)
+- ✅ ✉ Crew button with the quick messages and free text
+- ✅ Optional beep for new crew messages, with a mute bell
 - ✅ Prev and Next buttons, keyboard, clicker and swipe navigation
 - ✅ Jump to any slide or temp slide from a grid
 - ✅ Badges for temp on air, blackout, freeze, hold and off air
@@ -150,6 +181,7 @@ Status reflects the code at version 0.1.0. A ✅ means the feature exists and is
 - ✅ `/live` full-screen program output, display only by default
 - ✅ `?control=1` enables mouse navigation on the projector window
 - ✅ Last frame kept while disconnected, reconnects by itself
+- ✅ ON AIR monitor mirrors overlays, blackout, hold and freeze (fixed: overlays did not show)
 - ✅ Blackout, hold screen and overlays drawn on the output
 - ✅ Freeze keeps the current picture
 - ✅ Fullscreen with F, and a fullscreen hint
@@ -187,6 +219,7 @@ Status reflects the code at version 0.1.0. A ✅ means the feature exists and is
 - ✅ OpenDocument (`.odp`) through LibreOffice
 - ✅ PDF through the browser's print view
 - ✅ Offline HTML player (`.zip`), works without a server
+- ✅ Viewer download: one self-contained HTML file (`GET /api/decks/:token/public/html`), no notes, hidden or temp slides, cached per deck version
 - ✅ StageSync backup (`.stagesync`), re-importable
 - ✅ JSON (`.json`)
 - ✅ PNG of the current slide (best effort)
@@ -202,6 +235,7 @@ Status reflects the code at version 0.1.0. A ✅ means the feature exists and is
 
 - ✅ Light and dark UI themes
 - ✅ Accent colour picker (per browser)
+- ✅ Accent preset dropdown on every screen (nine presets and Custom…)
 - ✅ Deck themes (seven) and per-deck accent and fonts
 
 ## 17. Platforms
@@ -225,6 +259,7 @@ Status reflects the code at version 0.1.0. A ✅ means the feature exists and is
 - ✅ Prometheus metrics at `/metrics`, optionally protected by a token
 - ✅ Backup and restore commands for the data volume (`deploy/README.md`)
 - ✅ Environment variables documented (`.env.example`, `docs/DEVELOPER.md`)
+- ✅ Template limits: `MAX_TEMPLATE_KB`, `MAX_TEMPLATES_PER_DECK`, `RATE_LIMIT_TEMPLATES_PER_HOUR`
 - ✅ LibreOffice optional in the image (build argument)
 
 ## 19. Testing and documentation
@@ -235,3 +270,14 @@ Status reflects the code at version 0.1.0. A ✅ means the feature exists and is
 - ✅ Import and export tests, including a LibreOffice round trip when installed (`test/importexport.test.js`)
 - ✅ README, user guide, developer guide, copilot design guide, API reference, architecture contract, changelog and this checklist
 - 🧪 Manual testing on real projectors, TVs and phones (not yet recorded)
+
+## 20. Sharing, viewers and help
+
+- ✅ `/help` page: five-step quick start, which screen am I on, open-a-deck box, shortcuts and FAQ
+- ✅ Help button (?) on every screen
+- ✅ Viewer menu on `/view` and `/live` (⋯): download, review and copy link
+- ✅ Review mode: autoplay 3 to 60 seconds, play, pause, previous, next, arrow keys, Space and Esc
+- ✅ `/live` menu hides until the mouse moves
+- ✅ Landing footer with the donate links and © 2026 ohmcodes.com
+- ✅ Landing: category chips and search for templates, real thumbnails, and an Open a deck box
+- ✅ Demo video recorder (`npm run demo:video`) and README screenshots (`npm run screenshots`)

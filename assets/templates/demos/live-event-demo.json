@@ -1,6 +1,7 @@
 {
   "title": "Live Event Demo",
   "description": "Conference run-of-show with temp slides (break, sponsor, Q&A) and speaker notes.",
+  "category": "Events",
   "settings": {
     "accent": "#ff2bd6",
     "fontHeading": "Bebas Neue",

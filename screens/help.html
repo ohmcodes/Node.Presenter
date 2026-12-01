@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Help and tutorial · StageSync</title>
+  <meta name="description" content="How to use StageSync: create a deck, edit slides, share links, run the show from the broadcast-style studio and present.">
+  <meta name="theme-color" content="#070a12">
+  <link rel="icon" href="/assets/icons/logo.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <script src="/public/js/theme-boot.js"></script>
+  <link rel="stylesheet" href="/public/css/theme.css">
+  <link rel="stylesheet" href="/public/css/help.css">
+</head>
+<body>
+  <div class="wrap">
+    <nav class="nav">
+      <a class="brand" href="/"><img src="/assets/icons/logo.svg" alt="">STAGESYNC</a>
+      <span class="nav-tag">Help</span>
+      <div class="grow"></div>
+      <a class="btn ghost" href="/">← Home</a>
+      <div id="theme-switcher"></div>
+    </nav>
+
+    <header class="help-hero">
+      <h1>New here? Start with this page.</h1>
+      <p class="lead">StageSync has four screens that stay in sync: an <b>Editor</b> to build slides, a broadcast-style <b>Studio</b> to run the show, a <b>Presenter</b> console for the speaker, and a <b>Live</b> output for the projector or TV. This page shows where each one fits and how to move between them.</p>
+      <nav class="toc" aria-label="On this page">
+        <a href="#quick-start">Quick start</a>
+        <a href="#screens">Which screen am I?</a>
+        <a href="#open">Open a deck</a>
+        <a href="#keys">Shortcuts</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+    </header>
+
+    <!-- The whole show in one picture -->
+    <section class="block glass flow-card" aria-labelledby="flow-title">
+      <h2 id="flow-title">How a slide reaches the screen</h2>
+      <svg class="flow" viewBox="0 0 760 170" role="img" aria-label="Editor builds slides. In the Studio you stage a slide in Preview, press TAKE, and it goes to Program. Program is shown on the Live output and the Presenter console.">
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-arrowhead"/></marker>
+        </defs>
+        <g class="f-node"><rect x="4" y="55" width="120" height="60" rx="10"/><text x="64" y="82">EDITOR</text><text x="64" y="100" class="f-sub">build slides</text></g>
+        <g class="f-node f-preview"><rect x="170" y="55" width="130" height="60" rx="10"/><text x="235" y="82">PREVIEW</text><text x="235" y="100" class="f-sub">staged, crew only</text></g>
+        <g class="f-take"><circle cx="355" cy="85" r="30"/><text x="355" y="90">TAKE</text></g>
+        <g class="f-node f-program"><rect x="410" y="55" width="130" height="60" rx="10"/><text x="475" y="82">PROGRAM</text><text x="475" y="100" class="f-sub">on air</text></g>
+        <g class="f-node"><rect x="610" y="10" width="146" height="58" rx="10"/><text x="683" y="36">LIVE</text><text x="683" y="54" class="f-sub">projector / TV</text></g>
+        <g class="f-node"><rect x="610" y="102" width="146" height="58" rx="10"/><text x="683" y="128">PRESENTER</text><text x="683" y="146" class="f-sub">notes + next slide</text></g>
+        <path class="f-line" d="M124 85 H166" marker-end="url(#arr)"/>
+        <path class="f-line" d="M300 85 H322" marker-end="url(#arr)"/>
+        <path class="f-line" d="M386 85 H406" marker-end="url(#arr)"/>
+        <path class="f-line" d="M540 78 C575 78 575 39 606 39" marker-end="url(#arr)"/>
+        <path class="f-line" d="M540 92 C575 92 575 131 606 131" marker-end="url(#arr)"/>
+        <text x="235" y="140" class="f-cap">STUDIO (inside the Editor)</text>
+        <rect x="160" y="40" width="390" height="112" rx="14" class="f-group"/>
+      </svg>
+    </section>
+
+    <!-- Quick start stepper -->
+    <section class="block" id="quick-start" aria-labelledby="qs-title">
+      <h2 id="qs-title">Quick start in 5 steps</h2>
+      <div class="glass stepper" id="stepper">
+        <ol class="step-tabs" role="tablist" aria-label="Quick start steps">
+          <li role="presentation"><button role="tab" data-go="0" aria-selected="true"><span>1</span>Create</button></li>
+          <li role="presentation"><button role="tab" data-go="1"><span>2</span>Edit</button></li>
+          <li role="presentation"><button role="tab" data-go="2"><span>3</span>Share</button></li>
+          <li role="presentation"><button role="tab" data-go="3"><span>4</span>Run the show</button></li>
+          <li role="presentation"><button role="tab" data-go="4"><span>5</span>Present</button></li>
+        </ol>
+
+        <div class="steps">
+          <article class="step" role="tabpanel" data-step="0">
+            <div class="step-text">
+              <h3>1. Create a deck</h3>
+              <p>Go to the <a href="/">home page</a> and pick one way to start:</p>
+              <ul>
+                <li><b>Blank</b>: type a title and press <b>Create presentation</b>.</li>
+                <li><b>A template</b>: browse <b>Start from a demo or theme</b> by category. Demos are full example decks; themes give you a ready look plus four temp slides (Announcement, Sponsor, Break, Be seated).</li>
+                <li><b>Import</b>: drop a <b>PowerPoint (.pptx)</b>, <b>PDF</b>, OpenDocument or StageSync file on the import box.</li>
+              </ul>
+              <p class="tip">The Editor opens with your <b>edit key</b> in its link. Bookmark it: it is your way back in, and it gives full control.</p>
+            </div>
+            <svg class="step-art" viewBox="0 0 220 150" aria-hidden="true">
+              <rect x="10" y="12" width="200" height="126" rx="10" class="a-panel"/>
+              <rect x="24" y="28" width="118" height="14" rx="4" class="a-input"/>
+              <rect x="148" y="28" width="48" height="14" rx="4" class="a-accent"/>
+              <rect x="24" y="56" width="52" height="32" rx="4" class="a-tile"/><rect x="84" y="56" width="52" height="32" rx="4" class="a-tile a-sel"/><rect x="144" y="56" width="52" height="32" rx="4" class="a-tile"/>
+              <rect x="24" y="100" width="172" height="26" rx="6" class="a-drop"/><text x="110" y="117" class="a-txt">drop .pptx / .pdf</text>
+            </svg>
+          </article>
+
+          <article class="step" role="tabpanel" data-step="1" hidden>
+            <div class="step-text">
+              <h3>2. Edit slides in the Editor</h3>
+              <ul>
+                <li><b>Insert</b> text, headings, images, emoji and stickers. <b>Gallery</b> has shapes and graphics, layouts, themes and text styles.</li>
+                <li><b>Backgrounds</b>: pick one per slide or for the whole deck, including animated ones (neon grid, aurora, starfield and more).</li>
+                <li><b>Animations</b>: select an element, open the <b>Animate</b> tab, add entrance, emphasis, exit or motion effects. <b>On click</b> creates a step.</li>
+                <li><b>Transitions</b>: set a deck default or one per slide. Use <b>Preview animations</b> to play them back.</li>
+                <li>Type speaker notes in the bottom panel. Only the presenter and crew see them.</li>
+              </ul>
+              <p class="tip">Edits save automatically. Watch for <b>Saved</b> in the top bar.</p>
+            </div>
+            <svg class="step-art" viewBox="0 0 220 150" aria-hidden="true">
+              <rect x="10" y="12" width="200" height="126" rx="10" class="a-panel"/>
+              <rect x="18" y="22" width="34" height="20" rx="3" class="a-tile a-sel"/><rect x="18" y="48" width="34" height="20" rx="3" class="a-tile"/><rect x="18" y="74" width="34" height="20" rx="3" class="a-tile"/>
+              <rect x="60" y="22" width="104" height="72" rx="4" class="a-stage"/>
+              <rect x="72" y="34" width="60" height="10" rx="2" class="a-accent"/><circle cx="140" cy="72" r="12" class="a-shape"/><rect x="72" y="58" width="40" height="22" rx="2" class="a-shape2"/>
+              <rect x="170" y="22" width="32" height="72" rx="3" class="a-input"/>
+              <rect x="60" y="102" width="142" height="26" rx="4" class="a-input"/><text x="131" y="119" class="a-txt">speaker notes</text>
+            </svg>
+          </article>
+
+          <article class="step" role="tabpanel" data-step="2" hidden>
+            <div class="step-text">
+              <h3>3. Share the links</h3>
+              <p>Press <b>Share</b> in the Editor. Each person gets the link for their job:</p>
+              <ul>
+                <li><b>Editor</b> (crew): needs the <b>edit key</b>. The <b>Studio</b> tab inside it is the back-crew live control.</li>
+                <li><b>Presenter</b> (speaker): needs the <b>6-digit PIN</b>.</li>
+                <li><b>Live</b> (projector / TV): fullscreen output, no PIN.</li>
+                <li><b>View</b> (audience / crew preview monitor): no PIN.</li>
+              </ul>
+              <p>Every link has a <b>QR code</b> and copy / share buttons, so phones can join quickly.</p>
+              <p class="tip warn">Never share the edit key or the Editor link. Anyone who has it can change or delete the deck.</p>
+            </div>
+            <svg class="step-art" viewBox="0 0 220 150" aria-hidden="true">
+              <rect x="10" y="12" width="200" height="126" rx="10" class="a-panel"/>
+              <g><rect x="22" y="26" width="40" height="40" rx="4" class="a-input"/><path d="M28 32h10v10H28zM46 32h10v10H46zM28 50h10v10H28zM48 52h6v6h-6z" class="a-qr"/></g>
+              <rect x="72" y="28" width="124" height="10" rx="3" class="a-tile"/><rect x="72" y="44" width="80" height="10" rx="3" class="a-tile"/>
+              <rect x="22" y="78" width="174" height="14" rx="4" class="a-input"/><rect x="160" y="80" width="32" height="10" rx="3" class="a-accent"/>
+              <rect x="22" y="100" width="174" height="14" rx="4" class="a-input"/><rect x="160" y="102" width="32" height="10" rx="3" class="a-accent"/>
+              <text x="58" y="131" class="a-txt">PIN 4 8 2 0 1 6</text>
+            </svg>
+          </article>
+
+          <article class="step" role="tabpanel" data-step="3" hidden>
+            <div class="step-text">
+              <h3>4. Run the show from the Studio</h3>
+              <ul>
+                <li>Open the <b>Studio</b> tab in the Editor. Click a slide in the strip to stage it in <b>Preview</b>.</li>
+                <li>Press <b>TAKE</b> (or <kbd>T</kbd>) to put it on air in <b>Program</b>. The projector and presenter follow.</li>
+                <li><b>Temp slides</b> (Temp bin) cover breaks, sponsors and Q&amp;A. <b>Take now</b> puts one on air; Next returns to the talk.</li>
+                <li><b>Overlays</b>: lower third, ticker, countdown, clock and logo sit on top of the slide.</li>
+                <li><b>Blackout</b> (<kbd>B</kbd>), <b>Freeze</b> (<kbd>Z</kbd>) and <b>Hold screen</b> (<kbd>H</kbd>) for the moments in between.</li>
+              </ul>
+            </div>
+            <svg class="step-art" viewBox="0 0 220 150" aria-hidden="true">
+              <rect x="10" y="12" width="200" height="126" rx="10" class="a-panel"/>
+              <rect x="20" y="24" width="76" height="46" rx="4" class="a-stage a-prev"/><text x="58" y="82" class="a-txt">PREVIEW</text>
+              <rect x="124" y="24" width="76" height="46" rx="4" class="a-stage a-prog"/><text x="162" y="82" class="a-txt">PROGRAM</text>
+              <circle cx="110" cy="47" r="11" class="a-take"/>
+              <rect x="20" y="96" width="30" height="18" rx="2" class="a-tile"/><rect x="56" y="96" width="30" height="18" rx="2" class="a-tile a-sel"/><rect x="92" y="96" width="30" height="18" rx="2" class="a-tile"/><rect x="128" y="96" width="30" height="18" rx="2" class="a-tile"/><rect x="164" y="96" width="36" height="18" rx="2" class="a-tile"/>
+              <rect x="128" y="58" width="68" height="8" rx="2" class="a-accent"/>
+            </svg>
+          </article>
+
+          <article class="step" role="tabpanel" data-step="4" hidden>
+            <div class="step-text">
+              <h3>5. Present</h3>
+              <ul>
+                <li>The <b>Presenter</b> console shows the current slide, the <b>next</b> slide and your <b>speaker notes</b> (A− / A+ for size).</li>
+                <li>The <b>countdown timer</b> turns red and pulses as time runs out.</li>
+                <li>Switch <b>layouts</b> to give notes or slides more room.</li>
+                <li><b>Messages</b> from the crew (<i>Wrap up</i>, <i>5 min left</i>…) appear as a banner, and you can message back.</li>
+                <li>Move with Next / Prev, a clicker, the keyboard or a swipe. Blackout, freeze and hold are there too.</li>
+              </ul>
+              <p class="tip">That's it. You're ready to go live.</p>
+            </div>
+            <svg class="step-art" viewBox="0 0 220 150" aria-hidden="true">
+              <rect x="10" y="12" width="200" height="126" rx="10" class="a-panel"/>
+              <rect x="20" y="24" width="110" height="62" rx="4" class="a-stage a-prog"/>
+              <rect x="140" y="24" width="60" height="34" rx="4" class="a-stage"/><text x="170" y="70" class="a-txt">next</text>
+              <rect x="20" y="94" width="110" height="34" rx="4" class="a-input"/><rect x="28" y="102" width="80" height="5" rx="2" class="a-tile"/><rect x="28" y="113" width="60" height="5" rx="2" class="a-tile"/>
+              <text x="170" y="112" class="a-timer">00:42</text>
+            </svg>
+          </article>
+        </div>
+
+        <div class="step-nav">
+          <button class="btn" id="step-back" type="button">← Back</button>
+          <div class="dots" id="step-dots" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+          <button class="btn primary" id="step-next" type="button">Next →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Which screen am I -->
+    <section class="block" id="screens" aria-labelledby="scr-title">
+      <h2 id="scr-title">Which screen am I?</h2>
+      <div class="screen-cards">
+        <div class="glass scard">
+          <div class="scard-head"><b>Editor</b><span class="badge need-key">Edit key</span></div>
+          <p>For the crew who build the slides.</p>
+          <code>/&lt;code&gt;/editor</code>
+        </div>
+        <div class="glass scard">
+          <div class="scard-head"><b>Studio</b><span class="badge need-key">Edit key</span></div>
+          <p>Back-crew live control: Preview, TAKE, Program, temp slides and overlays. It is the <b>Studio</b> tab inside the Editor.</p>
+          <code>/&lt;code&gt;/editor → Studio</code>
+        </div>
+        <div class="glass scard">
+          <div class="scard-head"><b>Presenter</b><span class="badge need-pin">6-digit PIN</span></div>
+          <p>For the speaker: notes, next slide, timer and crew messages.</p>
+          <code>/&lt;code&gt;/presenter</code>
+        </div>
+        <div class="glass scard">
+          <div class="scard-head"><b>Live</b><span class="badge need-none">No PIN</span></div>
+          <p>Fullscreen output for the projector or TV. Press <kbd>F</kbd> for fullscreen.</p>
+          <code>/&lt;code&gt;/live</code>
+        </div>
+        <div class="glass scard">
+          <div class="scard-head"><b>View</b><span class="badge need-none">No PIN</span></div>
+          <p>For the audience or a crew preview monitor. Shows the next slide too.</p>
+          <code>/&lt;code&gt;/view</code>
+        </div>
+      </div>
+      <p class="muted small">The <b>&lt;code&gt;</b> is the deck code in every link, for example <code>/k7m2qx9a3p/live</code>.</p>
+    </section>
+
+    <!-- Open a deck -->
+    <section class="block" id="open" aria-labelledby="open-title">
+      <h2 id="open-title">Open a deck</h2>
+      <div class="glass open-box">
+        <form id="open-form" novalidate>
+          <label class="field" for="open-code">Deck code or link
+            <input id="open-code" placeholder="k7m2qx9a3p or https://…/k7m2qx9a3p/live" autocomplete="off" spellcheck="false">
+          </label>
+          <div class="open-btns">
+            <button class="btn" type="submit" data-screen="editor">Editor</button>
+            <button class="btn" type="submit" data-screen="presenter">Presenter</button>
+            <button class="btn" type="submit" data-screen="view">View</button>
+            <button class="btn primary" type="submit" data-screen="live">Live</button>
+          </div>
+          <p class="muted small" id="open-msg" role="status">Paste a full link and the code is picked out for you. The Editor asks for the edit key; the Presenter asks for the PIN.</p>
+        </form>
+      </div>
+    </section>
+
+    <!-- Shortcuts -->
+    <section class="block" id="keys" aria-labelledby="keys-title">
+      <h2 id="keys-title">Keyboard shortcuts</h2>
+      <div class="two">
+        <div class="glass card">
+          <h3>Show control (Studio, Presenter, Live, View)</h3>
+          <table class="keys" id="keys-show">
+            <thead><tr><th>Action</th><th>Keys</th></tr></thead>
+            <tbody><tr><td colspan="2" class="muted">Loading…</td></tr></tbody>
+          </table>
+          <p class="muted small">These are the keys saved in this browser. Change them in <b>Studio → Hotkeys</b>. Clickers send Page Up / Page Down, so they work out of the box. Mouse clicks only move the show on a Live window opened with <code>?control=1</code>.</p>
+        </div>
+        <div class="glass card">
+          <h3>Editor</h3>
+          <table class="keys">
+            <thead><tr><th>Action</th><th>Keys</th></tr></thead>
+            <tbody>
+              <tr><td>Undo / redo</td><td><kbd>Ctrl</kbd>+<kbd>Z</kbd> · <kbd>Ctrl</kbd>+<kbd>Y</kbd></td></tr>
+              <tr><td>Cut / copy / paste</td><td><kbd>Ctrl</kbd>+<kbd>X</kbd> · <kbd>C</kbd> · <kbd>V</kbd></td></tr>
+              <tr><td>Duplicate</td><td><kbd>Ctrl</kbd>+<kbd>D</kbd></td></tr>
+              <tr><td>Group / ungroup</td><td><kbd>Ctrl</kbd>+<kbd>G</kbd> · <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>G</kbd></td></tr>
+              <tr><td>Delete</td><td><kbd>Del</kbd></td></tr>
+              <tr><td>Keep aspect ratio</td><td>hold <kbd>Shift</kbd> while resizing</td></tr>
+              <tr><td>No snapping</td><td>hold <kbd>Alt</kbd> while dragging</td></tr>
+            </tbody>
+          </table>
+          <p class="muted small">Shortcuts are ignored while you are typing in a text box.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="block" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">FAQ</h2>
+      <div class="faq">
+        <details class="glass"><summary>Is it free?</summary>
+          <p>Yes. StageSync is free to use and open source. If it helps your events, you can support it with a donation (links at the bottom of this page).</p></details>
+        <details class="glass"><summary>Do viewers need an account?</summary>
+          <p>No. Nobody needs an account. Viewers just open the <b>Live</b> or <b>View</b> link (or scan its QR code). The presenter needs the 6-digit PIN, and the crew needs the edit key.</p></details>
+        <details class="glass"><summary>How do I edit temp slides like the countdown?</summary>
+          <p>Open the <b>Studio</b>, go to the <b>Temp bin</b> and press <b>Edit</b> on the slide to change it in the Editor. For a quick change, set the minutes right on the temp slide's card.</p></details>
+        <details class="glass"><summary>Why don't my overlays show?</summary>
+          <p>Overlays (lower third, ticker, countdown, clock, logo) are drawn on the <b>Live</b> output and on the presenter's <b>ON AIR</b> monitor. They don't appear on the Studio's Preview or in the Editor canvas. Check that the overlay says <i>ON AIR</i> in the Overlays tab.</p></details>
+        <details class="glass"><summary>How do I save and share my own template?</summary>
+          <p>In the Editor, choose <b>Save as template</b> and mark it <b>public</b>. It then appears in the template gallery on the home page for others to start from.</p></details>
+        <details class="glass"><summary>Can viewers download the deck?</summary>
+          <p>Yes, from the <b>/view</b> page, when the deck owner allows downloads in the deck settings. Otherwise the download button stays hidden.</p></details>
+        <details class="glass"><summary>Can I use it offline, on Windows or on Android?</summary>
+          <p><b>Offline:</b> export an <b>Offline player</b> (.zip) from <b>File → Export</b>. It plays from a USB stick with no internet. You can also run your own StageSync server on a local network.</p>
+          <p><b>Windows:</b> the desktop app opens Live on any display as a borderless fullscreen window and keeps the screen awake.</p>
+          <p><b>Android:</b> the Android app opens any StageSync screen (handy as a presenter remote or a Live screen) and keeps the display awake. On any phone you can also install StageSync from the browser as an app.</p></details>
+        <details class="glass"><summary>I lost my Editor link. What now?</summary>
+          <p>Open the <a href="/">home page</a> on the device you created the deck on: it is listed under <b>Recent decks</b>. From another device you need the full Editor link with the edit key.</p></details>
+      </div>
+    </section>
+
+    <p class="back-home"><a class="btn" href="/">← Back to home</a></p>
+
+    <footer class="help-footer">
+      <span>© 2026 <a href="https://ohmcodes.com" target="_blank" rel="noopener">ohmcodes.com</a></span>
+      <span class="sep">·</span>
+      <span>Support StageSync:
+        <a href="https://www.patreon.com/ohmcodes" target="_blank" rel="noopener">Patreon</a> ·
+        <a href="https://www.paypal.com/paypalme/ohmcodes" target="_blank" rel="noopener">PayPal</a> ·
+        <a href="https://buymeacoffee.com/ohmcodes" target="_blank" rel="noopener">Buy Me a Coffee</a>
+      </span>
+    </footer>
+  </div>
+
+  <script type="module" src="/public/js/help.js"></script>
+  <script type="module" src="/public/js/pwa-init.js"></script>
+</body>
+</html>

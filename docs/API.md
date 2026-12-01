@@ -90,15 +90,19 @@ Response:
 ```jsonc
 {
   "themes": [ { "id", "name", "description", "settings", "vars" } ],
-  "backgrounds": [ { "id", "name", "category", "tone", "kind": "svg" | "css", "src" } ],
+  "backgrounds": [ { "id", "name", "category", "tone", "kind": "svg" | "css", "src", "animated"? } ],
   "layouts": [ { "id", "name", "slide" } ],
-  "tempSlides": [ { "id", "name", "slide" } ],
+  "tempSlides": [ { "id", "name", "category", "slide" } ],
   "textStyles": [ { "id", "name", "style" } ],
   "graphics": [ { "id", "name", "category", "svg" } ],
   "fonts": [ { "family", "file", "category", "license" } ],
-  "demos": [ { "id": "demo:<file>", "name", "description", "slides", "thumbnail" } ]
+  "themes": [ { "id", "name", "description", "category", "settings", "vars" } ],
+  "blank": { "id": "blank", "name": "Blank presentation", "description", "category": "Blank", "theme": "minimal-light" },
+  "demos": [ { "id": "demo:<file>", "name", "description", "category", "slides", "thumbnail" } ]
 }
 ```
+
+`blank` is the empty one-slide deck that the gallery offers first. `animated: true` marks the ten animated SVG backgrounds (`category: "animated"`). Demo `category` is one of Business, Education, Events, Marketing, Tech, Personal or Creative.
 
 The catalogue is read from `assets/templates/` (see `docs/ARCHITECTURE.md` §8).
 
@@ -106,7 +110,7 @@ The catalogue is read from `assets/templates/` (see `docs/ARCHITECTURE.md` §8).
 
 #### `POST /api/decks`
 Access: `public`.
-Body: `{ "title"?: string, "template"?: string }`. `template` is one of `demo:<name>`, `theme:<id>` or a bare theme id. Without a template the deck starts with one title slide.
+Body: `{ "title"?: string, "template"?: string }`. `template` is one of `blank`, `demo:<name>`, `user:<id>` (a template saved with `POST /api/decks/:token/templates`), `theme:<id>` or a bare theme id. Without a template the deck starts with one title slide. An unknown `user:<id>` answers `404`.
 Response `201`:
 
 ```json
@@ -247,13 +251,107 @@ Access: `crew`. Returns a file as an attachment. `Cache-Control: no-store`.
 
 Any other value returns `400` listing the valid formats. When an export had non-fatal problems, the `X-Export-Warnings` header holds them, URI-encoded and joined with ` | `.
 
+### 2.8 Share, download and user templates
+
+#### `GET /api/decks/:token/share-kit`
+Access: `crew`. Used by the editor's Share dialog. Sent with `Cache-Control: no-store`.
+Query: `pin=1` (or `true`) puts the PIN in the presenter link. Without it the presenter link is bare.
+
+Response `200`:
+
+```json
+{
+  "token": "k7m2x9p4qa",
+  "title": "Quarterly review",
+  "pin": "048213",
+  "includePin": false,
+  "urls": {
+    "live": ".../k7m2x9p4qa/live",
+    "view": ".../k7m2x9p4qa/view",
+    "presenter": ".../k7m2x9p4qa/presenter"
+  },
+  "qr": { "live": "data:image/png;base64,…", "view": "data:image/png;base64,…", "presenter": "data:image/png;base64,…" }
+}
+```
+
+Each `qr` value is a 256 px PNG data URL. The response never contains the edit key or an editor link. The editor's Share dialog also offers Copy link, the native share sheet, and WhatsApp, Telegram, Messenger, X, Facebook, LinkedIn, Email and SMS links, all built from these URLs in the browser.
+
+#### `GET /api/decks/:token/public/html`
+Access: `public`. Returns one self-contained HTML file as an attachment named `<deck-title>.html`. This is the download offered to viewers on `/view` and `/live` (the ⋯ menu).
+
+* Speaker notes, hidden slides, temp slides and the media library are left out.
+* Media is embedded inside the file, up to a 60 MB budget. Larger files are skipped, and the skipped names are listed in the `X-Export-Warnings` header.
+* The built file is cached per deck version (last 20 decks). Any save produces a new version and therefore a new build.
+* `403 {"error":"Downloading this presentation is turned off."}` when `settings.publicDownload` is `false`. The editor sets this under Deck → Show → "Allow viewers to download this presentation".
+
+#### `POST /api/decks/:token/templates`
+Access: `crew`. Saves a copy of the deck as a user template. The stored copy is the deck as the server has it, with speaker notes. Media URLs keep pointing at this deck's `/media/<token>/` folder.
+Body:
+
+```json
+{ "name": "Pitch deck", "category": "Business", "description": "…", "author": "…", "public": true }
+```
+
+* `name` is required, up to 80 characters. `description` is up to 300 and `author` up to 60 characters. Text is stripped of HTML.
+* `category` is one of `Business`, `Education`, `Events`, `Marketing`, `Tech`, `Personal`, `Creative`, `Other`. Any other value is stored as `Other`.
+* `public`: `true` lists the template in the community gallery. Omitted or `false` keeps it private-link (reachable only through its share link).
+
+Response `201`:
+
+```json
+{
+  "id": "f3c2…", "name": "Pitch deck", "category": "Business", "description": "…", "author": "…",
+  "isPublic": true, "slides": 12, "createdAt": 1764460800000,
+  "deleteKey": "…",
+  "shareUrl": "/?template=f3c2…"
+}
+```
+
+`deleteKey` is shown only in this response. Only its hash is stored. Errors:
+
+| Status | Meaning |
+|---|---|
+| 400 | `name` missing |
+| 403 | not crew |
+| 413 | deck JSON larger than `MAX_TEMPLATE_KB` (default 2048 KB). Upload images as media instead |
+| 429 | this deck already has `MAX_TEMPLATES_PER_DECK` templates (default 50), or this IP has used `RATE_LIMIT_TEMPLATES_PER_HOUR` saves (default 20) in the last hour |
+
+#### `GET /api/decks/:token/templates`
+Access: `crew`. Response: `{ "items": [ meta… ] }`, newest first. Includes private-link templates from this deck. Each item has `id`, `name`, `category`, `description`, `author`, `isPublic`, `slides`, `createdAt`.
+
+#### `GET /api/templates/community`
+Access: `public`. Sent with `Cache-Control: no-cache`. Lists public templates only, newest first.
+Query: `q` (matches name, description or author), `category` (one of the categories above, or `all`), `page` (default 1), `limit` (default 24, max 60).
+
+```json
+{
+  "items": [ { "id", "name", "category", "description", "author", "isPublic": true, "slides": 8, "createdAt", "preview": { "settings": {…}, "slide": {…} } } ],
+  "total": 42, "page": 1, "limit": 24, "pages": 2
+}
+```
+
+`preview.slide` is the first visible slide. It is `null` when the preview would be larger than 120 KB, and the gallery then shows a placeholder.
+
+#### `GET /api/templates/user/:id`
+Access: `public`. Works for public and private-link templates, so it needs only the id. `404 {"error":"Template not found"}` for an unknown id.
+Response: the meta fields, `preview` (as above) and `deck` (the full deck JSON, notes included). The editor and the `/?template=<id>` landing page use it.
+
+#### `DELETE /api/templates/user/:id`
+Access: a delete key, or crew of the deck the template was saved from. Credentials:
+
+* `x-delete-key` header or `deleteKey` in the body. This works without any deck access.
+* Otherwise `x-edit-key` header or the `ss_key_<token>` cookie of the source deck.
+
+Response `{ "ok": true }`. `403` when neither works. `404` for an unknown id. `429` when the source deck's key pair is locked (see §1, Lockout).
+
 ## 3. Page routes
 
 These are HTML screens, not API calls. They are listed so the URL scheme is in one place.
 
 | Route | Screen | Notes |
 |---|---|---|
-| `GET /` | landing | create, import, demos and themes |
+| `GET /` | landing | create, import, demos and themes. Accepts `?template=<id>` to preview a shared user template |
+| `GET /help` | help | quick start, which screen am I, open a deck, shortcuts, FAQ |
 | `GET /:token/editor` | editor and studio | needs the edit key |
 | `GET /:token/presenter` | presenter console | needs the PIN or the edit key |
 | `GET /:token/view` | crew monitor | public |
@@ -281,11 +379,12 @@ Socket.IO runs on the default `/socket.io` path. Every client event takes `(payl
 | `studio:take` | crew | `{ transition? }` |
 | `studio:temp` | crew | `{ slideId, transition? }`: put a temp slide straight on air |
 | `studio:pushEdits` | crew | `{}`: push held edits of the on-air slide |
-| `studio:set` | crew | `{ key: 'blackout'|'freeze'|'hold'|'followMode'|'holdEdits'|'onAir', value: bool }` |
+| `studio:set` | crew; presenter for `blackout`, `freeze`, `hold` only | `{ key: 'blackout'|'freeze'|'hold'|'followMode'|'holdEdits'|'onAir', value: bool }`. A presenter sending another key gets `{ ok: false, error: 'not allowed' }` |
 | `studio:transition` | crew | `{ transition: Transition | null }` |
 | `overlay:set` | crew | `{ name: 'lowerThird'|'ticker'|'clock'|'countdown'|'logo', data: {...} }` |
-| `message:send` | crew | `{ text }` (empty clears) |
-| `timer` | crew, presenter | `{ action: 'start'|'pause'|'reset' }` |
+| `message:send` | crew | `{ text }` (empty clears). Crew to presenter, stored as `state.message` |
+| `message:crew` | crew, presenter | `{ text }` (empty clears). Presenter to crew, stored as `state.crewMessage` (max 500 characters). `lastChange.kind` becomes `crew-message` |
+| `timer` | crew, presenter | `{ action: 'start'|'pause'|'reset'|'target', target?: ms }`. `action: 'target'` sets the countdown target in ms (clamped to 24 h). `0` or `null` clears it |
 | `deck:slide` | crew | `{ slide, temp? }`: upsert one slide (main editing path, debounced ~250 ms client side). `slide.id` is required. Ack `{ ok, version }` |
 | `deck:replace` | crew | `{ deck, baseVersion? }`: whole deck (reorder, delete, settings). `deck.slides` must be an array. A `baseVersion` that is no longer current is refused with `{ ok: false, error: 'stale', version }`. A client-sent `media` is ignored: the server keeps its own list |
 | `deck:settings` | crew | `{ settings?, title? }` |

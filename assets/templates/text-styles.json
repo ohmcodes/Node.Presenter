@@ -228,5 +228,115 @@
       "color": "var(--deck-text)",
       "effect": null
     }
+  },
+  {
+    "id": "neon-script",
+    "name": "Neon Script",
+    "style": {
+      "fontFamily": "Pacifico",
+      "color": "#ffffff",
+      "effect": "neon",
+      "effectColor": "#ff2bd6"
+    }
+  },
+  {
+    "id": "headline-condensed",
+    "name": "Condensed Headline",
+    "style": {
+      "fontFamily": "Anton",
+      "color": "var(--deck-text)",
+      "textTransform": "uppercase",
+      "letterSpacing": 3,
+      "lineHeight": 1.05,
+      "effect": null
+    }
+  },
+  {
+    "id": "editorial-display",
+    "name": "Editorial Display",
+    "style": {
+      "fontFamily": "Abril Fatface",
+      "color": "var(--deck-text)",
+      "lineHeight": 1.05,
+      "effect": null
+    }
+  },
+  {
+    "id": "terminal-green",
+    "name": "Terminal Green",
+    "style": {
+      "fontFamily": "JetBrains Mono",
+      "color": "#00ff88",
+      "effect": "neon",
+      "effectColor": "#00c46a"
+    }
+  },
+  {
+    "id": "marker-highlight",
+    "name": "Marker Highlight",
+    "style": {
+      "fontFamily": "Permanent Marker",
+      "color": "#1f2937",
+      "effect": "highlight",
+      "effectColor": "#a7f3d0"
+    }
+  },
+  {
+    "id": "gold-serif",
+    "name": "Gold Serif",
+    "style": {
+      "fontFamily": "Cinzel",
+      "fontWeight": 700,
+      "letterSpacing": 4,
+      "effect": "gradient",
+      "effectColor": "#ffe6a3",
+      "effectColor2": "#c9902c"
+    }
+  },
+  {
+    "id": "pill-label",
+    "name": "Pill Label",
+    "style": {
+      "fontFamily": "Poppins",
+      "fontWeight": 600,
+      "color": "var(--deck-bg)",
+      "fill": "var(--deck-accent)",
+      "radius": 999,
+      "padding": 16,
+      "align": "center",
+      "letterSpacing": 2,
+      "textTransform": "uppercase"
+    }
+  },
+  {
+    "id": "retro-outline",
+    "name": "Retro Outline",
+    "style": {
+      "fontFamily": "Righteous",
+      "color": "transparent",
+      "effect": "outline",
+      "effectColor": "var(--deck-accent-2)",
+      "letterSpacing": 2
+    }
+  },
+  {
+    "id": "arc-down",
+    "name": "Arc (smile)",
+    "style": {
+      "fontFamily": "Lobster",
+      "color": "var(--deck-accent)",
+      "effect": "curved",
+      "curve": -0.35
+    }
+  },
+  {
+    "id": "synth-gradient",
+    "name": "Synth Gradient",
+    "style": {
+      "fontFamily": "Audiowide",
+      "effect": "gradient",
+      "effectColor": "#ff2bd6",
+      "effectColor2": "#00e5ff"
+    }
   }
 ]

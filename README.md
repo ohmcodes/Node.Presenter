@@ -1,21 +1,41 @@
 # StageSync
 
-**Present together, in perfect sync.** StageSync is an online multi-control presenter: an OBS-style back-crew studio, a presenter console and a projector output that stay in sync over the network, with a PowerPoint-style slide editor and a Prezi-style canvas mode.
+**Present together, in perfect sync.** StageSync is an online multi-control presenter: a broadcast-style back-crew studio, a presenter console and a projector output that stay in sync over the network, with a PowerPoint-style slide editor and a Prezi-style canvas mode.
 
 > The GitHub repository is **Node.StageSync**.
 
 ## Feature highlights
 
-- **Slide editor.** Text, shapes, images, video, audio, charts, tables, code, icons and SVG. Groups, animations (entrance, emphasis, exit, motion), transitions, and a canvas (zoom world) mode.
-- **Templates.** Themes, 29 backgrounds, layouts, temp-slide templates, text-style presets, graphics and demo decks, with a self-hosted font set.
-- **Back-crew studio.** Preview → Take → Program with transitions, auto-follow, hold edits, blackout, freeze, hold screen, lower third, ticker, countdown, clock, logo, crew messages and a presenter timer.
-- **Temp slides.** Break, sponsor and Q&A interruptions outside the running order, with a clear Next/Prev return rule.
-- **Presenter console.** Current and next slide, notes, timer, messages, swipe, jump-to-slide, PIN protected.
+- **Slide editor.** Text, shapes, images, video, audio, charts, tables, code, icons and SVG. Groups, animations (entrance, emphasis, exit, motion), transitions with a preview, and a canvas (zoom world) mode.
+- **Templates.** A blank deck, 26 demo decks in seven categories, community templates you can save and share, ten animated backgrounds and animated themes, layouts, temp slides, text styles and graphics. Fonts are self-hosted.
+- **Back-crew studio.** Preview → Take → Program with transitions, auto-follow, hold edits, blackout, freeze, hold screen, lower third, ticker, countdown, clock and logo overlays, editable crew messages and a presenter timer.
+- **Temp slides.** Breaks, sponsor, Q&A and closing screens outside the running order, with a clear Next/Prev return rule. Edit them from the studio and set countdown minutes.
+- **Presenter console.** Current and next slide, notes, a countdown timer with a target, five layouts (including a teleprompter view), blackout, freeze and hold buttons, two-way messages with the crew, swipe, jump-to-slide, PIN protected.
 - **Projector output.** `/live` is a clean full-screen output. The Windows app can put it on any display.
+- **Sharing.** A share dialog with QR codes and copy and social buttons. Viewers can download a self-contained HTML copy of the presentation, or review it on their own screen.
 - **Import and export.** PowerPoint, OpenDocument, Keynote, PDF, Markdown, images and StageSync files in; PowerPoint, OpenDocument, PDF, offline HTML player, StageSync backup and JSON out.
 - **Stats.** Time on each slide, session time, CSV export.
-- **Secure by default.** Edit keys are stored hashed, wrong PINs and keys are rate-limited, uploaded media is sandboxed and every screen runs under a script CSP.
+- **Secure by default.** Edit keys are stored hashed, wrong PINs and keys are rate-limited, uploaded media is sandboxed and every screen runs under a script CSP. The presenter PIN can only toggle blackout, freeze and hold in the studio.
+- **Help built in.** A `/help` page with a quick start, shortcuts and FAQ.
 - **Installable.** PWA, Windows desktop app (Electron), Android app (Capacitor or Trusted Web Activity).
+
+## Screenshots
+
+These are generated from a running server by `npm run screenshots` (`deploy/scripts/screenshots.js`).
+
+| | |
+|---|---|
+| ![Home page with the template gallery](docs/screenshots/landing.png) **Home.** Create a deck from a blank slide, a demo, a community template or a theme. | ![Template gallery](docs/screenshots/landing-templates.png) **Template gallery.** Filter by category or search. Every card has a real thumbnail. |
+| ![Slide editor](docs/screenshots/editor.png) **Editor.** Build slides on the canvas, with the inspector, speaker notes and the temp bin. | ![Studio](docs/screenshots/studio.png) **Studio.** Preview a slide, then TAKE it to Program. The overlay and the ON AIR state are shown in the monitors. |
+| ![Presenter console](docs/screenshots/presenter.png) **Presenter console.** Current slide, speaker notes, the next slide, timer and blackout, freeze and hold, with the lower third mirrored on screen. | ![Projector output](docs/screenshots/live.png) **Projector output.** The clean program feed for the projector or TV. |
+| ![Crew monitor](docs/screenshots/view.png) **Crew monitor.** Shows the preview to the crew, and the next slide. | ![Help page](docs/screenshots/help.png) **Help.** A quick start, the screen guide, shortcuts and FAQ at `/help`. |
+| ![Presenter console on a phone](docs/screenshots/presenter-mobile.png) **Presenter on a phone.** The console fits a 390 px screen, with large controls. | |
+
+## Demo video
+
+![StageSync demo preview](docs/media/demo-preview.gif)
+
+The GIF above is a short preview. The full demo video, with a side-by-side view of the editor, studio, presenter and projector, and subtitles, is produced by `npm run demo:video` (see `deploy/scripts/demo-video`).
 
 ## Screens
 
@@ -28,6 +48,7 @@ Every deck has a public code (the token). Each screen is a URL under it.
 | `/<token>/presenter` | Presenter console | presenter | PIN (or edit key) |
 | `/<token>/view` | Crew monitor (preview, `?follow=program` for on-air) | crew | public |
 | `/<token>/live` | Projector / TV output | audience | public |
+| `/help` | Help: quick start, screen guide, shortcuts and FAQ | everyone | public |
 
 In production the base is `https://stagesync.ohmcodes.com`, for example `https://stagesync.ohmcodes.com/<token>/live`.
 
@@ -48,7 +69,7 @@ npm install
 npm run dev
 ```
 
-Open **http://localhost:3018**. Decks are stored in `./stagesync-data/`. Copy `.env.example` to `.env` to change the port, the public URL, upload and import limits, creation limits, deck expiry (`DECK_TTL_DAYS`) or the LibreOffice path.
+Open **http://localhost:3018**, or open `/help` for a quick start. Decks are stored in `./stagesync-data/`. Copy `.env.example` to `.env` to change the port, the public URL, upload and import limits, creation and template limits, deck expiry (`DECK_TTL_DAYS`) or the LibreOffice path.
 
 ## Docker
 
@@ -88,6 +109,8 @@ Bindings are per browser and can be changed in the studio's **Hotkeys** tab.
 | Toggle hold screen | H |
 | Toggle freeze | Z |
 
+The presenter console uses the same B, Z and H keys for blackout, freeze and hold.
+
 Presentation clickers that send Page Up and Page Down work out of the box.
 
 ## Supported formats
@@ -121,6 +144,8 @@ npm test
 
 Runs the `node:test` suites in `test/`: the live engine, REST and socket integration, security hardening, and import/export. The LibreOffice round-trip test is skipped when LibreOffice is not installed.
 
+To refresh the screenshots, run `npm run screenshots`. It starts its own server on port 3020 with a temporary data folder, and needs Google Chrome installed.
+
 ## Documentation
 
 | Document | For |
@@ -134,6 +159,16 @@ Runs the `node:test` suites in `test/`: the live engine, REST and socket integra
 | [CHANGELOG.md](CHANGELOG.md) | Release history |
 | [FEATURES.md](FEATURES.md) | Feature checklist and what still needs hardware testing |
 | [CREDITS.md](CREDITS.md) | Font and asset credits |
+
+## Support
+
+If StageSync helps your work, you can support its development:
+
+- [Patreon](https://www.patreon.com/ohmcodes)
+- [PayPal](https://www.paypal.com/paypalme/ohmcodes)
+- [Buy Me a Coffee](https://buymeacoffee.com/ohmcodes)
+
+© 2026 [ohmcodes.com](https://ohmcodes.com)
 
 ## License
 

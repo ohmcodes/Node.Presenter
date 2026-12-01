@@ -15,6 +15,7 @@ export function defaultSettings() {
     fontBody: 'Inter',
     background: { type: 'template', value: 'neon-grid' },
     transition: { type: 'fade', duration: 500 },
+    publicDownload: true,     // viewers may download a self-contained HTML copy from /view and /live
     tempReturn: 'next',        // 'next' → leaving a temp slide goes to returnTo+1, 'resume' → back to returnTo
     loop: false,
   };

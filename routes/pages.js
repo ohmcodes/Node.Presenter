@@ -1,5 +1,6 @@
 // HTML screens. The client reads the token from location.pathname, so pages are plain static files.
 //   /                      landing (create / import / templates)
+//   /help                  help / tutorial (static; "help" is never a valid token: tokens are 6-32 chars)
 //   /:token/editor         back-crew studio + slide editor (edit key)
 //   /:token/presenter      presenter console (PIN or edit key)
 //   /:token/view           optional preview/confidence monitor
@@ -41,6 +42,8 @@ function sendPage(res, name, status = 200) {
 }
 
 router.get('/', (req, res) => sendPage(res, 'landing'));
+// Registered before the /:token routes, so /help is never looked up as a deck.
+router.get('/help', (req, res) => sendPage(res, 'help'));
 
 for (const name of ['editor', 'presenter', 'view', 'live']) {
   router.get(`/:token/${name}`, (req, res) => {

@@ -10,6 +10,18 @@
 
 const DEFAULT_MS = 600;
 
+// Effect ids per animation kind (the editor's animation panel lists these; docs/ARCHITECTURE.md §3).
+export const ANIMATION_EFFECTS = {
+  entrance: ['fade', 'fly-left', 'fly-right', 'fly-up', 'fly-down', 'zoom', 'pop', 'spin', 'bounce', 'wipe', 'blur', 'typewriter',
+    'slide-blur-in', 'rise', 'drop', 'flip-in', 'swing', 'rotate-in', 'letter-by-letter', 'wave'],
+  emphasis: ['pulse', 'shake', 'spin', 'bounce', 'zoom', 'fade', 'blur', 'glow-pulse', 'heartbeat', 'float', 'rubber-band', 'swing', 'wave'],
+  exit: ['fade', 'fly-left', 'fly-right', 'fly-up', 'fly-down', 'zoom', 'pop', 'spin', 'wipe', 'blur',
+    'slide-blur-in', 'rise', 'drop', 'flip-in', 'swing', 'rotate-in', 'letter-by-letter'],
+  motion: ['path'],
+};
+// Per-letter effects split the element's text into spans and stagger them.
+const LETTER_EFFECTS = new Set(['letter-by-letter', 'wave']);
+
 export function buildTimeline(slide) {
   const list = [];
   (slide?.elements || []).forEach((el, ei) => (el.animations || []).forEach((a, ai) => list.push({ el, a, key: ei * 1000 + ai })));
@@ -56,7 +68,7 @@ export function applyState(root, state) {
   for (const [id, s] of state) {
     const node = root.querySelector(`.ss-el[data-id="${CSS.escape(id)}"] > .ss-anim`);
     if (!node) continue;
-    node.getAnimations().forEach((an) => an.cancel());
+    node.getAnimations({ subtree: true }).forEach((an) => an.cancel());
     node.style.visibility = s.visible ? '' : 'hidden';
     node.style.transform = base(s).trim();
   }
@@ -78,6 +90,12 @@ function entranceFrames(effect, b, textLen) {
     case 'wipe': return [{ clipPath: 'inset(0 100% 0 0)', transform: T('') }, { clipPath: 'inset(0 0% 0 0)', transform: T('') }];
     case 'blur': return [{ opacity: 0, filter: 'blur(40px)', transform: T('') }, { opacity: 1, filter: 'blur(0)', transform: T('') }];
     case 'typewriter': return { frames: [{ clipPath: 'inset(0 100% 0 0)', transform: T('') }, { clipPath: 'inset(0 0% 0 0)', transform: T('') }], easing: `steps(${Math.max(4, textLen || 20)}, end)` };
+    case 'slide-blur-in': return [{ opacity: 0, filter: 'blur(24px)', transform: T('translateX(-320px)') }, { opacity: 1, filter: 'blur(0)', transform: T('') }];
+    case 'rise': return [{ opacity: 0, transform: T('translateY(140px)') }, { opacity: 1, transform: T('') }];
+    case 'drop': return [{ opacity: 0, transform: T('translateY(-260px)') }, { opacity: 1, transform: T('translateY(18px)'), offset: 0.75 }, { opacity: 1, transform: T('') }];
+    case 'flip-in': return [{ opacity: 0, transform: T('perspective(1600px) rotateX(90deg)') }, { opacity: 1, transform: T('perspective(1600px) rotateX(-12deg)'), offset: 0.7 }, { opacity: 1, transform: T('perspective(1600px) rotateX(0)') }];
+    case 'swing': return { frames: [{ opacity: 0, transformOrigin: '50% 0', transform: T('rotate(-70deg)') }, { opacity: 1, transformOrigin: '50% 0', transform: T('rotate(25deg)'), offset: 0.45 }, { transformOrigin: '50% 0', transform: T('rotate(-10deg)'), offset: 0.7 }, { transformOrigin: '50% 0', transform: T('rotate(4deg)'), offset: 0.88 }, { opacity: 1, transformOrigin: '50% 0', transform: T('rotate(0)') }], easing: 'ease-out' };
+    case 'rotate-in': return [{ opacity: 0, transform: T('rotate(-200deg) scale(.6)') }, { opacity: 1, transform: T('rotate(0) scale(1)') }];
     default: return [{ opacity: 0, transform: T('') }, { opacity: 1, transform: T('') }];
   }
 }
@@ -91,6 +109,11 @@ function emphasisFrames(effect, b) {
     case 'zoom': return [{ transform: T('scale(1)') }, { transform: T('scale(1.3)') }, { transform: T('scale(1)') }];
     case 'fade': return [{ opacity: 1 }, { opacity: 0.25 }, { opacity: 1 }];
     case 'blur': return [{ filter: 'blur(0)' }, { filter: 'blur(12px)' }, { filter: 'blur(0)' }];
+    case 'glow-pulse': return [{ filter: 'drop-shadow(0 0 0 transparent)' }, { filter: 'drop-shadow(0 0 28px var(--deck-accent, #00e5ff)) brightness(1.25)' }, { filter: 'drop-shadow(0 0 0 transparent)' }];
+    case 'heartbeat': return [1, 1.18, 1, 1.12, 1].map((k, i) => ({ transform: T(`scale(${k})`), offset: [0, 0.14, 0.28, 0.42, 1][i] }));
+    case 'float': return [0, -28, 0, -14, 0].map((y) => ({ transform: T(`translateY(${y}px)`) }));
+    case 'rubber-band': return [[1, 1], [1.25, 0.75], [0.75, 1.25], [1.15, 0.85], [0.95, 1.05], [1.05, 0.95], [1, 1]].map(([x, y], i) => ({ transform: T(`scale(${x}, ${y})`), offset: [0, 0.3, 0.4, 0.5, 0.65, 0.75, 1][i] }));
+    case 'swing': return [0, 15, -10, 5, -5, 0].map((r) => ({ transformOrigin: '50% 0', transform: T(`rotate(${r}deg)`) }));
     default: return [{ transform: T('scale(1)') }, { transform: T('scale(1.14)') }, { transform: T('scale(1)') }];
   }
 }
@@ -111,6 +134,49 @@ function framesFor(a, s, textLen) {
   return { frames, easing };
 }
 
+// Split the text of an element into one inline-block span per character (whitespace stays text), so
+// per-letter effects can stagger them. Idempotent; returns the spans ([] when there is no plain text).
+function splitLetters(node) {
+  const body = node.querySelector('.ss-text-body');
+  if (!body || body.querySelector('svg')) return [];
+  if (body.dataset.split) return [...body.querySelectorAll('.ss-ch')];
+  const walker = document.createTreeWalker(body, NodeFilter.SHOW_TEXT);
+  const texts = [];
+  while (walker.nextNode()) texts.push(walker.currentNode);
+  for (const t of texts) {
+    const frag = document.createDocumentFragment();
+    for (const ch of Array.from(t.data)) {
+      if (/\s/.test(ch)) { frag.append(ch); continue; }
+      const sp = document.createElement('span');
+      sp.className = 'ss-ch';
+      sp.textContent = ch;
+      frag.append(sp);
+    }
+    t.replaceWith(frag);
+  }
+  body.dataset.split = '1';
+  return [...body.querySelectorAll('.ss-ch')];
+}
+
+// Per-letter animations for one timeline item. Returns the Animation objects (empty → caller falls back).
+function playLetters(node, it) {
+  const spans = splitLetters(node);
+  if (!spans.length) return [];
+  const n = spans.length;
+  const per = Math.min(500, Math.max(120, it.dur * 0.5));
+  const stagger = n > 1 ? Math.max(0, (it.dur - per) / (n - 1)) : 0;
+  let frames;
+  if (it.a.effect === 'wave') {
+    frames = it.a.kind === 'emphasis'
+      ? [{ transform: 'translateY(0)' }, { transform: 'translateY(-.35em)', offset: 0.4 }, { transform: 'translateY(0)' }]
+      : [{ opacity: 0, transform: 'translateY(.6em)' }, { opacity: 1, transform: 'translateY(-.15em)', offset: 0.6 }, { opacity: 1, transform: 'translateY(0)' }];
+  } else {
+    frames = [{ opacity: 0, transform: 'translateY(.25em) scale(.9)' }, { opacity: 1, transform: 'translateY(0) scale(1)' }];
+  }
+  if (it.a.kind === 'exit') frames = [...frames].reverse().map((f, i, arr) => ({ ...f, offset: f.offset != null ? 1 - f.offset : i / (arr.length - 1) }));
+  return spans.map((sp, i) => sp.animate(frames, { duration: per, delay: it.start + (it.a.kind === 'exit' ? (n - 1 - i) : i) * stagger, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'both' }));
+}
+
 // Play click group `g` starting from the state of step g-1. Resolves when every animation finished.
 export function playGroup(root, slide, timeline, g, { onElementVisible } = {}) {
   const items = timeline.groups[g] || [];
@@ -126,7 +192,9 @@ export function playGroup(root, slide, timeline, g, { onElementVisible } = {}) {
     if (it.a.kind === 'entrance') { node.style.visibility = ''; onElementVisible?.(node); }
     if (it.a.kind === 'motion') { const p = it.a.path?.at(-1) || [200, 0]; running.set(it.elId, { ...s, dx: s.dx + Number(p[0]), dy: s.dy + Number(p[1]) }); }
     try {
-      anims.push(node.animate(frames, { duration: it.dur, delay: it.start, easing, fill: 'both' }));
+      const letters = LETTER_EFFECTS.has(it.a.effect) && it.a.kind !== 'motion' ? playLetters(node, it) : [];
+      if (letters.length) anims.push(...letters);
+      else anims.push(node.animate(frames, { duration: it.dur, delay: it.start, easing, fill: 'both' }));
     } catch (e) { console.warn('animation failed', e); }
   }
   return Promise.all(anims.map((an) => an.finished.catch(() => null)));

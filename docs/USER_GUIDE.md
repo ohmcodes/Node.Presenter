@@ -11,7 +11,9 @@ This guide walks through each part in the order you normally use it.
 1. Open the StageSync home page.
 2. Choose one of:
    - **Create presentation**. You get a deck with one title slide.
-   - **Start from a demo or theme**. Demos are complete example decks (a canvas-mode demo, a StageSync tour and a live-event demo). Themes start a blank deck with that look. A theme also adds four temp slides (Announcement, Sponsor, Break, Be seated).
+   - **Blank presentation**. One empty slide, neutral look. It is the first choice in the gallery.
+   - **Start from a demo, a community template or a theme**. There are 26 demo decks, each with a short description and a category (Business, Education, Events, Marketing, Tech, Personal or Creative). Community templates are decks other people shared publicly (section 3). Themes start a blank deck with that look. A theme also adds four temp slides (Announcement, Sponsor, Break, Be seated).
+   - **Open a deck**. Paste a deck code or a link into the *Open a deck* box. It takes you to that deck's editor, studio, crew monitor, presenter console or live output.
    - **Import a file**. Drop a PowerPoint, PDF, OpenDocument, Keynote or StageSync file on the drop area.
 3. The editor opens. Keep its link: it contains your **edit key**, so anyone with it has full control of the deck.
 
@@ -40,7 +42,9 @@ The editor has two modes, switched by the **Edit | Studio** tabs in the top bar.
   - Open the live output, the presenter console, or the preview monitor in a new window.
   - Your display name. It shows in the crew list.
   - New presentation.
-- **Share**: the live, monitor and presenter links with QR codes, and the presenter PIN (section 7).
+  - Save as template (section 3).
+- **?** opens the help page (`/help`) with the quick start, shortcuts and FAQ.
+- **Share**: the live, crew monitor and presenter links with QR codes, copy and social share buttons, and the presenter PIN (section 11).
 - **Presence**: how many people are connected to the deck.
 - **Save status**: *Saving…*, *Saved* or *Not saved*. Edits are sent a fraction of a second after you stop typing. Leaving the page while a save is pending saves first.
 
@@ -80,16 +84,28 @@ The editor needs a wide screen. On a phone it shows a notice, and you can contin
 
 ## 3. Templates, backgrounds, text styles and fonts
 
-Open **Gallery** from the top bar. It has six tabs:
+Open **Gallery** from the top bar. It has seven tabs:
 
-- **Backgrounds**. Twenty-nine built-in backgrounds, dark and light: neon grid, circuit, aurora, starfield, hex mesh, glass, waves, low poly, blueprint, and gradients. Each one is tagged with its category and tone. Pick one for the current slide, or for the whole deck from the **Deck** panel.
+- **Presentations**. The blank presentation, the 26 demos and the community templates. Filter by category or search by name. Open one as a new deck, or add its slides to this deck.
+- **Backgrounds**. Built-in backgrounds, dark and light: neon grid, circuit, aurora, starfield, hex mesh, glass, waves, low poly, blueprint, and gradients. Each one is tagged with its category and tone. Pick one for the current slide, or for the whole deck from the **Deck** panel.
+  - **Animated backgrounds** (category *animated*, marked with ▶) move. Ten are included: aurora flow, warp starfield, synthwave grid, bokeh float, lava blobs, data rain, waves flow, pastel mesh, light rays and confetti. Choose **Try on** to see one on the slide, then **Apply** to keep it or **Cancel** to drop it.
 - **Layouts**. Ready slide layouts: title, title and content, two columns, comparison, image left and right, full image, quote, section, agenda, timeline, stats, team, video, Q&A and thank you.
-- **Themes**. Seven complete looks. Each sets background, accent, heading and body fonts, and transition. The themes are *Neon Future*, *Corporate Clean*, *Minimal Light*, *Conference / Event*, *Pitch Deck*, *Worship / Lyrics* and *Classroom*.
+- **Themes**. Complete looks, grouped by category. Each sets background, accent, heading and body fonts, and transition. The original set is *Neon Future*, *Corporate Clean*, *Minimal Light*, *Conference / Event*, *Pitch Deck*, *Worship / Lyrics* and *Classroom*. Ten animated themes were added. Try a theme on the slide before you apply it, the same way as an animated background.
 - **Text styles**. Presets such as neon sign, retro arcade, elegant serif, hand-written, cinematic title, chrome, glitch, outline, extruded 3D, long shadow, gradient sunset and ocean, typewriter, highlighter, stencil, marquee lights, comic pop, curved badge, KPI number and script signature. Apply one to a text box. Its look can still be adjusted with the Inspector.
 - **Graphics**. Callouts, arrows, chevrons, stars, badges, frames, dividers, HUD elements and icons.
 - **Media**. The images, videos, audio files and PDFs uploaded to this deck.
 
 **Fonts.** The deck has a heading font and a body font, chosen in the **Deck** panel. The built-in list has about 26 open-licence families, including Orbitron, Inter, Poppins, Bebas Neue, Playfair Display, Caveat and JetBrains Mono. StageSync serves the fonts itself, so every screen uses the same typefaces.
+
+**Text effects.** Text styles and the Inspector's text effect list include four new looks: *rainbow*, *shimmer* (the base colour with a moving sheen in the second colour), *neon flicker* and *glow pulse*.
+
+### Save and share a template
+Use **File → Save as template…** to keep the current deck as a template. Give it a name and, optionally, a category, description and author. Then choose:
+
+- **Private link** (the default). Only people with the template's share link (`/?template=<id>`) can open it.
+- **Public**. The template is listed in the community gallery (Presentations tab, Community templates) for everyone.
+
+StageSync shows a **delete key** once, when the template is saved. Copy it somewhere safe. Anyone with that key can delete the template, and so can the crew of the deck it came from. The key cannot be shown again. A deck can keep up to 50 templates, and each address can save 20 an hour. A template must fit in 2 MB, so upload pictures as media rather than pasting them.
 
 ---
 
@@ -98,8 +114,8 @@ Open **Gallery** from the top bar. It has six tabs:
 ### Animations on elements
 Select an element, then open the **Animate** tab in the Inspector. Add an animation and choose its kind:
 
-- **Entrance**: how the element appears (fade, fly in, zoom, pop, spin, bounce, wipe, blur, typewriter).
-- **Emphasis**: an effect while it is visible (shake, pulse, spin, bounce, zoom, fade, blur).
+- **Entrance**: how the element appears (fade, fly in, zoom, pop, spin, bounce, wipe, blur, typewriter). New in this release: *slide with blur*, *rise*, *drop*, *flip in*, *swing*, *rotate in*, *letter by letter* and *wave*.
+- **Emphasis**: an effect while it is visible (shake, pulse, spin, bounce, zoom, fade, blur). New: *glow pulse*, *heartbeat*, *float*, *rubber band*, *swing* and *wave*.
 - **Exit**: how it leaves.
 - **Motion**: move it along a path.
 
@@ -126,6 +142,8 @@ A transition plays when the slide changes on air:
 
 Available transitions for slides: cut, fade, slide left, slide up, zoom, flip, blur, wipe and morph. The studio's per-take picker offers the same list without morph.
 
+**Previewing a transition.** Press **▶ Preview transition** in the Slide or Deck panel to watch it play in the editor before it goes on air.
+
 ### Canvas (Prezi) mode
 Set **Mode** to **Canvas (zoom world)** in the Deck panel. Every slide becomes a frame on one large canvas. When a slide goes on air, the camera glides to its frame.
 
@@ -140,7 +158,8 @@ Back to slide mode: set Mode back to **Slides**.
 Temp slides are interruptions: a break screen, a sponsor, a Q&A prompt, a "technical difficulties" notice. They are not part of the talk. They sit in the **Temp bin**, outside the running order, so reordering the talk never moves them.
 
 ### Adding temp slides
-- Open the **Temp bin** tab and choose **＋ Temp slide**. Pick a built-in template (announcements, sponsor, break, be seated, Q&A prompt, technical difficulties, lower third) or a blank temp slide.
+- Open the **Temp bin** tab and choose **＋ Temp slide**. Pick a built-in template or a blank temp slide. The built-in temp slides are grouped as Breaks, Info, Sponsor and Closing. They include *Starting soon*, *Lunch break*, *Welcome back*, *Thank you*, *Poll / scan QR*, and the earlier announcement, break, Q&A and technical-difficulties slides.
+- **Editing temp slides.** Each card in the studio's Temp bin has an **Edit** button that opens that slide in the editor. You can also change its main text inline on the card. A countdown slide has a minutes setting (1, 5, 10 or 15), which sets the length of the countdown overlay it starts.
 - A theme you start a deck from also adds the first four built-in temp slides.
 - To put a slide from the running order into the Temp bin, right-click it and choose **Copy to temp bin**. To move a temp slide into the running order, use **Copy into running order**.
 
@@ -192,16 +211,18 @@ The studio is the back-crew control room. Open it with the **Studio** tab in the
 Overlays sit above the slide on the projector:
 - **Lower third**: a title and a subtitle. *Show* and *Hide*.
 - **Ticker**: a scrolling line of text. *Show* and *Hide*.
-- **Countdown**: a timer in minutes with a label. *Start* begins it. Everyone sees the same time, because the server counts it.
+- **Countdown**: a timer in minutes with a label. *Start* begins it. Everyone sees the same time, because the server counts it. A temp countdown slide has **Take + countdown overlay**, which takes the slide and starts the countdown with that slide's minutes in one step.
 - **Clock and logo**: toggle the clock (the server's time) and the StageSync logo.
 
 Each overlay shows *ON AIR* when it is showing.
 
 ### Messages to the presenter (Presenter tab)
-Type a note and press **Send**, or use a canned message: *Wrap up*, *5 min left*, *Slow down*, *Speak up*, *Q&A next*. It appears as a banner on the presenter console until the presenter dismisses it. *Clear* removes it. Messages never reach the projector.
+Type a note and press **Send**, or use a canned message: *Wrap up*, *5 min left*, *Slow down*, *Speak up*, *Q&A next*. The canned list is editable per deck: add, edit or remove entries, or reset them to the defaults. It appears as a banner on the presenter console until the presenter dismisses it. *Clear* removes it. Messages never reach the projector.
+
+**Messages from the presenter.** The presenter can send the crew a message from the console (section 7). It shows as a pulsing banner in the studio, and the **Presenter** tab is highlighted until someone reads it.
 
 ### Presenter timer (Presenter tab)
-Start, pause and reset the presenter's timer. The presenter console shows the same timer.
+Start, pause and reset the presenter's timer. The presenter console shows the same timer. Set a **countdown target** (the time the talk should end) and the timer counts down to it. The Presenter tab shows the target too. Past zero, the timer shows overtime as +m:ss.
 
 ### Crew (Crew tab)
 Who is connected, their role, their access level and their latency. Latency shows green under 80 ms, amber up to 200 ms, and red above that.
@@ -225,13 +246,16 @@ Open the presenter link from **Share** (or the editor's File menu). The console 
 - The **next** slide, so you can see what comes after.
 - The **speaker notes** for the current slide. Use the **A−** and **A+** buttons to change the text size.
 - Badges: *TEMP SLIDE ON AIR*, *BLACKOUT*, *FROZEN*, *HOLD*, *OFF AIR*.
-- A clock and the presenter timer (**▶** start, **❚❚** pause, **↺** reset).
+- A clock and the presenter timer (start, pause, reset). Pick a countdown from the presets (5 to 60 minutes) or type a custom length. The last 10 percent of the countdown (30 seconds to 2 minutes) turns red and pulses. Overtime shows as +m:ss.
+- **Blackout**, **Freeze** and **Hold** buttons, with the hotkeys **B**, **Z** and **H** (section 9).
 - **Prev** and **Next** buttons. Use the keyboard (section 9), a clicker, or swipe the slide area left (next) and right (prev).
 - A **jump** button that opens a grid of every slide and temp slide. Click one to go there.
-- Crew messages (section 6).
+- **Layouts** for the console, saved on this device: *Balanced*, *Notes focus*, *Live focus*, *Next focus* and *Notes only* (a teleprompter view).
+- Crew messages (section 6). A new message pulses its banner and can play a short beep. The bell button mutes the beep.
+- **✉ Crew**. Send the crew one of the editable quick messages (*Running late*, *Mic issue*, *Need water*, *Skip to Q&A*, *Slide is wrong*, *Ready*) or your own text. The studio shows it as a banner.
 
 ### The PIN
-The presenter link asks for the **PIN** the first time. The PIN is six digits. Enter it once and the console remembers it for this browser (a cookie for 90 days). A presenter with the PIN can move the show, see notes and run the timer. A presenter cannot edit the deck, change the studio's toggles or overlays, or see the edit key.
+The presenter link asks for the **PIN** the first time. The PIN is six digits. Enter it once and the console remembers it for this browser (a cookie for 90 days). A presenter with the PIN can move the show, see notes, run the timer and message the crew. A presenter can also switch **Blackout**, **Freeze** and **Hold** on and off, and nothing else in the studio. A presenter cannot edit the deck, change overlays or other toggles, or see the edit key.
 
 If you enter a wrong PIN you see *Wrong PIN*. Check the PIN in **Share**. After ten wrong PINs or edit keys from one address, the deck refuses that address for 15 minutes, even with the right PIN. The console then shows *Too many wrong PIN / key attempts*. Wait a few minutes, then try again.
 
@@ -315,13 +339,19 @@ Open **File > Export** in the editor.
 ## 11. Stats, sharing and the monitor
 
 ### Sharing
-**Share** opens a window with four things:
+**Share** opens a window with:
 - **Live output**. The projector link. Public: anyone with it can watch, but cannot control the show.
 - **Crew monitor**. Shows the preview. Add `?follow=program` to the link to follow the on-air slide instead. Use it on a laptop next to the studio.
-- **Presenter console**. Includes the PIN. Share it only with the presenter. Anyone with it can move the show.
+- **Presenter console**. Share it only with the presenter. Tick **include PIN** to put the PIN in the link, so the presenter does not have to type it. Anyone with that link can move the show.
 - **The PIN**, with a copy button.
 
-Each link has a QR code for phones. The editor link is never shown in the Share window. Keep it to yourself.
+Each link has a QR code for phones. Use **Copy link**, the device's share sheet, or one of the buttons for WhatsApp, Telegram, Messenger, X, Facebook, LinkedIn, Email or SMS. The editor link is never shown in the Share window. Keep it to yourself.
+
+### Viewers: download and review
+Anyone who opens `/view` or `/live` finds the **⋯** menu:
+- **Download** saves the presentation as one self-contained HTML file that opens offline. It has no speaker notes, hidden slides, temp slides or media library. The crew can switch downloads off under **Deck → Show → "Allow viewers to download this presentation"**. Then the menu hides the option.
+- **Review** plays the slides yourself, one after another. Pick an autoplay time from 3 to 60 seconds, then use play and pause, previous and next, or the arrow keys, Space and Esc. On `/live` the menu hides until the mouse moves.
+- **Copy link** copies the page address.
 
 ### The monitor
 The **crew monitor** (`/<code>/view`) is a second screen for the crew. It shows the current preview with a *PREVIEW* badge. It shows the on-air slide when you add `?follow=program`. It also shows the next slide and the same flags as the presenter (blackout, freeze, hold, temp on air, off air).
@@ -335,13 +365,17 @@ Studio → **Stats**. See section 6.
 
 The theme switcher sets how the editor, studio and screens look for you:
 - **☀ / ☾** switches between dark and light.
-- The colour dots, or the colour picker, choose the accent colour.
+- The accent dropdown offers presets (Cyan, Magenta, Lime, Amber, Violet, Red, Blue, Teal, Orange) and **Custom…** for any colour. It is on every screen.
 
 These choices are per browser and do not change the deck. The deck's own look is set in the Deck panel (theme and accent). It changes how slides look on the projector.
 
 ---
 
-## 13. Troubleshooting
+## 13. Help and shortcuts
+
+Open **/help** (or the **?** button in any screen's top bar). It holds a five-step quick start, a *which screen am I on?* guide, a box to open a deck by code or link, the keyboard shortcuts, the FAQ and the donate links.
+
+## 14. Troubleshooting
 
 **"Edit key required" when I open the editor.** The link you opened lacks the key, or it is an old link. Paste the key from the creator's editor link, or open the full editor link you were given. A copy of the link without `?k=` will not work.
 

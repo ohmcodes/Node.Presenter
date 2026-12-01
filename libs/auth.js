@@ -1,6 +1,7 @@
 // Access levels:
 //   'crew'      – editKey: everything (edit deck, studio, overlays, nav)
-//   'presenter' – PIN: navigate, timer, read notes/messages
+//   'presenter' – PIN: navigate, timer, read notes/messages, message the crew, and the screen
+//                 toggles blackout / freeze / hold (PRESENTER_SET_KEYS)
 //   'public'    – read-only program / preview output (/live, /view)
 import { checkEditKey, checkPin, exists } from '../functions/deckStore.js';
 import { isValidToken } from '../functions/tokens.js';
@@ -59,9 +60,15 @@ export function deckParam(req, res, next) {
 export const requireAccess = (...levels) => (req, res, next) =>
   levels.includes(req.access) ? next() : res.status(403).json({ error: 'Not allowed — open the editor link with its key, or enter the PIN.' });
 
+// studio:set keys a presenter may change. followMode / holdEdits / onAir stay crew-only.
+export const PRESENTER_SET_KEYS = ['blackout', 'freeze', 'hold'];
+
 export const can = {
   edit: (a) => a === 'crew',
   studio: (a) => a === 'crew',
+  screen: (a) => a === 'crew' || a === 'presenter',
+  setKey: (a, key) => a === 'crew' || (a === 'presenter' && PRESENTER_SET_KEYS.includes(key)),
+  crewMessage: (a) => a === 'crew' || a === 'presenter',
   nav: (a) => a === 'crew' || a === 'presenter',
   timer: (a) => a === 'crew' || a === 'presenter',
   notes: (a) => a === 'crew' || a === 'presenter',

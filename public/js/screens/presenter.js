@@ -1,22 +1,28 @@
-// /:token/presenter — presenter console (PIN or edit key). Current + next slide, notes, timer,
-// clock, crew messages, big Prev/Next, swipe, hotkeys and a jump-to-slide grid.
+// /:token/presenter — presenter console (PIN or edit key). Current + next slide, notes, timer
+// (elapsed or countdown to a shared target), clock, crew messages both ways, screen toggles
+// (blackout / freeze / hold), layout presets, big Prev/Next, swipe, hotkeys and a jump-to-slide grid.
 import { toggleMode, loadTheme } from '../core/theme.js';
 import { connect, slideAt, tokenFromPath } from '../core/sync.js';
 import { bindHotkeys, toggleFullscreen } from '../core/hotkeys.js';
 import { api, toast, $, esc } from '../core/api.js';
 import {
   loadRenderer, createPlayer, nextSlideFrom, slideIndex, slideSteps, visibleSlides, tempReturnNumber,
-  fmtDuration, timerElapsed, notesHtml, keepAwake, preloadSlide,
+  timerView, timerTargetOptions, pickTimerTarget, beep, notesHtml, keepAwake, preloadSlide,
 } from './common.js';
+import { mountQuickList } from './quickMessages.js';
 
 const token = tokenFromPath();
 const renderer = await loadRenderer();
 const curHost = $('#cur');
 const nxtHost = $('#nxt');
 const curStage = renderer.createStage(curHost, { interactive: false });
-const player = createPlayer(curStage, curHost, renderer, { kind: 'program', mirror: false });
+// The ON AIR monitor mirrors /live: overlays, blackout, hold and freeze included.
+const player = createPlayer(curStage, curHost, renderer, { kind: 'program' });
 let nxtStage = null;
 let nxtKey = null;
+let lastMsgAt = null;
+const MUTE_KEY = 'ss_presenter_mute';
+const muted = () => { try { return localStorage.getItem(MUTE_KEY) === '1'; } catch { return false; } };
 
 const sync = connect({ role: 'presenter', name: 'Presenter' });
 
@@ -67,15 +73,45 @@ function draw() {
   const dismissed = sessionStorage.getItem(`ss_msg_${token}`);
   const show = m && String(m.at) !== dismissed;
   $('#banner').classList.toggle('hidden', !show);
-  if (show && $('#msg').textContent !== m.text) { $('#msg').textContent = m.text; try { navigator.vibrate?.(200); } catch { /* ignore */ } }
+  if (show && lastMsgAt !== m.at) {
+    lastMsgAt = m.at;
+    $('#msg').textContent = m.text;
+    const b = $('#banner');
+    b.classList.remove('flash'); void b.offsetWidth; b.classList.add('flash'); // restart the attention animation
+    if (!muted()) beep();
+    try { navigator.vibrate?.([200, 100, 200]); } catch { /* ignore */ }
+  }
+
+  // screen toggles
+  document.querySelectorAll('[data-toggle]').forEach((btn) => {
+    const on = !!state[btn.dataset.toggle];
+    btn.classList.toggle('on', on);
+    btn.setAttribute('aria-pressed', String(on));
+  });
+  $('[data-toggle=freeze]').textContent = state.freeze ? 'Unfreeze' : 'Freeze';
+
+  // countdown target (shared with the crew through state.timer.target)
+  const tgt = state.timer?.target || 0;
+  const sel = $('#tTarget');
+  if (document.activeElement !== sel && sel.dataset.v !== String(tgt)) {
+    sel.dataset.v = String(tgt);
+    sel.innerHTML = timerTargetOptions(tgt);
+    sel.value = String(tgt / 60000);
+  }
 
   drawTimer();
 }
 
 function drawTimer() {
   const t = sync.state?.timer;
-  $('#timer').textContent = fmtDuration(timerElapsed(t, sync.serverNow()));
-  $('#timer').classList.toggle('running', !!t?.running);
+  const v = timerView(t, sync.serverNow());
+  const el = $('#timer');
+  el.textContent = v.text;
+  el.classList.toggle('running', !!t?.running);
+  el.classList.toggle('countdown', v.mode === 'countdown');
+  el.classList.toggle('warn', v.warn && !v.over);
+  el.classList.toggle('over', v.over);
+  el.title = v.mode === 'countdown' ? (v.over ? 'Over time' : 'Time left') : 'Presentation timer (elapsed)';
   $('#tStart').textContent = t?.running ? '❚❚' : '▶';
 }
 
@@ -83,6 +119,7 @@ setInterval(() => {
   $('#clock').textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
   drawTimer();
 }, 500);
+setInterval(() => player.tick(sync.serverNow()), 1000); // clock / countdown overlays on the ON AIR monitor
 
 sync.on('state', draw);
 sync.on('deck', draw);
@@ -104,11 +141,74 @@ $('#next').addEventListener('click', next);
 $('#prev').addEventListener('click', prev);
 $('#tStart').addEventListener('click', () => sync.emit('timer', { action: sync.state?.timer?.running ? 'pause' : 'start' }));
 $('#tReset').addEventListener('click', () => sync.emit('timer', { action: 'reset' }));
+$('#tTarget').innerHTML = timerTargetOptions(0);
+$('#tTarget').addEventListener('change', async (e) => {
+  const cur = sync.state?.timer?.target || 0;
+  const ms = pickTimerTarget(e.target, cur);
+  e.target.blur();
+  if (ms == null) return;
+  const r = await sync.emit('timer', { action: 'target', target: ms });
+  if (!r?.ok) toast(r?.error || 'Failed', 'error');
+});
+const toggle = (key) => act('studio:set', { key, value: !sync.state?.[key] })();
+document.querySelectorAll('[data-toggle]').forEach((b) => b.addEventListener('click', () => toggle(b.dataset.toggle)));
+const drawMute = () => { $('#mute').textContent = muted() ? '🔕' : '🔔'; $('#mute').title = muted() ? 'Message beep is muted (click to unmute)' : 'Message beep is on (click to mute)'; };
+$('#mute').addEventListener('click', () => { try { localStorage.setItem(MUTE_KEY, muted() ? '0' : '1'); } catch { /* ignore */ } drawMute(); if (!muted()) beep({ times: 1 }); });
+drawMute();
 $('#dismiss').addEventListener('click', () => { if (sync.state?.message) sessionStorage.setItem(`ss_msg_${token}`, String(sync.state.message.at)); draw(); });
 $('#mode').textContent = loadTheme().mode === 'light' ? '☾' : '☀';
 $('#mode').addEventListener('click', () => { const t = toggleMode(); $('#mode').textContent = t.mode === 'light' ? '☾' : '☀'; });
 
-bindHotkeys({ next, prev, first: act('nav:first'), last: act('nav:last'), fullscreen: () => toggleFullscreen() }, { mouse: false });
+bindHotkeys({
+  next, prev, first: act('nav:first'), last: act('nav:last'), fullscreen: () => toggleFullscreen(),
+  blackout: () => toggle('blackout'), freeze: () => toggle('freeze'), hold: () => toggle('hold'),
+}, { mouse: false });
+
+// ---------- layout presets (CSS classes on the main grid, remembered per browser) ----------
+const LAYOUT_KEY = 'ss_presenter_layout';
+const LAYOUTS = ['balanced', 'notes', 'live', 'next', 'prompter'];
+const setLayout = (v) => {
+  const l = LAYOUTS.includes(v) ? v : 'balanced';
+  LAYOUTS.forEach((x) => $('#main').classList.toggle(`lay-${x}`, x === l));
+  $('#layout').value = l;
+  try { localStorage.setItem(LAYOUT_KEY, l); } catch { /* ignore */ }
+};
+setLayout((() => { try { return localStorage.getItem(LAYOUT_KEY); } catch { return null; } })());
+$('#layout').addEventListener('change', (e) => { setLayout(e.target.value); e.target.blur(); });
+
+// ---------- presenter → crew messages ----------
+const CREW_DEFAULTS = ['Running late', 'Mic issue', 'Need water', 'Skip to Q&A', 'Slide is wrong', 'Ready'];
+async function sendCrew(text) {
+  const r = await sync.emit('message:crew', { text });
+  if (!r?.ok) { toast(r?.error || 'Failed', 'error'); return false; }
+  if (text) toast('Sent to crew', 'ok', 1500);
+  return true;
+}
+$('#crewBtn').addEventListener('click', () => {
+  const back = document.createElement('div');
+  back.className = 'modal-backdrop';
+  back.innerHTML = `<div class="modal glass pc-crew-modal"><div class="row"><h2 class="grow">Message the crew</h2><button class="btn icon" data-close>✕</button></div>
+    <div data-quick></div>
+    <textarea data-text rows="2" maxlength="500" placeholder="Type a message… (Enter sends)"></textarea>
+    <div class="row"><button class="btn primary" data-send>Send</button><button class="btn ghost" data-clear>Clear on crew screen</button></div>
+    <div class="muted pc-crew-last" data-last></div></div>`;
+  document.body.appendChild(back);
+  const close = () => back.remove();
+  const last = () => { const m = sync.state?.crewMessage; back.querySelector('[data-last]').innerHTML = m ? `On the crew screen: <b>${esc(m.text)}</b>` : 'No message on the crew screen.'; };
+  last();
+  mountQuickList(back.querySelector('[data-quick]'), {
+    storageKey: `ss_pq_${token}`, defaults: CREW_DEFAULTS,
+    onPick: async (t) => { if (await sendCrew(t)) close(); },
+  });
+  const ta = back.querySelector('[data-text]');
+  const send = async () => { const t = ta.value.trim(); if (t && await sendCrew(t)) close(); };
+  ta.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(); } });
+  back.querySelector('[data-send]').addEventListener('click', send);
+  back.querySelector('[data-clear]').addEventListener('click', async () => { await sendCrew(''); last(); });
+  back.addEventListener('click', (e) => { if (e.target === back || e.target.closest('[data-close]')) close(); });
+  back.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+  setTimeout(() => ta.focus(), 30);
+});
 
 // notes font size
 const NS = 'ss_notes_size';
@@ -122,7 +222,7 @@ $('#fPlus').addEventListener('click', () => setSize(size + 2));
 let touch = null;
 $('#main').addEventListener('touchstart', (e) => { const t = e.changedTouches[0]; touch = { x: t.clientX, y: t.clientY, at: Date.now() }; }, { passive: true });
 $('#main').addEventListener('touchend', (e) => {
-  if (!touch || e.target.closest('.pc-notes')) { touch = null; return; }
+  if (!touch || e.target.closest('.pc-notes, button, select, a')) { touch = null; return; }
   const t = e.changedTouches[0];
   const dx = t.clientX - touch.x, dy = t.clientY - touch.y;
   if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5 && Date.now() - touch.at < 800) (dx < 0 ? next : prev)();

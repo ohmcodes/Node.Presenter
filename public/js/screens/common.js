@@ -152,6 +152,58 @@ export function timerElapsed(timer, now) {
   return (timer.elapsed || 0) + (timer.running && timer.startedAt ? now - timer.startedAt : 0);
 }
 
+// Warning zone of a countdown: the last 10% of the target, at least 30 s and at most 2 min.
+export const timerWarnAt = (target) => Math.min(120000, Math.max(30000, target * 0.1));
+
+// What a presenter timer shows. With timer.target (ms) it counts down: remaining time, then
+// overtime as "+m:ss". mode 'elapsed' | 'countdown'; warn = inside the warning zone; over = past zero.
+export function timerView(timer, now) {
+  const elapsed = timerElapsed(timer, now);
+  const target = Number(timer?.target) || 0;
+  if (!target) return { mode: 'elapsed', text: fmtDuration(elapsed), elapsed, warn: false, over: false };
+  const left = target - elapsed;
+  if (left < 0) return { mode: 'countdown', text: `+${fmtDuration(-left)}`, elapsed, left, warn: true, over: true };
+  return { mode: 'countdown', text: fmtDuration(Math.ceil(left / 1000) * 1000), elapsed, left, warn: left <= timerWarnAt(target), over: false };
+}
+
+export const TIMER_PRESETS = [5, 10, 15, 20, 30, 45, 60];
+
+// <option>s for a countdown target <select>: elapsed only, presets, the current custom value, Custom…
+export function timerTargetOptions(target) {
+  const min = target ? target / 60000 : 0;
+  const custom = min && !TIMER_PRESETS.includes(min);
+  return `<option value="0">Elapsed</option>${TIMER_PRESETS.map((m) => `<option value="${m}">${m} min</option>`).join('')}`
+    + `${custom ? `<option value="${min}">${+min.toFixed(2)} min</option>` : ''}<option value="custom">Custom…</option>`;
+}
+
+// Handle a change on a timer target <select>; returns the target in ms, or null when cancelled.
+export function pickTimerTarget(select, current) {
+  let v = select.value;
+  if (v === 'custom') {
+    const ans = prompt('Countdown length in minutes', current ? String(+(current / 60000).toFixed(2)) : '25');
+    if (ans == null) { select.value = String(current ? current / 60000 : 0); return null; }
+    v = ans;
+  }
+  const min = Math.max(0, Math.min(1440, Number(String(v).replace(',', '.')) || 0));
+  return Math.round(min * 60000);
+}
+
+// Short attention beep (WebAudio). Browsers only allow audio after a user gesture; the context is
+// created on the first pointer/key press and reused.
+let audioCtx = null;
+const unlockAudio = () => { try { audioCtx ||= new (window.AudioContext || window.webkitAudioContext)(); audioCtx.resume?.(); } catch { /* no audio */ } };
+if (typeof window !== 'undefined') ['pointerdown', 'keydown'].forEach((e) => window.addEventListener(e, unlockAudio, { passive: true, capture: true }));
+export function beep({ freq = 880, ms = 160, times = 2 } = {}) {
+  if (!audioCtx || audioCtx.state !== 'running') return;
+  for (let i = 0; i < times; i++) {
+    const t = audioCtx.currentTime + i * (ms / 1000 + 0.09);
+    const o = audioCtx.createOscillator(); const g = audioCtx.createGain();
+    o.type = 'sine'; o.frequency.value = freq;
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.25, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + ms / 1000);
+    o.connect(g).connect(audioCtx.destination); o.start(t); o.stop(t + ms / 1000 + 0.02);
+  }
+}
+
 // Speaker notes are "plain text / simple html": allow a few formatting tags, drop everything else.
 const ALLOWED = new Set(['B', 'STRONG', 'I', 'EM', 'U', 'BR', 'P', 'DIV', 'SPAN', 'UL', 'OL', 'LI', 'MARK', 'H1', 'H2', 'H3', 'H4', 'SMALL', 'CODE']);
 export function notesHtml(notes) {

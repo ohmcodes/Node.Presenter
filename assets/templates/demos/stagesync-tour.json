@@ -1,6 +1,7 @@
 {
   "title": "StageSync Tour",
   "description": "A guided tour: animations, transitions, media, charts and hotkeys.",
+  "category": "Tech",
   "settings": {
     "accent": "#00e5ff",
     "fontHeading": "Orbitron",

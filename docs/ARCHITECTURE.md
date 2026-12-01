@@ -24,7 +24,7 @@ This file is the **contract** between the server and every client screen. If you
 | Credential | Level | Can |
 |---|---|---|
 | none | `public` | Read the program/preview output (`/live`, `/view`). Gets the deck and state **without notes or crew messages**. |
-| PIN (6 digits) | `presenter` | Everything public, plus `nav:*`, `timer`, notes, messages. |
+| PIN (6 digits) | `presenter` | Everything public, plus `nav:*`, `timer` (start, pause, reset and the countdown target), notes, and `message:crew` (presenter → crew). From `studio:set` it may toggle only `blackout`, `freeze` and `hold` (`PRESENTER_SET_KEYS` in `libs/auth.js`). Any other key answers `{ ok: false, error: 'not allowed' }`. |
 | editKey | `crew` | Everything: deck edits, studio, overlays, media, import/export. |
 
 Opening `/:token/editor?k=KEY` or `/:token/presenter?pin=PIN` stores an httpOnly cookie (`ss_key_<token>` / `ss_pin_<token>`) and redirects to the clean URL. The Socket.IO handshake sends these cookies, so `join` picks them up automatically. Clients may also pass `key`/`pin` explicitly; they are kept in `sessionStorage` (see `public/js/core/sync.js`).
@@ -47,7 +47,8 @@ Deck {
     "background": Background,             // deck default
     "transition": Transition,             // deck default
     "tempReturn": "next" | "resume",      // what Next does on a temp slide
-    "loop": false
+    "loop": false,
+    "publicDownload": true                // viewers may download a self-contained HTML copy (GET /api/decks/:token/public/html)
   },
   "slides": [Slide],                      // the running order
   "tempSlides": [Slide],                  // temp bin, never part of the running order
@@ -78,7 +79,8 @@ Element {
     "fontFamily", "fontSize" (px at 1920 stage), "fontWeight", "italic", "underline", "color",
     "align": "left|center|right|justify", "valign": "top|middle|bottom", "lineHeight", "letterSpacing",
     "fill", "stroke", "strokeWidth", "radius", "shadow", "padding",
-    "effect": null | "neon" | "gradient" | "outline" | "extrude" | "chrome" | "glitch" | "long-shadow" | "curved" | "typewriter" | "highlight",
+    "effect": null | "neon" | "gradient" | "outline" | "extrude" | "chrome" | "glitch" | "long-shadow" | "curved" | "typewriter" | "highlight" | "rainbow" | "shimmer" | "neon-flicker" | "glow-pulse",
+    // rainbow, shimmer (effectColor = base, effectColor2 = sheen), neon-flicker and glow-pulse are new in 0.2.0
     "effectColor", "effectColor2", "textStyle": "<text-style preset id>",
     "curve": -1..1,                        // bend for effect "curved" (default 0.35)
     "textTransform": "uppercase" | "lowercase" | "capitalize"
@@ -98,7 +100,12 @@ Element {
 
 Animation {
   "id", "kind": "entrance" | "emphasis" | "exit" | "motion",
-  "effect": "fade" | "fly-left" | "fly-right" | "fly-up" | "fly-down" | "zoom" | "pop" | "spin" | "bounce" | "pulse" | "shake" | "wipe" | "blur" | "typewriter" | "path",
+  "effect": "fade" | "fly-left" | "fly-right" | "fly-up" | "fly-down" | "zoom" | "pop" | "spin" | "bounce" | "pulse" | "shake" | "wipe" | "blur" | "typewriter" | "path"
+          // new in 0.2.0:
+          // entrance: "slide-blur-in" | "rise" | "drop" | "flip-in" | "swing" | "rotate-in" | "letter-by-letter" | "wave"
+          // emphasis: "glow-pulse" | "heartbeat" | "float" | "rubber-band" | "swing" | "wave"
+          // exit: the entrance list, minus "wave" (exits mirror entrances)
+          // letter-by-letter and wave fall back to fade / pulse on non-text elements,
   "trigger": "click" | "with" | "after",
   "delay": ms, "duration": ms,
   "path": null | [[dx, dy], ...],          // motion path offsets in stage px
@@ -135,7 +142,10 @@ Animation {
     "logo":       { "visible" }
   },
   "message": null | { "text", "at", "by" },     // crew → presenter (stripped for public)
-  "timer": { "running", "startedAt", "elapsed" },
+  "crewMessage": null | { "text", "at", "by" }, // presenter → crew, text ≤ 500 chars (stripped for public)
+  "timer": { "running", "startedAt", "elapsed", "target": null | ms },
+  // timer.target > 0 is a presenter countdown: remaining = target − elapsed. Negative remaining is overtime (+m:ss).
+  // Clamped to 24 h. A reset keeps the target. 0 or null clears it.
   "lastChange": { "kind", "by": {id, role, name}, "at", "transition": Transition|null, "changedSlide": bool }
 }
 ```
@@ -162,11 +172,12 @@ Every client → server event takes `(payload, ack)`. The ack is `{ ok: true, ..
 | `studio:take` | crew | `{ transition? }` |
 | `studio:temp` | crew | `{ slideId, transition? }`: put a temp slide straight on air |
 | `studio:pushEdits` | crew | `{}`: push held edits of the on-air slide |
-| `studio:set` | crew | `{ key: 'blackout'|'freeze'|'hold'|'followMode'|'holdEdits'|'onAir', value: bool }` |
+| `studio:set` | crew; presenter for `blackout`/`freeze`/`hold` only | `{ key: 'blackout'|'freeze'|'hold'|'followMode'|'holdEdits'|'onAir', value: bool }`. A presenter sending any other key gets `{ ok: false, error: 'not allowed' }` |
 | `studio:transition` | crew | `{ transition: Transition | null }` |
 | `overlay:set` | crew | `{ name: 'lowerThird'|'ticker'|'clock'|'countdown'|'logo', data: {...} }` |
-| `message:send` | crew | `{ text }` (empty clears) |
-| `timer` | crew, presenter | `{ action: 'start'|'pause'|'reset' }` |
+| `message:send` | crew | `{ text }` (empty clears). Crew → presenter message, stored as `state.message` |
+| `message:crew` | crew, presenter | `{ text }` (empty clears). Presenter → crew message, stored as `state.crewMessage`. `lastChange.kind = 'crew-message'` |
+| `timer` | crew, presenter | `{ action: 'start'|'pause'|'reset'|'target', target?: ms }`. `action: 'target'` sets `timer.target` (`0` or `null` clears it). Stored in `state.timer.target` |
 | `deck:slide` | crew | `{ slide, temp? }`: upsert one slide (main editing path, debounced ~250 ms client side). `slide.id` is required. Ack `{ ok, version }` |
 | `deck:replace` | crew | `{ deck, baseVersion? }`: whole deck (reorder, delete, settings). `deck.slides` must be an array. A `baseVersion` that is no longer current is refused with `{ ok: false, error: 'stale', version }`. A client-sent `media` is ignored: the server keeps its own list |
 | `deck:settings` | crew | `{ settings?, title? }` |
@@ -180,13 +191,18 @@ Guarded events answer `{ ok: false, error: 'Deck deleted' }` once the deck no lo
 
 ## 6. REST API (summary; full list in docs/API.md)
 
-* `POST /api/decks` `{ title?, template? }` → `{ token, editKey, pin, urls }`
+* `POST /api/decks` `{ title?, template? }` → `{ token, editKey, pin, urls }`. `template` may be `blank`, `demo:<name>`, `theme:<id>` or `user:<id>` (a saved user template)
 * `GET|PUT|DELETE /api/decks/:token`, `GET /api/decks/:token/state`, `GET /api/decks/:token/share` (QR codes)
+* `GET /api/decks/:token/share-kit?pin=1` (crew): live, view and presenter links with QR codes for the Share dialog. Never includes the editor link
+* `GET /api/decks/:token/public/html` (public): one self-contained HTML copy for viewers. `403` when `settings.publicDownload` is false
+* `POST /api/decks/:token/templates` (crew) save the deck as a user template. `GET /api/decks/:token/templates` (crew) lists the templates saved from this deck
+* `GET /api/templates/community` (public) searchable list of public user templates. `GET /api/templates/user/:id` (public or private-link) one template. `DELETE /api/templates/user/:id` (delete key or crew of the source deck)
 * `POST /api/decks/:token/pin` `{ pin }` → sets the presenter cookie
 * `POST|GET /api/decks/:token/media`, `DELETE /api/decks/:token/media/:id`
 * `GET /api/decks/:token/stats`, `/stats.csv`
-* `GET /api/templates`
+* `GET /api/templates` (catalogue, including the blank deck and demo categories)
 * `GET /api/config` → `{ publicUrl, version }`
+* `GET /help` page (quick start, shortcuts, FAQ)
 * `POST /api/import` (multipart `file`, optional `title`) creates a new deck from a file. `POST /api/decks/:token/import` (multipart `file`, `mode=append|replace`) imports into an existing deck.
 * `POST /api/decks/:token/import-images` (crew; multipart `files` or JSON `images[]` as data URLs, optional `notes`, `mode`, `background`) adds one full-bleed slide per image. The browser renders PDF pages to PNG with pdf.js at 1920 px and posts them here, so PDF import keeps full visual fidelity. The server-side PDF importer (text only) is only a fallback for `POST /api/import`.
 * `GET /api/decks/:token/export/:format` where format is `pptx | stagesync | html | json | odp`. **PDF is exported client-side**: Export → PDF opens a print view in the browser (choose "Save as PDF"). The route answers `400` for `pdf`. PNG of a slide is also client-side.
@@ -246,12 +262,24 @@ Background catalogue entries carry two more fields:
 * `kind`: `"svg"` (the `src` is a file under `/assets/templates/backgrounds/`) or `"css"` (the `src` is a CSS gradient, applied directly as the layer's `background`). The shipped `grad-*` entries are CSS gradients.
 * `tone`: `"dark"` or `"light"`. It is a label: the gallery shows it next to the category. It does not change rendering.
 
+**Categories.** Demos (`demos/*.json`, 26 in total), themes, backgrounds, temp slides and layouts each carry a `category`. Demo categories are Business, Education, Events, Marketing, Tech, Personal and Creative. Temp slides use Breaks, Info, Sponsor and Closing. A demo's `description` is shown in the gallery.
+
+**Animated backgrounds.** Ten entries have `category: "animated"` and `animated: true` (aurora-flow, warp-starfield, synthwave-grid, bokeh-float, lava-blobs, data-rain, waves-flow-light, pastel-mesh, light-rays, confetti-gentle). They are `kind: "svg"` and carry CSS keyframes and/or SMIL motion inside the file. `paintBackground` and `paintTemplate` in `public/js/render/deckTheme.js` inline the SVG text (an `<img>` would not run its motion) and add the `ss-bg-animated` class. `uniquifySvgIds` (`public/js/render/sanitize.js`) gives the ids of each inlined SVG a per-instance suffix (`-s<n>`) and rewrites their `url(#…)` and `href="#…"` references, so two animated backgrounds on one page never clash. Thumbnails and `prefers-reduced-motion` hold the motion still: `render.css` pauses CSS animations, and `holdStill()` pauses SMIL.
+
+**Themes.** `themes.json` has 17 new entries, 10 of them with `category: "Animated"`. Every theme has a `category`.
+
+**Layouts and text styles.** `layouts.json` adds `blank` and eight new layouts. `text-styles.json` adds ten.
+
+**User templates.** A crew member saves a deck as a template (`POST /api/decks/:token/templates`). These live in SQLite table `user_templates` (`id`, `name`, `category`, `description`, `author`, `is_public`, `slides`, `data`, `owner_token`, `delete_key_hash`, `created_at`), not in `assets/templates/`. `data` is the deck JSON with its notes. Media URLs keep pointing at the source deck's `/media/<token>/` folder. Limits: `MAX_TEMPLATE_KB` (default 2048) per template, `MAX_TEMPLATES_PER_DECK` (default 50), and `RATE_LIMIT_TEMPLATES_PER_HOUR` (default 20) per IP. The public community list shows `is_public` rows only. A private-link template is reached only through `/?template=<id>`.
+
 ## 9. Folder ownership
 
 | Area | Files |
 |---|---|
-| Server core | `server.js`, `libs/*`, `functions/{tokens,deckModel,deckStore,liveState,roomHub,stats,templates,cleanup}.js`, `libs/ratelimit.js`, `routes/{decks,media,pages,health,templates}.js` |
-| Editor + renderer + templates | `public/js/render/*`, `public/js/editor/*`, `public/css/{editor,render}.css`, `screens/{landing,editor}.html`, `assets/templates/**`, `assets/fonts/**`, `deploy/scripts/fetch-fonts.js` |
-| Live screens + studio | `public/js/studio/*`, `public/js/screens/*`, `public/css/{studio,screens}.css`, `screens/{presenter,view,live,notfound}.html` |
-| Import / export | `functions/importers/*`, `functions/exporters/*`, `routes/{import,export}.js`, `public/js/io/*` |
+| Server core | `server.js`, `libs/*`, `functions/{tokens,deckModel,deckStore,liveState,roomHub,stats,templates,userTemplates,cleanup}.js`, `libs/ratelimit.js`, `routes/{decks,media,pages,health,templates,share}.js` |
+| Editor + renderer + templates | `public/js/render/*`, `public/js/editor/*` (including `share.js`, `usertemplates.js`, `transitionpreview.js`), `public/css/{editor,render}.css`, `screens/{landing,editor}.html`, `assets/templates/**`, `assets/fonts/**`, `deploy/scripts/fetch-fonts.js` |
+| Live screens + studio | `public/js/studio/*`, `public/js/screens/*` (including `quickMessages.js`), `public/js/help.js`, `public/css/{studio,screens}.css`, `screens/{presenter,view,live,notfound,help}.html` |
+| Import / export | `functions/importers/*`, `functions/exporters/*` (including `htmlSingle.js`, the public single-file HTML), `routes/{import,export}.js`, `public/js/io/*` |
+| Demo video (recording only, not shipped to clients) | `deploy/scripts/demo-video/**` |
+| Screenshots (docs only) | `deploy/scripts/screenshots.js`, `docs/screenshots/**` |
 | Platforms | `public/{manifest.webmanifest,sw.js}`, `deploy/{electron,android}/**`, `deploy/caddy/**`, `deploy/nginx/**` |

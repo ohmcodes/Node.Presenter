@@ -19,40 +19,57 @@
       <span class="counter" id="counter">–</span>
       <span id="badges" class="row"></span>
       <span class="sep"></span>
-      <span class="row">
+      <span class="row pc-timer-group">
         <span class="timer" id="timer" title="Presentation timer">0:00</span>
         <button class="btn icon" id="tStart" title="Start / pause timer">▶</button>
         <button class="btn icon" id="tReset" title="Reset timer">↺</button>
+        <select id="tTarget" class="pc-select" title="Countdown length (Elapsed = count up)" aria-label="Countdown length"></select>
       </span>
       <span class="clock" id="clock" title="Wall clock">--:--</span>
       <span class="dot" id="conn" title="Connection"></span>
+      <select id="layout" class="pc-select" title="Screen layout" aria-label="Screen layout">
+        <option value="balanced">Balanced</option>
+        <option value="notes">Notes focus</option>
+        <option value="live">Live focus</option>
+        <option value="next">Next focus</option>
+        <option value="prompter">Notes only</option>
+      </select>
+      <button class="btn icon" id="mute" title="Mute / unmute the message beep">🔔</button>
+      <a class="btn icon" id="help" href="/help" target="_blank" rel="noopener" title="Help (opens in a new tab)">?</a>
       <button class="btn icon" id="mode" title="Dark / light">☀</button>
     </header>
 
-    <div class="pc-banner hidden" id="banner" role="alert">
+    <div class="pc-banner hidden" id="banner" role="alert" aria-live="assertive">
+      <span class="pc-banner-icon" aria-hidden="true">✉</span>
       <div class="txt"><div class="from">Message from crew</div><div id="msg"></div></div>
-      <button class="btn" id="dismiss" style="background:rgba(0,0,0,.2);color:#1a0d00;border-color:rgba(0,0,0,.3)">Dismiss</button>
+      <button class="btn" id="dismiss">Dismiss</button>
     </div>
 
-    <main class="pc-main" id="main">
+    <main class="pc-main lay-balanced" id="main">
       <section class="pc-cur">
         <div class="mon live-tally"><span class="tag badge live">ON AIR</span><div class="host" id="cur"></div></div>
       </section>
-      <aside class="pc-side">
+      <section class="pc-next">
         <div class="mon"><span class="tag badge">NEXT</span><div class="host" id="nxt"></div></div>
-        <div class="pc-notes glass">
-          <div class="panel-title">Speaker notes <span class="grow"></span>
-            <button class="btn icon" id="fMinus" title="Smaller notes">A−</button>
-            <button class="btn icon" id="fPlus" title="Bigger notes">A+</button>
-          </div>
-          <div class="body" id="notes"></div>
+      </section>
+      <section class="pc-notes glass">
+        <div class="panel-title">Speaker notes <span class="grow"></span>
+          <button class="btn icon" id="fMinus" title="Smaller notes">A−</button>
+          <button class="btn icon" id="fPlus" title="Bigger notes">A+</button>
         </div>
-      </aside>
+        <div class="body" id="notes"></div>
+      </section>
     </main>
 
     <footer class="pc-bottom">
       <button class="btn nav big" id="prev">◀ PREV</button>
-      <div class="mid"><button class="btn big" id="jump" title="Jump to slide">▦</button></div>
+      <div class="mid">
+        <button class="btn pc-tog" data-toggle="blackout" title="Blackout the projector (B)">Blackout</button>
+        <button class="btn pc-tog" data-toggle="freeze" title="Freeze the projector on the current frame (Z)">Freeze</button>
+        <button class="btn pc-tog" data-toggle="hold" title="Show the hold / logo screen (H)">Hold</button>
+        <button class="btn" id="crewBtn" title="Send a message to the crew">✉ Crew</button>
+        <button class="btn" id="jump" title="Jump to slide">▦</button>
+      </div>
       <button class="btn primary nav big" id="next">NEXT ▶</button>
     </footer>
   </div>

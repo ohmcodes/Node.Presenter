@@ -230,5 +230,95 @@
     "tone": "light",
     "kind": "css",
     "src": "linear-gradient(180deg,#ffffff 0%,#e8eef8 100%)"
+  },
+  {
+    "id": "aurora-flow",
+    "name": "Aurora Flow",
+    "category": "animated",
+    "tone": "dark",
+    "kind": "svg",
+    "animated": true,
+    "src": "/assets/templates/backgrounds/aurora-flow.svg"
+  },
+  {
+    "id": "warp-starfield",
+    "name": "Warp Starfield",
+    "category": "animated",
+    "tone": "dark",
+    "kind": "svg",
+    "animated": true,
+    "src": "/assets/templates/backgrounds/warp-starfield.svg"
+  },
+  {
+    "id": "synthwave-grid",
+    "name": "Synthwave Grid",
+    "category": "animated",
+    "tone": "dark",
+    "kind": "svg",
+    "animated": true,
+    "src": "/assets/templates/backgrounds/synthwave-grid.svg"
+  },
+  {
+    "id": "bokeh-float",
+    "name": "Floating Bokeh",
+    "category": "animated",
+    "tone": "dark",
+    "kind": "svg",
+    "animated": true,
+    "src": "/assets/templates/backgrounds/bokeh-float.svg"
+  },
+  {
+    "id": "waves-flow-light",
+    "name": "Flowing Waves Light",
+    "category": "animated",
+    "tone": "light",
+    "kind": "svg",
+    "animated": true,
+    "src": "/assets/templates/backgrounds/waves-flow-light.svg"
+  },
+  {
+    "id": "pastel-mesh",
+    "name": "Pastel Mesh",
+    "category": "animated",
+    "tone": "light",
+    "kind": "svg",
+    "animated": true,
+    "src": "/assets/templates/backgrounds/pastel-mesh.svg"
+  },
+  {
+    "id": "data-rain",
+    "name": "Data Rain",
+    "category": "animated",
+    "tone": "dark",
+    "kind": "svg",
+    "animated": true,
+    "src": "/assets/templates/backgrounds/data-rain.svg"
+  },
+  {
+    "id": "light-rays",
+    "name": "Morning Light Rays",
+    "category": "animated",
+    "tone": "light",
+    "kind": "svg",
+    "animated": true,
+    "src": "/assets/templates/backgrounds/light-rays.svg"
+  },
+  {
+    "id": "confetti-gentle",
+    "name": "Gentle Confetti",
+    "category": "animated",
+    "tone": "light",
+    "kind": "svg",
+    "animated": true,
+    "src": "/assets/templates/backgrounds/confetti-gentle.svg"
+  },
+  {
+    "id": "lava-blobs",
+    "name": "Lava Lamp Blobs",
+    "category": "animated",
+    "tone": "dark",
+    "kind": "svg",
+    "animated": true,
+    "src": "/assets/templates/backgrounds/lava-blobs.svg"
   }
 ]

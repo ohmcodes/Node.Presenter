@@ -189,3 +189,59 @@ label.mini { display: flex; align-items: center; gap: 4px; font-size: 10px; colo
   #canvas-host { min-height: 50vh; }
   .brand span, .accent-row { display: none; }
 }
+
+/* ---- gallery: chips, search, try-on, presentations ---- */
+.gallery-extras { flex-wrap: wrap; }
+.chips { display: flex; gap: 5px; flex-wrap: wrap; }
+.chip { border: 1px solid var(--border); background: var(--panel-2); color: var(--text); border-radius: 999px; padding: 4px 11px; font: 600 12px var(--font-ui); cursor: pointer; transition: var(--t); }
+.chip:hover { border-color: rgba(var(--accent-rgb), .6); }
+.chip.on { background: rgba(var(--accent-rgb), .16); border-color: var(--accent); color: var(--accent); }
+.g-search { flex: 0 1 220px; min-width: 0; padding: 5px 9px; }
+.g-tile { position: relative; }
+.g-tile.chosen { border-color: var(--accent); box-shadow: var(--glow); background: rgba(var(--accent-rgb), .1); }
+.g-badge { position: absolute; top: 10px; right: 10px; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px; display: grid; place-items: center; font: 700 11px var(--font-ui); background: rgba(5, 8, 18, .8); color: var(--accent); border: 1px solid rgba(var(--accent-rgb), .6); }
+.g-blank { width: 100%; height: 100%; display: grid; place-items: center; background: #fff; color: #9aa3b5; font-size: 44px; }
+.g-actions { padding: 4px 0 8px; flex-wrap: wrap; }
+.tryon { display: grid; grid-template-columns: minmax(0, 420px) 1fr; gap: 14px; align-items: center; padding: 6px 0 10px; }
+.tryon-stage { position: relative; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; border: 1px solid var(--border); }
+.tryon-side { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.tryon-side .panel-title { padding: 0; }
+.tryon-side b { font: 700 16px var(--font-display); }
+@media (max-width: 760px) { .tryon { grid-template-columns: 1fr; } }
+
+/* ---- transition preview ---- */
+.tr-preview-host { max-width: 760px; margin: 0 auto; }
+.tr-bar { margin-top: 10px; flex-wrap: wrap; }
+.tr-list { display: flex; flex-wrap: wrap; gap: 6px; }
+.tr-list .btn { min-width: 84px; justify-content: center; }
+
+/* ---- save as template ---- */
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.form-grid .wide { grid-column: 1 / -1; }
+.form-grid textarea { width: 100%; resize: vertical; }
+.radio-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+.radio-card { display: flex; gap: 8px; align-items: flex-start; padding: 10px; border: 1px solid var(--border); border-radius: var(--radius-sm); cursor: pointer; background: var(--panel-2); }
+.radio-card:has(input:checked) { border-color: var(--accent); box-shadow: var(--glow); }
+.radio-card span { display: flex; flex-direction: column; gap: 2px; }
+.tpl-result:not(:empty) { margin-top: 12px; }
+.tpl-saved { padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+.tpl-mine { display: flex; flex-direction: column; gap: 6px; }
+.tpl-mine-row { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border: 1px solid var(--border); border-radius: 8px; background: var(--panel-2); font-size: 12px; }
+.btn.tiny.danger { padding: 3px 8px; }
+
+/* ---- share dialog ---- */
+.share-pin { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+.share-pin-code { font: 800 22px var(--font-display); letter-spacing: .18em; color: var(--accent); }
+.share-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 12px; }
+.share-card { display: flex; gap: 12px; padding: 12px; align-items: flex-start; }
+.share-qr { width: 148px; height: 148px; border-radius: 8px; background: #fff; padding: 4px; cursor: zoom-in; flex: none; image-rendering: pixelated; }
+.share-body { display: flex; flex-direction: column; gap: 6px; min-width: 0; flex: 1; }
+.share-body input { width: 100%; font-size: 12px; }
+.share-actions { flex-wrap: wrap; }
+.share-targets { display: flex; flex-wrap: wrap; gap: 4px; }
+.share-target { display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 999px; border: 1px solid var(--border); background: var(--panel-2); color: var(--text); text-decoration: none; font-size: 11px; }
+.share-target:hover { border-color: var(--accent); color: var(--accent); }
+.st-ico { font-weight: 800; min-width: 12px; text-align: center; }
+.share-pin-toggle { margin-top: 12px; }
+.share-warn { font-size: 12px; margin: 8px 0 0; }
+@media (max-width: 520px) { .share-card { flex-direction: column; align-items: center; } }

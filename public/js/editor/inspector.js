@@ -4,7 +4,7 @@
 import { store } from './state.js';
 import { ops } from './ops.js';
 import { h, field, numInput, textInput, selectInput, colorInput, toggle, rangeInput, section, debounce } from './ui.js';
-import { EFFECTS } from '../render/effects.js';
+import { EFFECTS, TWO_COLOR_EFFECTS } from '../render/effects.js';
 import { parseTable } from '../render/elements.js';
 import { openGallery, applyTextStyle } from './gallery.js';
 import { mountAnimPanel } from './animpanel.js';
@@ -111,8 +111,8 @@ function elementPanel() {
       field('Case', selectInput(st.textTransform || '', [['', 'Normal'], ['uppercase', 'UPPER'], ['lowercase', 'lower'], ['capitalize', 'Title']], (v) => setStyle('textTransform', v)))));
     out.push(section('Effect',
       field('Effect', selectInput(st.effect || '', [['', 'None'], ...EFFECTS.map((e) => [e, e])], (v) => setStyle('effect', v)), { wide: true }),
-      st.effect ? field('Colour 1', colorInput(st.effectColor, (v) => setStyle('effectColor', v)), { wide: true }) : null,
-      ['gradient', 'glitch'].includes(st.effect) ? field('Colour 2', colorInput(st.effectColor2, (v) => setStyle('effectColor2', v)), { wide: true }) : null,
+      st.effect && !['rainbow', 'chrome', 'typewriter', 'curved'].includes(st.effect) ? field(st.effect === 'shimmer' ? 'Base colour' : 'Colour 1', colorInput(st.effectColor, (v) => setStyle('effectColor', v)), { wide: true }) : null,
+      TWO_COLOR_EFFECTS.includes(st.effect) ? field(st.effect === 'shimmer' ? 'Sheen colour' : 'Colour 2', colorInput(st.effectColor2, (v) => setStyle('effectColor2', v)), { wide: true }) : null,
       st.effect === 'curved' ? field('Curve', rangeInput(st.curve ?? 0.35, (v) => setStyle('curve', v), { min: -1, max: 1, step: 0.05 }), { wide: true }) : null));
   }
 

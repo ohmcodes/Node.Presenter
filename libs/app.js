@@ -15,6 +15,7 @@ import { router as health } from '../routes/health.js';
 import { router as decks } from '../routes/decks.js';
 import { router as media } from '../routes/media.js';
 import { router as templates } from '../routes/templates.js';
+import { router as share } from '../routes/share.js';
 import { router as importer } from '../routes/import.js';
 import { router as exporter } from '../routes/export.js';
 import { router as pages } from '../routes/pages.js';
@@ -63,6 +64,7 @@ export async function createServer({ dbFile } = {}) {
 
   app.use(health);
   app.use(templates);
+  app.use(share);
   app.use(decks);
   app.use(media);
   app.use(importer);

@@ -12,7 +12,7 @@
 .ss-slide.ss-leaving { pointer-events: none; }
 
 /* Background layer */
-.ss-bg { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.ss-bg { position: absolute; inset: 0; overflow: hidden; pointer-events: none; contain: paint; }
 .ss-bg > svg, .ss-bg > video { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .ss-bg > video { object-fit: cover; }
 .ss-bg-dim { position: absolute; inset: 0; background: #000; }
@@ -83,7 +83,22 @@
 @keyframes ss-caret { 50% { border-color: transparent; } }
 .ss-fx-neon { animation: ss-neon 6s infinite; }
 @keyframes ss-neon { 0%, 18%, 22%, 100% { opacity: 1; } 20% { opacity: .82; } }
-@media (prefers-reduced-motion: reduce) { .ss-fx-neon, .ss-fx-glitch::before, .ss-fx-glitch::after, .ss-fx-typing { animation: none !important; } }
+.ss-fx-rainbow, .ss-fx-shimmer { -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; }
+.ss-fx-rainbow { background-image: linear-gradient(90deg, #ff3d3d, #ffb300, #f4ff3d, #39ff14, #00e5ff, #2979ff, #b14dff, #ff2bd6, #ff3d3d); background-size: 200% 100%; animation: ss-rainbow 4s linear infinite; }
+@keyframes ss-rainbow { from { background-position: 0% 50%; } to { background-position: 200% 50%; } }
+.ss-fx-shimmer { background-image: linear-gradient(110deg, var(--fx-c1, #fff) 35%, var(--fx-c2, #fff) 50%, var(--fx-c1, #fff) 65%); background-size: 250% 100%; animation: ss-shimmer 2.8s ease-in-out infinite; }
+@keyframes ss-shimmer { from { background-position: 100% 50%; } to { background-position: -150% 50%; } }
+.ss-fx-neon-flicker { animation: ss-flicker 3.2s linear infinite; }
+@keyframes ss-flicker { 0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% { opacity: 1; } 20%, 24%, 55% { opacity: .35; text-shadow: none; } }
+.ss-fx-glow-pulse { text-shadow: 0 0 .05em var(--fx-c1, #0ff); animation: ss-glowpulse 2.2s ease-in-out infinite; }
+@keyframes ss-glowpulse { 50% { text-shadow: 0 0 .06em #fff, 0 0 .2em var(--fx-c1, #0ff), 0 0 .55em var(--fx-c1, #0ff), 0 0 1em var(--fx-c1, #0ff); } }
+/* Per-letter animations (animate.js "letter-by-letter" / "wave") wrap each character in .ss-ch. */
+.ss-ch { display: inline-block; white-space: pre; }
+@media (prefers-reduced-motion: reduce) {
+  .ss-fx-neon, .ss-fx-glitch::before, .ss-fx-glitch::after, .ss-fx-typing, .ss-fx-rainbow, .ss-fx-shimmer, .ss-fx-neon-flicker, .ss-fx-glow-pulse { animation: none !important; }
+  /* Animated SVG backgrounds hold still (SMIL is paused by deckTheme.js). */
+  .ss-bg *, .ss-bg *::before, .ss-bg *::after { animation-play-state: paused !important; }
+}
 
 /* ---- Canvas (Prezi) mode ---- */
 .ss-world { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; will-change: transform; }
@@ -128,4 +143,7 @@
 /* ---- Thumbnails ---- */
 .ss-thumb { position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: #000; border-radius: 6px; contain: strict; }
 .ss-thumb > .ss-stage { transform-origin: 0 0; pointer-events: none; }
-.ss-thumb .ss-fx-neon, .ss-thumb .ss-fx-glitch::before, .ss-thumb .ss-fx-glitch::after { animation: none; }
+.ss-thumb .ss-fx-neon, .ss-thumb .ss-fx-glitch::before, .ss-thumb .ss-fx-glitch::after,
+.ss-thumb .ss-fx-rainbow, .ss-thumb .ss-fx-shimmer, .ss-thumb .ss-fx-neon-flicker, .ss-thumb .ss-fx-glow-pulse { animation: none; }
+/* Animated backgrounds are static in thumbnails (cheap galleries / slide lists). */
+.ss-thumb .ss-bg *, .ss-thumb .ss-bg *::before, .ss-thumb .ss-bg *::after { animation-play-state: paused !important; }

@@ -148,15 +148,20 @@ $('#btn-file').addEventListener('click', (e) => popMenu(e.currentTarget, [
   { label: 'Export…', icon: '⤒', action: () => guarded('/public/js/io/io.js', (m) => m.openExport(sync, { slideId: store.temp ? undefined : store.slideId })) },
   '-',
   { label: 'Template gallery…', icon: '▦', action: () => openGallery('layouts') },
+  { label: 'Save as template…', icon: '★', action: () => import('./usertemplates.js').then((m) => m.openSaveTemplate()) },
   { label: 'Open live output', icon: '📺', action: () => window.open(`/${sync.token}/live`, '_blank') },
   { label: 'Open presenter console', icon: '🎤', action: () => window.open(`/${sync.token}/presenter`, '_blank') },
   { label: 'Open preview monitor', icon: '👁', action: () => window.open(`/${sync.token}/view`, '_blank') },
   '-',
   { label: 'Your display name…', icon: '🙂', action: async () => { const { promptModal } = await import('./ui.js'); const v = await promptModal('Display name', { value: name }); if (v) { localStorage.setItem('ss_name', v.slice(0, 40)); toast('Name saved — reload to apply'); } } },
-  { label: 'New presentation', icon: '＋', action: () => { location.href = '/'; } },
+  { label: 'New presentation…', icon: '＋', action: () => openGallery('presentations', { title: 'New presentation' }) },
+  { label: 'Help', icon: '?', action: () => window.open('/help', '_blank', 'noopener') },
 ]));
 
+// Share: the editor's own dialog (QR codes, copy, Web Share, share intents; editor/share.js). Falls back
+// to the studio's share modal, then to a minimal built-in one.
 $('#share-btn').addEventListener('click', async () => {
+  try { const m = await import('./share.js'); await m.openEditorShare(sync); return; } catch (e) { console.warn('editor share.js unavailable', e); }
   try { const m = await import('/public/js/studio/share.js'); await m.openShare(sync); } catch (e) { console.warn('share.js unavailable, using built-in share', e); builtinShare(); }
 });
 
@@ -192,6 +197,17 @@ async function setMode(mode) {
   try { sessionStorage.setItem('ss_editor_mode', mode); } catch { /* ignore */ }
 }
 document.querySelectorAll('.mode-tabs button').forEach((b) => b.addEventListener('click', () => setMode(b.dataset.mode)));
+
+// The studio (mounted in #studio-root) asks to edit a slide: switch to edit mode and select it.
+//   window.dispatchEvent(new CustomEvent('ss:edit-slide', { detail: { slideId, temp: true } }))
+window.addEventListener('ss:edit-slide', async (e) => {
+  const { slideId, temp = false } = e.detail || {};
+  if (!slideId || !store.deck) return;
+  if (!store.findSlide(slideId, !!temp)) { toast(temp ? 'That temp slide no longer exists' : 'That slide no longer exists', 'error'); return; }
+  if (document.body.dataset.mode !== 'edit') await setMode('edit');
+  showTab(temp ? 'temp' : 'slides');
+  store.selectSlide(slideId, !!temp);
+});
 if (sessionStorage.getItem('ss_editor_mode') === 'studio' || location.hash === '#studio') setMode('studio');
 
 // Notes (bottom panel) for the current slide.

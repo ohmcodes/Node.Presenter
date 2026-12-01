@@ -39,7 +39,7 @@ Several screens show the same show at the same time: an editor, a studio, a pres
 
 ## 3. Preview and program, and why `previewMode` is `next` or `manual`
 
-**Decision.** The studio works like OBS. **Preview** is what the crew is staging. **Program** is what is on air. **Take** copies preview to program with a transition. `state.previewMode` is either:
+**Decision.** The studio works like a broadcast switcher. **Preview** is what the crew is staging. **Program** is what is on air. **Take** copies preview to program with a transition. `state.previewMode` is either:
 - `next`: preview always points at the position after program (`positionAfter`). Taking advances the show, and preview moves to the following position by itself.
 - `manual`: a crew member picked the preview by hand. Preview stays where they put it until the next Take.
 
@@ -215,3 +215,52 @@ These are real limits in the current code. Each has a note so nobody assumes oth
 7. `public/js/editor/persist.js`. How edits leave the browser.
 
 Once you have read those seven, the rest of the code is detail that follows the same rules.
+
+## 15. Why the presenter has three studio keys
+
+**Decision.** `can.setKey` in `libs/auth.js` lets a presenter change only `blackout`, `freeze` and `hold` (`PRESENTER_SET_KEYS`). Every other `studio:set` key is refused with `{ ok: false, error: 'not allowed' }`. The client hides the other switches for a presenter, but the server is the check.
+
+**Why.**
+- *The PIN is shared more widely than the edit key.* It goes on a stage, to a presenter's phone, sometimes to a speaker's assistant. A key that opens the whole studio would be a key to the running order.
+- *Those three are safe to undo.* Blackout, freeze and hold change what the projector shows right now, and one press puts it back. They do not change slides, the running order, overlays or the deck. A presenter who sees a mistake on the projector needs to stop it at once without asking the crew.
+- *Everything else changes content or the audience's view in ways that need the crew.* `followMode` and `holdEdits` change how the crew works. `onAir` changes whether the show is live at all. These stay crew-only.
+
+If you add a switch, decide first whether a presenter needs it during a talk. If the answer is yes, it must also be reversible in one step. Then add it to `PRESENTER_SET_KEYS` and add a test that a presenter can set it and that the other keys are refused.
+
+## 16. Why crew messages are stripped for public
+
+**Decision.** `state.crewMessage` (presenter → crew) is removed for `public` callers, the same way as `state.message` (crew → presenter) and speaker notes. `publicState` in `functions/roomHub.js` and `GET /api/decks/:token/state` build the public copy.
+
+**Why.** The message is an internal instruction, such as *Skip to Q&A*, *Mic issue* or *Running late*. A projector, a viewer on `/view`, or a stranger who has the live link must not see it. Public screens also share the state object with the renderer, so a leaked field would reach the screen. Stripping on the way out, rather than hiding it in the client, means a new client cannot forget it.
+
+**Rule for new fields.** Build the public copy from an explicit allow-list, or remove the crew-only fields from a copy. Never send the full state and expect the client to hide it. Add the field to the stripping function and to the test that checks a public join.
+
+## 17. Why user templates have hashed delete keys and their own rate limit
+
+**Decision.** Saving a template (`functions/userTemplates.js`) returns a random `deleteKey` once. Only `hashKey(deleteKey)` is stored in `user_templates.delete_key_hash`. Deleting checks the hash with `safeEqual`. The crew of the source deck can also delete the template, through its edit key.
+
+**Why hashed.** A database backup, a copied file or a SQL error log must not let someone delete other people's templates. This is the same reasoning as the edit key (§7). Shown once, the key is the owner's proof. It is not recoverable, and that is deliberate.
+
+**Why a separate limit.** `RATE_LIMIT_TEMPLATES_PER_HOUR` (default 20 per IP) is not the deck-creation limit. A template save stores up to 2 MB, and the community gallery is public. Without its own limit, one address could fill the gallery with spam, and a crew member who saves templates would burn the quota for creating decks. The per-deck cap (`MAX_TEMPLATES_PER_DECK`, default 50) and the size cap (`MAX_TEMPLATE_KB`) bound the storage that one deck can use.
+
+**Why the preview is small.** The community list returns a first-slide preview and never the whole deck. It is `null` above 120 KB. The full deck is fetched only by `GET /api/templates/user/:id`.
+
+## 18. Why animated SVGs are inlined, scoped and paused in thumbnails
+
+**Decision.** Animated backgrounds (`backgrounds.json` entries with `animated: true`) are fetched as text and inserted into the slide's own DOM by `paintTemplate` in `public/js/render/deckTheme.js`. Their ids are made unique by `uniquifySvgIds` in `public/js/render/sanitize.js`, which appends a per-instance suffix (`-s<n>`). Thumbnails and `prefers-reduced-motion` pause the motion.
+
+**Why inline, not `<img>`.** An `<img>` SVG runs in its own document. Its CSS cannot be paused from outside, and its SMIL animations cannot be controlled by the page. Inline SVG follows the page's CSS and lets the renderer pause SMIL with `pauseAnimations()`. The gallery's thumbnails then stay still, and a 26-tile grid does not run 26 animations.
+
+**Why prefix the ids.** Several inline SVGs live in one document. If two backgrounds both contain `id="grad"`, the second `url(#grad)` resolves to the first one's gradient. A per-instance suffix keeps each background self-contained. The rewrite covers `id="…"`, `url(#…)` and `href="#…"`. It does not rewrite SMIL `begin="<id>.end"` references. A background that uses them across elements needs `uniquifySvgIds` extended first, or its timing kept inside one element.
+
+**Cost.** Inlined SVG is parsed on the main thread. Keep the animated files small (a few KB each) and avoid filters that are expensive to repaint over a full-screen slide. Check a deck with a full-bleed animated background on a projector-class laptop before you add more of them.
+
+## 19. Why the public HTML download is cached per deck version
+
+**Decision.** `GET /api/decks/:token/public/html` (`routes/export.js`) builds the single-file HTML with `buildPublicHtml` and keeps the result in a small in-memory map, keyed by token and checked against the deck's `version`. The map holds at most 20 decks, the oldest is dropped first.
+
+**Why.** Building means reading every media file and inlining it, up to a 60 MB budget. A talk with an audience of 200 can all click *Download* in the first minute, and each click would otherwise repeat the whole build. Keying by `version` keeps the cache correct: every save bumps the version, so the next download rebuilds. There is no time-based expiry to get wrong.
+
+**Limits.** The cache is per process, like the live rooms (`docs/DEVELOPER.md` §10, single process). A second process builds its own copy, which is correct but slower. The response is `Cache-Control: no-store`, so the browser never serves an old file. Warnings about skipped media are sent in `X-Export-Warnings`, not in the file, so the file stays clean.
+
+**Access.** The route is `public`, because the viewers who download it have no key. The deck setting `settings.publicDownload` (default `true`) is the switch. The crew turns it off, and the route then answers `403` before it reads the cache.

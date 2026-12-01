@@ -5,8 +5,7 @@ import { openGallery, applyTheme } from './gallery.js';
 import { fontOptions } from './inspector.js';
 import { uploadFiles, pickFiles } from './insert.js';
 import { frameOf } from '../render/renderer.js';
-
-const TRANSITIONS = ['cut', 'fade', 'slide-left', 'slide-up', 'zoom', 'flip', 'blur', 'wipe', 'morph'];
+import { TRANSITIONS, openTransitionPreview } from './transitionpreview.js';
 const GRADIENTS = ['linear-gradient(135deg,#00e5ff,#7c4dff)', 'linear-gradient(160deg,#ff2bd6,#ff7a3d)', 'radial-gradient(circle at 30% 20%,#1b1f4a,#05060f 70%)', 'linear-gradient(180deg,#0f172a,#020617)', 'linear-gradient(135deg,#e0fff4,#c8f1ff)'];
 
 // Background editor shared by slide (nullable = inherit) and deck default.
@@ -36,9 +35,14 @@ function backgroundEditor(bg, onChange, { inherit = false } = {}) {
 }
 
 function transitionEditor(tr, onChange, { inherit = false } = {}) {
+  // "▶ Preview" plays the effective transition (this one, or the deck default when inheriting) from the
+  // previous slide to the current one; the modal also previews any transition on hover and can pick one.
+  const effective = () => tr || store.deck.settings.transition || { type: 'fade', duration: 500 };
   return [
     field('Transition', selectInput(tr?.type || '', [...(inherit ? [['', 'Inherit deck']] : []), ...TRANSITIONS.map((t) => [t, t])], (v) => onChange(v ? { type: v, duration: tr?.duration || 500 } : null))),
     tr ? field('Duration ms', numInput(tr.duration ?? 500, (v) => onChange({ ...tr, duration: v ?? 500 }), { min: 0, step: 50 })) : null,
+    h('button.btn.tiny.wide', { text: '▶ Preview transition', title: 'Play it from the previous slide to this one. Hover the options in the preview to compare.',
+      on: { click: () => openTransitionPreview({ transition: effective(), onPick: (t) => onChange(t), title: inherit ? 'Slide transition' : 'Default transition' }) } }),
   ];
 }
 
@@ -74,14 +78,16 @@ export function deckPanel() {
   return [
     section('Presentation',
       field('Title', textInput(d.title, (v) => store.editSettings({}, v), { live: false }), { wide: true }),
-      field('Theme', h('div.row', {}, selectInput(st.theme, themes.map((t) => [t.id, t.name]), (v) => { const t = themes.find((x) => x.id === v); if (t) applyTheme(t); }), h('button.btn.tiny', { text: 'Gallery', on: { click: () => openGallery('themes') } })), { wide: true }),
+      field('Theme', h('div.row', {}, selectInput(st.theme, themes.map((t) => [t.id, t.name]), (v) => { const t = themes.find((x) => x.id === v); if (t) applyTheme(t); }), h('button.btn.tiny', { text: 'Try theme…', title: 'Preview themes on the current slide before applying', on: { click: () => openGallery('themes', { title: 'Try a theme' }) } })), { wide: true }),
       field('Accent', colorInput(st.accent, (v) => setS({ accent: v || '#00e5ff' }), { allowClear: false }), { wide: true }),
       field('Heading font', selectInput(st.fontHeading, fontOptions().slice(3), (v) => setS({ fontHeading: v }))),
       field('Body font', selectInput(st.fontBody, fontOptions().slice(3), (v) => setS({ fontBody: v })))),
     section('Show',
       field('Mode', selectInput(st.mode || 'slides', [['slides', 'Slides'], ['canvas', 'Canvas (zoom world)']], (v) => setS({ mode: v }))),
       field('After a temp slide, Next…', selectInput(st.tempReturn || 'next', [['next', 'goes to the following slide'], ['resume', 'resumes the interrupted slide']], (v) => setS({ tempReturn: v })), { wide: true }),
-      toggle('Loop at the end', !!st.loop, (v) => setS({ loop: v }))),
+      toggle('Loop at the end', !!st.loop, (v) => setS({ loop: v })),
+      // settings.publicDownload (default true): viewers on /view and /live may download an HTML copy.
+      toggle('Allow viewers to download this presentation', st.publicDownload !== false, (v) => setS({ publicDownload: v }))),
     section('Default background', ...backgroundEditor(st.background, (bg) => setS({ background: bg || { type: 'color', value: 'var(--deck-bg)' } }))),
     section('Default transition', ...transitionEditor(st.transition, (tr) => setS({ transition: tr || { type: 'cut', duration: 0 } }))),
     section('Apply to all slides', h('button.btn.tiny.wide', { text: 'Clear per-slide backgrounds & transitions', on: { click: () => store.editDeck((dd) => { dd.slides.forEach((x) => { x.background = null; x.transition = null; }); }) } })),

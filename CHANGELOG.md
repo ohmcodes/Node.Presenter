@@ -4,6 +4,46 @@ All notable changes to StageSync are recorded here. The format follows [Keep a C
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-11-30
+
+### Added
+
+- Presenter countdown: a countdown target set from the studio (`timer` action `target`, clamped to 24 h). The presenter console shows the remaining time, pulses red in the last 10 percent, and counts overtime as +m:ss. Presets run from 5 to 60 minutes, plus a custom length.
+- Presenter layouts (balanced, notes focus, live focus, next focus, notes only), saved per device.
+- Blackout, freeze and hold buttons on the presenter console, with the keys B, Z and H.
+- Two-way messages: the presenter sends the crew a message (`message:crew`, `state.crewMessage`), with a pulsing banner, a highlighted Presenter tab and an optional beep. The presenter's ✉ Crew button offers editable quick messages.
+- Editable canned crew messages per deck (add, edit, remove, reset).
+- Temp slides: Edit button on each Temp bin card, inline main text, countdown minutes (1, 5, 10, 15), and a Take + countdown overlay action. New built-in temp slides (starting soon, lunch break, welcome back, thank you, poll or scan QR) in Breaks, Info, Sponsor and Closing categories.
+- Save a deck as a template (`POST /api/decks/:token/templates`), private-link or public, with a one-time delete key and its own rate limit. Community gallery (`GET /api/templates/community`) and template links (`/?template=<id>`). Deck template id `user:<id>`, and `blank`.
+- Gallery Presentations tab: blank deck, 26 demos with categories and descriptions, community templates, category chips and search.
+- Share dialog: live, crew monitor and presenter links with QR codes (`GET /api/decks/:token/share-kit`), an optional PIN in the presenter link, copy link, native share and social buttons (WhatsApp, Telegram, Messenger, X, Facebook, LinkedIn, Email, SMS). The editor link is never included.
+- Viewer download: a self-contained HTML copy of the presentation (`GET /api/decks/:token/public/html`) with no notes, hidden or temp slides. The crew can turn it off with `settings.publicDownload`.
+- Viewer menu (⋯) on `/view` and `/live`: Download, Review (autoplay 3 to 60 seconds, play, pause, previous, next, arrow keys) and Copy link.
+- Help page at `/help`, with a ? button on every screen.
+- Ten animated SVG backgrounds and ten animated themes, with Try on, Apply and Cancel in the editor.
+- Animation effects: entrance (slide with blur, rise, drop, flip in, swing, rotate in, letter by letter, wave), emphasis (glow pulse, heartbeat, float, rubber band, swing, wave). Exits mirror the entrances.
+- Text effects: rainbow, shimmer, neon flicker and glow pulse.
+- Transition preview (▶ Preview transition) in the Slide and Deck panels.
+- Accent preset dropdown on every screen.
+- Landing page: Blank first, category chips and search, real thumbnails, an Open a deck box (code or link to the editor, studio, crew monitor, presenter or live output), Help and GitHub in the navigation, and a footer with the support links.
+- Demo video recorder (`npm run demo:video`) and README screenshots (`npm run screenshots`).
+- Environment variables `MAX_TEMPLATE_KB` (2048), `MAX_TEMPLATES_PER_DECK` (50) and `RATE_LIMIT_TEMPLATES_PER_HOUR` (20).
+
+### Changed
+
+- Presenter access widened to three studio switches: blackout, freeze and hold (`PRESENTER_SET_KEYS`). All other `studio:set` keys stay crew-only.
+- The default port is 3018 everywhere (the code, Docker, compose, Electron and the docs).
+- "OBS" wording removed. The studio is described as a broadcast-style live studio.
+- The "Futuristic effects" card on the landing page is replaced by "Temp slides and overlays".
+- Sponsor temp slide has a clean "Your logo" placeholder.
+- Demo decks, themes, backgrounds, layouts, temp slides and text styles were expanded and given categories and descriptions.
+
+### Fixed
+
+- Overlays (lower third, ticker, clock, countdown and logo) did not show on the presenter's ON AIR monitor. The monitor now mirrors overlays, blackout, hold and freeze.
+- Temp bin cards overflowed the studio panel. The layout now fits.
+- The sponsor placeholder looked broken. It now shows a clean "Your logo" card.
+
 ## [0.1.0] - 2026-11-29
 
 First release. StageSync is an online multi-control presenter: an OBS-style studio, a presenter console and a projector output that stay in sync, with a slide editor and a canvas mode.

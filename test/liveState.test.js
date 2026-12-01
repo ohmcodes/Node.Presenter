@@ -88,7 +88,7 @@ test('temp slide on the last slide returns to the last slide', () => {
   assert.equal(r.state.program.slideId, 's3');
 });
 
-test('preview/take OBS flow, including temp slide via preview', () => {
+test('preview/take studio flow, including temp slide via preview', () => {
   const r = new LiveRoom(makeDeck(4));
   r.setPreview('s4');
   assert.equal(r.state.previewMode, 'manual');

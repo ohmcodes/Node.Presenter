@@ -42,6 +42,9 @@ The server reloads on file changes under `npm run dev`. Client files under `publ
 | `DECK_TTL_DAYS` | `0` (keep forever) | `libs/config.js`, `functions/cleanup.js` | Hourly cleanup. Deletes decks (rows, live state, slide stats and media) that nobody has edited or presented for this many days. A deck with a screen connected is never deleted. `0` keeps everything. |
 | `RATE_LIMIT_CREATE_PER_HOUR` | `30` | `libs/config.js`, `libs/ratelimit.js` | New decks per IP per hour on `POST /api/decks` and `POST /api/import`. `0` turns the limit off. Always off when `NODE_ENV=test`. |
 | `MAX_PUBLIC_IMPORT_MB` | `50` | `libs/config.js`, `routes/import.js` | Upload cap for the public `POST /api/import`, which takes no key. Crew imports use `MAX_UPLOAD_MB`. |
+| `MAX_TEMPLATE_KB` | `2048` | `functions/userTemplates.js` | Largest saved user template (deck JSON, in KB). Larger saves answer `413`. Media belongs in uploads, not in the template. |
+| `MAX_TEMPLATES_PER_DECK` | `50` | `functions/userTemplates.js` | How many user templates one deck may own. Over the limit answers `429`. |
+| `RATE_LIMIT_TEMPLATES_PER_HOUR` | `20` | `routes/templates.js` | Templates saved per IP per hour on `POST /api/decks/:token/templates`. `0` turns it off. Off when `NODE_ENV=test` unless set. |
 | `NODE_ENV` | unset | `libs/app.js`, `libs/logger.js` | `production` sets a 1 h static cache for `/public`. `test` silences the logger. The Dockerfile sets `production`. |
 
 Read only by the environment, not by `config.js`:
@@ -60,6 +63,8 @@ The Docker image sets `NODE_ENV=production`, `PORT=3018` and `DATA_DIR=/app/stag
 | `npm run fonts:fetch` | `node deploy/scripts/fetch-fonts.js` | Downloads the self-hosted fonts into `assets/fonts/` |
 | `npm run build:win` | `cd deploy/electron && npm install && npm run dist` | Windows installer and portable exe. See `deploy/README.md` §4 |
 | `npm run build:android` | `cd deploy/android && npm install && npm run build` | Debug APK through Capacitor. See `deploy/README.md` §5 |
+| `npm run screenshots` | `node deploy/scripts/screenshots.js` | Starts its own server on port 3020 with a temporary data folder, drives the screens with `playwright-core` (Chrome channel) and writes the PNGs in `docs/screenshots/`. Always stops the server at the end |
+| `npm run demo:video` | `node deploy/scripts/demo-video/record.js` | Records the demo video and subtitles (`docs/media/`). Separate from the screenshots script |
 
 Scripts inside `deploy/` have their own `package.json`. Their scripts are listed in `deploy/README.md`.
 
@@ -76,7 +81,7 @@ libs/
   ratelimit.js            PIN and key lockouts, and the per-IP limit on creating decks
   metrics.js              Prometheus counters, gauges, histograms
   logger.js               leveled console logger
-routes/                   one file per area: decks, media, import, export, pages, templates, health
+routes/                   one file per area: decks, media, import, export, pages, templates, share, health
 functions/
   deckModel.js            defaults, normalizeDeck/normalizeSlide, slideSteps
   deckStore.js            the only place decks are read and written; in-memory cache
@@ -85,16 +90,19 @@ functions/
   tokens.js               ids, edit keys, PINs, hashing, constant-time compare
   stats.js                time per slide from slide_views
   cleanup.js              DECK_TTL_DAYS housekeeping (hourly)
-  templates.js            reads assets/templates; deckFromTemplate
+  templates.js            reads assets/templates; deckFromTemplate (blank, demo:, user:)
+  userTemplates.js        user templates: save, community list, delete keys (SQLite user_templates)
   importers/              one file per input format, dispatched by importers/index.js
   exporters/              one file per output format, dispatched by exporters/index.js
-screens/                  HTML shells: landing, editor, presenter, view, live, notfound
+  exporters/htmlSingle.js the public single-file HTML that viewers download
+screens/                  HTML shells: landing, editor, presenter, view, live, notfound, help
 public/
   js/core/                sync (socket client), api, hotkeys, theme
   js/render/              THE slide renderer, shared by every screen
-  js/editor/              editor UI modules (state, persist, canvas, inspector, ...)
+  js/editor/              editor UI modules (state, persist, canvas, inspector, ...). Also share.js (Share dialog), usertemplates.js (save and browse templates), transitionpreview.js
   js/studio/              back-crew studio, share dialog, stats, hotkey settings
-  js/screens/             presenter, live, view, output bootstrap, common helpers
+  js/screens/             presenter, live, view, output bootstrap, common helpers, quickMessages.js (canned crew messages)
+  js/help.js              the /help page
   js/io/io.js             import and export dialogs, PDF print view, PNG capture
   js/pwa.js, sw.js        PWA install prompt, service worker, manifest
   css/                    editor, studio, screens, render, theme, io
@@ -169,13 +177,13 @@ Templates are data, not code. The server reads them from `assets/templates/` on 
 | Kind | File | Shape |
 |---|---|---|
 | Theme | `themes.json` | `{ id, name, description, settings, vars }`. `vars` sets the `--deck-*` colours |
-| Background | `backgrounds.json` + `backgrounds/<id>.svg` | `{ id, name, category, tone, kind: 'svg' or 'css', src }` |
+| Background | `backgrounds.json` + `backgrounds/<id>.svg` | `{ id, name, category, tone, kind: 'svg' or 'css', src }`. Animated ones add `animated: true` and `category: 'animated'`. See the animated-background notes in `docs/DEV_GUIDE.md` §15 |
 | Layout | `layouts.json` | `{ id, name, slide }` where `slide` is a slide without `id` |
 | Temp slide | `temp-slides.json` | `{ id, name, slide }`. The first four are used when a deck is created from a theme |
 | Text style | `text-styles.json` | `{ id, name, style }`, where `style` is an element style |
 | Graphic | `graphics.json` | `{ id, name, category, svg }` |
 | Font | `fonts.json` | `{ family, file, category, license }`. The `.woff2` file goes in `assets/fonts/` |
-| Demo deck | `demos/<name>.json` | a whole deck (`title`, `description`, `slides`, `tempSlides`, `settings`). Use `demo:<name>` as the template id |
+| Demo deck | `demos/<name>.json` | a whole deck (`title`, `description`, `category`, `slides`, `tempSlides`, `settings`). Use `demo:<name>` as the template id. `category` is one of Business, Education, Events, Marketing, Tech, Personal or Creative |
 
 Rules:
 

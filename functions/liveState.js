@@ -1,7 +1,7 @@
 // Live engine: the authoritative "what is on screen" state for one deck.
 // Pure logic, no sockets — libs/socket.js wires it to the network and tests drive it directly.
 //
-// Model (OBS-style):
+// Model (broadcast-style live studio):
 //   preview  – what the crew is staging (shown on /view and the editor's Preview monitor)
 //   program  – what is on air (shown on /live projector/TV)
 //   Take     – copies preview → program with a transition.
@@ -41,8 +41,11 @@ export function initialState() {
       countdown: { visible: false, endsAt: null, label: '' },
       logo: { visible: false },
     },
-    message: null,             // { text, at } – presenter console only
-    timer: { running: false, startedAt: null, elapsed: 0 },
+    message: null,             // { text, at, by } crew → presenter (notes room only)
+    crewMessage: null,         // { text, at, by } presenter → crew (notes room only)
+    // Presenter timer. target (ms) > 0 turns the presenter display into a countdown of that length
+    // (remaining = target - elapsed, negative = overtime); null = plain elapsed timer.
+    timer: { running: false, startedAt: null, elapsed: 0, target: null },
     lastChange: null,          // { kind, by, at, transition }
   };
 }
@@ -70,6 +73,7 @@ export class LiveRoom {
     const { heldProgramSlide, ...rest } = saved || {};
     this.state = { ...base, ...rest };
     this.state.overlays = { ...base.overlays, ...(saved?.overlays || {}) };
+    this.state.timer = { ...base.timer, ...(saved?.timer || {}) };
     this.programSlide = null;          // frozen copy shown on /live
     this.programSlideStartedAt = Date.now();
     this.onSlideChange = null;         // (prevPos, ms) – stats hook
@@ -256,11 +260,20 @@ export class LiveRoom {
     this.state.message = text ? { text: String(text).slice(0, 500), at: Date.now(), by: by || null } : null;
     return this.bump('message', by);
   }
-  timer(action, by) {
+  sendCrewMessage(text, by) {
+    this.state.crewMessage = text ? { text: String(text).slice(0, 500), at: Date.now(), by: by || null } : null;
+    return this.bump('crew-message', by);
+  }
+  // action: 'start' | 'pause' | 'reset' | 'target' ({ target: ms }; 0 / null = no countdown, max 24 h).
+  timer(action, by, { target } = {}) {
     const t = this.state.timer;
     if (action === 'start' && !t.running) { t.running = true; t.startedAt = Date.now(); }
     else if (action === 'pause' && t.running) { t.elapsed += Date.now() - t.startedAt; t.running = false; t.startedAt = null; }
     else if (action === 'reset') { t.running = false; t.startedAt = null; t.elapsed = 0; }
+    else if (action === 'target') {
+      const ms = Math.round(Number(target));
+      t.target = Number.isFinite(ms) && ms > 0 ? Math.min(ms, 24 * 3600e3) : null;
+    }
     return this.bump('timer', by);
   }
 

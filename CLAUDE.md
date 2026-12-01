@@ -2,7 +2,7 @@
 
 StageSync is an online multi-control presenter. It has four screens:
 - a slide editor (PowerPoint-style, plus a Prezi-style canvas mode)
-- an OBS-style back-crew studio (Preview → Take → Program)
+- a broadcast-style back-crew studio (Preview → Take → Program)
 - a presenter console
 - a fullscreen projector/TV output
 

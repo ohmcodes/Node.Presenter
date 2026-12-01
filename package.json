@@ -1,7 +1,7 @@
 {
   "name": "stagesync",
-  "version": "0.1.0",
-  "description": "StageSync — online multi-control presenter: OBS-style studio, presenter console and projector output that stay in sync over the network.",
+  "version": "0.2.0",
+  "description": "StageSync — online multi-control presenter: broadcast-style live studio, presenter console and projector output that stay in sync over the network.",
   "main": "server.js",
   "type": "module",
   "license": "MIT",
@@ -19,7 +19,9 @@
     "test": "node --test --test-concurrency=1 \"test/**/*.test.js\"",
     "fonts:fetch": "node deploy/scripts/fetch-fonts.js",
     "build:win": "cd deploy/electron && npm install && npm run dist",
-    "build:android": "cd deploy/android && npm install && npm run build"
+    "build:android": "cd deploy/android && npm install && npm run build",
+    "demo:video": "node deploy/scripts/demo-video/record.js",
+    "screenshots": "node deploy/scripts/screenshots.js"
   },
   "dependencies": {
     "compression": "^1.8.2",
@@ -38,6 +40,7 @@
     "socket.io": "^4.8.4"
   },
   "devDependencies": {
+    "playwright-core": "^1.65.1",
     "socket.io-client": "^4.8.4",
     "supertest": "^7.3.2"
   }
