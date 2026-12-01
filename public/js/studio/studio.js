@@ -622,8 +622,8 @@ export function mountStudio(root, sync) {
   function drawAlerts() {
     const lit = !!alertMsg;
     const flashMsgs = lit || (unread > 0 && tab !== 'messages');
-    q('[data-tab=messages]').classList.toggle('alert', flashMsgs && tab !== 'messages');
-    q('[data-tab=presenter]').classList.toggle('alert', lit && !sync.msgSupported);
+    q('.st-tab[data-tab=messages]').classList.toggle('alert', flashMsgs && tab !== 'messages');
+    q('.st-tab[data-tab=presenter]').classList.toggle('alert', lit && !sync.msgSupported);
     q('[data-count=presenter]').textContent = lit && !sync.msgSupported ? ' ●' : '';
     const cb = out('crewMsg');
     if (lit) {

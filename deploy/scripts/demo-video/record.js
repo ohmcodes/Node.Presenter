@@ -50,7 +50,10 @@ async function startServer(dataDir, logFile) {
   const out = fs.openSync(logFile, 'w');
   const child = spawn(process.execPath, ['server.js'], {
     cwd: ROOT,
-    env: { ...process.env, PORT: String(PORT), DATA_DIR: dataDir, HOST: '0.0.0.0', PUBLIC_URL: ORIGIN, LOG_LEVEL: 'warn', DECK_TTL_DAYS: '0', RATE_LIMIT_CREATE_PER_HOUR: '0' },
+    env: { ...process.env, PORT: String(PORT), DATA_DIR: dataDir, HOST: '0.0.0.0', PUBLIC_URL: ORIGIN, LOG_LEVEL: 'warn', DECK_TTL_DAYS: '0', RATE_LIMIT_CREATE_PER_HOUR: '0',
+      // The demo's "stranger" socket sends X-Forwarded-For so a crew Block hits its fake address, not 127.0.0.1
+      // (which every real screen in the demo shares). Browsers send no such header, so they are unaffected.
+      TRUST_PROXY: '1' },
     stdio: ['ignore', out, out],
     windowsHide: true,
   });
@@ -102,8 +105,20 @@ function addBuilds(deck) {
   const second = texts.slice(1).sort((a, b) => (b.y || 0) - (a.y || 0))[0];
   if (first) first.animations = [{ id: 'demo-a1', kind: 'entrance', effect: 'zoom', trigger: 'click', delay: 0, duration: 800, path: null, order: 0 }];
   if (second) second.animations = [{ id: 'demo-a2', kind: 'entrance', effect: 'fly-up', trigger: 'click', delay: 0, duration: 700, path: null, order: 1 }];
+  // The slide after it gets one build on its lowest text (the bullets), for the Auto-follow step.
+  const s2 = vis[vis.indexOf(s) + 1];
+  const t2 = (s2?.elements || []).filter((e) => e.type === 'text' && plain(e.content));
+  const low = t2.sort((a, b) => (b.y || 0) - (a.y || 0))[0];
+  if (low && t2.length > 1) low.animations = [{ id: 'demo-a3', kind: 'entrance', effect: 'fly-up', trigger: 'click', delay: 0, duration: 700, path: null, order: 0 }];
   return s.id;
 }
+
+// Per-step speaker notes (Slide.notesMode 'steps') for the build slide, when the deck has none.
+const STEP_NOTES = [
+  'Welcome the speaker. Wait for the applause.',
+  'Say her name slowly: <b>Dr. Ada Example</b>.',
+  'Read the talk title, then hand over the clicker.',
+];
 
 // ---------------------------------------------------------------------------------------------------
 // Screencast (CDP): sharp JPEG frames with timestamps → concat list → ffmpeg.
@@ -170,13 +185,21 @@ const stripHtml = (s) => String(s || '').replace(/<[^>]+>/g, '').replace(/&amp;/
 // ---------------------------------------------------------------------------------------------------
 class SkipStep extends Error {}
 
+const extras = []; // stranger sockets, closed at the end
+
 function makeDirector(page, { token, editKey, pin, crew, tiles }) {
   const cues = [];     // { t, text } subtitles; each cue lasts until the next one
   let curStep = null;
   let promptAnswer = null;
+  let confirmNext = false;  // d.click(…, { confirm: true }) accepts the confirm() that click opens
   page.on('dialog', async (d) => {
-    try { if (d.type() === 'prompt' && promptAnswer != null) await d.accept(String(promptAnswer)); else await d.dismiss(); } catch { /* gone */ }
+    try {
+      if (d.type() === 'prompt' && promptAnswer != null) await d.accept(String(promptAnswer));
+      else if (d.type() === 'confirm' && confirmNext) await d.accept();
+      else await d.dismiss();
+    } catch { /* gone */ }
     promptAnswer = null;
+    confirmNext = false;
   });
 
   const fl = (tile) => page.frameLocator(`#f-${tile}`);
@@ -256,9 +279,10 @@ function makeDirector(page, { token, editKey, pin, crew, tiles }) {
       return { l, box };
     },
     // Point, glow, click. Returns false (and warns) when the element isn't there.
-    async click(tile, target, { dbl = false, timeout = 4000, required = false, optional = false, after = 350 } = {}) {
+    async click(tile, target, { dbl = false, timeout = 4000, required = false, optional = false, after = 350, confirm = false } = {}) {
       const p = await d.point(tile, target, { timeout, required, optional });
       if (!p) return false;
+      confirmNext = confirm;
       if (p.box) { const c = center(p.box); await page.evaluate(([x, y]) => window.demo.ripple(x, y), [c.x, c.y]); }
       // Live/View are cross-process iframes (another host) scaled by CSS: a DOM click is the reliable way in.
       const domClick = tiles.find((x) => x.id === tile)?.domClick;
@@ -296,6 +320,59 @@ function makeDirector(page, { token, editKey, pin, crew, tiles }) {
     async press(tile, key) { const f = await d.frame(tile); await f?.page().keyboard.press(key); },
     async typeKeys(text, delay = 70) { await page.keyboard.type(text, { delay }); },
 
+    // A real one-finger swipe: TouchEvents dispatched on the element (the app's gesture code runs as on a
+    // phone), with a finger drawn on the director page. dir = left | right | up | down.
+    async swipe(tile, target, dir, { dist = 0.45 } = {}) {
+      const p = await d.point(tile, target, { glowMs: 900 });
+      if (!p) return false;
+      const ux = dir === 'left' ? -1 : dir === 'right' ? 1 : 0;
+      const uy = dir === 'up' ? -1 : dir === 'down' ? 1 : 0;
+      await d.cursorOff();
+      if (p.box) {
+        const c = center(p.box);
+        const len = (ux ? p.box.width : p.box.height) * dist;
+        await page.evaluate(([x0, y0, x1, y1]) => window.demo.finger(x0, y0, x1, y1, 420), [c.x - (ux * len) / 2, c.y - (uy * len) / 2, c.x + (ux * len) / 2, c.y + (uy * len) / 2]);
+      }
+      const r = await p.l.evaluate(async (el, [ux, uy, dist]) => {
+        const b = el.getBoundingClientRect();
+        const len = (ux ? b.width : b.height) * dist;
+        const x0 = b.left + b.width / 2 - (ux * len) / 2, y0 = b.top + b.height / 2 - (uy * len) / 2;
+        const mk = (x, y) => new Touch({ identifier: 7, target: el, clientX: x, clientY: y, pageX: x, pageY: y, screenX: x, screenY: y, radiusX: 12, radiusY: 12, force: 1 });
+        const fire = (type, t, list) => el.dispatchEvent(new TouchEvent(type, { bubbles: true, cancelable: true, composed: true, touches: list, targetTouches: list, changedTouches: [t] }));
+        let t = mk(x0, y0);
+        fire('touchstart', t, [t]);
+        for (let i = 1; i <= 8; i++) { await new Promise((ok) => setTimeout(ok, 45)); t = mk(x0 + (ux * len * i) / 8, y0 + (uy * len * i) / 8); fire('touchmove', t, [t]); }
+        fire('touchend', t, []);
+        return 'ok';
+      }, [ux, uy, dist]).catch((e) => e.message);
+      if (r !== 'ok') { d.warn(`${tile}: swipe failed: ${r}`); return false; }
+      return true;
+    },
+
+    // Full-frame scene over the 2x2 grid (landing page, help). url = null hides it.
+    async full(url, { readySel = 'body', label = '' } = {}) {
+      await page.evaluate(([u, l]) => window.demo.full(u, l), [url, label]);
+      if (!url) return;
+      try { await fl('full').locator(readySel).first().waitFor({ state: 'visible', timeout: 15000 }); }
+      catch { warn(`full: not ready (${readySel})`); }
+    },
+
+    // An extra socket (not on screen) that joins like someone else's laptop: role, credentials, name.
+    // It sends X-Forwarded-For with a fake address (the demo server trusts one proxy hop), so a Block
+    // refuses that address only. Returns { id, socket, rejoin() → join ack of a fresh socket } or null.
+    async stranger({ role = 'presenter', name = 'Unknown laptop', ip = '203.0.113.66' } = {}) {
+      const join = () => new Promise((resolve) => {
+        const s = io(ORIGIN, { transports: ['websocket'], reconnection: false, extraHeaders: { 'x-forwarded-for': ip } });
+        extras.push(s);
+        const to = setTimeout(() => resolve({ socket: s, ack: { ok: false, error: 'timeout' } }), 8000);
+        s.on('connect', () => s.emit('join', { token, role, pin, name }, (ack) => { clearTimeout(to); resolve({ socket: s, ack }); }));
+        s.on('connect_error', (e) => { clearTimeout(to); resolve({ socket: s, ack: { ok: false, error: e.message } }); });
+      });
+      const first = await join();
+      if (!first.ack?.ok) { d.warn(`stranger join refused: ${first.ack?.error}`); return null; }
+      return { id: first.socket.id, socket: first.socket, rejoin: async () => (await join()).ack };
+    },
+
     // ----- socket (crew key) for things without a button -----
     emit: (ev, payload = {}) => new Promise((res) => crew.socket.timeout(8000).emit(ev, payload, (err, ack) => res(err ? { ok: false, error: 'timeout' } : ack))),
     state: () => crew.state,
@@ -315,7 +392,7 @@ async function connectCrew(token, key) {
   socket.on('state', (s) => { if (!crew.state || s.version >= crew.state.version) crew.state = s; });
   await new Promise((resolve, reject) => {
     const to = setTimeout(() => reject(new Error('socket join timeout')), 10000);
-    socket.on('connect', () => socket.emit('join', { token, role: 'editor', key, name: 'Demo script' }, (ack) => {
+    socket.on('connect', () => socket.emit('join', { token, role: 'editor', key, name: 'Stage manager' }, (ack) => {
       clearTimeout(to);
       if (!ack?.ok) return reject(new Error(`join refused: ${ack?.error || 'unknown'}`));
       crew.state = ack.state; crew.offset = (ack.serverTime || Date.now()) - Date.now();
@@ -339,7 +416,7 @@ async function main() {
   log(`work dir ${work}`);
 
   let server = null, browser = null, crew = null;
-  const cleanup = () => { try { crew?.socket.close(); } catch { /* ignore */ } killServer(server); };
+  const cleanup = () => { try { crew?.socket.close(); } catch { /* ignore */ } for (const s of extras) { try { s.close(); } catch { /* ignore */ } } killServer(server); };
   process.on('SIGINT', () => { cleanup(); process.exit(130); });
   try {
     server = await startServer(dataDir, path.join(work, 'server.log'));
@@ -356,6 +433,13 @@ async function main() {
     log(`deck ${token} from ${template}${built ? ' (+ click builds)' : ''}, pin ${pin}`);
 
     crew = await connectCrew(token, editKey);
+    // Step notes on the build slide (through deck:slide, like the editor's notes panel) if no slide has any.
+    const hasStepNotes = deck.slides.some((s) => s.notesMode === 'steps' && Array.isArray(s.stepNotes) && s.stepNotes.length);
+    const noteSlide = deck.slides.find((s) => s.id === built) || deck.slides.filter((s) => !s.hidden)[2];
+    if (!hasStepNotes && noteSlide) {
+      const r = await new Promise((res) => crew.socket.timeout(8000).emit('deck:slide', { slide: { ...noteSlide, notesMode: 'steps', stepNotes: STEP_NOTES } }, (err, a) => res(err ? { ok: false } : a)));
+      if (!r?.ok) warn(`step notes not set: ${r?.error || 'timeout'}`);
+    }
     await new Promise((r) => crew.socket.emit('studio:set', { key: 'onAir', value: true }, r));
 
     // ---- browser ----

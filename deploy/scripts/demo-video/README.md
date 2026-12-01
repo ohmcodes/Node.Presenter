@@ -11,7 +11,7 @@ Output:
 
 | File | What |
 |---|---|
-| `deploy/scripts/demo-video/out/stagesync-demo.mp4` | 1920×1080, 30 fps, H.264 (yuv420p, faststart), about 3 minutes |
+| `deploy/scripts/demo-video/out/stagesync-demo.mp4` | 1920×1080, 30 fps, H.264 (yuv420p, faststart), about 4 minutes, 24 steps |
 | `deploy/scripts/demo-video/out/stagesync-demo.srt` | Subtitles, one cue per caption |
 | `deploy/scripts/demo-video/out/steps.json` | Start time of each step, skipped steps and warnings |
 | `docs/media/demo-preview.gif` | 15 s preview (960 px wide) for the README |
@@ -40,10 +40,16 @@ Output:
      so they join as the **public** audience, like a real projector or phone. That is also why the
      viewer ⋯ menu appears on View. The recorder removes the frame-blocking headers for those two
      pages inside its own browser only. The app is not changed.
-4. It plays the steps in `steps.js`. Most actions are real clicks in the real UI. Before each click
+   - A full-frame scene (`d.full(url)`) can cover the grid for pages that are not one of the four
+     screens: the home page (Continue presentation, categories, pagination) and the help page.
+4. Before the show it sets per-step speaker notes on the build slide (`deck:slide`), so the presenter
+   shows "Step n / N". The server runs with `TRUST_PROXY=1` so the hidden "Unknown laptop" socket
+   (`d.stranger()`, joined with the PIN and a fake `X-Forwarded-For` address) can be blocked from the
+   Crew tab without blocking the browser screens, which all share 127.0.0.1.
+5. It plays the steps in `steps.js`. Most actions are real clicks in the real UI. Before each click
    the element glows yellow and a cursor moves to it. A socket.io connection with the edit key covers
    the few things that have no button (for example, fast-forwarding the countdown).
-5. The page is captured with the Chrome DevTools screencast (JPEG frames with timestamps). ffmpeg
+6. The page is captured with the Chrome DevTools screencast (JPEG frames with timestamps). ffmpeg
    turns the frames into a constant 30 fps H.264 file. The captions are drawn in the page and also
    written to the `.srt` file.
 
@@ -69,6 +75,8 @@ Everything a viewer sees and reads is in **`steps.js`**:
 
 The `d` helpers are listed at the top of `steps.js`. The main ones are `click`, `point` (glow without
 a click), `select`, `type`, `say` (change the caption mid-step), `wait` and `emit` (socket event as crew).
+Also: `swipe` (a real touch swipe with a drawn finger), `full` (full-frame scene), `stranger` (an extra hidden
+socket) and `click(…, { confirm: true })` (accepts the `confirm()` the click opens).
 
 - **Change a caption:** edit `title` / `body` or a `d.say(...)` text. The `.srt` file follows.
 - **Change the pace:** change `min`, the `after:` delay of a click, or the `d.wait(ms)` calls.
@@ -87,6 +95,9 @@ node deploy/scripts/demo-video/record.js --keep-frames   # keep the temp folder 
 ```
 
 Environment: `DEMO_PORT` (3019), `DEMO_TEMPLATE` (`demo:live-event-demo`), `CHROME_PATH`.
+
+The 📖 Scripture step needs network access (bible-api.com) unless an offline Bible is installed; without
+it the step shows a note and is listed in `steps.json` → `skipped`.
 
 Checking a frame of the finished video:
 
