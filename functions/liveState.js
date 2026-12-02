@@ -37,6 +37,7 @@ export function initialState() {
     freeze: false,
     hold: false,               // hold / logo screen
     overlays: defaultOverlays(),        // on air (program, /live, presenter ON AIR)
+    annotation: null,          // { key, items, at } presenter drawing shared to the projector (functions/annotations.js); key = slide+step it belongs to
     previewOverlays: defaultOverlays(), // staged by the crew; crew-only (roomHub strips it for others)
     message: null,             // { text, at, by } crew → presenter (notes room only)
     crewMessage: null,         // { text, at, by } presenter → crew (notes room only)
@@ -176,6 +177,7 @@ export class LiveRoom {
     if (pos.temp && !prev.temp) this.state.returnTo = prev.slideId;     // entering temp from a deck slide
     if (!pos.temp) this.state.returnTo = null;                            // back on the deck
     this.state.program = { slideId: pos.slideId, step: pos.step || 0, temp: !!pos.temp };
+    this.state.annotation = null; // a shared drawing belongs to one slide step; the presenter console re-sends it if needed
     if (changedSlide) {
       this.state.programSince = Date.now();
       const ms = Date.now() - this.programSlideStartedAt;
@@ -256,6 +258,11 @@ export class LiveRoom {
     if (key === 'holdEdits' && !value) this.refreshProgramSlide();
     return this.bump(key, by);
   }
+  // Presenter drawing shared to the projector. `a` is sanitized { key, items } or null (hide).
+  setAnnotation(a, by) {
+    this.state.annotation = a ? { ...a, at: Date.now() } : null;
+    return this.bump('annotation', by);
+  }
   setTransition(tr, by) {
     this.state.transition = tr ? { type: String(tr.type || 'fade'), duration: Math.max(0, Math.min(5000, Number(tr.duration) || 0)) } : null;
     return this.bump('transition', by);
@@ -320,7 +327,7 @@ export class LiveRoom {
   // What is saved to SQLite and restored by the constructor. While edits are held, the frozen
   // programSlide is kept too, so a restart doesn't push held edits to the projector.
   persistable() {
-    const { lastChange, ...rest } = this.state;
+    const { lastChange, annotation, ...rest } = this.state;
     const out = { ...rest, messages: this.messages.toJSON() };
     return this.state.pendingEdits && this.programSlide ? { ...out, heldProgramSlide: this.programSlide } : out;
   }

@@ -10,7 +10,7 @@ import {
   loadRenderer, createPlayer, nextSlideFrom, slideIndex, slideSteps, visibleSlides, tempReturnNumber,
   timerView, timerTargetOptions, pickTimerTarget, beep, notesHtml, keepAwake, preloadSlide, stepNotesView, plainText,
 } from './common.js';
-import { mountAnnotator } from './annotate.js';
+import { mountAnnotator, annotKeyFor } from './annotate.js';
 import { mountQuickList } from './quickMessages.js';
 import { mountTouchSettings } from '../studio/hotkey-settings.js';
 import { rememberRecent } from '../editor/recent.js';
@@ -35,8 +35,31 @@ const sync = connect({ role: 'presenter', name: 'Presenter' });
 // Annotation layer on the ON AIR monitor (private to this console; one drawing per slide + step).
 const annot = mountAnnotator(curHost.parentElement, {
   onActive: (on) => { $('#annot').classList.toggle('on', on); $('#annot').setAttribute('aria-pressed', String(on)); },
+  onChange: () => pushAnnot(),
 });
 let annotKey = null;
+
+// Share the drawing with the projector / crew screens (state.annotation). Off by default each visit.
+let annotShared = false;
+let annotTimer = null;
+function pushAnnot(now = false) {
+  clearTimeout(annotTimer);
+  const send = () => {
+    annotTimer = null;
+    if (!annotShared && !annotSent) return;
+    annotSent = annotShared;
+    sync.emit('annot:set', { key: annotKey, shared: annotShared, items: annotShared ? annot.items() : [] }).then((r) => { if (!r?.ok && r?.error !== 'timeout') toast(r?.error || 'Could not share the drawing', 'error'); });
+  };
+  if (now) send(); else annotTimer = setTimeout(send, 80); // coalesce a stroke's updates
+}
+let annotSent = false; // something is currently shown on the screens
+function drawAnnotShare() {
+  const b = $('#annotShare');
+  b.classList.toggle('on', annotShared);
+  b.setAttribute('aria-pressed', String(annotShared));
+  b.title = annotShared ? 'Your drawing is shown on the projector and crew screens (click to hide)' : 'Show your drawing on the projector and crew screens: off';
+}
+$('#annotShare').addEventListener('click', () => { annotShared = !annotShared; drawAnnotShare(); pushAnnot(true); toast(annotShared ? 'Drawing is shown on the projector' : 'Drawing hidden from the projector', 'ok', 1400); });
 
 // ---------- render ----------
 function draw() {
@@ -45,8 +68,8 @@ function draw() {
   player.update(deck, state, sync.serverNow());
   const pos = state.program;
   const slide = state.programSlide || slideAt(deck, pos);
-  const ak = `${pos.temp ? 't' : 's'}:${pos.slideId}:${pos.step || 0}`;
-  if (ak !== annotKey) { annotKey = ak; annot.setKey(ak); }
+  const ak = annotKeyFor(pos);
+  if (ak !== annotKey) { annotKey = ak; annot.setKey(ak); if (annotShared) pushAnnot(true); } // the server cleared the old step's drawing
 
   // counter
   const total = visibleSlides(deck).length;

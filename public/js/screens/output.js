@@ -7,6 +7,7 @@ import '../core/theme.js';
 import { connect, slideAt } from '../core/sync.js';
 import { bindHotkeys, toggleFullscreen, bindTouch, gestureFeedback, loadTouch } from '../core/hotkeys.js';
 import { toast, $ } from '../core/api.js';
+import { createAnnotView, annotKeyFor } from './annotate.js';
 import { loadRenderer, createPlayer, preloadSlide, nextSlideFrom, keepAwake, idleCursor, qs } from './common.js';
 
 export async function startOutput({ role, kind = 'program', onFrame = null } = {}) {
@@ -17,6 +18,7 @@ export async function startOutput({ role, kind = 'program', onFrame = null } = {
   const stage = renderer.createStage(host, { interactive: false, fit: 'contain' });
   const player = createPlayer(stage, host, renderer, { kind });
   const sync = connect({ role, name: role === 'live' ? 'Projector' : 'Crew monitor' });
+  const annotView = kind === 'program' ? createAnnotView(host) : null; // presenter drawing, when the presenter shares it
 
   // ---- render loop: driven by state/deck events; last frame stays on disconnect --------------
   const draw = () => {
@@ -24,6 +26,11 @@ export async function startOutput({ role, kind = 'program', onFrame = null } = {
     player.update(sync.deck, sync.state, sync.serverNow());
     const pos = kind === 'program' ? sync.state.program : sync.state.preview;
     preloadSlide(nextSlideFrom(sync.deck, pos, sync.state), sync.deck);
+    if (annotView) {
+      const a = sync.state.annotation;
+      const show = a && a.key === annotKeyFor(sync.state.program) && !sync.state.blackout && !sync.state.hold;
+      annotView.set(show ? a.items : null);
+    }
     onFrame?.(sync, { renderer, kind });
   };
   sync.on('state', draw);

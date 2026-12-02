@@ -12,6 +12,7 @@ import {
   attachIo, getRoom, room, crewRoom, notesRoom, broadcastState, notifyDeckChanged, notifySlideChanged, stateFor, publicDeck,
   activeRoomCount, evictRoom, messagesChanged,
 } from '../functions/roomHub.js';
+import { sanitizeAnnotation } from '../functions/annotations.js';
 import { makeMessage, canSee, isGroup, MAX_TEXT } from '../functions/messages.js';
 import { rotatePin, rotateEditKey } from '../functions/credentials.js';
 import { blockJoin, joinBlocked, listBlocks, unblock, WindowLimiter } from './ratelimit.js';
@@ -38,6 +39,7 @@ function kick(target, { blocked = false, minutes = 0, reason = 'kicked' } = {}) 
   setTimeout(() => target.disconnect(true), 150).unref?.();
 }
 
+const annotLimiter = new WindowLimiter({ max: 40, windowMs: 2_000 }); // per socket: shared drawing updates
 const msgLimiter = new WindowLimiter({ max: 20, windowMs: 10_000 }); // per socket
 
 // Client IP of a socket, honouring the Express `trust proxy` setting (same rules as req.ip).
@@ -156,6 +158,11 @@ export function attachSockets(httpServer, { app } = {}) {
     studio('studio:transition', (p, l) => l.setTransition(p.transition, who()));
     studio('overlay:set', (p, l) => l.setOverlay(p.name, p.data, who(), p.target === 'preview' ? 'preview' : 'program'));
     studio('overlay:take', (p, l) => l.takeOverlays(p.name || null, who()));
+    // Presenter drawing shown on the projector: { key, items, shared }. shared:false or no items hides it.
+    guard('annot:set', can.screen, (p, live) => {
+      if (!annotLimiter.hit(socket.id).ok) throw new Error('Too many drawing updates: slow down');
+      broadcastState(token, live.setAnnotation(sanitizeAnnotation(p), who()));
+    });
     guard('timer', can.timer, (p, live) => { broadcastState(token, live.timer(p.action, who(), { target: p.target })); });
 
     // ---- messages (crew + presenter; functions/messages.js) -----------------------------

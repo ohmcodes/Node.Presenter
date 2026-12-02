@@ -136,6 +136,16 @@ export function drawItem(ctx, item, w, h) {
   ctx.restore();
 }
 
+/** Largest 16:9 box centred in a w × h container (where the letterboxed slide sits). */
+export function fitRect(w, h, ar = 16 / 9) {
+  if (!(w > 0) || !(h > 0)) return { left: 0, top: 0, width: 0, height: 0 };
+  const width = Math.min(w, h * ar), height = width / ar;
+  return { left: (w - width) / 2, top: (h - height) / 2, width, height };
+}
+
+/** Key a drawing belongs to: the slide (deck or temp) and click step on air. Shared with the server state. */
+export const annotKeyFor = (pos) => (pos?.slideId ? `${pos.temp ? 't' : 's'}:${pos.slideId}:${pos.step || 0}` : '');
+
 /** Per-slide annotation store with undo/redo. Pure, so it is unit-tested. */
 export function createStore() {
   const pages = new Map(); // key → { items, redo }
@@ -177,7 +187,7 @@ function loadPrefs() {
  * Returns { setKey(key), setActive(on), toggle(), isActive(), undo(), redo(), clear(), destroy() }.
  * `onActive(on)` is called whenever the drawing mode changes.
  */
-export function mountAnnotator(mon, { onActive = () => {} } = {}) {
+export function mountAnnotator(mon, { onActive = () => {}, onChange = () => {} } = {}) {
   const prefs = loadPrefs();
   const store = createStore();
   let active = false;
@@ -188,6 +198,7 @@ export function mountAnnotator(mon, { onActive = () => {} } = {}) {
 
   const canvas = document.createElement('canvas');
   canvas.className = 'annot-canvas';
+  canvas.style.inset = 'auto';
   canvas.setAttribute('aria-hidden', 'true');
   mon.appendChild(canvas);
   const ctx = canvas.getContext('2d');
@@ -205,8 +216,15 @@ export function mountAnnotator(mon, { onActive = () => {} } = {}) {
 
   const size = () => { const r = canvas.getBoundingClientRect(); return { w: r.width || 1, h: r.height || 1 }; };
 
+  function fit() { // the canvas covers exactly the letterboxed 16:9 slide, so marks line up on every screen
+    const f = fitRect(mon.clientWidth, mon.clientHeight);
+    const st = canvas.style;
+    st.left = `${f.left}px`; st.top = `${f.top}px`; st.width = `${f.width}px`; st.height = `${f.height}px`;
+  }
+
   function render() {
     raf = 0;
+    fit();
     const { w, h } = size();
     const dpr = window.devicePixelRatio || 1;
     const pw = Math.round(w * dpr), ph = Math.round(h * dpr);
@@ -256,7 +274,7 @@ export function mountAnnotator(mon, { onActive = () => {} } = {}) {
     const p = toNorm(e.clientX, e.clientY, canvas.getBoundingClientRect());
     const r = Math.max(8, prefs.size * w / REF_WIDTH * 1.5);
     const next = eraseAt(store.items, p, r, { w, h });
-    if (next !== store.items) { store.replace(next); syncBar(); redraw(); }
+    if (next !== store.items) { store.replace(next); syncBar(); redraw(); onChange(store.items); }
   }
 
   canvas.addEventListener('pointerdown', (e) => {
@@ -294,7 +312,7 @@ export function mountAnnotator(mon, { onActive = () => {} } = {}) {
     try { canvas.releasePointerCapture(e.pointerId); } catch { /* ignore */ }
     if (cur) {
       const tiny = cur.a && Math.hypot((cur.b[0] - cur.a[0]), (cur.b[1] - cur.a[1])) < 0.004; // a stray tap is not a shape
-      if (!tiny && e.type !== 'pointercancel') store.add(cur);
+      if (!tiny && e.type !== 'pointercancel') { store.add(cur); onChange(store.items); }
       cur = null;
     }
     syncBar(); redraw();
@@ -320,6 +338,7 @@ export function mountAnnotator(mon, { onActive = () => {} } = {}) {
       else if (a.dataset.act === 'clear') store.clear();
       else if (a.dataset.act === 'done') setActive(false);
       redraw();
+      if (a) onChange(store.items);
     }
     syncBar();
   });
@@ -331,8 +350,8 @@ export function mountAnnotator(mon, { onActive = () => {} } = {}) {
     if (!active || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable) return;
     const mod = e.ctrlKey || e.metaKey;
     if (e.key === 'Escape') { e.preventDefault(); setActive(false); }
-    else if (mod && e.code === 'KeyZ') { e.preventDefault(); e.shiftKey ? store.redo() : store.undo(); syncBar(); redraw(); }
-    else if (mod && e.code === 'KeyY') { e.preventDefault(); store.redo(); syncBar(); redraw(); }
+    else if (mod && e.code === 'KeyZ') { e.preventDefault(); e.shiftKey ? store.redo() : store.undo(); syncBar(); redraw(); onChange(store.items); }
+    else if (mod && e.code === 'KeyY') { e.preventDefault(); store.redo(); syncBar(); redraw(); onChange(store.items); }
     else if (!mod && !e.altKey) {
       const map = { Digit1: 'pen', Digit2: 'highlighter', Digit3: 'line', Digit4: 'arrow', Digit5: 'rect', Digit6: 'ellipse', Digit7: 'eraser' };
       if (map[e.code]) { prefs.tool = map[e.code]; savePrefs(); syncBar(); }
@@ -346,6 +365,7 @@ export function mountAnnotator(mon, { onActive = () => {} } = {}) {
 
   return {
     setKey(k) { if (cur) cur = null; store.setKey(k); syncBar(); redraw(); },
+    items: () => store.items,
     setActive,
     toggle() { setActive(!active); },
     isActive: () => active,
@@ -354,4 +374,33 @@ export function mountAnnotator(mon, { onActive = () => {} } = {}) {
     clear() { store.clear(); syncBar(); redraw(); },
     destroy() { window.removeEventListener('keydown', onKey); ro?.disconnect(); canvas.remove(); bar.remove(); },
   };
+}
+
+/**
+ * Read-only annotation layer for the projector and crew screens. `container` is the full-screen stage
+ * host; the slide is letterboxed 16:9 inside it, and the canvas covers exactly that box.
+ * Returns { set(items | null), destroy() }.
+ */
+export function createAnnotView(container) {
+  const canvas = document.createElement('canvas');
+  canvas.className = 'annot-canvas annot-view';
+  canvas.setAttribute('aria-hidden', 'true');
+  canvas.style.inset = 'auto';
+  container.appendChild(canvas);
+  const ctx = canvas.getContext('2d');
+  let items = null;
+  const render = () => {
+    const f = fitRect(container.clientWidth, container.clientHeight);
+    Object.assign(canvas.style, { left: `${f.left}px`, top: `${f.top}px`, width: `${f.width}px`, height: `${f.height}px`, display: items ? 'block' : 'none' });
+    const dpr = window.devicePixelRatio || 1;
+    const pw = Math.round(f.width * dpr), ph = Math.round(f.height * dpr);
+    if (canvas.width !== pw || canvas.height !== ph) { canvas.width = pw; canvas.height = ph; }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, f.width, f.height);
+    for (const it of items || []) drawItem(ctx, it, f.width, f.height);
+  };
+  const ro = typeof ResizeObserver === 'function' ? new ResizeObserver(render) : null;
+  ro?.observe(container);
+  render();
+  return { set(next) { items = next && next.length ? next : null; render(); }, destroy() { ro?.disconnect(); canvas.remove(); } };
 }

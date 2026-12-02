@@ -172,7 +172,7 @@ Status reflects the code at version 0.3.0. A ✅ means the feature exists and is
 - ✅ Presenter messages to the crew: pulsing banner and highlighted Presenter tab
 - ✅ Presenter countdown target shown in the Presenter tab
 - ✅ Presenter timer control
-- ✅ Presenter annotations (D key): pen, highlighter, line, arrow, rectangle, ellipse, eraser; colour and size; undo/redo; stylus pressure, palm rejection, touch and mouse; one drawing per slide step, private to the console
+- ✅ Presenter annotations (D key): pen, highlighter, line, arrow, rectangle, ellipse, eraser; colour and size; undo/redo; stylus pressure, palm rejection, touch and mouse; one drawing per slide step, private by default; a 📺 toggle shows or hides it live on the projector and program monitors
 - ✅ Countdown target from the studio (server-side, clamped to 24 h), overtime shown as +m:ss
 - ✅ Crew presence with latency colours
 - ✅ Stats tab
