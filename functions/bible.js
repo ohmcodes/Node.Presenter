@@ -4,7 +4,7 @@
 //   listBooks()                     → [{ id, name, chapters, abbr }]
 //   parseReference('1 Cor 13:4-7')  → { book, startChapter, startVerse, endChapter, endVerse }
 //   getPassage({ version, ref })    → { reference, version, verses: [{ book, chapter, verse, text }] }
-//   searchBible({ version, q })     → { version, query, results: [...] }   (offline versions only)
+//   searchBible({ version, q })     → { version, query, results: [...] }   (offline / bank versions, or YouVersion search)
 //
 // Public-domain translations are bundled/downloadable. Licensed ones (NIV) are "bank only": the crew types
 // or pastes the verses it uses into the scripture bank (functions/scriptureBank.js), then they work like any version.
@@ -44,11 +44,90 @@ export const VERSIONS = [
   { id: 'gnv', name: 'Geneva Bible (1599)', language: 'English', online: null, yv: 2163 },
   { id: 'wmb', name: 'World Messianic Bible', language: 'English', online: null, yv: 1209 },
   { id: 'tcent', name: 'Text-Critical English New Testament', language: 'English', online: null, yv: 3427 },
-  { id: 'niv', name: 'New International Version (NIV)', language: 'English', online: null, licensed: true },
+  { id: 'niv', name: 'New International Version (NIV)', language: 'English', online: null, licensed: true, yv: 111 },
 ];
 
 const yvKey = () => String(process.env.YOUVERSION_APP_KEY || '').trim();
 const canOnline = (v) => !!(v.online || (v.yv && yvKey()));
+
+// ---------- YouVersion catalog: every Bible the app key is licensed for ----------
+// Loaded lazily from GET /v1/bibles (cached 6 h). YOUVERSION_LANGUAGES = comma list of language tags (default "en").
+// Entries become versions with id = lower-cased abbreviation (NIV, NASB1995, AMP, ...); the static VERSIONS above
+// keep their ids and just gain the catalog's copyright text.
+const CATALOG_TTL_MS = 6 * 3600 * 1000;
+const catalog = { at: 0, list: [], pending: null, retryAt: 0 };
+const yvLanguages = () => String(process.env.YOUVERSION_LANGUAGES || 'en').split(',').map((x) => x.trim()).filter(Boolean);
+const languageName = (tag) => { try { return new Intl.DisplayNames(['en'], { type: 'language' }).of(tag) || tag; } catch { return tag; } };
+
+async function loadCatalog() {
+  const list = [];
+  let token = null;
+  const langs = yvLanguages().map((l) => `language_ranges[]=${encodeURIComponent(l)}`).join('&');
+  for (let page = 0; page < 40; page++) {
+    const url = `${YOUVERSION_API}/bibles?${langs}&page_size=99${token ? `&page_token=${encodeURIComponent(token)}` : ''}`;
+    const res = await fetchImpl(url, { signal: AbortSignal.timeout(ONLINE_TIMEOUT_MS), headers: { accept: 'application/json', 'X-YVP-App-Key': yvKey() } });
+    if (!res.ok) throw new Error(`catalog ${res.status}`);
+    const body = await res.json();
+    if (!Array.isArray(body?.data)) break;
+    for (const b of body.data) {
+      list.push({
+        yv: Number(b.id),
+        abbr: String(b.localized_abbreviation || b.abbreviation || b.id),
+        name: String(b.localized_title || b.title || b.abbreviation || b.id),
+        language: languageName(String(b.language_tag || 'en').split('-')[0]),
+        copyright: cleanText(b.copyright || b.promotional_content || ''),
+      });
+    }
+    token = body.next_page_token;
+    if (!token) break;
+  }
+  return list;
+}
+
+// Call before using version lists. Never throws: a failing catalog just leaves the static list.
+export async function ensureCatalog() {
+  if (!yvKey()) return;
+  if (catalog.list.length && Date.now() - catalog.at < CATALOG_TTL_MS) return;
+  if (Date.now() < catalog.retryAt) return;
+  if (!catalog.pending) {
+    catalog.pending = loadCatalog()
+      .then((list) => { catalog.list = list; catalog.at = Date.now(); })
+      .catch(() => { catalog.retryAt = Date.now() + 60 * 1000; })
+      .finally(() => { catalog.pending = null; });
+  }
+  await catalog.pending;
+}
+
+// The list endpoint omits copyright text; GET /bibles/{id} has it. Fetched once per version, kept for the process.
+const copyrights = new Map();
+async function yvCopyright(v) {
+  if (!v.yv || !yvKey()) return '';
+  if (copyrights.has(v.yv)) return copyrights.get(v.yv);
+  let text = v.copyright || '';
+  try {
+    const res = await fetchImpl(`${YOUVERSION_API}/bibles/${v.yv}`, { signal: AbortSignal.timeout(ONLINE_TIMEOUT_MS), headers: { accept: 'application/json', 'X-YVP-App-Key': yvKey() } });
+    if (res.ok) { const b = await res.json(); text = cleanText(b.copyright || b.promotional_content || text); }
+  } catch { return text; } // don't remember failures
+  copyrights.set(v.yv, text);
+  return text;
+}
+
+// Static versions + catalog extras, with the catalog's copyright attached.
+function allVersions() {
+  if (!yvKey()) return VERSIONS;
+  const byYv = new Map(catalog.list.map((c) => [c.yv, c]));
+  const used = new Set(VERSIONS.map((v) => v.id));
+  const staticYv = new Set(VERSIONS.filter((v) => v.yv).map((v) => v.yv));
+  const out = VERSIONS.map((v) => (v.yv && byYv.has(v.yv) ? { ...v, copyright: byYv.get(v.yv).copyright } : v));
+  for (const c of catalog.list) {
+    if (staticYv.has(c.yv)) continue;
+    let id = c.abbr.toLowerCase().replace(/[^a-z0-9]+/g, '');
+    if (!id || used.has(id)) id = `${id || 'v'}-${c.yv}`;
+    used.add(id);
+    out.push({ id, name: c.name, language: c.language, online: null, yv: c.yv, copyright: c.copyright, licensed: true });
+  }
+  return out;
+}
 
 // Protestant canon, 66 books: [USFM id, name, chapters, ...extra abbreviations].
 const BOOK_TABLE = [
@@ -168,13 +247,14 @@ function offlineData(id) {
   }
 }
 
-const versionInfo = (id) => VERSIONS.find((v) => v.id === String(id || '').toLowerCase());
+const versionInfo = (id) => allVersions().find((v) => v.id === String(id || '').toLowerCase());
 
 export function listVersions() {
   const counts = new Map(bankVersions().map((b) => [b.id, b.count]));
-  const list = VERSIONS.map((v) => ({ id: v.id, name: v.name, language: v.language, offline: !!offlineData(v.id), online: canOnline(v), bank: counts.get(v.id) || 0, licensed: !!v.licensed }));
+  const all = allVersions();
+  const list = all.map((v) => ({ id: v.id, name: v.name, language: v.language, offline: !!offlineData(v.id), online: canOnline(v), searchable: !!(v.yv && yvKey()), bank: counts.get(v.id) || 0, licensed: !!v.licensed, copyright: v.copyright || '' }));
   for (const [id, count] of counts) { // versions that only exist in the bank (ESV, NLT, …)
-    if (!VERSIONS.some((v) => v.id === id)) list.push({ id, name: `${id.toUpperCase()} (your scripture bank)`, language: 'English', offline: false, online: false, bank: count, licensed: true });
+    if (!all.some((v) => v.id === id)) list.push({ id, name: `${id.toUpperCase()} (your scripture bank)`, language: 'English', offline: false, online: false, bank: count, licensed: true });
   }
   return list;
 }
@@ -218,7 +298,7 @@ const CACHE_MAX = 300;
 const cache = new Map();
 function cacheGet(k) { if (!cache.has(k)) return undefined; const v = cache.get(k); cache.delete(k); cache.set(k, v); return v; }
 function cacheSet(k, v) { cache.set(k, v); while (cache.size > CACHE_MAX) cache.delete(cache.keys().next().value); }
-export function _clearCache() { cache.clear(); loaded.clear(); }
+export function _clearCache() { cache.clear(); loaded.clear(); catalog.list = []; catalog.at = 0; catalog.retryAt = 0; copyrights.clear(); }
 export const _cacheSize = () => cache.size;
 
 // bible-api.com understands "John 3:16-18", "Genesis 1:31-2:2", "Psalms 117" (full book names).
@@ -301,7 +381,9 @@ async function youversionPassage(v, p) {
 
 // Look up a passage. Offline file first, online fallback second. Results are cached per (version, ref).
 export async function getPassage({ version, ref } = {}) {
-  const v = resolveVersion(version);
+  await ensureCatalog();
+  const v = { ...resolveVersion(version) };
+  if (v.yv && !v.copyright) v.copyright = await yvCopyright(v);
   const p = parseReference(ref);
   const reference = formatReference(p);
   const entry = offlineData(v.id);
@@ -323,15 +405,17 @@ export async function getPassage({ version, ref } = {}) {
   else throw Object.assign(new Error(`${v.name} is available offline only. Download it with: npm run bible:fetch -- ${v.id}`), { status: 404 });
   if (!verses.length) throw notFound(`${reference} was not found in ${v.name}`);
   if (verses.length > MAX_VERSES) throw badRequest(`That passage has ${verses.length} verses; pick at most ${MAX_VERSES}`);
-  const out = { reference, version: { id: v.id, name: v.name, offline: !!entry }, verses };
+  const out = { reference, version: { id: v.id, name: v.name, offline: !!entry, ...(v.copyright ? { copyright: v.copyright } : {}) }, verses };
   cacheSet(key, out);
   return structuredClone(out);
 }
 
 // Keyword search (all words must appear, case-insensitive). Offline versions only.
-export function searchBible({ version, q, limit = 50 } = {}) {
-  const v = resolveVersion(version);
+export async function searchBible({ version, q, limit = 50 } = {}) {
+  await ensureCatalog();
+  const v = { ...resolveVersion(version) };
   const entry = offlineData(v.id);
+  if (!entry && v.yv && yvKey()) { if (!v.copyright) v.copyright = await yvCopyright(v); return searchYouVersion(v, q, limit); }
   if (!entry && bankVersions().some((b) => b.id === v.id)) return searchBank(v, q, limit);
   if (!entry) throw badRequest(`Search needs an offline copy of ${v.name}. Download it with: npm run bible:fetch -- ${v.id}`);
   const words = String(q || '').toLowerCase().split(/\s+/).map((w) => w.replace(/[^\p{L}\p{N}']/gu, '')).filter((w) => w.length >= 2).slice(0, 8);
@@ -351,6 +435,51 @@ export function searchBible({ version, q, limit = 50 } = {}) {
     }));
   }
   return { version: { id: v.id, name: v.name }, query: words.join(' '), total, results };
+}
+
+// YouVersion search returns references only, so each hit's text is fetched from the passages API (8 at a time).
+const YV_SEARCH_MAX = 25;
+async function searchYouVersion(v, q, limit) {
+  const query = String(q || '').trim().replace(/\s+/g, ' ').slice(0, 100);
+  if (query.length < 2) throw badRequest('Type at least one word (two letters or more) to search');
+  const max = Math.max(1, Math.min(YV_SEARCH_MAX, Number(limit) || YV_SEARCH_MAX));
+  const key = `search|${v.id}|${query.toLowerCase()}|${max}`;
+  const hit = cacheGet(key);
+  if (hit) return structuredClone(hit);
+  let res;
+  try {
+    res = await fetchImpl(`${YOUVERSION_API}/search-verses?query=${encodeURIComponent(query)}&bible_id=${v.yv}&page_size=${max}`, {
+      signal: AbortSignal.timeout(ONLINE_TIMEOUT_MS), headers: { accept: 'application/json', 'X-YVP-App-Key': yvKey() },
+    });
+  } catch { throw Object.assign(new Error('YouVersion search is unreachable. Try again in a moment.'), { status: 502 }); }
+  if (res.status === 404) throw notFound(`${v.name} is not available to search with your YouVersion key`);
+  if (res.status === 429) throw Object.assign(new Error('YouVersion is busy. Wait a few seconds and try again.'), { status: 503 });
+  if (!res.ok) throw Object.assign(new Error(`YouVersion search answered ${res.status}`), { status: 502 });
+  const body = await res.json().catch(() => ({}));
+  const refs = (Array.isArray(body?.verses) ? body.verses : []).map((x) => String(x.reference || '')).filter(Boolean).slice(0, max);
+  const results = new Array(refs.length).fill(null);
+  let next = 0;
+  await Promise.all(Array.from({ length: Math.min(8, refs.length) }, async () => {
+    while (next < refs.length) {
+      const i = next++;
+      const m = refs[i].match(/^([1-3A-Z]{3})\.(\d+)\.(\d+)(?:-(\d+))?$/);
+      const book = m && bookById(m[1]);
+      if (!book) continue;
+      try {
+        const html = await yvGet(v.yv, refs[i]);
+        const verses = html == null ? [] : parseYouVersionHtml(html);
+        if (!verses.length) continue;
+        const c = Number(m[2]);
+        const from = verses[0].verse;
+        const last = verses[verses.length - 1].verse;
+        results[i] = { reference: `${book.name} ${c}:${from}${last > from ? `-${last}` : ''}`, book: book.name, chapter: c, verse: from, text: cleanText(verses.map((x) => x.text).join(' ')) };
+      } catch { /* a verse that fails to load is simply left out */ }
+    }
+  }));
+  const found = results.filter(Boolean);
+  const out = { version: { id: v.id, name: v.name, ...(v.copyright ? { copyright: v.copyright } : {}) }, query, total: found.length, results: found };
+  cacheSet(key, out);
+  return structuredClone(out);
 }
 
 function searchBank(v, q, limit) {

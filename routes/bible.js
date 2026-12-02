@@ -8,7 +8,7 @@
 //        scripture bank (functions/scriptureBank.js). save:false only parses. 400 when it can't be understood.
 // Per-IP limit: RATE_LIMIT_BIBLE_PER_MIN (default 60, 0 = off). Off when NODE_ENV=test unless set explicitly.
 import { Router } from 'express';
-import { listVersions, listBooks, getPassage, searchBible } from '../functions/bible.js';
+import { listVersions, listBooks, getPassage, searchBible, ensureCatalog } from '../functions/bible.js';
 import { parseScripture, addToBank } from '../functions/scriptureBank.js';
 import { deckParam, requireAccess } from '../libs/auth.js';
 import { WindowLimiter } from '../libs/ratelimit.js';
@@ -29,7 +29,7 @@ function limitBible(req, res, next) {
 
 const send = (res, err) => res.status(err.status || 500).json({ error: err.message || 'Scripture lookup failed' });
 
-router.get('/api/bible/versions', (req, res) => res.json(listVersions()));
+router.get('/api/bible/versions', async (req, res) => { await ensureCatalog(); res.json(listVersions()); });
 
 router.get('/api/bible/books', (req, res) => {
   res.set('Cache-Control', 'public, max-age=3600');
@@ -44,9 +44,9 @@ router.get('/api/bible/passage', limitBible, async (req, res) => {
   } catch (e) { send(res, e); }
 });
 
-router.get('/api/bible/search', limitBible, (req, res) => {
+router.get('/api/bible/search', limitBible, async (req, res) => {
   try {
-    res.json(searchBible({ version: String(req.query.version || 'kjv'), q: String(req.query.q || ''), limit: req.query.limit }));
+    res.json(await searchBible({ version: String(req.query.version || 'kjv'), q: String(req.query.q || ''), limit: req.query.limit }));
   } catch (e) { send(res, e); }
 });
 

@@ -200,7 +200,7 @@ export async function openBiblePicker({ sync, deck, onInsert } = {}) {
     </div>
     <div class="bb-status" data-out="status"></div>
     <div class="bb-search" data-out="searchRow">
-      <input data-f="q" placeholder="Keyword search (offline versions): e.g. shepherd still waters" aria-label="Keyword search">
+      <input data-f="q" placeholder="Keyword search: e.g. shepherd still waters" aria-label="Keyword search">
       <button class="btn" data-act="search">Search</button>
     </div>
     <div class="bb-results" data-out="results"></div>
@@ -230,7 +230,7 @@ export async function openBiblePicker({ sync, deck, onInsert } = {}) {
   const style = () => styles.find((s) => s.id === f('style').value) || styles[0];
 
   function updateSearchRow() {
-    const offline = !!version().offline || version().bank > 0;
+    const offline = !!version().offline || version().bank > 0 || !!version().searchable;
     out('searchRow').classList.toggle('hidden', !offline);
     if (!offline) out('results').innerHTML = '';
   }
@@ -262,7 +262,7 @@ export async function openBiblePicker({ sync, deck, onInsert } = {}) {
       const r = await api(`/api/bible/passage?version=${encodeURIComponent(version().id)}&ref=${encodeURIComponent(ref)}`);
       if (my !== seq || closed) return null;
       passage = r;
-      setStatus(`✓ ${r.reference} · ${r.verses.length} verse${r.verses.length > 1 ? 's' : ''}${r.version.offline ? ' · offline' : ''}`, 'ok');
+      setStatus(`✓ ${r.reference} · ${r.verses.length} verse${r.verses.length > 1 ? 's' : ''}${r.version.offline ? ' · offline' : ''}${r.version.copyright ? ` · ${r.version.copyright}` : ''}`, 'ok');
       if (!fromSelects) { f('ref').value = r.reference; await syncSelects(r); }
       render();
       return r;

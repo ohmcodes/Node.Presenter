@@ -137,13 +137,13 @@ test('online fallback: bible-api.com shape, cache, timeout and errors (stubbed f
   _setFetch(null);
 });
 
-test('keyword search: offline only, all words must match', () => {
-  const r = searchBible({ version: 'kjv', q: 'shepherd want' });
+test('keyword search: offline only, all words must match', async () => {
+  const r = await searchBible({ version: 'kjv', q: 'shepherd want' });
   assert.equal(r.total, 1);
   assert.equal(r.results[0].reference, 'Psalms 23:1');
-  assert.equal(searchBible({ version: 'kjv', q: 'God', limit: 2 }).results.length, 2);
-  assert.throws(() => searchBible({ version: 'web', q: 'love' }), /offline copy/);
-  assert.throws(() => searchBible({ version: 'kjv', q: ' ' }), /at least one word/);
+  assert.equal((await searchBible({ version: 'kjv', q: 'God', limit: 2 })).results.length, 2);
+  await assert.rejects(() => searchBible({ version: 'web', q: 'love' }), /offline copy/);
+  await assert.rejects(() => searchBible({ version: 'kjv', q: ' ' }), /at least one word/);
 });
 
 test('REST: versions, books, passage, search', async () => {

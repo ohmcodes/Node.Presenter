@@ -367,7 +367,7 @@ Response `{ "ok": true }`. `403` when neither works. `404` for an unknown id. `4
 
 Logic is in `functions/bible.js`, routes in `routes/bible.js`. Only public-domain translations are listed.
 
-A version is **offline** when `DATA_DIR/bible/<id>.json` exists (see `npm run bible:fetch -- kjv web`). Otherwise passages come from the online public-domain services: YouVersion Platform first when `YOUVERSION_APP_KEY` is set (WEB, ASV, BSB, LSV, FBV, CPDV, GNV, WMB, TCENT; one request per chapter), then bible-api.com ( 8 s timeout, cached in memory). Keyword search needs an offline copy. Passages are read from the offline file when there is one, so a downloaded version never needs the network.
+A version is **offline** when `DATA_DIR/bible/<id>.json` exists (see `npm run bible:fetch -- kjv web`). Otherwise passages come from the online public-domain services: YouVersion Platform first when `YOUVERSION_APP_KEY` is set (every Bible the key is licensed for, e.g. NIV, NASB, AMP; versions are listed from `GET /v1/bibles`, languages from `YOUVERSION_LANGUAGES`; one request per chapter; passages carry `version.copyright`), then bible-api.com ( 8 s timeout, cached in memory). Keyword search needs an offline copy, a scripture-bank version, or a YouVersion version (then at most 25 hits, `total` = hits returned). Passages are read from the offline file when there is one, so a downloaded version never needs the network.
 
 Available versions: `kjv`, `web`, `asv`, `bbe`, `ylt` (offline only), `darby`, `webbe`, `bsb`, and `niv` (licensed: bank only), plus any other tag present in the scripture bank (the list marks them `licensed: true`, with `bank` = verse count).
 
