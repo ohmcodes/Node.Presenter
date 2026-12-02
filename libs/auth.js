@@ -72,4 +72,5 @@ export const can = {
   nav: (a) => a === 'crew' || a === 'presenter',
   timer: (a) => a === 'crew' || a === 'presenter',
   notes: (a) => a === 'crew' || a === 'presenter',
+  tempAdd: (a) => a === 'crew' || a === 'presenter', // temp:add — scripture slides from the presenter console
 };

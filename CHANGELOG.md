@@ -4,6 +4,8 @@ All notable changes to StageSync are recorded here. The format follows [Keep a C
 
 ## Unreleased
 
+- Presenter console: 📖 Scripture picker adds passages to the Temp bin (new `temp:add` socket event for presenter + crew) and can take them on air.
+- Scripture slides from licensed YouVersion versions carry the version's copyright line, as YouVersion's licence requires.
 - Scripture: YouVersion Platform source (`YOUVERSION_APP_KEY`). Every Bible your key is licensed for (NIV, NIrV, NASB, AMP, TPT, … plus public-domain versions) appears in the version list, loads passages from YouVersion (bible-api.com stays the fallback for public-domain ones) and supports keyword search (`search-verses`, up to 25 hits). Copyright text is returned with each passage and shown in the picker. `YOUVERSION_LANGUAGES` picks the languages.
 
 ## [Unreleased]

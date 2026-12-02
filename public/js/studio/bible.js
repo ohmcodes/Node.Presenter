@@ -115,6 +115,10 @@ export function buildScriptureSlide(style, chunk, version, { numbers = false, pa
       el.style = { ...el.style, fontSize: fitFont(plainOf(chunk, numbers), { w: el.w - 2 * (el.style?.padding || 0), h: el.h - 2 * (el.style?.padding || 0), fontSize: el.style?.fontSize || 56, lineHeight: el.style?.lineHeight || 1.3 }) };
     }
   }
+  // Licensed versions (YouVersion) must show their copyright text with the verses.
+  if (version.copyright) {
+    slide.elements.push({ id: newId(), type: 'text', x: 160, y: 1016, w: 1600, h: 56, rotate: 0, z: 9, opacity: 1, style: { valign: 'middle', align: 'center', fontFamily: 'var(--deck-font-body)', color: 'var(--deck-muted)', fontSize: 18, lineHeight: 1.2 }, content: esc(version.copyright), props: { slot: 'copyright' }, animations: [] });
+  }
   return slide;
 }
 
@@ -135,6 +139,12 @@ const verseBox = (style) => {
 
 // Add slides to the temp bin through deck:replace; on 'stale' refresh the deck once and retry.
 async function addToTempBin(sync, deck, slides) {
+  // Presenters can't replace the deck; the server adds slides for them (temp:add) and returns the final ids.
+  if (sync.access !== 'crew') {
+    const ack = await sync.emit('temp:add', { slides });
+    if (ack?.ok && Array.isArray(ack.ids)) slides.forEach((s, i) => { if (ack.ids[i]) s.id = ack.ids[i]; });
+    return ack;
+  }
   let base = sync.deck || deck;
   for (let attempt = 0; attempt < 2; attempt++) {
     const next = { ...base, tempSlides: [...(base.tempSlides || []), ...slides] };
@@ -213,7 +223,7 @@ export async function openBiblePicker({ sync, deck, onInsert } = {}) {
     </div>
     <div class="bb-actions">
       <span class="muted grow" data-out="count"></span>
-      <button class="btn" data-act="bank" title="Type or paste a verse (e.g. NIV) into your scripture bank">➕ Add verse</button>
+      ${sync.access === 'crew' ? `<button class="btn" data-act="bank" title="Type or paste a verse (e.g. NIV) into your scripture bank">➕ Add verse</button>` : ''}
       <button class="btn" data-close>Cancel</button>
       <button class="btn primary" data-act="add" disabled>Add to temp bin</button>
       <button class="btn live" data-act="take" disabled title="Add the slides and put the first one on air">Add &amp; take now</button>
@@ -392,7 +402,7 @@ export async function openBiblePicker({ sync, deck, onInsert } = {}) {
     }
     toast(`Added ${slides.length} scripture slide${slides.length > 1 ? 's' : ''} to the temp bin`, 'ok');
     if (act === 'take') {
-      const r = await sync.emit('studio:temp', { slideId: slides[0].id });
+      const r = sync.access === 'crew' ? await sync.emit('studio:temp', { slideId: slides[0].id }) : await sync.emit('nav:goto', { slideId: slides[0].id, temp: true });
       if (!r?.ok) toast(`Added, but could not take it live: ${r?.error || 'unknown error'}`, 'error', 5000);
     }
     close();

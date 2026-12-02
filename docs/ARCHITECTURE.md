@@ -208,6 +208,7 @@ Every client → server event takes `(payload, ack)`. The ack is `{ ok: true, ..
 | `deck:slide` | crew | `{ slide, temp? }`: upsert one slide (main editing path, debounced ~250 ms client side). `slide.id` is required. Ack `{ ok, version }` |
 | `deck:replace` | crew | `{ deck, baseVersion? }`: whole deck (reorder, delete, settings). `deck.slides` must be an array. A `baseVersion` that is no longer current is refused with `{ ok: false, error: 'stale', version }`. A client-sent `media` is ignored: the server keeps its own list |
 | `deck:settings` | crew | `{ settings?, title? }` |
+| `temp:add` | crew, presenter | `{ slides }` (1 to 12 text/shape slides, no media) appended to the Temp bin; ack `{ version, ids }`. Used by the presenter's 📖 Scripture picker. Max 100 temp slides, 10 calls a minute. |
 | `metrics:pong` | all | echo of `metrics:ping` payload `{ t }` |
 
 Server → client: `state`, `deck` (`{ deck, version, slideId, by }`), `deck:slide` (`{ slideId, temp, slide, version, by }`), `presence` (`[{ id, role, name, access, rtt, joinedAt }]`, crew/presenter only), `metrics:ping`.

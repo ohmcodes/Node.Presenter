@@ -426,6 +426,14 @@ $('#jump').addEventListener('click', () => {
   });
 });
 
+// ---------- scripture: add a passage to the Temp bin without the editor ----------
+$('#scripture').addEventListener('click', async () => {
+  try {
+    const { openBiblePicker } = await import('../studio/bible.js');
+    openBiblePicker({ sync, deck: sync.deck, onInsert: (slides) => toast(`${slides.length} scripture slide${slides.length === 1 ? '' : 's'} added to the Temp bin. Open ▦ to show ${slides.length === 1 ? 'it' : 'them'}.`, 'ok', 3500) });
+  } catch (err) { toast(`Scripture picker unavailable: ${err.message}`, 'error'); }
+});
+
 // ---------- PIN ----------
 $('#pinForm').addEventListener('submit', async (e) => {
   e.preventDefault();

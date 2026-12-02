@@ -6,7 +6,7 @@ import { logger } from './logger.js';
 import { m } from './metrics.js';
 import { can, keyCookie, pinCookie, checkCreds } from './auth.js';
 import { exists, getDeck, saveDeck, upsertSlide, updateDeck } from '../functions/deckStore.js';
-import { isValidToken } from '../functions/tokens.js';
+import { isValidToken, newId } from '../functions/tokens.js';
 import { normalizeSlide } from '../functions/deckModel.js';
 import {
   attachIo, getRoom, room, crewRoom, notesRoom, broadcastState, notifyDeckChanged, notifySlideChanged, stateFor, publicDeck,
@@ -39,7 +39,10 @@ function kick(target, { blocked = false, minutes = 0, reason = 'kicked' } = {}) 
   setTimeout(() => target.disconnect(true), 150).unref?.();
 }
 
+const MAX_TEMP_ADD = 12;
+const MAX_TEMP_SLIDES = 100;
 const annotLimiter = new WindowLimiter({ max: 40, windowMs: 2_000 }); // per socket: shared drawing updates
+const tempLimiter = new WindowLimiter({ max: 10, windowMs: 60_000 }); // per socket: temp:add
 const msgLimiter = new WindowLimiter({ max: 20, windowMs: 10_000 }); // per socket
 
 // Client IP of a socket, honouring the Express `trust proxy` setting (same rules as req.ip).
@@ -266,6 +269,28 @@ export function attachSockets(httpServer, { app } = {}) {
       const { deck, version } = updateDeck(token, (d) => { d.settings = { ...d.settings, ...(p.settings && typeof p.settings === 'object' ? p.settings : {}) }; if (p.title) d.title = String(p.title); });
       notifyDeckChanged(token, deck, version, { by: who() });
       return { version };
+    });
+
+    // Presenter (or crew) adds ready-made text slides to the Temp bin without the editor: the scripture picker
+    // on the presenter console. Text/shape elements and plain colour/template backgrounds only; no media.
+    guard('temp:add', can.tempAdd, (p) => {
+      if (!tempLimiter.hit(socket.id).ok) throw new Error('Too many additions: wait a minute');
+      const list = Array.isArray(p.slides) ? p.slides : [];
+      if (!list.length || list.length > MAX_TEMP_ADD) throw new Error(`Add 1 to ${MAX_TEMP_ADD} slides at a time`);
+      const clean = list.map((raw) => {
+        if (!raw || typeof raw !== 'object' || !Array.isArray(raw.elements) || raw.elements.length > 16) throw new Error('Invalid slide');
+        if (raw.elements.some((e) => !e || !['text', 'shape'].includes(e.type))) throw new Error('Only text and shape elements can be added');
+        const bg = raw.background;
+        const okBg = bg == null || (typeof bg === 'object' && ['color', 'template'].includes(bg.type) && typeof bg.value === 'string');
+        return normalizeSlide({ ...raw, background: okBg ? bg : null, hidden: false, stepNotes: null, notesMode: 'slide', notes: String(raw.notes || '').slice(0, 500), title: String(raw.title || '').slice(0, 120) });
+      });
+      const { deck, version } = updateDeck(token, (d) => {
+        if (d.tempSlides.length + clean.length > MAX_TEMP_SLIDES) throw new Error(`The temp bin is full (${MAX_TEMP_SLIDES} slides)`);
+        const used = new Set([...d.slides, ...d.tempSlides].map((s) => s.id));
+        for (const s of clean) { if (used.has(s.id)) s.id = newId(); used.add(s.id); d.tempSlides.push(s); }
+      });
+      notifyDeckChanged(token, deck, version, { by: who() });
+      return { version, ids: clean.map((s) => s.id) };
     });
 
     // ---- metrics: clients answer server pings so we can show per-screen latency ----------

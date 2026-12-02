@@ -207,6 +207,8 @@ The studio banner shows the target while a temp slide is on air: *Next returns t
 
 Use scripture for readings, prayers and talks. In the studio's **Temp bin**, press **📖 Scripture**. The picker builds temp slides from a passage. Nothing goes on air until you choose to.
 
+The **presenter console** has the same picker (the 📖 button next to ▦). The presenter can add a passage to the Temp bin, or **Add & take now** to show it, without asking the editor. Versions with a licence (such as NIV) show their copyright line at the bottom of the slide, as the publisher requires.
+
 1. **Version.** Pick a translation. Only public-domain translations are offered: King James (KJV), World English Bible (WEB), American Standard (ASV), Bible in Basic English (BBE), Young's Literal (YLT), Darby, WEB British Edition and Berean Standard (BSB). A version marked as downloaded is read from the server, so it works without internet. Other versions are fetched online when you look them up.
 2. **Passage.** Choose **Book**, **Chapter** and verse, or type a reference in the box, such as `John 3:16-18`, `1 Cor 13:4-7` or `Psalm 23`. Press **Look up** to see the text in the preview.
 3. **Keyword search.** Type words in **Search** to find verses that contain all of them. Search needs a downloaded version. A version without a download says so.
