@@ -10,6 +10,7 @@ import {
   loadRenderer, createPlayer, nextSlideFrom, slideIndex, slideSteps, visibleSlides, tempReturnNumber,
   timerView, timerTargetOptions, pickTimerTarget, beep, notesHtml, keepAwake, preloadSlide, stepNotesView, plainText,
 } from './common.js';
+import { mountAnnotator } from './annotate.js';
 import { mountQuickList } from './quickMessages.js';
 import { mountTouchSettings } from '../studio/hotkey-settings.js';
 import { rememberRecent } from '../editor/recent.js';
@@ -31,6 +32,12 @@ const muted = () => { try { return localStorage.getItem(MUTE_KEY) === '1'; } cat
 
 const sync = connect({ role: 'presenter', name: 'Presenter' });
 
+// Annotation layer on the ON AIR monitor (private to this console; one drawing per slide + step).
+const annot = mountAnnotator(curHost.parentElement, {
+  onActive: (on) => { $('#annot').classList.toggle('on', on); $('#annot').setAttribute('aria-pressed', String(on)); },
+});
+let annotKey = null;
+
 // ---------- render ----------
 function draw() {
   const { deck, state } = sync;
@@ -38,6 +45,8 @@ function draw() {
   player.update(deck, state, sync.serverNow());
   const pos = state.program;
   const slide = state.programSlide || slideAt(deck, pos);
+  const ak = `${pos.temp ? 't' : 's'}:${pos.slideId}:${pos.step || 0}`;
+  if (ak !== annotKey) { annotKey = ak; annot.setKey(ak); }
 
   // counter
   const total = visibleSlides(deck).length;
@@ -182,6 +191,11 @@ const handlers = {
   blackout: () => toggle('blackout'), freeze: () => toggle('freeze'), hold: () => toggle('hold'),
 };
 bindHotkeys(handlers, { mouse: false });
+$('#annot').addEventListener('click', () => annot.toggle());
+window.addEventListener('keydown', (e) => {
+  if (e.code !== 'KeyD' || e.ctrlKey || e.metaKey || e.altKey || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable) return;
+  e.preventDefault(); annot.toggle();
+});
 window.addEventListener('keydown', (e) => {
   if (e.code !== 'KeyM' || e.ctrlKey || e.metaKey || e.altKey || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable) return;
   e.preventDefault(); setDrawer(!drawerOpen);

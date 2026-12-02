@@ -6,6 +6,7 @@ All notable changes to StageSync are recorded here. The format follows [Keep a C
 
 ### Added
 
+- **Presenter annotations.** The presenter console has a ✎ button (D key) that draws on the ON AIR slide with a stylus, a finger or a mouse: pen, highlighter, line, arrow, rectangle, ellipse and eraser, with colour, size, undo, redo and clear. Pen pressure, pen eraser end and palm rejection are supported. Each slide step keeps its own drawing. Annotations are private to the console (`public/js/screens/annotate.js`).
 - **NIV** in the scripture picker. The NIV is licensed, so StageSync cannot bundle or download it. Instead it is a "bank" version: you add the verses you use and they appear in the picker, with search.
 - **Scripture bank.** Verses typed or pasted by the crew are stored on the server (`stagesync-data/bible/bank.json`) for any version tag (NIV, ESV, NLT …). Banked text wins over other sources for the verses it covers, and versions that exist only in the bank are listed automatically.
 - **Add scripture in the editor** (Insert → Scripture…): choose version, book, chapter and verse, type or paste the message, and it is saved to the bank and placed on the slide. Pasting a whole quote ("… John 3:16 NIV") fills the fields. The studio picker has an **➕ Add verse** button too.
