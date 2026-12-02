@@ -11,6 +11,7 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'stagesync-bible-'));
 process.env.DATA_DIR = tmp;
 process.env.NODE_ENV = 'test';
+process.env.YOUVERSION_APP_KEY = ''; // tests must never reach YouVersion (dotenv would load the real key)
 fs.mkdirSync(path.join(tmp, 'bible'), { recursive: true });
 fs.copyFileSync(path.join(HERE, 'fixtures', 'bible', 'kjv.json'), path.join(tmp, 'bible', 'kjv.json'));
 

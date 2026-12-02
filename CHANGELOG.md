@@ -2,6 +2,10 @@
 
 All notable changes to StageSync are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+- Scripture: optional YouVersion Platform source (`YOUVERSION_APP_KEY`). Adds LSV, FBV, CPDV, GNV, WMB and TCENT, and serves WEB/ASV/BSB from YouVersion first, with bible-api.com as fallback.
+
 ## [Unreleased]
 
 ### Added

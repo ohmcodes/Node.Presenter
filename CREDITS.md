@@ -50,6 +50,7 @@ The demo decks in `assets/templates/demos/` contain original example content (MI
 
 | What | Source | Licence |
 |---|---|---|
+| Online lookups, optional (public-domain versions, when `YOUVERSION_APP_KEY` is set) | [YouVersion Platform API](https://developers.youversion.com) | Used under YouVersion's developer terms; texts public domain |
 | Online lookups (when a version is not downloaded) | [bible-api.com](https://bible-api.com) by Tim Morgan, open source ([github.com/seven1m/bible_api](https://github.com/seven1m/bible_api)) | Service code MIT; texts public domain |
 | `npm run bible:fetch -- kjv web asv ylt bbe` | [getBible API v2](https://api.getbible.net) (`https://api.getbible.net/v2/<abbr>.json`), open source ([github.com/getbible](https://github.com/getbible)) | Texts public domain |
 | `npm run bible:fetch -- darby` | [scrollmapper/bible_databases](https://github.com/scrollmapper/bible_databases) (`formats/json/Darby.json`) | Repository MIT; text public domain |

@@ -22,22 +22,33 @@ import { config } from '../libs/config.js';
 import { bankVerses, bankVersions, bankAll, bankRev } from './scriptureBank.js';
 
 export const BIBLE_API = 'https://bible-api.com';
+export const YOUVERSION_API = 'https://api.youversion.com/v1';
 const ONLINE_TIMEOUT_MS = 8000;
 const MAX_VERSES = 200;
 const MAX_CHAPTER_SPAN = 6;
 
 // Public-domain versions. `online` = bible-api.com translation id (null = offline file only).
+// `yv` = YouVersion Platform bible id (used first when YOUVERSION_APP_KEY is set, see onlinePassage).
 export const VERSIONS = [
   { id: 'kjv', name: 'King James Version', language: 'English', online: 'kjv' },
-  { id: 'web', name: 'World English Bible', language: 'English', online: 'web' },
-  { id: 'asv', name: 'American Standard Version (1901)', language: 'English', online: 'asv' },
+  { id: 'web', name: 'World English Bible', language: 'English', online: 'web', yv: 206 },
+  { id: 'asv', name: 'American Standard Version (1901)', language: 'English', online: 'asv', yv: 12 },
   { id: 'bbe', name: 'Bible in Basic English', language: 'English', online: 'bbe' },
   { id: 'ylt', name: "Young's Literal Translation", language: 'English', online: null },
   { id: 'darby', name: 'Darby Bible', language: 'English', online: 'darby' },
-  { id: 'webbe', name: 'World English Bible, British Edition', language: 'English', online: 'webbe' },
-  { id: 'bsb', name: 'Berean Standard Bible', language: 'English', online: 'bsb' },
+  { id: 'webbe', name: 'World English Bible, British Edition', language: 'English', online: 'webbe', yv: 1207 },
+  { id: 'bsb', name: 'Berean Standard Bible', language: 'English', online: 'bsb', yv: 3034 },
+  { id: 'lsv', name: 'Literal Standard Version', language: 'English', online: null, yv: 2660 },
+  { id: 'fbv', name: 'Free Bible Version', language: 'English', online: null, yv: 1932 },
+  { id: 'cpdv', name: 'Catholic Public Domain Version', language: 'English', online: null, yv: 42 },
+  { id: 'gnv', name: 'Geneva Bible (1599)', language: 'English', online: null, yv: 2163 },
+  { id: 'wmb', name: 'World Messianic Bible', language: 'English', online: null, yv: 1209 },
+  { id: 'tcent', name: 'Text-Critical English New Testament', language: 'English', online: null, yv: 3427 },
   { id: 'niv', name: 'New International Version (NIV)', language: 'English', online: null, licensed: true },
 ];
+
+const yvKey = () => String(process.env.YOUVERSION_APP_KEY || '').trim();
+const canOnline = (v) => !!(v.online || (v.yv && yvKey()));
 
 // Protestant canon, 66 books: [USFM id, name, chapters, ...extra abbreviations].
 const BOOK_TABLE = [
@@ -161,7 +172,7 @@ const versionInfo = (id) => VERSIONS.find((v) => v.id === String(id || '').toLow
 
 export function listVersions() {
   const counts = new Map(bankVersions().map((b) => [b.id, b.count]));
-  const list = VERSIONS.map((v) => ({ id: v.id, name: v.name, language: v.language, offline: !!offlineData(v.id), online: !!v.online, bank: counts.get(v.id) || 0, licensed: !!v.licensed }));
+  const list = VERSIONS.map((v) => ({ id: v.id, name: v.name, language: v.language, offline: !!offlineData(v.id), online: canOnline(v), bank: counts.get(v.id) || 0, licensed: !!v.licensed }));
   for (const [id, count] of counts) { // versions that only exist in the bank (ESV, NLT, …)
     if (!VERSIONS.some((v) => v.id === id)) list.push({ id, name: `${id.toUpperCase()} (your scripture bank)`, language: 'English', offline: false, online: false, bank: count, licensed: true });
   }
@@ -231,6 +242,63 @@ async function onlinePassage(v, p) {
   return body.verses.map((x) => ({ book: p.book.name, chapter: Number(x.chapter), verse: Number(x.verse), text: cleanText(x.text) })).filter((x) => x.text);
 }
 
+// ---------- online: YouVersion Platform (https://developers.youversion.com) ----------
+const HTML_ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' };
+const decode = (t) => t.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (m, e) => {
+  if (e[0] === '#') { const n = e[1].toLowerCase() === 'x' ? parseInt(e.slice(2), 16) : Number(e.slice(1)); return Number.isFinite(n) ? String.fromCodePoint(n) : m; }
+  return HTML_ENTITIES[e.toLowerCase()] ?? m;
+});
+
+// YouVersion passage HTML marks each verse with <span class="yv-v" v="N"></span>. Returns [{ verse, text }].
+export function parseYouVersionHtml(html) {
+  let h = String(html || '')
+    .replace(/<div class="(?:s\d?|ms\d?|mr|r|sr|sp|rem)">[\s\S]*?<\/div>/g, ' ') // section headings
+    .replace(/<span class="yv-vlbl">[^<]*<\/span>/g, '')
+    .replace(/<span class="yv-n[^"]*">[\s\S]*?<\/span>/g, ''); // footnotes
+  const parts = h.split(/<span class="yv-v" v="(\d+)"><\/span>/);
+  const out = [];
+  for (let i = 1; i < parts.length; i += 2) {
+    const text = cleanText(decode(parts[i + 1].replace(/<\/(?:div|p)>/g, ' ').replace(/<[^>]+>/g, '')));
+    const verse = Number(parts[i]);
+    const last = out[out.length - 1];
+    if (last && last.verse === verse) last.text = cleanText(`${last.text} ${text}`); else out.push({ verse, text });
+  }
+  return out.filter((x) => x.text);
+}
+
+async function yvGet(bibleId, usfm) {
+  let res;
+  try {
+    res = await fetchImpl(`${YOUVERSION_API}/bibles/${bibleId}/passages/${usfm}?format=html`, {
+      signal: AbortSignal.timeout(ONLINE_TIMEOUT_MS),
+      headers: { accept: 'application/json', 'X-YVP-App-Key': yvKey() },
+    });
+  } catch (e) {
+    const timeout = e?.name === 'TimeoutError' || e?.name === 'AbortError';
+    throw Object.assign(new Error(timeout ? 'YouVersion timed out' : 'YouVersion is unreachable'), { status: 502 });
+  }
+  if (res.status === 404) return null;
+  if (res.status === 401 || res.status === 403) throw Object.assign(new Error('YouVersion refused the app key for this version'), { status: 502 });
+  if (res.status === 429) throw Object.assign(new Error('YouVersion is busy. Wait a few seconds and try again.'), { status: 503 });
+  if (!res.ok) throw Object.assign(new Error(`YouVersion answered ${res.status}`), { status: 502 });
+  try { return (await res.json())?.content ?? null; } catch { throw Object.assign(new Error('YouVersion sent an unreadable answer'), { status: 502 }); }
+}
+
+// YouVersion can't span chapters in one request, so fetch chapter by chapter and trim to the asked verses.
+async function youversionPassage(v, p) {
+  const verses = [];
+  for (let c = p.startChapter; c <= p.endChapter; c++) {
+    const from = c === p.startChapter && p.startVerse != null ? p.startVerse : 1;
+    const to = c === p.endChapter && p.endVerse != null ? p.endVerse : Infinity;
+    const ranged = p.startChapter === p.endChapter && p.startVerse != null;
+    const usfm = ranged ? `${p.book.id}.${c}.${from}${Number.isFinite(to) && to !== from ? `-${to}` : ''}` : `${p.book.id}.${c}`;
+    const html = await yvGet(v.yv, usfm);
+    if (html == null) throw notFound(`${formatReference(p)} was not found in ${v.name}`);
+    for (const x of parseYouVersionHtml(html)) if (x.verse >= from && x.verse <= to) verses.push({ book: p.book.name, chapter: c, verse: x.verse, text: x.text });
+  }
+  return verses;
+}
+
 // Look up a passage. Offline file first, online fallback second. Results are cached per (version, ref).
 export async function getPassage({ version, ref } = {}) {
   const v = resolveVersion(version);
@@ -245,7 +313,12 @@ export async function getPassage({ version, ref } = {}) {
   const wanted = p.startVerse != null && p.startChapter === p.endChapter ? (p.endVerse ?? p.startVerse) - p.startVerse + 1 : 0;
   if (banked.length && (wanted ? banked.length === wanted : !entry && !v.online)) verses = banked; // user-supplied text wins when it covers the request
   else if (entry) verses = offlinePassage(entry, p);
-  else if (v.online) verses = await onlinePassage(v, p);
+  else if (v.yv && yvKey()) {
+    try { verses = await youversionPassage(v, p); } catch (e) {
+      if (!v.online || e.status === 404) throw e; // fall back to bible-api.com for transient YouVersion trouble
+      verses = await onlinePassage(v, p);
+    }
+  } else if (v.online) verses = await onlinePassage(v, p);
   else if (v.licensed) throw notFound(`${formatReference(p)} is not in your ${v.id.toUpperCase()} scripture bank yet. Add it with “Add verse” (type it or paste it); ${v.name.replace(/ \(NIV\)/, '')} text is licensed so it can't be downloaded.`);
   else throw Object.assign(new Error(`${v.name} is available offline only. Download it with: npm run bible:fetch -- ${v.id}`), { status: 404 });
   if (!verses.length) throw notFound(`${reference} was not found in ${v.name}`);
